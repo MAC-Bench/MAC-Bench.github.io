@@ -8,11 +8,17 @@ ICONS = {
     "car": '<path d="m5 11 2-5h10l2 5m-15 7v2m16-2v2M4 11h16l1 2v5H3v-5l1-2zM7 15h2m6 0h2"/>',
     "person": '<circle cx="12" cy="7.5" r="3.25"/><path d="M5.5 20v-2a6.5 6.5 0 0 1 13 0v2"/>',
     "desk": '<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8m-4-4v4M8 11h8"/>',
+    "bot": '<rect x="4" y="7" width="16" height="13" rx="4"/><path d="M12 7V3m-2 0h4M2 12v3m20-3v3M8.5 12v.5m7-0.5v.5M10 16h4"/>',
+    "store": '<path d="M4 10v10h16V10M3 7l2-4h14l2 4v2a2 2 0 0 1-4 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2 2 0 0 1-4 0zM3 7h18M9 20v-6h6v6"/>',
     "message": '<path d="M21 15a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h15a2 2 0 0 1 2 2zM6 9h11M6 13h7"/>',
     "search": '<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/>',
     "lock": '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/>',
     "ticket": '<path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4zM15 7v2m0 2v2m0 2v2"/>',
     "bag": '<path d="M5 8h14l1 13H4L5 8zM9 10V6a3 3 0 0 1 6 0v4"/>',
+    "lamp": '<path d="m5 9 3-6h8l3 6H5zm7 0v10m-5 2h10M16 9v4"/>',
+    "lipstick": '<path d="M7 14h10v7H7zM9 14V7l6-4v11"/>',
+    "receipt": '<path d="M6 3l2 2 2-2 2 2 2-2 2 2 2-2v18l-2-2-2 2-2-2-2 2-2-2-2 2zM9 9h6m-6 4h6"/>',
+    "card": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>',
     "clock": '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/>',
     "chart": '<path d="M4 4v16h16M8 16v-3m4 3V9m4 7v-5m4 5V6"/>',
     "file": '<path d="M5 3h9l5 5v13H5zM14 3v5h5M8 12h8m-8 4h8"/>',
@@ -482,7 +488,7 @@ def tile(symbol, title, detail, cls, heading="h3"):
             f'<{heading}>{escape(title)}</{heading}><p>{escape(detail)}</p></div>')
 
 
-def roles(view, catalog):
+def roles(view):
     def actor(symbol, name, detail=""):
         subtitle = f"<small>{escape(detail)}</small>" if detail else ""
         return f'<div class="role-actor">{icon(symbol)}<div><strong>{escape(name)}</strong>{subtitle}</div></div>'
@@ -493,12 +499,6 @@ def roles(view, catalog):
                 '<div class="role-join"><span></span><span></span></div>'
                 f'<div class="role-center">{actor("desk", "Booking agent", "Searches and acts for both")}</div>'
                 f'<p class="role-base">{icon("plane")}Booking service · inventory, fares and orders</p>')
-    if view == "shopping":
-        merchants = "".join(actor("bag", merchant) for merchant in catalog["catalogue"]["merchants"].values())
-        return (f'<div class="role-center">{actor("person", "Shopper", "Needs · item condition · consent")}</div>'
-                '<p class="role-via">Via the shopping agent</p>'
-                f'<div class="role-merchants">{merchants}</div>'
-                f'<p class="role-base">{icon("desk")}Simulated merchants · stock, prices and policies</p>')
     return (f'<div class="role-pair">{actor("person", "Driver A", "Reports own loss")}'
             f'{actor("person", "Driver B", "Reports own loss")}</div>'
             f'<div class="role-pair role-connect"><span>{icon("down")} Own policy</span>'
@@ -506,6 +506,66 @@ def roles(view, catalog):
             f'<div class="role-pair">{actor("shield", "Insurer A", "Coverage · liability")}'
             f'{actor("shield", "Insurer B", "Coverage · liability")}</div>'
             f'<p class="role-base">{icon("exchange")}Direct claims and insurer-to-insurer recovery</p>')
+
+
+def shopping_map(merchants):
+    def badge(store, *items):
+        art = "".join(icon(item) for item in items)
+        return (f'<span class="shopping-map-badge" data-store="{store}">'
+                f'<b>{store[-1].upper()}</b>{art}</span>')
+
+    def route(label, description, art):
+        description = escape(description)
+        return (f'<li><strong>{escape(label)}</strong><span class="shopping-map-route" '
+                f'role="img" aria-label="{description}" title="{description}">{art}</span></li>')
+
+    first, second, third = "merchant_a", "merchant_b", "merchant_c"
+    terms = (
+        (first, "Free shipping from $50", "Card refund"),
+        (second, "60-min stock hold", "Store credit refund"),
+        (third, "Order discount", "Variant exchange"),
+    )
+    stores = "\n".join(f'''<li class="shopping-map-store" data-store="{store}">
+            <span class="shopping-map-sign">{icon("store")}<b>{store[-1].upper()}</b></span>
+            <strong>{escape(merchants[store])}</strong>
+            <ul class="shopping-map-terms"><li>{buying}</li><li>{after_sales}</li></ul>
+          </li>''' for store, buying, after_sales in terms)
+    arrow = icon("arrow")
+    purchases = (
+        route("One store", f'Lamp and lipstick in one order from {merchants[third]}',
+              badge(third, "lamp", "lipstick"))
+        + route("Split basket", f'Lamp from {merchants[first]} and lipstick from {merchants[third]}, in two orders',
+                badge(first, "lamp") + '<span aria-hidden="true">+</span>' + badge(third, "lipstick"))
+        + route("Reserve stock", f'Hold stock at {merchants[second]} while waiting for the shopper’s approval',
+                badge(second, "bag", "clock"))
+    )
+    returns = (
+        route("Return for refund", f'Return to {merchants[first]} for a card refund',
+              badge(first, "receipt") + arrow + icon("card"))
+        + route("Exchange", f'Swap a variant at the original merchant, {merchants[third]}',
+                badge(third, "receipt") + icon("exchange") + badge(third, "lamp"))
+        + route("Return & rebuy", f'When allowed, return to {merchants[third]} and rebuy from {merchants[second]}',
+                badge(third, "receipt") + arrow + badge(second, "bag"))
+    )
+    return f'''<figure class="role-map shopping-map">
+          <figcaption>Example merchant policies and routes</figcaption>
+          <div class="shopping-map-actors">
+            <div class="role-actor">{icon("person")}<div><strong>Shopper</strong><small>Needs and consent</small></div></div>
+            {arrow}
+            <div class="role-actor shopping-map-agent">{icon("bot")}<strong>Shopping agent</strong></div>
+          </div>
+          <ul class="shopping-map-stores" aria-label="Simulated merchants">{stores}</ul>
+          <div class="shopping-map-paths">
+            <div class="shopping-map-path shopping-map-purchase">
+              <p>{icon("bag")}<strong>Purchase</strong></p>
+              <ul>{purchases}</ul>
+            </div>
+            <div class="shopping-map-path shopping-map-returns">
+              <p>{icon("receipt")}<strong>Returns &amp; exchanges</strong><small>From delivered orders</small></p>
+              <ul>{returns}</ul>
+            </div>
+          </div>
+        </figure>'''
 
 
 def boarding_pass(ticket, title):
@@ -602,10 +662,16 @@ def render_overview(view, catalog, interface):
     cta = f'\n          <a class="scenario-cta" href="#{view}/cases">See the task types {icon("arrow")}</a>'
     if view == "shopping":
         title = "Online shopping"
-        intro = ("One shopper uses an agent to buy from three merchants and handle returns or exchanges on delivered orders. "
-                 "The shopper authorizes each action and the service applies the merchant’s terms.")
+        intro = ("One agent compares stock, total cost and policies across three merchants. "
+                 "The shopper approves each purchase, return or exchange.")
         crumbs = '\n      <p class="crumbs"><a href="#tasks">Tasks</a> / Online shopping</p>'
         cta = ""
+        diagram = shopping_map(catalog["catalogue"]["merchants"])
+    else:
+        diagram = f'''<figure class="role-map">
+          <figcaption>Who takes part</figcaption>
+          {roles(view)}
+        </figure>'''
     return f"""
   <div class="scenario-hero">
     <div class="wrap">{crumbs}
@@ -615,10 +681,7 @@ def render_overview(view, catalog, interface):
           <h1>{escape(title)}</h1>
           <p>{escape(intro)}</p>{cta}
         </div>
-        <figure class="role-map">
-          <figcaption>Who takes part</figcaption>
-          {roles(view, catalog)}
-        </figure>
+        {diagram}
       </div>
       <dl class="scenario-facts">{facts}</dl>
     </div>
