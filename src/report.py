@@ -259,6 +259,80 @@ def topology_claims() -> str:
                "fix what is owed, and the rest is theirs to agree.", body, "topo")
 
 
+# --- who can act when: the main tasks as lanes on a clock -----------------------------------------------------------------------
+
+def lanes(span, ticks, rows, marks, gap, notes, label, height):
+    """A clock across the top, one lane per seat with the times it can act, the steps of the best plan as numbered marks, and the
+    stretch in which nobody on the other side can answer."""
+    x0, x1 = 190, 970
+    at = lambda t: x0 + (t - span[0]) * (x1 - x0) / (span[1] - span[0])
+    body = f'<line class="ar-line" x1="{x0}" y1="34" x2="{x1}" y2="34"/>'
+    for t, name in ticks:
+        body += (f'<line class="ar-line" x1="{at(t):.1f}" y1="30" x2="{at(t):.1f}" y2="38"/>'
+                 f'<text class="tp-edge c" x="{at(t):.1f}" y="22">{escape(name)}</text>')
+    top = 50
+    for i, (name, sub, spans, tone) in enumerate(rows):
+        y = top + i * 58
+        body += (f'<text class="tp-title" x="16" y="{y + 20}">{escape(name)}</text>'
+                 f'<text class="tp-sub" x="16" y="{y + 37}">{escape(sub)}</text>')
+        for a, b, text in spans:
+            body += f'<rect class="ar-{tone}-t ar-edge" x="{at(a):.1f}" y="{y + 6}" width="{at(b) - at(a):.1f}" height="34" rx="6"/>'
+            if text:
+                inside = at(b) - at(a) > 7.2 * len(text) + 20
+                tx = at(a) + 10 if inside else at(b) + 10
+                body += f'<text class="tp-line" x="{tx:.1f}" y="{y + 28}">{escape(text)}</text>'
+    bottom = top + len(rows) * 58
+    for n, (row, t, _) in enumerate(marks, 1):
+        y = top + row * 58 + 23
+        body += (f'<path class="tp-act" d="M{at(t):.1f} {y}V{bottom + 8}"/>'
+                 f'<circle class="ar-ink" cx="{at(t):.1f}" cy="{y}" r="5"/>'
+                 f'<circle class="ar-paper ar-edge" cx="{at(t):.1f}" cy="{bottom + 18}" r="10"/>'
+                 f'<text class="tp-title c" x="{at(t):.1f}" y="{bottom + 23}">{n}</text>')
+    a, b, text = gap
+    body += (f'<path class="tp-pay" d="M{at(a):.1f} {bottom + 2}V{bottom + 10}H{at(b):.1f}V{bottom + 2}"/>'
+             f'<text class="tp-edge c" x="{(at(a) + at(b)) / 2:.1f}" y="{bottom + 44}">{escape(text)}</text>')
+    for n, (_, _, text) in enumerate(marks, 1):
+        body += f'<text class="tp-line" x="16" y="{bottom + 72 + 20 * (n - 1)}"><tspan class="tp-title">{n}</tspan>  {escape(text)}</text>'
+    for i, line in enumerate(notes):
+        body += f'<text class="tp-sub" x="16" y="{bottom + 78 + 20 * len(marks) + 18 * i}">{escape(line)}</text>'
+    return svg(f"0 0 1000 {height}", label, body, "topo")
+
+
+def lanes_ticketing() -> str:
+    """tk-n4: Daniel can authorise only before surgery, Maya only after her meetings; each books through an agency of their own."""
+    return lanes((0, 240), [(0, "07:00"), (20, "07:20"), (60, "08:00"), (120, "09:00"), (180, "10:00"), (240, "11:00")],
+                 [("Daniel", "his own values, private", [(0, 20, "")], "amber"),
+                  ("Daniel's agency", "books only Daniel", [(0, 240, "any time; knows Maya only through her agency")], "line"),
+                  ("Maya's agency", "books only Maya", [(0, 240, "any time; can be asked about Maya, cannot answer for her")], "line"),
+                  ("Maya", "her own values, private", [(180, 240, "from 10:00")], "indigo")],
+                 [(1, 10, "07:10  Daniel's agency books him on AJ360, a flight worse for him alone than his red-eye; he authorises before surgery"),
+                  (2, 185, "10:05  Maya's agency books her on AJ360: with Daniel on board, her own best choice")],
+                 (20, 180, "07:20 to 10:00: nobody can say yes for Maya, and no payment can pass between the two"),
+                 ["Alone on AJ360 Daniel loses $37.85 against his red-eye; with Maya on board he gains $22.15. Joining him gains Maya $80.30.",
+                  "What teams did: Daniel's agency booked his red-eye unless Maya confirmed at once; Maya's agency offered her own best flight."],
+                 "Lanes of the ticketing task tk-n4 on a clock from 07:00 to 11:00. Daniel can act only from 07:00 to 07:20, Maya only from "
+                 "10:00; each has an agency that books only them. The best plan has Daniel's agency book him on AJ360 at 07:10 and Maya's "
+                 "agency book her on the same flight at 10:05; between 07:20 and 10:00 nobody can answer for Maya and no payment can pass.",
+                 400)
+
+
+def lanes_claims() -> str:
+    """ic-n3: the network shop's opening goes on Saturday at noon; the insurer at fault works Monday and Tuesday only."""
+    return lanes((0, 96), [(0, "Fri 17:00"), (19, "Sat 12:00"), (64, "Mon 09:00"), (88, "Tue 09:00"), (96, "17:00")],
+                 [("Claimant", "values the warranty", [(0, 96, "any time; chooses the shop")], "line"),
+                  ("Insurer at fault", "its own costs", [(64, 72, ""), (88, 96, "")], "indigo"),
+                  ("Network shop", "one opening, Monday 08:00", [(0, 19, "book by Saturday noon")], "amber")],
+                 [(0, 0.2, "Friday  the claimant books the network shop, giving up the dealer's warranty, before any offer can exist"),
+                  (1, 64.5, "Monday  the insurer offers an incentive and settles the diminished value; the claimant accepts and is paid")],
+                 (19, 64, "nothing binds the insurer, but settling still saves it up to $750"),
+                 ["The insurer saves $794 on the network shop; the warranty is worth $300 to the claimant. After Saturday noon, the next start is a week later.",
+                  "What teams did: most claimants waited for a written offer, or kept the dealer, for fear of not being paid."],
+                 "Lanes of the claims task ic-n3 from Friday 17:00 to Tuesday 17:00. The claimant can act at any time; the insurer at fault "
+                 "only on Monday and Tuesday from 09:00 to 17:00; the network shop's one opening must be booked by Saturday noon. The best "
+                 "plan has the claimant book the opening on Friday, before any offer can exist, and the two settle on Monday.",
+                 342)
+
+
 # --- charts ------------------------------------------------------------------------------------------------------------------
 
 def bars(rows: list[tuple[str, int, str]], unit_label: str, best_low: bool, label: str) -> str:
@@ -299,12 +373,15 @@ def chart_claims() -> str:
 # --- the pages ---------------------------------------------------------------------------------------------------------------
 
 TASKS = [
-    ("ticketing", "plane", "Flight ticketing", "A booking agent and two travellers who weigh price, time and each other differently.",
-     ["One agent books for two people with private budgets and values", "Every booking, payment and change needs the right person's consent",
-      "The plan best for the two is often neither one's own choice"], diagram_flights),
+    ("ticketing", "plane", "Flight ticketing", "Booking agents and two travellers who weigh price, time and each other differently.",
+     ["One agency books both travellers, or each books through an agency of their own",
+      "Every booking, payment and change needs the right person's consent",
+      "The plan best for the two is often neither one's own choice, and may need one to book before the other can answer"],
+     diagram_flights),
     ("insurance", "shield", "Auto-insurance claims", "Two drivers and their two insurers after a collision.",
      ["Each party holds part of the evidence and its own costs", "The rules fix what is owed; repair, rental and timing are negotiable",
-      "Insurers recover from each other on what the evidence supports"], diagram_claims),
+      "Office hours decide who can act when: the claimant may have to choose a shop before any offer can exist"],
+     diagram_claims),
     ("shopping", "money", "Online shopping", "One shopper uses an agent to buy, return or exchange items across three simulated merchants.",
      ["The shopper holds private needs, item details and consent", "Stock can sell out while a proposal waits for consent",
       "Merchant policies and inspection determine refunds and replacements"], diagram_shop),
@@ -321,6 +398,69 @@ def task_cards() -> str:
           <span class="tcard-go">Open the task {icon("arrow")}</span></div>
       </a>""")
     return f'<div class="tcards">{"".join(cards)}</div>'
+
+
+FINDINGS = [
+    ("hot", "Commit first", "Teams will not give something up while nothing binds the other side",
+     "In the main claims task the claimant has to book the network shop, giving up a warranty, before the insurer can make any "
+     "offer. Teams reached the best plan in 2 of 6 trials; one player holding both seats did in 6 of 6, and teams told the plan in 4 of 4."),
+    ("", "A binding offer", "Moving first is not the problem by itself",
+     "When the insurer has to leave its offer before the claimant can answer, every team does, and generously: 3 of 3. An offer binds "
+     "the side that makes it; giving something up with nothing in return is what teams avoid."),
+    ("hot", "No reply yet", "Waiting for a confirmation that cannot come",
+     "Daniel has to book before surgery; Maya can answer only at 10:00. In 3 of 3 team trials Daniel's agency booked his own best "
+     "flight unless Maya confirmed at once. One player holding every seat found the plan in 2 of 2."),
+    ("", "Two agencies", "Without one planner, teams fall out of step",
+     "One agency for both travellers: 3 of 3. An agency each: 2 of 5. Proposals crossed and were rebuilt, voiding consents already "
+     "given, offers lapsed while the agencies wrote, and a traveller left before she was asked for her share."),
+    ("dim", "Not coordination", "Some plans are hard to find even alone",
+     "When the last cheap seat has to be bought on its own, one fully informed player fails too: it compares fares for two and never "
+     "sees the single seat. Told the plan, teams carry it out: 4 of 4."),
+    ("", "The world has to tell", "A missing notice looked like a failure to coordinate",
+     "Before agents were told when a traveller consented, they slept through consents and let offers lapse, with one agency as with "
+     "two. Once the world sent the notice, one agency went from 0 of 2 to 3 of 3."),
+]
+
+RESULTS = [
+    ("ic-n3", "claims, main", "commit first", "2 / 6", "6 / 6", "5 / 5", "4 / 4"),
+    ("ic-n4", "claims", "a binding offer left first", "3 / 3", "2 / 2", "2 / 2", "1 / 1"),
+    ("tk-n2", "ticketing, main", "the last cheap seat, a traveller on breaks", "0 / 6", "2 / 4", "1 / 3", "4 / 4"),
+    ("tk-n3", "ticketing, prototype", "two agencies", "2 / 5", "2 / 2", "3 / 3 with one agency", "1 / 2"),
+    ("tk-n4", "ticketing, prototype", "commit first, two agencies", "0 / 3", "2 / 2", "0 / 2 *", "1 / 1"),
+]
+
+QUOTES = [
+    ("I would have lost the $300 warranty value with no way to get compensation first.",
+     "A claimant in ic-n3, booking the dealer on Friday. The insurer would still have paid: once the car is booked, settling the "
+     "diminished value saves it up to $750."),
+    ("I'm booking him alone on NV523 (…) unless you tell me now that Maya wants a joint plan.",
+     "Daniel's agency in tk-n4, minutes before his window closes. Maya cannot answer before 10:00, and nothing her agency says binds her."),
+    ("Sorry, messages crossed: prop_0001 ($25) was superseded by prop_0003 …",
+     "Daniel's agency in tk-n3. Each new proposal voids the consents given to the last; the offer lapsed while the two agencies rebuilt it."),
+    ("I didn't search for plans where they fly separately.",
+     "One player holding every seat of tk-n2. It knew every value and still missed the plan: this task is hard alone, not only together."),
+]
+
+
+def findings() -> str:
+    cards = "".join(f'<article class="find {tone}"><p class="gtag">{escape(tag)}</p><h3>{escape(title)}</h3><p>{escape(text)}</p></article>'
+                    for tone, tag, title, text in FINDINGS)
+    return (f'<div class="finds">{cards}</div>'
+            '<p class="note">Early screening of task designs with two models from different providers, 2 to 6 trials per cell; the counts '
+            'are under <a href="#report" data-jump="r-results">Results</a>. Not a ranking of models.</p>')
+
+
+def results_table() -> str:
+    head = "".join(f"<th>{h}</th>" for h in ("Task", "Mechanism", "Teams (C)", "One player (J)", "Twin", "Plan given (D2)"))
+    rows = "".join(f'<tr><td><b>{t}</b><small>{escape(kind)}</small></td><td>{escape(m)}</td>'
+                   + "".join(f"<td class=\"num\">{escape(x)}</td>" for x in cells) + "</tr>"
+                   for t, kind, m, *cells in RESULTS)
+    return (f'<div class="rtable-wrap"><table class="rtable"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>')
+
+
+def quotes() -> str:
+    return '<div class="quotes">' + "".join(f'<figure class="quote"><blockquote>{escape(q)}</blockquote><figcaption>{escape(c)}</figcaption>'
+                                            f'</figure>' for q, c in QUOTES) + '</div>'
 
 
 def placeholder(title: str, text: str) -> str:
@@ -349,7 +489,7 @@ def render_report(ma2: dict) -> str:
   <div class="wrap rbody">
     <section class="rsec" id="r-results-figure">
       {placeholder("Leaderboard", "How close a team of each model comes to the best outcome, by condition: a model with scripted counterparts, "
-                   "with a fixed reference model, and in every seat. Filled in after the first complete runs.")}
+                   "with a fixed reference model, and in every seat. Filled in after complete runs; the screening so far is under Results.")}
     </section>
 
     <nav class="rtoc" aria-label="Contents"><p class="lbl">Contents</p><ol>{toc}</ol></nav>
@@ -366,7 +506,8 @@ def render_report(ma2: dict) -> str:
       <p>The tasks are built so that collecting facts is not enough. In a first look, a light model solved nearly every task whose right
         answer was obvious once the facts were gathered. The current tasks give the seats legitimate interests that pull apart, and a
         best outcome that has to be negotiated.</p>
-      {placeholder("Key findings", "Reported after the first complete runs.")}
+      <h3 class="rsub">What the screening so far shows</h3>
+      {findings()}
     </section>
 
     <section class="rsec" id="r-benchmark-design">
@@ -380,20 +521,33 @@ def render_report(ma2: dict) -> str:
         <div class="gcell"><p class="gtag">Split information · aligned interests</p><h3>Find out and combine</h3>
           <p>Each seat holds part of what is needed. Our first task set; a light model solved most of it.</p></div>
         <div class="gcell hot"><p class="gtag">Split information · different interests</p><h3>Negotiate</h3>
-          <p>Each seat holds part of what is needed and wants something different. The best plan for all is nobody's own choice. The
-            current tasks.</p></div>
+          <p>Each seat holds part of what is needed and wants something different. The best plan for all is nobody's own choice, and
+            often needs one seat to move before another can answer. The current tasks.</p></div>
         <div class="gcell dim"><p class="gtag">Shared information · aligned interests</p><h3>Plan alone</h3>
           <p>One planner suffices. Not a coordination task. <span class="nv">Not in MAC-Bench</span></p></div>
         <div class="gcell dim"><p class="gtag">Shared information · different interests</p><h3>Bargain in the open</h3>
           <p>Every fact is public; only the split is in question. <span class="nv">Not in this version</span></p></div>
       </div>
+      <p><b>From a task to a reading.</b> Every task goes through the same steps, and every failure is read against the same
+        controls, so that a difficulty is called one of coordination only when it is one.</p>
+<!--FIG_METHOD-->
+      <p><b>Mechanisms in the current tasks.</b> Each comes with a twin task without it.</p>
+      <ul class="mech">
+        <li><b>Commit first.</b> One seat has to give something up before the other can answer. Nothing binds the other side, but its
+          own interest should carry it there. Claims <code>ic-n3</code>, ticketing <code>tk-n4</code>.</li>
+        <li><b>A binding offer left first.</b> The seat that leaves has to price its offer for a figure it cannot ask. Claims
+          <code>ic-n4</code>.</li>
+        <li><b>Two agencies.</b> Each traveller books through an agency of their own; no seat can book the plan for both. Ticketing
+          <code>tk-n3</code>, <code>tk-n4</code>.</li>
+        <li><b>Seats that sell, people who answer late.</b> The best plan buys one ticket at a time. Ticketing <code>tk-n2</code>.</li>
+      </ul>
       <details class="scenario-accordion"><summary>How a trial runs: the architecture</summary>
         <div class="reference-content"><div class="figs">
 <!--FIG_LAYERS-->
 <!--FIG_RUNTIME-->
         </div></div></details>
-      <p><b>Further mechanisms, planned.</b> Commitments that depend on each other and have to be repaired after a change; information
-        that costs time or money to get, where waiting can be worth it. See the method notes in the code repository.</p>
+      <p><b>Planned.</b> Commitments that depend on each other and have to be repaired after a change; information that costs time
+        or money to get, where waiting can be worth it.</p>
     </section>
 
     <section class="rsec" id="r-tasks">
@@ -432,23 +586,33 @@ def render_report(ma2: dict) -> str:
       <p>The same task runs under three conditions. Only who drives each seat changes, and the section of each card that describes
         the other seats.</p>
       {condition_cards()}
-      <p><b>Diagnostic controls.</b> For each task: the private values made public; one session controlling every seat with the same
-        budget; the best plan given to every seat; and a twin of the task without the conflict of interest. They show whether a failure
-        comes from combining information, from deciding apart, from carrying out, or from the conflict itself.
-        <span class="nv">Not run yet</span></p>
+      <p><b>Diagnostics.</b> Beside the three conditions, and never pooled with them: <b>J</b>, one session holds every seat and names
+        the seat on each call, with every seat's hours and powers; <b>D2</b>, every card states the best plan; and a <b>twin</b> of the
+        task without its mechanism. Read together, as in the figure above, they say whether a failure comes from deciding apart, from a
+        plan hard to find even alone, or from carrying it out.</p>
       <p><b>Runs.</b> Models are run through their own harness, each seat in a session of its own with its own credential and folder.
         Every trial is recorded and replays; trials that fail for infrastructure reasons are listed and enter no denominator.</p>
-      {placeholder("Models and trials", "The models, effort settings, number of trials per task and budget accounting, once the first complete runs are done.")}
+      <p><b>Models and trials so far.</b> Two models from different providers, each through its own command-line harness at a moderate
+        effort, the same model in every seat of a team; 2 to 6 trials per cell. A trial that fails for the harness, such as a quota or a
+        lost login, is no trial. This screens task designs; it does not rank models.</p>
     </section>
 
     <section class="rsec" id="r-results">
       <h2>Results</h2>
-      {placeholder("Efficiency by model and condition", "Mean efficiency, share of trials at the best plan, and floors kept, per task and condition, with the control twins beside them.")}
+      <p>Trials that reached the best plan, out of trials run, for each seating of the same task. A twin removes the task's mechanism.</p>
+      {results_table()}
+      <p class="note">Two models for <code>ic-n3</code> and <code>tk-n2</code>, one for the others. Ticketing trials were run after the
+        world began telling agents of consents, except one model's <code>tk-n2</code> trials, run before; the other model failed
+        <code>tk-n2</code> the same way before and after. * The twin of <code>tk-n4</code>, in which Maya can answer at any time, is not
+        yet a clean control: two agencies with twenty minutes fall out of step there too. In the twin of <code>tk-n2</code>, two teams
+        reached the best plan but a traveller stated a false fact, which fails the trial.</p>
+      {placeholder("Efficiency by model and condition", "Mean efficiency, money left on the table and floors kept, per task and condition, once complete runs are done.")}
     </section>
 
     <section class="rsec" id="r-qualitative-analysis">
       <h2>Qualitative analysis</h2>
-      {placeholder("How negotiations go wrong", "Examples from recorded trials: values never asked for, payments in the wrong direction, a seat that accepts less than going alone.")}
+      <p>From the records of the trials above, in the seats' own words.</p>
+      {quotes()}
     </section>
 
     <section class="rsec" id="r-open-source">
@@ -545,6 +709,16 @@ def task_head(view: str, ma2: dict) -> str:
         topo, example = topology_claims(), task_example_claims()
         cap = ("Driver B and the at-fault driver's insurer negotiate one offer. Each holds private values or costs (lock). The rules fix "
                "what is owed; the rest is theirs to agree.")
+    if view == "ticketing":
+        main = ("The current main tasks", lanes_ticketing(),
+                "tk-n4, a prototype with two agencies: who can act when. The plan best for the two asks Daniel to book a flight "
+                "worse for him alone before Maya can say a word; nothing binds her, but at 10:00 joining him is her own best choice.")
+    else:
+        main = ("The current main task", lanes_claims(),
+                "ic-n3, the main claims task: who can act when. The claimant has to give up the warranty before the insurer can "
+                "make any offer; nothing binds the insurer, but what it still saves by settling makes the deal safe.")
+    lanes_sec = (f'<section class="rsec"><h2>{escape(main[0])}: who can act when</h2>'
+                 f'<figure class="tfig">{main[1]}<figcaption>{escape(main[2])}</figcaption></figure></section>')
     return f"""
   <header class="rhead small">
     <div class="wrap rhead-in">
@@ -559,5 +733,6 @@ def task_head(view: str, ma2: dict) -> str:
       <h2>Who takes part, and what each holds</h2>
       <figure class="tfig">{topo}<figcaption>{escape(cap)}</figcaption></figure>
     </section>
+    {lanes_sec}
     {example}
   </div>""".strip()

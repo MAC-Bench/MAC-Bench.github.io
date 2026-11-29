@@ -93,7 +93,7 @@ def main() -> None:
         marker = f"<!--TASKHEAD_{view.upper()}-->"
         assert marker in body, marker
         body = body.replace(marker, task_head(view, ma2))
-    for marker, name in (("<!--FIG_LAYERS-->", "fig_layers.html"), ("<!--FIG_RUNTIME-->", "fig_runtime.html"),
+    for marker, name in (("<!--FIG_METHOD-->", "fig_method.html"), ("<!--FIG_LAYERS-->", "fig_layers.html"), ("<!--FIG_RUNTIME-->", "fig_runtime.html"),
                          ("<!--FIG_CLAIMS_PARTIES-->", "fig_claims_parties.html"), ("<!--FIG_CLAIMS_PIPELINE-->", "fig_claims_pipeline.html")):
         fig = (SRC / "figs" / name).read_text(encoding="utf-8").strip()
         ET.fromstring(fig[fig.index("<svg"):fig.index("</svg>") + 6].replace("<svg ", "<svg xmlns='http://www.w3.org/2000/svg' ", 1))

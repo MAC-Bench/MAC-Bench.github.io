@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "groups": [
     {
       "id": "foundations",
@@ -897,6 +897,24 @@
           "where": [
             "src/report.py, src/report.css"
           ]
+        },
+        {
+          "id": "site-findings",
+          "title": "The report shows the method and what the screening found",
+          "status": "done",
+          "review": "awaiting",
+          "date": "2026-11-29",
+          "done": [
+            "A figure of the steps from a task to a reading, and of one trial as it runs today",
+            "Findings, a table of the screening and quotes from the records; a lane figure of the main task on each scenario's page"
+          ],
+          "where": [
+            "The report on this site"
+          ],
+          "checked": [],
+          "open": [
+            "No ranking of models until complete runs are done"
+          ]
         }
       ]
     },
@@ -1228,6 +1246,107 @@
           "open": [
             "The claims task of the set is designed and being built",
             "First trials with a strong model are under way"
+          ]
+        },
+        {
+          "id": "ma2-claims-main",
+          "title": "The main claims task: book first, talk later",
+          "status": "done",
+          "review": "awaiting",
+          "date": "2026-11-28",
+          "done": [
+            "Two seats: the network shop's one opening has to be booked by Saturday noon, before the insurer at fault can make any offer",
+            "Booking first is safe: once the car is booked, settling the diminished value still saves the insurer what court would cost it",
+            "A control twin in which the insurer works at any hour, and a diagnostic in which both cards state the plan"
+          ],
+          "where": [
+            "docs/tasks/ma2/ic-n3.md",
+            "docs/spec/negotiation.md, section 8"
+          ],
+          "checked": [
+            "Admitted under every seating; each careless way of playing it fails or costs what the truth says"
+          ],
+          "open": [
+            "Teams of two models reached the best plan in 2 of 6 trials; the twin and the plan given were solved every time"
+          ]
+        },
+        {
+          "id": "ma-joint",
+          "title": "J, one player for every seat, and a second model",
+          "status": "done",
+          "review": "awaiting",
+          "date": "2026-11-28",
+          "done": [
+            "A diagnostic seating: one session holds every business seat and names the seat on each call, with each seat's hours and powers",
+            "Runs on any task that declares condition C; never pooled with C",
+            "The main tasks run with a second model from another provider, through its own harness"
+          ],
+          "where": [
+            "docs/spec/multiagent.md, section 1",
+            "tests/test_joint.py"
+          ],
+          "checked": [
+            "On the main claims task one player reached the best plan in 6 of 6 trials, teams in 2 of 6: the difficulty is in deciding apart",
+            "On the main ticketing task one player fails too: there the plan is hard to find, not only to agree"
+          ],
+          "open": []
+        },
+        {
+          "id": "ma2-standing-offer",
+          "title": "A binding offer left first: the claims task ic-n4",
+          "status": "done",
+          "review": "awaiting",
+          "date": "2026-11-28",
+          "done": [
+            "The order of the main claims task turned round: the insurer's last hour before the weekend comes before the claimant can answer",
+            "The insurer knows only a range for what the warranty is worth to the claimant; the claimant can take the offer, not bargain"
+          ],
+          "where": [
+            "docs/tasks/ma2/ic-n4.md"
+          ],
+          "checked": [
+            "Admitted under every seating"
+          ],
+          "open": [
+            "Every team solved it: moving first under a binding offer is no barrier. The task stays as a control of the mechanism"
+          ]
+        },
+        {
+          "id": "ma-agencies",
+          "title": "Two agencies, consent notices, and the prototypes tk-n3 and tk-n4",
+          "status": "done",
+          "review": "awaiting",
+          "date": "2026-11-29",
+          "done": [
+            "A ticketing task may give each traveller an agency of their own; an agent books only its own customers, and any traveller may still pay part of a fare in the other agency's proposal",
+            "The world tells an agent when a traveller answers its proposal or grants or revokes an authorization it can use (interface 0.10)",
+            "tk-n3: a plan for two that neither agency can book alone; tk-n4: Daniel has to book before Maya can say a word",
+            "A traveller's card states the floor the time-aware truth computes"
+          ],
+          "where": [
+            "docs/spec/multiagent.md, several agencies",
+            "docs/spec/negotiation.md, prototypes",
+            "docs/tasks/ma2/prototypes/"
+          ],
+          "checked": [
+            "Without the notice, agents slept through consents with one agency as with two; with it, one agency solves tk-n3 every time and two agencies in 2 of 5",
+            "Every card of the earlier tasks is unchanged"
+          ],
+          "open": [
+            "tk-n3 and tk-n4 are prototypes: scripts for two agencies and their admission are still to be written",
+            "tk-n4 needs a cleaner control: its twin fails for another reason"
+          ]
+        },
+        {
+          "id": "ma2-n4-control",
+          "title": "A clean control for tk-n4",
+          "status": "next",
+          "review": "awaiting",
+          "done": [],
+          "where": [],
+          "checked": [],
+          "open": [
+            "Two agencies and Maya reachable, with Daniel's window widened, so that only the need to commit first is taken away"
           ]
         }
       ]

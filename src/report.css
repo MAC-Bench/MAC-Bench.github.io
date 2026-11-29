@@ -138,3 +138,32 @@
   .hero-fig { margin-top: 16px; }
   .rtoc ol { display: grid; }
 }
+
+/* --- what the screening shows: findings, the results table, quotes ----------------------------------------------------------- */
+.rsub { font-size: 17px; margin-top: 6px; }
+.finds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.find { display: grid; align-content: start; gap: 6px; padding: 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.find.hot { border-color: var(--eval); box-shadow: inset 0 0 0 1px var(--eval); background: var(--eval-tint); }
+.find.dim { opacity: .86; }
+.find h3 { font-size: 16.5px; text-wrap: balance; }
+.find p:last-child { color: var(--muted); font-size: 14.5px; line-height: 1.5; }
+.find .gtag { color: var(--eval); font: 600 11.5px/1.4 var(--sans); letter-spacing: .07em; text-transform: uppercase; }
+.note { color: var(--muted); font-size: 13.5px; line-height: 1.5; max-width: 82ch; }
+.mech { display: grid; gap: 8px; padding-left: 20px; max-width: 82ch; }
+.mech li { line-height: 1.5; }
+.rtable-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.rtable { border-collapse: collapse; width: 100%; min-width: 720px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.rtable th, .rtable td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.rtable tr:last-child td { border-bottom: 0; }
+.rtable th { color: var(--muted); font: 600 11.5px/1.4 var(--sans); letter-spacing: .07em; text-transform: uppercase; }
+.rtable td small { display: block; color: var(--muted); font-size: 12.5px; }
+.rtable td b { font-family: var(--mono); font-weight: 600; }
+.rtable td.num { white-space: nowrap; font-family: var(--mono); }
+.quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.quote { margin: 0; padding: 15px 16px; border-left: 3px solid var(--eval); background: var(--surface); border-radius: 0 12px 12px 0; }
+.quote blockquote { margin: 0; font-size: 15.5px; line-height: 1.45; }
+.quote blockquote::before { content: "\201C"; } .quote blockquote::after { content: "\201D"; }
+.quote figcaption { margin-top: 8px; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+@media (max-width: 720px) {
+  .finds, .quotes { grid-template-columns: minmax(0, 1fr); }
+}
