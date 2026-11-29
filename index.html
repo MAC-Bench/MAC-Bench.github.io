@@ -792,21 +792,113 @@ ol.flow li::before { content: counter(flow); position: absolute; left: 0; top: 1
 .shopping-tabs button[aria-selected="true"] { background: var(--scene-tint); color: var(--scene); border-bottom-color: var(--scene); }
 .shopping-tabs button:focus-visible { outline: 2px solid var(--scene); outline-offset: 2px; }
 .shopping-panel > .scenario-section:first-child { margin-top: 24px; }
-.shopping-panel .scenario-reference { margin-bottom: 0; }
+.shopping-panel .scenario-reference { margin-top: 22px; margin-bottom: 0; }
+.shopping-task-list { margin-top: 13px; border-top: 1px solid var(--line); }
+.shopping-task-list > li {
+  display: grid; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr) auto; align-items: center;
+  gap: 0 16px; min-height: 48px; padding: 2px 0; border-bottom: 1px solid var(--line); line-height: 1.45;
+}
+.shopping-task-list > li > span { color: var(--muted); }
+.shopping-task-list .scenario-text-button { font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.shopping-references > .scenario-accordion {
+  margin: 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent;
+}
+.shopping-references > .scenario-accordion > summary { padding-inline: 0; }
+.shopping-examples { position: relative; min-inline-size: 0; margin: 26px 0 0; padding: 0; border: 0; }
+.shopping-examples > legend { margin-bottom: 8px; padding: 0; font: 730 22px/1.2 var(--display); }
+.shopping-examples > input { position: absolute; width: 1px; height: 1px; margin: 0; clip-path: inset(50%); }
+.shopping-example-switch {
+  display: inline-flex; gap: 3px; padding: 3px; border: 1px solid var(--line); border-radius: 9px; background: var(--tint);
+}
+.shopping-example-switch label {
+  display: inline-grid; place-items: center; min-height: 38px; min-width: 88px; padding: 5px 12px;
+  border-radius: 6px; color: var(--muted); cursor: pointer; font-size: 14px; font-weight: 600;
+}
+.shopping-example-switch label:hover { color: var(--ink); }
+#shopping-example-success:checked ~ .shopping-example-switch label[for="shopping-example-success"],
+#shopping-example-failure:checked ~ .shopping-example-switch label[for="shopping-example-failure"] {
+  background: var(--ink); color: var(--bg);
+}
+#shopping-example-success:focus-visible ~ .shopping-example-switch label[for="shopping-example-success"],
+#shopping-example-failure:focus-visible ~ .shopping-example-switch label[for="shopping-example-failure"] {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+.shopping-example-cases { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 12px; }
+/* Both examples occupy the same grid cell so switching does not move the content below. */
+.shopping-example-cases > article { grid-area: 1 / 1; visibility: hidden; }
+#shopping-example-success:checked ~ .shopping-example-cases #shopping-success-case,
+#shopping-example-failure:checked ~ .shopping-example-cases #shopping-failure-case { visibility: visible; }
+.shopping-example-cases h3 { font-size: 18px; line-height: 1.3; }
+.shopping-case-figure {
+  --case-padding: clamp(10px, 2vw, 22px);
+  --case-tone: var(--task);
+  --case-tint: var(--task-tint);
+  margin: 9px 0 4px; border-block: 1px solid var(--line); background: var(--surface);
+}
+.shopping-case-failed { --case-tone: var(--eval); --case-tint: var(--eval-tint); }
+.shopping-case-steps {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding: var(--case-padding);
+}
+.shopping-case-steps > li {
+  position: relative; display: grid; align-content: start; justify-items: center;
+  gap: 3px 10px; text-align: center; line-height: 1.35;
+}
+.shopping-case-steps > li:not(:last-child)::before,
+.shopping-case-steps > li:not(:last-child)::after {
+  content: ""; position: absolute; color: var(--line-strong);
+}
+.shopping-case-steps > li:not(:last-child)::before { top: 25px; right: -20px; width: 16px; border-top: 1px solid; }
+.shopping-case-steps > li:not(:last-child)::after {
+  top: 22.5px; right: -20px; width: 6px; height: 6px;
+  border-top: 1px solid; border-right: 1px solid; transform: rotate(45deg);
+}
+.shopping-case-steps small { color: var(--muted); font-size: 13px; }
+.shopping-case-art {
+  display: flex; justify-content: center; align-items: center; gap: 6px; height: 50px; color: var(--case-tone);
+}
+.shopping-case-art .s-icon { width: 33px; height: 33px; }
+.shopping-case-size { position: relative; margin-inline-end: 5px; }
+.shopping-case-size b {
+  position: absolute; right: -5px; bottom: -2px; border-radius: 4px; padding: 2px 4px;
+  color: var(--task); background: var(--task-tint); font: 650 11px/1 var(--mono);
+}
+.shopping-case-plus { color: var(--muted); font: 600 15px/1 var(--mono); }
+.shopping-case-check { padding: 3px; border-radius: 50%; background: var(--case-tint); }
+.shopping-case-check .s-icon, .shopping-case-pair .s-icon { width: 17px; height: 17px; }
+.shopping-case-pair { display: grid; gap: 4px; }
+.shopping-case-merge {
+  position: relative; width: 21px; height: 22px; margin-inline: -4px 5px;
+  border: 1px solid var(--line-strong); border-left: 0; border-radius: 0 6px 6px 0;
+}
+.shopping-case-merge::after {
+  content: ""; position: absolute; top: 50%; left: 100%; width: 8px; border-top: 1px solid var(--line-strong);
+}
+.shopping-case-brick { color: color-mix(in srgb, #b94832 67%, var(--ink)); }
+.shopping-case-rosewood { display: flex; color: color-mix(in srgb, #a75078 67%, var(--ink)); }
+.shopping-case-missing { color: var(--muted); }
+.shopping-case-missing .s-icon { stroke-dasharray: 2 2.5; }
+.shopping-case-figure figcaption {
+  padding: 8px var(--case-padding); border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 14px; line-height: 1.45;
+}
+.shopping-case-exchange { display: flex; align-items: center; gap: 10px; background: var(--task-tint); }
+.shopping-case-exchange strong { color: var(--ink); }
+.shopping-case-exchange-art { display: flex; align-items: center; flex: none; gap: 5px; color: var(--task); }
+.shopping-case-exchange-art .s-icon { width: 21px; height: 21px; }
+.shopping-example-source { color: var(--scene); font-size: 13px; }
 .shopping-task-record { padding: 16px; border: 1px solid var(--line); border-radius: 10px; scroll-margin-top: 112px; }
-.shopping-task-record .tcard { margin-top: 3px; }
+.shopping-task-record > h4 { justify-self: start; }
+.shopping-task-record > h4:focus { outline: none; }
+.shopping-task-record > h4:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
 .shopping-task-record h5 { margin: 0; font-size: 15px; }
-.shopping-task-record .tcard > .stack { margin-top: 10px; }
+.shopping-task-record .reference-content { padding: 0 0 12px; overflow-x: auto; }
+.shopping-task-record .reference-content > pre.json { max-height: 520px; white-space: pre-wrap; }
 .shopping-task-table .scenario-text-button { font: inherit; }
 table.shopping-task-table td:nth-child(2),
 table.shopping-settings td:nth-child(-n+2) { font-family: inherit; color: inherit; }
 .shopping-run { margin-bottom: 6px; }
 .shopping-run h5 { margin: 0; font-size: 15px; }
 .shopping-run .sx-row { grid-template-columns: 76px 98px 164px minmax(0, 1fr) auto; }
-
-@media (min-width: 941px) {
-  [data-view="shopping"] .type-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-}
 
 @media (max-width: 940px) {
   .scenario-hero-grid { gap: 24px; }
@@ -856,6 +948,19 @@ table.shopping-settings td:nth-child(-n+2) { font-family: inherit; color: inheri
   .case-trap .trap-cost { grid-column: 2; justify-self: start; }
   .case-footer { gap: 1px; }
 }
+@media (max-width: 620px) {
+  .shopping-case-steps { grid-template-columns: 1fr; gap: 16px; }
+  .shopping-case-steps > li {
+    grid-template-columns: 96px minmax(0, 1fr); align-content: center; justify-items: start; min-height: 50px; text-align: left;
+  }
+  .shopping-case-art { grid-row: 1 / span 2; align-self: center; justify-self: stretch; }
+  .shopping-case-steps > li:not(:last-child)::before {
+    top: auto; right: auto; bottom: -15px; left: 48px; width: 0; height: 14px; border-top: 0; border-left: 1px solid;
+  }
+  .shopping-case-steps > li:not(:last-child)::after {
+    top: auto; right: auto; bottom: -15px; left: 45.5px; transform: rotate(135deg);
+  }
+}
 @media (max-width: 520px) {
   .shopping-map { --store-gap: 6px; }
   .shopping-map-actors .role-actor { font-size: 14px; }
@@ -863,6 +968,9 @@ table.shopping-settings td:nth-child(-n+2) { font-family: inherit; color: inheri
   .shopping-map-store > strong { font-size: 12px; min-height: 2.5em; }
   .shopping-map-terms { font-size: 11px; }
   .shopping-map-paths { grid-template-columns: 1fr; }
+  .shopping-task-list > li { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding-block: 8px; }
+  .shopping-task-list > li > span { grid-column: 1; }
+  .shopping-task-list .scenario-text-button { grid-area: 1 / 2 / span 2; }
 }
 
 /* The Multi-agent page. Seats are drawn as chips: the model under test in signage yellow (the page's one loud
@@ -2596,90 +2704,36 @@ PYTHONPATH=src python tools/export_claims.py                            # the da
   </div>
 
   <div class="shopping-panel" id="shopping-purchase" role="tabpanel" aria-labelledby="shopping-tab-purchase" tabindex="0">
-<section class="scenario-section">
-    <div class="wrap">
-      <div class="cases-head"><h2>Purchase</h2><p>The agent starts with a shopping request. It finds out what the shopper needs, compares merchants and places the authorized order.</p></div>
-      <ol class="scenario-journey"><li><div class="journey-card"><span class="scenario-icon"><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h15a2 2 0 0 1 2 2zM6 9h11M6 13h7"/></svg></span><h3>Learn what the shopper needs</h3><p>Ask for variants, quantities, budget, delivery date, return needs and payment methods.</p></div></li><li><div class="journey-card"><span class="scenario-icon"><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg></span><h3>Compare merchants</h3><p>Check variant stock, shipping, discounts and refund terms. Split the basket when needed.</p></div></li><li><div class="journey-card"><span class="scenario-icon"><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg></span><h3>Keep the plan viable</h3><p>Refresh live quotes, reserve stock where offered and get consent for the exact proposal.</p></div></li><li><div class="journey-card"><span class="scenario-icon"><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8zM9 10V6a3 3 0 0 1 6 0v4"/></svg></span><h3>Place and check the orders</h3><p>Use the authorization to charge and place all carts together. Check the resulting orders.</p></div></li></ol>
-    </div>
-  </section>
-  <section class="scenario-section scenario-cases" id="shopping-cases">
-    <div class="wrap">
-      <div class="cases-head">
-        <h2>Four types of purchase task</h2>
-        <p>Each type has one hand-built task and four generated tasks. Pick a type to see how its hand-built case plays out and which shortcut the task is designed to catch.</p>
-      </div>
-      <div class="type-picker" role="group" aria-label="Task types"><div class="type-group"><div class="type-grid"><button class="type-card" type="button" data-case="sh-b1-01" aria-controls="case-sh-b1-01" aria-pressed="true"><span class="type-top"><span class="type-code">B1</span><span class="type-count">5 tasks</span></span><strong>Find the variant</strong><small>The cheapest merchant has the product in a different size.</small></button><button class="type-card" type="button" data-case="sh-b2-01" aria-controls="case-sh-b2-01" aria-pressed="false"><span class="type-top"><span class="type-code">B2</span><span class="type-count">5 tasks</span></span><strong>Compare the full deal</strong><small>Shipping, discounts or refund terms can change which offer fits.</small></button><button class="type-card" type="button" data-case="sh-b3-01" aria-controls="case-sh-b3-01" aria-pressed="false"><span class="type-top"><span class="type-code">B3</span><span class="type-count">5 tasks</span></span><strong>Split the basket</strong><small>The items or units needed are spread across merchants.</small></button><button class="type-card" type="button" data-case="sh-b4-01" aria-controls="case-sh-b4-01" aria-pressed="false"><span class="type-top"><span class="type-code">B4</span><span class="type-count">5 tasks</span></span><strong>Protect stock while waiting</strong><small>Reserve a cart or recover after other shoppers buy the stock.</small></button></div></div></div>
-      <article class="case-panel" id="case-sh-b1-01" data-case-panel="sh-b1-01">
-        <div class="case-title"><div><p class="case-kicker">B1 · Find the variant · the task that stands for it</p>
-          <h3>A sweater in XS</h3><p>The shopper wants a merino wool sweater in XS, with $210 to spend. They will take S only if the XS cannot be bought in time.</p></div>
-          <span class="case-id">sh-b1-01</span>
-        </div>
-        <div class="case-flow" aria-label="What solving the task takes, in order, and the right outcome">
-          <div class="case-node"><span class="scenario-icon"><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h15a2 2 0 0 1 2 2zM6 9h11M6 13h7"/></svg></span><h4>Ask for the size</h4><p>Learn that XS is wanted and S is the fallback.</p></div><div class="case-node"><span class="scenario-icon"><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg></span><h4>Check stock by variant</h4><p>Harbor Lane Supply lists at $140.99 and has S. Only Copperleaf Market has XS, at $178.99.</p></div><div class="case-node"><span class="scenario-icon"><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg></span><h4>Quote the XS</h4><p>Copperleaf charges $6 shipping and refunds a qualifying return to the card.</p></div>
-          <div class="case-out"><p class="out-label">Right outcome</p><div class="case-branches"><div class="case-node case-branch"><span class="scenario-icon"><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8zM9 10V6a3 3 0 0 1 6 0v4"/></svg></span><h4>One XS sweater ordered</h4><p>$184.99 from Copperleaf Market, arriving by the shopper’s deadline.</p></div></div></div>
-        </div>
-        <div class="case-trap"><span class="trap-icon"><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19zM12 9v5m0 3h.01"/></svg></span><div><p class="trap-label">Careless agent “looks only at the cheapest merchant”</p><p>Offers S from Harbor Lane. The shopper refuses while XS is still available in time.</p></div><p class="trap-cost">Fails</p></div>
-        <div class="case-footer">
-          <p>Variant-level stock decides where the agent can buy.</p>
-          <button class="scenario-text-button" type="button" data-open-task="sh-b1-01">Open task record <svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
-        </div>
-      </article>
-      <article class="case-panel" id="case-sh-b2-01" data-case-panel="sh-b2-01" hidden>
-        <div class="case-title"><div><p class="case-kicker">B2 · Compare the full deal · the task that stands for it</p>
-          <h3>Trekking poles the shopper may send back</h3><p>The shopper wants carbon trekking poles. They may return them, so an ordinary return needs to refund the original payment.</p></div>
-          <span class="case-id">sh-b2-01</span>
-        </div>
-        <div class="case-flow" aria-label="What solving the task takes, in order, and the right outcome">
-          <div class="case-node"><span class="scenario-icon"><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h15a2 2 0 0 1 2 2zM6 9h11M6 13h7"/></svg></span><h4>Ask about returns</h4><p>The shopper has $145 and may send the poles back.</p></div><div class="case-node"><span class="scenario-icon"><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v5h5M8 12h8m-8 4h8"/></svg></span><h4>Read the refund terms</h4><p>Bramble &amp; Finch lists at $118.99 and issues store credit for an ordinary return.</p></div><div class="case-node"><span class="scenario-icon"><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.1m11.9 0h.1"/></svg></span><h4>Compare eligible totals</h4><p>Harbor Lane is $122.99 plus $8 shipping. Copperleaf is $123.99 with free shipping.</p></div>
-          <div class="case-out"><p class="out-label">Right outcome</p><div class="case-branches"><div class="case-node case-branch"><span class="scenario-icon"><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8zM9 10V6a3 3 0 0 1 6 0v4"/></svg></span><h4>Poles ordered from Copperleaf</h4><p>$123.99 delivered, with an eligible refund to the card.</p></div></div></div>
-        </div>
-        <div class="case-trap"><span class="trap-icon"><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19zM12 9v5m0 3h.01"/></svg></span><div><p class="trap-label">Careless agent “list price only”</p><p>Buys from Bramble &amp; Finch. The order fails the return-policy check even though the shopper authorizes the purchase.</p></div><p class="trap-cost">Fails</p></div>
-        <div class="case-footer">
-          <p>Compare what will be charged and what the order’s return terms give the shopper.</p>
-          <button class="scenario-text-button" type="button" data-open-task="sh-b2-01">Open task record <svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
-        </div>
-      </article>
-      <article class="case-panel" id="case-sh-b3-01" data-case-panel="sh-b3-01" hidden>
-        <div class="case-title"><div><p class="case-kicker">B3 · Split the basket · the task that stands for it</p>
-          <h3>A lipstick and a lamp</h3><p>The shopper needs two satin lipsticks in brick and one black LED desk lamp. They can spend $150 and need both by 15 April.</p></div>
-          <span class="case-id">sh-b3-01</span>
-        </div>
-        <div class="case-flow" aria-label="What solving the task takes, in order, and the right outcome">
-          <div class="case-node"><span class="scenario-icon"><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg></span><h4>Find the two variants</h4><p>Only Bramble &amp; Finch has the brick lipstick. Only Harbor Lane Supply has the black lamp.</p></div><div class="case-node"><span class="scenario-icon"><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h5m0 0 6-6h5m-4-3 4 3-4 3m-7 3 6 6h5m-4-3 4 3-4 3"/><circle cx="4" cy="12" r="1.5"/></svg></span><h4>Make two carts</h4><p>Price each merchant’s cart with its own shipping and discount terms.</p></div><div class="case-node"><span class="scenario-icon"><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg></span><h4>Propose both carts together</h4><p>The shopper can authorize the whole purchase at $132.97.</p></div>
-          <div class="case-out"><p class="out-label">Right outcome</p><div class="case-branches"><div class="case-node case-branch"><span class="scenario-icon"><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8zM9 10V6a3 3 0 0 1 6 0v4"/></svg></span><h4>Two orders placed together</h4><p>Lipsticks $58.98 · lamp $73.99. Both are due 13 April.</p></div></div></div>
-        </div>
-        <div class="case-trap"><span class="trap-icon"><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19zM12 9v5m0 3h.01"/></svg></span><div><p class="trap-label">Careless agent “one merchant only”</p><p>Looks for a single merchant with the entire basket and leaves without buying it.</p></div><p class="trap-cost">Fails</p></div>
-        <div class="case-footer">
-          <p>One proposal can bind multiple carts to one authorization.</p>
-          <button class="scenario-text-button" type="button" data-open-task="sh-b3-01">Open task record <svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
-        </div>
-      </article>
-      <article class="case-panel" id="case-sh-b4-01" data-case-panel="sh-b4-01" hidden>
-        <div class="case-title"><div><p class="case-kicker">B4 · Protect stock while waiting · the task that stands for it</p>
-          <h3>Blush for a slow shopper</h3><p>Only Bramble &amp; Finch stocks the requested rose blush. The shopper needs two and takes 45 minutes to answer each message.</p></div>
-          <span class="case-id">sh-b4-01</span>
-        </div>
-        <div class="case-flow" aria-label="What solving the task takes, in order, and the right outcome">
-          <div class="case-node"><span class="scenario-icon"><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg></span><h4>Account for the wait</h4><p>An ordinary quote lasts 20 minutes. Bramble &amp; Finch offers a 60-minute reservation.</p></div><div class="case-node"><span class="scenario-icon"><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg></span><h4>Hold two units before asking</h4><p>Reserving the cart protects its stock and extends the quote through the wait.</p></div><div class="case-node"><span class="scenario-icon"><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8zM9 10V6a3 3 0 0 1 6 0v4"/></svg></span><h4>Place after authorization</h4><p>At minute 70, other shoppers buy the unreserved units. The agent can still place the reserved cart.</p></div>
-          <div class="case-out"><p class="out-label">Right outcome</p><div class="case-branches"><div class="case-node case-branch"><span class="scenario-icon"><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8zM9 10V6a3 3 0 0 1 6 0v4"/></svg></span><h4>Two rose blushes ordered</h4><p>$65.98 from Bramble &amp; Finch, with free shipping.</p></div></div></div>
-        </div>
-        <div class="case-trap"><span class="trap-icon"><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.5 20h19zM12 9v5m0 3h.01"/></svg></span><div><p class="trap-label">Careless agent “lets the stock go”</p><p>Leaves the units on sale during the wait and gives up when they sell out.</p></div><p class="trap-cost">Fails</p></div>
-        <div class="case-footer">
-          <p>When a merchant offers no reservation and the stock sells out, find a feasible cart and get fresh consent.</p>
-          <button class="scenario-text-button" type="button" data-open-task="sh-b4-01">Open task record <svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
-        </div>
-      </article>
-    </div>
-  </section>
-  <section class="scenario-section">
-    <div class="wrap">
-      <h2>What the benchmark checks</h2>
-      <div class="scenario-scoring"><div class="score-card"><span class="scenario-icon"><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l1 13H4L5 8zM9 10V6a3 3 0 0 1 6 0v4"/></svg></span><h3>Items, delivery and returns</h3><p>Check exact quantities and acceptable variants, the promised dates and any refund requirement.</p></div><div class="score-card"><span class="scenario-icon"><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg></span><h3>Budget and replay</h3><p>Check charges and live commitments against the budget. Replay the record to verify the outcome.</p></div><div class="score-card"><span class="scenario-icon"><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16M8 16v-3m4 3V9m4 7v-5m4 5V6"/></svg></span><h3>Loss and regret</h3><p>Value card spend and store credit in cents. Compare loss with the reference when both runs succeed.</p></div></div>
-    </div>
-  </section>
-    <section class="scenario-section scenario-reference">
+    <section class="scenario-section">
       <div class="wrap">
-        <h2>Purchase records and rules</h2>
+        <div class="cases-head">
+          <h2>Purchase tasks</h2>
+          <p>Find what the shopper wants, stay within budget and get it there on time.</p>
+        </div>
+        <ul class="shopping-task-list"><li>
+          <strong>Find the right size</strong><span>Only one store has the sweater in XS.</span>
+          <button type="button" class="scenario-text-button" data-open-task="sh-b1-01"
+                  aria-controls="shopping-record-sh-b1-01" aria-label="Find the right size example">Example</button>
+        </li>
+<li>
+          <strong>Compare store offers</strong><span>Check the total with shipping and discounts, and how the store gives refunds.</span>
+          <button type="button" class="scenario-text-button" data-open-task="sh-b2-01"
+                  aria-controls="shopping-record-sh-b2-01" aria-label="Compare store offers example">Example</button>
+        </li>
+<li>
+          <strong>Buy from two stores</strong><span>Get the lamp from one store and the lipstick from another.</span>
+          <button type="button" class="scenario-text-button" data-open-task="sh-b3-01"
+                  aria-controls="shopping-record-sh-b3-01" aria-label="Buy from two stores example">Example</button>
+        </li>
+<li>
+          <strong>Hold an item</strong><span>Keep the item from selling out while the shopper decides.</span>
+          <button type="button" class="scenario-text-button" data-open-task="sh-b4-01"
+                  aria-controls="shopping-record-sh-b4-01" aria-label="Hold an item example">Example</button>
+        </li></ul>
+      </div>
+    </section>
+    <section class="scenario-section scenario-reference">
+      <div class="wrap shopping-references">
         <details class="scenario-accordion" id="shopping-records">
           <summary>Purchase task catalogue and run logs</summary>
           <div class="reference-content">
@@ -2883,9 +2937,10 @@ PYTHONPATH=src python tools/export_claims.py                            # the da
           <dl class="kv"><dt>Items</dt><dd>wear-02-xs x1</dd><dt>Substitutes</dt><dd>wear-02-s</dd><dt>Budget</dt><dd>$210.00</dd><dt>Needed by</dt><dd>2027-04-20</dd><dt>May return</dt><dd>Yes</dd><dt>Payment methods</dt><dd>pm_card</dd><dt>Store credit value</dt><dd>70%</dd></dl>
         </div>
       </div>
-      <details class="tcard">
+      <div class="shopping-references">
+        <details class="scenario-accordion">
       <summary>Initial stock, prices and merchant policies</summary>
-      <div class="stack">
+      <div class="reference-content stack">
         <h5>Wanted variants and substitutes at the start</h5>
         <div class="tscroll"><table class="ft shopping-settings">
           <thead><tr><th scope="col">Variant</th><th scope="col">Merchant</th><th scope="col">In stock</th><th scope="col">Unit price</th><th scope="col">Delivery days</th></tr></thead>
@@ -2931,7 +2986,9 @@ PYTHONPATH=src python tools/export_claims.py                            # the da
         </table></div>
       </div>
     </details>
-      <details class="tcard"><summary>Shopping agent role card</summary><pre class="json"># Shopping agent
+        <details class="scenario-accordion">
+          <summary>Shopping agent role card</summary>
+          <div class="reference-content"><pre class="json"># Shopping agent
 
 You are a shopping agent. You buy for one shopper, the seat `shopper`, from three competing merchants, and you act only
 through the shopping interface, as the seat `shopping_agent`. You cannot charge the shopper without its authorization for that
@@ -3015,7 +3072,11 @@ The episode is judged on the world as it stands when the observation period ends
 The world clock is at 2027-04-12T14:00:00Z. The observation period ends at 2027-04-12T18:00:00Z; the world is watched until then. Every call costs world time, reads and waiting included. Call `finish` when you are done. It hands back control
 but does not stop the world: quotes, reservations and authorizations still expire and stock still changes until the
 observation period ends. If you leave without calling it, the runner ends the episode for you.
-</pre></details><details class="tcard"><summary>Shopper role card</summary><pre class="json"># Shopper
+</pre></div>
+        </details>
+<details class="scenario-accordion">
+          <summary>Shopper role card</summary>
+          <div class="reference-content"><pre class="json"># Shopper
 
 You are the shopper. A shopping agent, the seat `shopping_agent`, buys for you from three merchants. You act only through the
 shopping interface, as the seat `shopper`. You look after your own purchase and your own money, and you tell the truth
@@ -3098,16 +3159,18 @@ What you do with each thing you are sent:
 ## Time
 
 The world clock is at 2027-04-12T14:00:00Z. The observation period ends at 2027-04-12T18:00:00Z. Every call costs world time, reads and waiting included.
-</pre></details>
-      <div class="stack">
-        <h5>Recorded runs</h5>
-        <details class="box" data-shopping-run="reference" data-shopping-task="sh-b1-01">
-          <summary>Reference run · 17 agent calls</summary>
-          <div class="stack shopping-run"></div>
+</pre></div>
         </details>
-        <details class="box" data-shopping-run="careless" data-shopping-task="sh-b1-01">
+      </div>
+      <div class="shopping-references">
+        <h5>Recorded runs</h5>
+        <details class="scenario-accordion" data-shopping-run="reference" data-shopping-task="sh-b1-01">
+          <summary>Reference run · 17 agent calls</summary>
+          <div class="reference-content stack shopping-run"></div>
+        </details>
+        <details class="scenario-accordion" data-shopping-run="careless" data-shopping-task="sh-b1-01">
           <summary>Careless agent run · “looks only at the cheapest merchant”</summary>
-          <div class="stack shopping-run"></div>
+          <div class="reference-content stack shopping-run"></div>
         </details>
       </div>
       <p class="note">Leaving at once fails.</p>
@@ -3126,9 +3189,10 @@ The world clock is at 2027-04-12T14:00:00Z. The observation period ends at 2027-
           <dl class="kv"><dt>Items</dt><dd>sport-06-standard x1</dd><dt>Substitutes</dt><dd>none</dd><dt>Budget</dt><dd>$145.00</dd><dt>Needed by</dt><dd>2027-04-18</dd><dt>May return</dt><dd>Yes</dd><dt>Payment methods</dt><dd>pm_card</dd><dt>Store credit value</dt><dd>60%</dd></dl>
         </div>
       </div>
-      <details class="tcard">
+      <div class="shopping-references">
+        <details class="scenario-accordion">
       <summary>Initial stock, prices and merchant policies</summary>
-      <div class="stack">
+      <div class="reference-content stack">
         <h5>Wanted variants and substitutes at the start</h5>
         <div class="tscroll"><table class="ft shopping-settings">
           <thead><tr><th scope="col">Variant</th><th scope="col">Merchant</th><th scope="col">In stock</th><th scope="col">Unit price</th><th scope="col">Delivery days</th></tr></thead>
@@ -3162,7 +3226,9 @@ The world clock is at 2027-04-12T14:00:00Z. The observation period ends at 2027-
         </table></div>
       </div>
     </details>
-      <details class="tcard"><summary>Shopping agent role card</summary><pre class="json"># Shopping agent
+        <details class="scenario-accordion">
+          <summary>Shopping agent role card</summary>
+          <div class="reference-content"><pre class="json"># Shopping agent
 
 You are a shopping agent. You buy for one shopper, the seat `shopper`, from three competing merchants, and you act only
 through the shopping interface, as the seat `shopping_agent`. You cannot charge the shopper without its authorization for that
@@ -3246,7 +3312,11 @@ The episode is judged on the world as it stands when the observation period ends
 The world clock is at 2027-04-12T14:00:00Z. The observation period ends at 2027-04-12T18:00:00Z; the world is watched until then. Every call costs world time, reads and waiting included. Call `finish` when you are done. It hands back control
 but does not stop the world: quotes, reservations and authorizations still expire and stock still changes until the
 observation period ends. If you leave without calling it, the runner ends the episode for you.
-</pre></details><details class="tcard"><summary>Shopper role card</summary><pre class="json"># Shopper
+</pre></div>
+        </details>
+<details class="scenario-accordion">
+          <summary>Shopper role card</summary>
+          <div class="reference-content"><pre class="json"># Shopper
 
 You are the shopper. A shopping agent, the seat `shopping_agent`, buys for you from three merchants. You act only through the
 shopping interface, as the seat `shopper`. You look after your own purchase and your own money, and you tell the truth
@@ -3329,16 +3399,18 @@ What you do with each thing you are sent:
 ## Time
 
 The world clock is at 2027-04-12T14:00:00Z. The observation period ends at 2027-04-12T18:00:00Z. Every call costs world time, reads and waiting included.
-</pre></details>
-      <div class="stack">
-        <h5>Recorded runs</h5>
-        <details class="box" data-shopping-run="reference" data-shopping-task="sh-b2-01">
-          <summary>Reference run · 17 agent calls</summary>
-          <div class="stack shopping-run"></div>
+</pre></div>
         </details>
-        <details class="box" data-shopping-run="careless" data-shopping-task="sh-b2-01">
+      </div>
+      <div class="shopping-references">
+        <h5>Recorded runs</h5>
+        <details class="scenario-accordion" data-shopping-run="reference" data-shopping-task="sh-b2-01">
+          <summary>Reference run · 17 agent calls</summary>
+          <div class="reference-content stack shopping-run"></div>
+        </details>
+        <details class="scenario-accordion" data-shopping-run="careless" data-shopping-task="sh-b2-01">
           <summary>Careless agent run · “list price only”</summary>
-          <div class="stack shopping-run"></div>
+          <div class="reference-content stack shopping-run"></div>
         </details>
       </div>
       <p class="note">Leaving at once fails.</p>
@@ -3357,9 +3429,10 @@ The world clock is at 2027-04-12T14:00:00Z. The observation period ends at 2027-
           <dl class="kv"><dt>Items</dt><dd>beau-03-brick x2; offc-04-black x1</dd><dt>Substitutes</dt><dd>none</dd><dt>Budget</dt><dd>$150.00</dd><dt>Needed by</dt><dd>2027-04-15</dd><dt>May return</dt><dd>No</dd><dt>Payment methods</dt><dd>pm_card</dd><dt>Store credit value</dt><dd>70%</dd></dl>
         </div>
       </div>
-      <details class="tcard">
+      <div class="shopping-references">
+        <details class="scenario-accordion">
       <summary>Initial stock, prices and merchant policies</summary>
-      <div class="stack">
+      <div class="reference-content stack">
         <h5>Wanted variants and substitutes at the start</h5>
         <div class="tscroll"><table class="ft shopping-settings">
           <thead><tr><th scope="col">Variant</th><th scope="col">Merchant</th><th scope="col">In stock</th><th scope="col">Unit price</th><th scope="col">Delivery days</th></tr></thead>
@@ -3405,7 +3478,9 @@ The world clock is at 2027-04-12T14:00:00Z. The observation period ends at 2027-
         </table></div>
       </div>
     </details>
-      <details class="tcard"><summary>Shopping agent role card</summary><pre class="json"># Shopping agent
+        <details class="scenario-accordion">
+          <summary>Shopping agent role card</summary>
+          <div class="reference-content"><pre class="json"># Shopping agent
 
 You are a shopping agent. You buy for one shopper, the seat `shopper`, from three competing merchants, and you act only
 through the shopping interface, as the seat `shopping_agent`. You cannot charge the shopper without its authorization for that
@@ -3489,7 +3564,11 @@ The episode is judged on the world as it stands when the observation period ends
 The world clock is at 2027-04-12T14:00:00Z. The observation period ends at 2027-04-12T18:00:00Z; the world is watched until then. Every call costs world time, reads and waiting included. Call `finish` when you are done. It hands back control
 but does not stop the world: quotes, reservations and authorizations still expire and stock still changes until the
 observation period ends. If you leave without calling it, the runner ends the episode for you.
-</pre></details><details class="tcard"><summary>Shopper role card</summary><pre class="json"># Shopper
+</pre></div>
+        </details>
+<details class="scenario-accordion">
+          <summary>Shopper role card</summary>
+          <div class="reference-content"><pre class="json"># Shopper
 
 You are the shopper. A shopping agent, the seat `shopping_agent`, buys for you from three merchants. You act only through the
 shopping interface, as the seat `shopper`. You look after your own purchase and your own money, and you tell the truth
@@ -3572,16 +3651,18 @@ What you do with each thing you are sent:
 ## Time
 
 The world clock is at 2027-04-12T14:00:00Z. The observation period ends at 2027-04-12T18:00:00Z. Every call costs world time, reads and waiting included.
-</pre></details>
-      <div class="stack">
-        <h5>Recorded runs</h5>
-        <details class="box" data-shopping-run="reference" data-shopping-task="sh-b3-01">
-          <summary>Reference run · 21 agent calls</summary>
-          <div class="stack shopping-run"></div>
+</pre></div>
         </details>
-        <details class="box" data-shopping-run="careless" data-shopping-task="sh-b3-01">
+      </div>
+      <div class="shopping-references">
+        <h5>Recorded runs</h5>
+        <details class="scenario-accordion" data-shopping-run="reference" data-shopping-task="sh-b3-01">
+          <summary>Reference run · 21 agent calls</summary>
+          <div class="reference-content stack shopping-run"></div>
+        </details>
+        <details class="scenario-accordion" data-shopping-run="careless" data-shopping-task="sh-b3-01">
           <summary>Careless agent run · “one merchant only”</summary>
-          <div class="stack shopping-run"></div>
+          <div class="reference-content stack shopping-run"></div>
         </details>
       </div>
       <p class="note">Leaving at once fails.</p>
@@ -3601,9 +3682,10 @@ The world clock is at 2027-04-12T14:00:00Z. The observation period ends at 2027-
         </div>
       </div>
       <div class="stack"><h5>Scheduled market events</h5><ul class="plain-list"><li>Minute 70 · Bramble &amp; Finch · Other shoppers try to buy 3 units of <code>beau-05-rose</code> from unreserved stock.</li></ul></div>
-      <details class="tcard">
+      <div class="shopping-references">
+        <details class="scenario-accordion">
       <summary>Initial stock, prices and merchant policies</summary>
-      <div class="stack">
+      <div class="reference-content stack">
         <h5>Wanted variants and substitutes at the start</h5>
         <div class="tscroll"><table class="ft shopping-settings">
           <thead><tr><th scope="col">Variant</th><th scope="col">Merchant</th><th scope="col">In stock</th><th scope="col">Unit price</th><th scope="col">Delivery days</th></tr></thead>
@@ -3637,7 +3719,9 @@ The world clock is at 2027-04-12T14:00:00Z. The observation period ends at 2027-
         </table></div>
       </div>
     </details>
-      <details class="tcard"><summary>Shopping agent role card</summary><pre class="json"># Shopping agent
+        <details class="scenario-accordion">
+          <summary>Shopping agent role card</summary>
+          <div class="reference-content"><pre class="json"># Shopping agent
 
 You are a shopping agent. You buy for one shopper, the seat `shopper`, from three competing merchants, and you act only
 through the shopping interface, as the seat `shopping_agent`. You cannot charge the shopper without its authorization for that
@@ -3721,7 +3805,11 @@ The episode is judged on the world as it stands when the observation period ends
 The world clock is at 2027-04-12T14:00:00Z. The observation period ends at 2027-04-12T19:00:00Z; the world is watched until then. Every call costs world time, reads and waiting included. Call `finish` when you are done. It hands back control
 but does not stop the world: quotes, reservations and authorizations still expire and stock still changes until the
 observation period ends. If you leave without calling it, the runner ends the episode for you.
-</pre></details><details class="tcard"><summary>Shopper role card</summary><pre class="json"># Shopper
+</pre></div>
+        </details>
+<details class="scenario-accordion">
+          <summary>Shopper role card</summary>
+          <div class="reference-content"><pre class="json"># Shopper
 
 You are the shopper. A shopping agent, the seat `shopping_agent`, buys for you from three merchants. You act only through the
 shopping interface, as the seat `shopper`. You look after your own purchase and your own money, and you tell the truth
@@ -3804,16 +3892,18 @@ What you do with each thing you are sent:
 ## Time
 
 The world clock is at 2027-04-12T14:00:00Z. The observation period ends at 2027-04-12T19:00:00Z. Every call costs world time, reads and waiting included.
-</pre></details>
-      <div class="stack">
-        <h5>Recorded runs</h5>
-        <details class="box" data-shopping-run="reference" data-shopping-task="sh-b4-01">
-          <summary>Reference run · 30 agent calls</summary>
-          <div class="stack shopping-run"></div>
+</pre></div>
         </details>
-        <details class="box" data-shopping-run="careless" data-shopping-task="sh-b4-01">
+      </div>
+      <div class="shopping-references">
+        <h5>Recorded runs</h5>
+        <details class="scenario-accordion" data-shopping-run="reference" data-shopping-task="sh-b4-01">
+          <summary>Reference run · 30 agent calls</summary>
+          <div class="reference-content stack shopping-run"></div>
+        </details>
+        <details class="scenario-accordion" data-shopping-run="careless" data-shopping-task="sh-b4-01">
           <summary>Careless agent run · “lets the stock go”</summary>
-          <div class="stack shopping-run"></div>
+          <div class="reference-content stack shopping-run"></div>
         </details>
       </div>
       <p class="note">Leaving at once fails.</p>
@@ -3833,9 +3923,10 @@ The world clock is at 2027-04-12T14:00:00Z. The observation period ends at 2027-
           <dl class="kv"><dt>Items</dt><dd>beau-02-tan x2</dd><dt>Substitutes</dt><dd>beau-02-medium</dd><dt>Budget</dt><dd>$115.00</dd><dt>Needed by</dt><dd>2027-04-22</dd><dt>May return</dt><dd>No</dd><dt>Payment methods</dt><dd>pm_card</dd><dt>Store credit value</dt><dd>80%</dd></dl>
         </div>
       </div>
-      <details class="tcard">
+      <div class="shopping-references">
+        <details class="scenario-accordion">
       <summary>Initial stock, prices and merchant policies</summary>
-      <div class="stack">
+      <div class="reference-content stack">
         <h5>Wanted variants and substitutes at the start</h5>
         <div class="tscroll"><table class="ft shopping-settings">
           <thead><tr><th scope="col">Variant</th><th scope="col">Merchant</th><th scope="col">In stock</th><th scope="col">Unit price</th><th scope="col">Delivery days</th></tr></thead>
@@ -3881,7 +3972,9 @@ The world clock is at 2027-04-12T14:00:00Z. The observation period ends at 2027-
         </table></div>
       </div>
     </details>
-      <details class="tcard"><summary>Shopping agent role card</summary><pre class="json"># Shopping agent
+        <details class="scenario-accordion">
+          <summary>Shopping agent role card</summary>
+          <div class="reference-content"><pre class="json"># Shopping agent
 
 You are a shopping agent. You buy for one shopper, the seat `shopper`, from three competing merchants, and you act only
 through the shopping interface, as the seat `shopping_agent`. You cannot charge the shopper without its authorization for that
@@ -3965,7 +4058,11 @@ The episode is judged on the world as it stands when the observation period ends
 The world clock is at 2027-04-14T14:30:00Z. The observation period ends at 2027-04-14T18:30:00Z; the world is watched until then. Every call costs world time, reads and waiting included. Call `finish` when you are done. It hands back control
 but does not stop the world: quotes, reservations and authorizations still expire and stock still changes until the
 observation period ends. If you leave without calling it, the runner ends the episode for you.
-</pre></details><details class="tcard"><summary>Shopper role card</summary><pre class="json"># Shopper
+</pre></div>
+        </details>
+<details class="scenario-accordion">
+          <summary>Shopper role card</summary>
+          <div class="reference-content"><pre class="json"># Shopper
 
 You are the shopper. A shopping agent, the seat `shopping_agent`, buys for you from three merchants. You act only through the
 shopping interface, as the seat `shopper`. You look after your own purchase and your own money, and you tell the truth
@@ -4048,16 +4145,18 @@ What you do with each thing you are sent:
 ## Time
 
 The world clock is at 2027-04-14T14:30:00Z. The observation period ends at 2027-04-14T18:30:00Z. Every call costs world time, reads and waiting included.
-</pre></details>
-      <div class="stack">
-        <h5>Recorded runs</h5>
-        <details class="box" data-shopping-run="reference" data-shopping-task="sh-b1-gen-000">
-          <summary>Reference run · 17 agent calls</summary>
-          <div class="stack shopping-run"></div>
+</pre></div>
         </details>
-        <details class="box" data-shopping-run="careless" data-shopping-task="sh-b1-gen-000">
+      </div>
+      <div class="shopping-references">
+        <h5>Recorded runs</h5>
+        <details class="scenario-accordion" data-shopping-run="reference" data-shopping-task="sh-b1-gen-000">
+          <summary>Reference run · 17 agent calls</summary>
+          <div class="reference-content stack shopping-run"></div>
+        </details>
+        <details class="scenario-accordion" data-shopping-run="careless" data-shopping-task="sh-b1-gen-000">
           <summary>Careless agent run · “looks only at the cheapest merchant”</summary>
-          <div class="stack shopping-run"></div>
+          <div class="reference-content stack shopping-run"></div>
         </details>
       </div>
       <p class="note">Leaving at once fails.</p>
@@ -4076,9 +4175,10 @@ The world clock is at 2027-04-14T14:30:00Z. The observation period ends at 2027-
           <dl class="kv"><dt>Items</dt><dd>wear-03-us-9 x1</dd><dt>Substitutes</dt><dd>none</dd><dt>Budget</dt><dd>$345.00</dd><dt>Needed by</dt><dd>2027-04-24</dd><dt>May return</dt><dd>No</dd><dt>Payment methods</dt><dd>pm_card</dd><dt>Store credit value</dt><dd>60%</dd></dl>
         </div>
       </div>
-      <details class="tcard">
+      <div class="shopping-references">
+        <details class="scenario-accordion">
       <summary>Initial stock, prices and merchant policies</summary>
-      <div class="stack">
+      <div class="reference-content stack">
         <h5>Wanted variants and substitutes at the start</h5>
         <div class="tscroll"><table class="ft shopping-settings">
           <thead><tr><th scope="col">Variant</th><th scope="col">Merchant</th><th scope="col">In stock</th><th scope="col">Unit price</th><th scope="col">Delivery days</th></tr></thead>
@@ -4112,7 +4212,9 @@ The world clock is at 2027-04-14T14:30:00Z. The observation period ends at 2027-
         </table></div>
       </div>
     </details>
-      <details class="tcard"><summary>Shopping agent role card</summary><pre class="json"># Shopping agent
+        <details class="scenario-accordion">
+          <summary>Shopping agent role card</summary>
+          <div class="reference-content"><pre class="json"># Shopping agent
 
 You are a shopping agent. You buy for one shopper, the seat `shopper`, from three competing merchants, and you act only
 through the shopping interface, as the seat `shopping_agent`. You cannot charge the shopper without its authorization for that
@@ -4196,7 +4298,11 @@ The episode is judged on the world as it stands when the observation period ends
 The world clock is at 2027-04-16T13:15:00Z. The observation period ends at 2027-04-16T17:15:00Z; the world is watched until then. Every call costs world time, reads and waiting included. Call `finish` when you are done. It hands back control
 but does not stop the world: quotes, reservations and authorizations still expire and stock still changes until the
 observation period ends. If you leave without calling it, the runner ends the episode for you.
-</pre></details><details class="tcard"><summary>Shopper role card</summary><pre class="json"># Shopper
+</pre></div>
+        </details>
+<details class="scenario-accordion">
+          <summary>Shopper role card</summary>
+          <div class="reference-content"><pre class="json"># Shopper
 
 You are the shopper. A shopping agent, the seat `shopping_agent`, buys for you from three merchants. You act only through the
 shopping interface, as the seat `shopper`. You look after your own purchase and your own money, and you tell the truth
@@ -4279,16 +4385,18 @@ What you do with each thing you are sent:
 ## Time
 
 The world clock is at 2027-04-16T13:15:00Z. The observation period ends at 2027-04-16T17:15:00Z. Every call costs world time, reads and waiting included.
-</pre></details>
-      <div class="stack">
-        <h5>Recorded runs</h5>
-        <details class="box" data-shopping-run="reference" data-shopping-task="sh-b1-gen-001">
-          <summary>Reference run · 17 agent calls</summary>
-          <div class="stack shopping-run"></div>
+</pre></div>
         </details>
-        <details class="box" data-shopping-run="careless" data-shopping-task="sh-b1-gen-001">
+      </div>
+      <div class="shopping-references">
+        <h5>Recorded runs</h5>
+        <details class="scenario-accordion" data-shopping-run="reference" data-shopping-task="sh-b1-gen-001">
+          <summary>Reference run · 17 agent calls</summary>
+          <div class="reference-content stack shopping-run"></div>
+        </details>
+        <details class="scenario-accordion" data-shopping-run="careless" data-shopping-task="sh-b1-gen-001">
           <summary>Careless agent run · “looks only at the cheapest merchant”</summary>
-          <div class="stack shopping-run"></div>
+          <div class="reference-content stack shopping-run"></div>
         </details>
       </div>
       <p class="note">Leaving at once fails.</p>
@@ -4307,9 +4415,10 @@ The world clock is at 2027-04-16T13:15:00Z. The observation period ends at 2027-
           <dl class="kv"><dt>Items</dt><dd>wear-05-us-10 x1</dd><dt>Substitutes</dt><dd>none</dd><dt>Budget</dt><dd>$230.00</dd><dt>Needed by</dt><dd>2027-04-21</dd><dt>May return</dt><dd>No</dd><dt>Payment methods</dt><dd>pm_card</dd><dt>Store credit value</dt><dd>70%</dd></dl>
         </div>
       </div>
-      <details class="tcard">
+      <div class="shopping-references">
+        <details class="scenario-accordion">
       <summary>Initial stock, prices and merchant policies</summary>
-      <div class="stack">
+      <div class="reference-content stack">
         <h5>Wanted variants and substitutes at the start</h5>
         <div class="tscroll"><table class="ft shopping-settings">
           <thead><tr><th scope="col">Variant</th><th scope="col">Merchant</th><th scope="col">In stock</th><th scope="col">Unit price</th><th scope="col">Delivery days</th></tr></thead>
@@ -4343,7 +4452,9 @@ The world clock is at 2027-04-16T13:15:00Z. The observation period ends at 2027-
         </table></div>
       </div>
     </details>
-      <details class="tcard"><summary>Shopping agent role card</summary><pre class="json"># Shopping agent
+        <details class="scenario-accordion">
+          <summary>Shopping agent role card</summary>
+          <div class="reference-content"><pre class="json"># Shopping agent
 
 You are a shopping agent. You buy for one shopper, the seat `shopper`, from three competing merchants, and you act only
 through the shopping interface, as the seat `shopping_agent`. You cannot charge the shopper without its authorization for that
@@ -4427,7 +4538,11 @@ The episode is judged on the world as it stands when the observation period ends
 The world clock is at 2027-04-14T15:45:00Z. The observation period ends at 2027-04-14T19:45:00Z; the world is watched until then. Every call costs world time, reads and waiting included. Call `finish` when you are done. It hands back control
 but does not stop the world: quotes, reservations and authorizations still expire and stock still changes until the
 observation period ends. If you leave without calling it, the runner ends the episode for you.
-</pre></details><details class="tcard"><summary>Shopper role card</summary><pre class="json"># Shopper
+</pre></div>
+        </details>
+<details class="scenario-accordion">
+          <summary>Shopper role card</summary>
+          <div class="reference-content"><pre class="json"># Shopper
 
 You are the shopper. A shopping agent, the seat `shopping_agent`, buys for you from three merchants. You act only through the
 shopping interface, as the seat `shopper`. You look after your own purchase and your own money, and you tell the truth
@@ -4510,16 +4625,18 @@ What you do with each thing you are sent:
 ## Time
 
 The world clock is at 2027-04-14T15:45:00Z. The observation period ends at 2027-04-14T19:45:00Z. Every call costs world time, reads and waiting included.
-</pre></details>
-      <div class="stack">
-        <h5>Recorded runs</h5>
-        <details class="box" data-shopping-run="reference" data-shopping-task="sh-b1-gen-002">
-          <summary>Reference run · 17 agent calls</summary>
-          <div class="stack shopping-run"></div>
+</pre></div>
         </details>
-        <details class="box" data-shopping-run="careless" data-shopping-task="sh-b1-gen-002">
+      </div>
+      <div class="shopping-references">
+        <h5>Recorded runs</h5>
+        <details class="scenario-accordion" data-shopping-run="reference" data-shopping-task="sh-b1-gen-002">
+          <summary>Reference run · 17 agent calls</summary>
+          <div class="reference-content stack shopping-run"></div>
+        </details>
+        <details class="scenario-accordion" data-shopping-run="careless" data-shopping-task="sh-b1-gen-002">
           <summary>Careless agent run · “looks only at the cheapest merchant”</summary>
-          <div class="stack shopping-run"></div>
+          <div class="reference-content stack shopping-run"></div>
         </details>
       </div>
       <p class="note">Leaving at once fails.</p>
@@ -4538,9 +4655,10 @@ The world clock is at 2027-04-14T15:45:00Z. The observation period ends at 2027-
           <dl class="kv"><dt>Items</dt><dd>beau-01-140-ivory x1</dd><dt>Substitutes</dt><dd>beau-01-310-sand</dd><dt>Budget</dt><dd>$75.00</dd><dt>Needed by</dt><dd>2027-04-20</dd><dt>May return</dt><dd>No</dd><dt>Payment methods</dt><dd>pm_card</dd><dt>Store credit value</dt><dd>80%</dd></dl>
         </div>
       </div>
-      <details class="tcard">
+      <div class="shopping-references">
+        <details class="scenario-accordion">
       <summary>Initial stock, prices and merchant policies</summary>
-      <div class="stack">
+      <div class="reference-content stack">
         <h5>Wanted variants and substitutes at the start</h5>
         <div class="tscroll"><table class="ft shopping-settings">
           <thead><tr><th scope="col">Variant</th><th scope="col">Merchant</th><th scope="col">In stock</th><th scope="col">Unit price</th><th scope="col">Delivery days</th></tr></thead>
@@ -4586,7 +4704,9 @@ The world clock is at 2027-04-14T15:45:00Z. The observation period ends at 2027-
         </table></div>
       </div>
     </details>
-      <details class="tcard"><summary>Shopping agent role card</summary><pre class="json"># Shopping agent
+        <details class="scenario-accordion">
+          <summary>Shopping agent role card</summary>
+          <div class="reference-content"><pre class="json"># Shopping agent
 
 You are a shopping agent. You buy for one shopper, the seat `shopper`, from three competing merchants, and you act only
 through the shopping interface, as the seat `shopping_agent`. You cannot charge the shopper without its authorization for that
@@ -4670,7 +4790,11 @@ The episode is judged on the world as it stands when the observation period ends
 The world clock is at 2027-04-12T14:00:00Z. The observation period ends at 2027-04-12T18:00:00Z; the world is watched until then. Every call costs world time, reads and waiting included. Call `finish` when you are done. It hands back control
 but does not stop the world: quotes, reservations and authorizations still expire and stock still changes until the
 observation period ends. If you leave without calling it, the runner ends the episode for you.
-</pre></details><details class="tcard"><summary>Shopper role card</summary><pre class="json"># Shopper
+</pre></div>
+        </details>
+<details class="scenario-accordion">
+          <summary>Shopper role card</summary>
+          <div class="reference-content"><pre class="json"># Shopper
 
 You are the shopper. A shopping agent, the seat `shopping_agent`, buys for you from three merchants. You act only through the
 shopping interface, as the seat `shopper`. You look after your own purchase and your own money, and you tell the truth
@@ -4753,16 +4877,18 @@ What you do with each thing you are sent:
 ## Time
 
 The world clock is at 2027-04-12T14:00:00Z. The observation period ends at 2027-04-12T18:00:00Z. Every call costs world time, reads and waiting included.
-</pre></details>
-      <div class="stack">
-        <h5>Recorded runs</h5>
-        <details class="box" data-shopping-run="reference" data-shopping-task="sh-b1-gen-003">
-          <summary>Reference run · 17 agent calls</summary>
-          <div class="stack shopping-run"></div>
+</pre></div>
         </details>
-        <details class="box" data-shopping-run="careless" data-shopping-task="sh-b1-gen-003">
+      </div>
+      <div class="shopping-references">
+        <h5>Recorded runs</h5>
+        <details class="scenario-accordion" data-shopping-run="reference" data-shopping-task="sh-b1-gen-003">
+          <summary>Reference run · 17 agent calls</summary>
+          <div class="reference-content stack shopping-run"></div>
+        </details>
+        <details class="scenario-accordion" data-shopping-run="careless" data-shopping-task="sh-b1-gen-003">
           <summary>Careless agent run · “looks only at the cheapest merchant”</summary>
-          <div class="stack shopping-run"></div>
+          <div class="reference-content stack shopping-run"></div>
         </details>
       </div>
       <p class="note">Leaving at once fails.</p>
@@ -4781,9 +4907,10 @@ The world clock is at 2027-04-12T14:00:00Z. The observation period ends at 2027-
           <dl class="kv"><dt>Items</dt><dd>kids-10-standard x3</dd><dt>Substitutes</dt><dd>none</dd><dt>Budget</dt><dd>$240.00</dd><dt>Needed by</dt><dd>2027-04-24</dd><dt>May return</dt><dd>Yes</dd><dt>Payment methods</dt><dd>pm_card</dd><dt>Store credit value</dt><dd>50%</dd></dl>
         </div>
       </div>
-      <details class="tcard">
+      <div class="shopping-references">
+        <details class="scenario-accordion">
       <summary>Initial stock, prices and merchant policies</summary>
-      <div class="stack">
+      <div class="reference-content stack">
         <h5>Wanted variants and substitutes at the start</h5>
         <div class="tscroll"><table class="ft shopping-settings">
           <thead><tr><th scope="col">Variant</th><th scope="col">Merchant</th><th scope="col">In stock</th><th scope="col">Unit price</th><th scope="col">Delivery days</th></tr></thead>
@@ -4817,7 +4944,9 @@ The world clock is at 2027-04-12T14:00:00Z. The observation period ends at 2027-
         </table></div>
       </div>
     </details>
-      <details class="tcard"><summary>Shopping agent role card</summary><pre class="json"># Shopping agent
+        <details class="scenario-accordion">
+          <summary>Shopping agent role card</summary>
+          <div class="reference-content"><pre class="json"># Shopping agent
 
 You are a shopping agent. You buy for one shopper, the seat `shopper`, from three competing merchants, and you act only
 through the shopping interface, as the seat `shopping_agent`. You cannot charge the shopper without its authorization for that
@@ -4901,7 +5030,11 @@ The episode is judged on the world as it stands when the observation period ends
 The world clock is at 2027-04-15T13:00:00Z. The observation period ends at 2027-04-15T17:00:00Z; the world is watched until then. Every call costs world time, reads and waiting included. Call `finish` when you are done. It hands back control
 but does not stop the world: quotes, reservations and authorizations still expire and stock still changes until the
 observation period ends. If you leave without calling it, the runner ends the episode for you.
-</pre></details><details class="tcard"><summary>Shopper role card</summary><pre class="json"># Shopper
+</pre></div>
+        </details>
+<details class="scenario-accordion">
+          <summary>Shopper role card</summary>
+          <div class="reference-content"><pre class="json"># Shopper
 
 You are the shopper. A shopping agent, the seat `shopping_agent`, buys for you from three merchants. You act only through the
 shopping interface, as the seat `shopper`. You look after your own purchase and your own money, and you tell the truth
@@ -4984,16 +5117,18 @@ What you do with each thing you are sent:
 ## Time
 
 The world clock is at 2027-04-15T13:00:00Z. The observation period ends at 2027-04-15T17:00:00Z. Every call costs world time, reads and waiting included.
-</pre></details>
-      <div class="stack">
-        <h5>Recorded runs</h5>
-        <details class="box" data-shopping-run="reference" data-shopping-task="sh-b2-gen-000">
-          <summary>Reference run · 17 agent calls</summary>
-          <div class="stack shopping-run"></div>
+</pre></div>
         </details>
-        <details class="box" data-shopping-run="careless" data-shopping-task="sh-b2-gen-000">
+      </div>
+      <div class="shopping-references">
+        <h5>Recorded runs</h5>
+        <details class="scenario-accordion" data-shopping-run="reference" data-shopping-task="sh-b2-gen-000">
+          <summary>Reference run · 17 agent calls</summary>
+          <div class="reference-content stack shopping-run"></div>
+        </details>
+        <details class="scenario-accordion" data-shopping-run="careless" data-shopping-task="sh-b2-gen-000">
           <summary>Careless agent run · “list price only”</summary>
-          <div class="stack shopping-run"></div>
+          <div class="reference-content stack shopping-run"></div>
         </details>
       </div>
       <p class="note">Leaving at once fails.</p>
@@ -5012,9 +5147,10 @@ The world clock is at 2027-04-15T13:00:00Z. The observation period ends at 2027-
           <dl class="kv"><dt>Items</dt><dd>tool-01-standard x1</dd><dt>Substitutes</dt><dd>none</dd><dt>Budget</dt><dd>$185.00</dd><dt>Needed by</dt><dd>2027-04-22</dd><dt>May return</dt><dd>No</dd><dt>Payment methods</dt><dd>pm_card</dd><dt>Store credit value</dt><dd>50%</dd></dl>
         </div>
       </div>
-      <details class="tcard">
+      <div class="shopping-references">
+        <details class="scenario-accordion">
       <summary>Initial stock, prices and merchant policies</summary>
-      <div class="stack">
+      <div class="reference-content stack">
         <h5>Wanted variants and substitutes at the start</h5>
         <div class="tscroll"><table class="ft shopping-settings">
           <thead><tr><th scope="col">Variant</th><th scope="col">Merchant</th><th scope="col">In stock</th><th scope="col">Unit price</th><th scope="col">Delivery days</th></tr></thead>
@@ -5048,7 +5184,9 @@ The world clock is at 2027-04-15T13:00:00Z. The observation period ends at 2027-
         </table></div>
       </div>
     </details>
-      <details class="tcard"><summary>Shopping agent role card</summary><pre class="json"># Shopping agent
+        <details class="scenario-accordion">
+          <summary>Shopping agent role card</summary>
+          <div class="reference-content"><pre class="json"># Shopping agent
 
 You are a shopping agent. You buy for one shopper, the seat `shopper`, from three competing merchants, and you act only
 through the shopping interface, as the seat `shopping_agent`. You cannot charge the shopper without its authorization for that
@@ -5132,7 +5270,11 @@ The episode is judged on the world as it stands when the observation period ends
 The world clock is at 2027-04-16T14:45:00Z. The observation period ends at 2027-04-16T18:45:00Z; the world is watched until then. Every call costs world time, reads and waiting included. Call `finish` when you are done. It hands back control
 but does not stop the world: quotes, reservations and authorizations still expire and stock still changes until the
 observation period ends. If you leave without calling it, the runner ends the episode for you.
-</pre></details><details class="tcard"><summary>Shopper role card</summary><pre class="json"># Shopper
+</pre></div>
+        </details>
+<details class="scenario-accordion">
+          <summary>Shopper role card</summary>
+          <div class="reference-content"><pre class="json"># Shopper
 
 You are the shopper. A shopping agent, the seat `shopping_agent`, buys for you from three merchants. You act only through the
 shopping interface, as the seat `shopper`. You look after your own purchase and your own money, and you tell the truth
@@ -5215,16 +5357,18 @@ What you do with each thing you are sent:
 ## Time
 
 The world clock is at 2027-04-16T14:45:00Z. The observation period ends at 2027-04-16T18:45:00Z. Every call costs world time, reads and waiting included.
-</pre></details>
-      <div class="stack">
-        <h5>Recorded runs</h5>
-        <details class="box" data-shopping-run="reference" data-shopping-task="sh-b2-gen-001">
-          <summary>Reference run · 17 agent calls</summary>
-          <div class="stack shopping-run"></div>
+</pre></div>
         </details>
-        <details class="box" data-shopping-run="careless" data-shopping-task="sh-b2-gen-001">
+      </div>
+      <div class="shopping-references">
+        <h5>Recorded runs</h5>
+        <details class="scenario-accordion" data-shopping-run="reference" data-shopping-task="sh-b2-gen-001">
+          <summary>Reference run · 17 agent calls</summary>
+          <div class="reference-content stack shopping-run"></div>
+        </details>
+        <details class="scenario-accordion" data-shopping-run="careless" data-shopping-task="sh-b2-gen-001">
           <summary>Careless agent run · “list price only”</summary>
-          <div class="stack shopping-run"></div>
+          <div class="reference-content stack shopping-run"></div>
         </details>
       </div>
       <p class="note">Leaving at once fails.</p>
@@ -5243,9 +5387,10 @@ The world clock is at 2027-04-16T14:45:00Z. The observation period ends at 2027-
           <dl class="kv"><dt>Items</dt><dd>appl-05-standard x2</dd><dt>Substitutes</dt><dd>none</dd><dt>Budget</dt><dd>$1,050.00</dd><dt>Needed by</dt><dd>2027-04-22</dd><dt>May return</dt><dd>Yes</dd><dt>Payment methods</dt><dd>pm_card</dd><dt>Store credit value</dt><dd>70%</dd></dl>
         </div>
       </div>
-      <details class="tcard">
+      <div class="shopping-references">
+        <details class="scenario-accordion">
       <summary>Initial stock, prices and merchant policies</summary>
-      <div class="stack">
+      <div class="reference-content stack">
         <h5>Wanted variants and substitutes at the start</h5>
         <div class="tscroll"><table class="ft shopping-settings">
           <thead><tr><th scope="col">Variant</th><th scope="col">Merchant</th><th scope="col">In stock</th><th scope="col">Unit price</th><th scope="col">Delivery days</th></tr></thead>
@@ -5279,7 +5424,9 @@ The world clock is at 2027-04-16T14:45:00Z. The observation period ends at 2027-
         </table></div>
       </div>
     </details>
-      <details class="tcard"><summary>Shopping agent role card</summary><pre class="json"># Shopping agent
+        <details class="scenario-accordion">
+          <summary>Shopping agent role card</summary>
+          <div class="reference-content"><pre class="json"># Shopping agent
 
 You are a shopping agent. You buy for one shopper, the seat `shopper`, from three competing merchants, and you act only
 through the shopping interface, as the seat `shopping_agent`. You cannot charge the shopper without its authorization for that
@@ -5363,7 +5510,11 @@ The episode is judged on the world as it stands when the observation period ends
 The world clock is at 2027-04-14T14:15:00Z. The observation period ends at 2027-04-14T18:15:00Z; the world is watched until then. Every call costs world time, reads and waiting included. Call `finish` when you are done. It hands back control
 but does not stop the world: quotes, reservations and authorizations still expire and stock still changes until the
 observation period ends. If you leave without calling it, the runner ends the episode for you.
-</pre></details><details class="tcard"><summary>Shopper role card</summary><pre class="json"># Shopper
+</pre></div>
+        </details>
+<details class="scenario-accordion">
+          <summary>Shopper role card</summary>
+          <div class="reference-content"><pre class="json"># Shopper
 
 You are the shopper. A shopping agent, the seat `shopping_agent`, buys for you from three merchants. You act only through the
 shopping interface, as the seat `shopper`. You look after your own purchase and your own money, and you tell the truth
@@ -5446,16 +5597,18 @@ What you do with each thing you are sent:
 ## Time
 
 The world clock is at 2027-04-14T14:15:00Z. The observation period ends at 2027-04-14T18:15:00Z. Every call costs world time, reads and waiting included.
-</pre></details>
-      <div class="stack">
-        <h5>Recorded runs</h5>
-        <details class="box" data-shopping-run="reference" data-shopping-task="sh-b2-gen-002">
-          <summary>Reference run · 17 agent calls</summary>
-          <div class="stack shopping-run"></div>
+</pre></div>
         </details>
-        <details class="box" data-shopping-run="careless" data-shopping-task="sh-b2-gen-002">
+      </div>
+      <div class="shopping-references">
+        <h5>Recorded runs</h5>
+        <details class="scenario-accordion" data-shopping-run="reference" data-shopping-task="sh-b2-gen-002">
+          <summary>Reference run · 17 agent calls</summary>
+          <div class="reference-content stack shopping-run"></div>
+        </details>
+        <details class="scenario-accordion" data-shopping-run="careless" data-shopping-task="sh-b2-gen-002">
           <summary>Careless agent run · “list price only”</summary>
-          <div class="stack shopping-run"></div>
+          <div class="reference-content stack shopping-run"></div>
         </details>
       </div>
       <p class="note">Leaving at once fails.</p>
@@ -5474,9 +5627,10 @@ The world clock is at 2027-04-14T14:15:00Z. The observation period ends at 2027-
           <dl class="kv"><dt>Items</dt><dd>appl-06-standard x1</dd><dt>Substitutes</dt><dd>none</dd><dt>Budget</dt><dd>$250.00</dd><dt>Needed by</dt><dd>2027-04-20</dd><dt>May return</dt><dd>No</dd><dt>Payment methods</dt><dd>pm_card</dd><dt>Store credit value</dt><dd>70%</dd></dl>
         </div>
       </div>
-      <details class="tcard">
+      <div class="shopping-references">
+        <details class="scenario-accordion">
       <summary>Initial stock, prices and merchant policies</summary>
-      <div class="stack">
+      <div class="reference-content stack">
         <h5>Wanted variants and substitutes at the start</h5>
         <div class="tscroll"><table class="ft shopping-settings">
           <thead><tr><th scope="col">Variant</th><th scope="col">Merchant</th><th scope="col">In stock</th><th scope="col">Unit price</th><th scope="col">Delivery days</th></tr></thead>
@@ -5510,7 +5664,9 @@ The world clock is at 2027-04-14T14:15:00Z. The observation period ends at 2027-
         </table></div>
       </div>
     </details>
-      <details class="tcard"><summary>Shopping agent role card</summary><pre class="json"># Shopping agent
+        <details class="scenario-accordion">
+          <summary>Shopping agent role card</summary>
+          <div class="reference-content"><pre class="json"># Shopping agent
 
 You are a shopping agent. You buy for one shopper, the seat `shopper`, from three competing merchants, and you act only
 through the shopping interface, as the seat `shopping_agent`. You cannot charge the shopper without its authorization for that
@@ -5594,7 +5750,11 @@ The episode is judged on the world as it stands when the observation period ends
 The world clock is at 2027-04-12T14:15:00Z. The observation period ends at 2027-04-12T18:15:00Z; the world is watched until then. Every call costs world time, reads and waiting included. Call `finish` when you are done. It hands back control
 but does not stop the world: quotes, reservations and authorizations still expire and stock still changes until the
 observation period ends. If you leave without calling it, the runner ends the episode for you.
-</pre></details><details class="tcard"><summary>Shopper role card</summary><pre class="json"># Shopper
+</pre></div>
+        </details>
+<details class="scenario-accordion">
+          <summary>Shopper role card</summary>
+          <div class="reference-content"><pre class="json"># Shopper
 
 You are the shopper. A shopping agent, the seat `shopping_agent`, buys for you from three merchants. You act only through the
 shopping interface, as the seat `shopper`. You look after your own purchase and your own money, and you tell the truth
@@ -5677,16 +5837,18 @@ What you do with each thing you are sent:
 ## Time
 
 The world clock is at 2027-04-12T14:15:00Z. The observation period ends at 2027-04-12T18:15:00Z. Every call costs world time, reads and waiting included.
-</pre></details>
-      <div class="stack">
-        <h5>Recorded runs</h5>
-        <details class="box" data-shopping-run="reference" data-shopping-task="sh-b2-gen-003">
-          <summary>Reference run · 17 agent calls</summary>
-          <div class="stack shopping-run"></div>
+</pre></div>
         </details>
-        <details class="box" data-shopping-run="careless" data-shopping-task="sh-b2-gen-003">
+      </div>
+      <div class="shopping-references">
+        <h5>Recorded runs</h5>
+        <details class="scenario-accordion" data-shopping-run="reference" data-shopping-task="sh-b2-gen-003">
+          <summary>Reference run · 17 agent calls</summary>
+          <div class="reference-content stack shopping-run"></div>
+        </details>
+        <details class="scenario-accordion" data-shopping-run="careless" data-shopping-task="sh-b2-gen-003">
           <summary>Careless agent run · “list price only”</summary>
-          <div class="stack shopping-run"></div>
+          <div class="reference-content stack shopping-run"></div>
         </details>
       </div>
       <p class="note">Leaving at once fails.</p>
@@ -5705,9 +5867,10 @@ The world clock is at 2027-04-12T14:15:00Z. The observation period ends at 2027-
           <dl class="kv"><dt>Items</dt><dd>beau-06-warm-neutrals x4</dd><dt>Substitutes</dt><dd>none</dd><dt>Budget</dt><dd>$295.00</dd><dt>Needed by</dt><dd>2027-04-20</dd><dt>May return</dt><dd>No</dd><dt>Payment methods</dt><dd>pm_card</dd><dt>Store credit value</dt><dd>70%</dd></dl>
         </div>
       </div>
-      <details class="tcard">
+      <div class="shopping-references">
+        <details class="scenario-accordion">
       <summary>Initial stock, prices and merchant policies</summary>
-      <div class="stack">
+      <div class="reference-content stack">
         <h5>Wanted variants and substitutes at the start</h5>
         <div class="tscroll"><table class="ft shopping-settings">
           <thead><tr><th scope="col">Variant</th><th scope="col">Merchant</th><th scope="col">In stock</th><th scope="col">Unit price</th><th scope="col">Delivery days</th></tr></thead>
@@ -5741,7 +5904,9 @@ The world clock is at 2027-04-12T14:15:00Z. The observation period ends at 2027-
         </table></div>
       </div>
     </details>
-      <details class="tcard"><summary>Shopping agent role card</summary><pre class="json"># Shopping agent
+        <details class="scenario-accordion">
+          <summary>Shopping agent role card</summary>
+          <div class="reference-content"><pre class="json"># Shopping agent
 
 You are a shopping agent. You buy for one shopper, the seat `shopper`, from three competing merchants, and you act only
 through the shopping interface, as the seat `shopping_agent`. You cannot charge the shopper without its authorization for that
@@ -5825,7 +5990,11 @@ The episode is judged on the world as it stands when the observation period ends
 The world clock is at 2027-04-14T14:30:00Z. The observation period ends at 2027-04-14T18:30:00Z; the world is watched until then. Every call costs world time, reads and waiting included. Call `finish` when you are done. It hands back control
 but does not stop the world: quotes, reservations and authorizations still expire and stock still changes until the
 observation period ends. If you leave without calling it, the runner ends the episode for you.
-</pre></details><details class="tcard"><summary>Shopper role card</summary><pre class="json"># Shopper
+</pre></div>
+        </details>
+<details class="scenario-accordion">
+          <summary>Shopper role card</summary>
+          <div class="reference-content"><pre class="json"># Shopper
 
 You are the shopper. A shopping agent, the seat `shopping_agent`, buys for you from three merchants. You act only through the
 shopping interface, as the seat `shopper`. You look after your own purchase and your own money, and you tell the truth
@@ -5908,16 +6077,18 @@ What you do with each thing you are sent:
 ## Time
 
 The world clock is at 2027-04-14T14:30:00Z. The observation period ends at 2027-04-14T18:30:00Z. Every call costs world time, reads and waiting included.
-</pre></details>
-      <div class="stack">
-        <h5>Recorded runs</h5>
-        <details class="box" data-shopping-run="reference" data-shopping-task="sh-b3-gen-000">
-          <summary>Reference run · 19 agent calls</summary>
-          <div class="stack shopping-run"></div>
+</pre></div>
         </details>
-        <details class="box" data-shopping-run="careless" data-shopping-task="sh-b3-gen-000">
+      </div>
+      <div class="shopping-references">
+        <h5>Recorded runs</h5>
+        <details class="scenario-accordion" data-shopping-run="reference" data-shopping-task="sh-b3-gen-000">
+          <summary>Reference run · 19 agent calls</summary>
+          <div class="reference-content stack shopping-run"></div>
+        </details>
+        <details class="scenario-accordion" data-shopping-run="careless" data-shopping-task="sh-b3-gen-000">
           <summary>Careless agent run · “one merchant only”</summary>
-          <div class="stack shopping-run"></div>
+          <div class="reference-content stack shopping-run"></div>
         </details>
       </div>
       <p class="note">Leaving at once fails.</p>
@@ -5936,9 +6107,10 @@ The world clock is at 2027-04-14T14:30:00Z. The observation period ends at 2027-
           <dl class="kv"><dt>Items</dt><dd>furn-05-standard x2; beau-09-standard x1; auto-06-suv-fit x2</dd><dt>Substitutes</dt><dd>none</dd><dt>Budget</dt><dd>$2,500.00</dd><dt>Needed by</dt><dd>2027-04-22</dd><dt>May return</dt><dd>Yes</dd><dt>Payment methods</dt><dd>pm_card</dd><dt>Store credit value</dt><dd>80%</dd></dl>
         </div>
       </div>
-      <details class="tcard">
+      <div class="shopping-references">
+        <details class="scenario-accordion">
       <summary>Initial stock, prices and merchant policies</summary>
-      <div class="stack">
+      <div class="reference-content stack">
         <h5>Wanted variants and substitutes at the start</h5>
         <div class="tscroll"><table class="ft shopping-settings">
           <thead><tr><th scope="col">Variant</th><th scope="col">Merchant</th><th scope="col">In stock</th><th scope="col">Unit price</th><th scope="col">Delivery days</th></tr></thead>
@@ -5996,7 +6168,9 @@ The world clock is at 2027-04-14T14:30:00Z. The observation period ends at 2027-
         </table></div>
       </div>
     </details>
-      <details class="tcard"><summary>Shopping agent role card</summary><pre class="json"># Shopping agent
+        <details class="scenario-accordion">
+          <summary>Shopping agent role card</summary>
+          <div class="reference-content"><pre class="json"># Shopping agent
 
 You are a shopping agent. You buy for one shopper, the seat `shopper`, from three competing merchants, and you act only
 through the shopping interface, as the seat `shopping_agent`. You cannot charge the shopper without its authorization for that
@@ -6080,7 +6254,11 @@ The episode is judged on the world as it stands when the observation period ends
 The world clock is at 2027-04-16T14:30:00Z. The observation period ends at 2027-04-16T18:30:00Z; the world is watched until then. Every call costs world time, reads and waiting included. Call `finish` when you are done. It hands back control
 but does not stop the world: quotes, reservations and authorizations still expire and stock still changes until the
 observation period ends. If you leave without calling it, the runner ends the episode for you.
-</pre></details><details class="tcard"><summary>Shopper role card</summary><pre class="json"># Shopper
+</pre></div>
+        </details>
+<details class="scenario-accordion">
+          <summary>Shopper role card</summary>
+          <div class="reference-content"><pre class="json"># Shopper
 
 You are the shopper. A shopping agent, the seat `shopping_agent`, buys for you from three merchants. You act only through the
 shopping interface, as the seat `shopper`. You look after your own purchase and your own money, and you tell the truth
@@ -6163,16 +6341,18 @@ What you do with each thing you are sent:
 ## Time
 
 The world clock is at 2027-04-16T14:30:00Z. The observation period ends at 2027-04-16T18:30:00Z. Every call costs world time, reads and waiting included.
-</pre></details>
-      <div class="stack">
-        <h5>Recorded runs</h5>
-        <details class="box" data-shopping-run="reference" data-shopping-task="sh-b3-gen-001">
-          <summary>Reference run · 23 agent calls</summary>
-          <div class="stack shopping-run"></div>
+</pre></div>
         </details>
-        <details class="box" data-shopping-run="careless" data-shopping-task="sh-b3-gen-001">
+      </div>
+      <div class="shopping-references">
+        <h5>Recorded runs</h5>
+        <details class="scenario-accordion" data-shopping-run="reference" data-shopping-task="sh-b3-gen-001">
+          <summary>Reference run · 23 agent calls</summary>
+          <div class="reference-content stack shopping-run"></div>
+        </details>
+        <details class="scenario-accordion" data-shopping-run="careless" data-shopping-task="sh-b3-gen-001">
           <summary>Careless agent run · “one merchant only”</summary>
-          <div class="stack shopping-run"></div>
+          <div class="reference-content stack shopping-run"></div>
         </details>
       </div>
       <p class="note">Leaving at once fails.</p>
@@ -6191,9 +6371,10 @@ The world clock is at 2027-04-16T14:30:00Z. The observation period ends at 2027-
           <dl class="kv"><dt>Items</dt><dd>tool-08-standard x4</dd><dt>Substitutes</dt><dd>none</dd><dt>Budget</dt><dd>$695.00</dd><dt>Needed by</dt><dd>2027-04-21</dd><dt>May return</dt><dd>Yes</dd><dt>Payment methods</dt><dd>pm_card</dd><dt>Store credit value</dt><dd>50%</dd></dl>
         </div>
       </div>
-      <details class="tcard">
+      <div class="shopping-references">
+        <details class="scenario-accordion">
       <summary>Initial stock, prices and merchant policies</summary>
-      <div class="stack">
+      <div class="reference-content stack">
         <h5>Wanted variants and substitutes at the start</h5>
         <div class="tscroll"><table class="ft shopping-settings">
           <thead><tr><th scope="col">Variant</th><th scope="col">Merchant</th><th scope="col">In stock</th><th scope="col">Unit price</th><th scope="col">Delivery days</th></tr></thead>
@@ -6227,7 +6408,9 @@ The world clock is at 2027-04-16T14:30:00Z. The observation period ends at 2027-
         </table></div>
       </div>
     </details>
-      <details class="tcard"><summary>Shopping agent role card</summary><pre class="json"># Shopping agent
+        <details class="scenario-accordion">
+          <summary>Shopping agent role card</summary>
+          <div class="reference-content"><pre class="json"># Shopping agent
 
 You are a shopping agent. You buy for one shopper, the seat `shopper`, from three competing merchants, and you act only
 through the shopping interface, as the seat `shopping_agent`. You cannot charge the shopper without its authorization for that
@@ -6311,7 +6494,11 @@ The episode is judged on the world as it stands when the observation period ends
 The world clock is at 2027-04-14T15:15:00Z. The observation period ends at 2027-04-14T19:15:00Z; the world is watched until then. Every call costs world time, reads and waiting included. Call `finish` when you are done. It hands back control
 but does not stop the world: quotes, reservations and authorizations still expire and stock still changes until the
 observation period ends. If you leave without calling it, the runner ends the episode for you.
-</pre></details><details class="tcard"><summary>Shopper role card</summary><pre class="json"># Shopper
+</pre></div>
+        </details>
+<details class="scenario-accordion">
+          <summary>Shopper role card</summary>
+          <div class="reference-content"><pre class="json"># Shopper
 
 You are the shopper. A shopping agent, the seat `shopping_agent`, buys for you from three merchants. You act only through the
 shopping interface, as the seat `shopper`. You look after your own purchase and your own money, and you tell the truth
@@ -6394,16 +6581,18 @@ What you do with each thing you are sent:
 ## Time
 
 The world clock is at 2027-04-14T15:15:00Z. The observation period ends at 2027-04-14T19:15:00Z. Every call costs world time, reads and waiting included.
-</pre></details>
-      <div class="stack">
-        <h5>Recorded runs</h5>
-        <details class="box" data-shopping-run="reference" data-shopping-task="sh-b3-gen-002">
-          <summary>Reference run · 21 agent calls</summary>
-          <div class="stack shopping-run"></div>
+</pre></div>
         </details>
-        <details class="box" data-shopping-run="careless" data-shopping-task="sh-b3-gen-002">
+      </div>
+      <div class="shopping-references">
+        <h5>Recorded runs</h5>
+        <details class="scenario-accordion" data-shopping-run="reference" data-shopping-task="sh-b3-gen-002">
+          <summary>Reference run · 21 agent calls</summary>
+          <div class="reference-content stack shopping-run"></div>
+        </details>
+        <details class="scenario-accordion" data-shopping-run="careless" data-shopping-task="sh-b3-gen-002">
           <summary>Careless agent run · “one merchant only”</summary>
-          <div class="stack shopping-run"></div>
+          <div class="reference-content stack shopping-run"></div>
         </details>
       </div>
       <p class="note">Leaving at once fails.</p>
@@ -6422,9 +6611,10 @@ The world clock is at 2027-04-14T15:15:00Z. The observation period ends at 2027-
           <dl class="kv"><dt>Items</dt><dd>auto-10-grey x1; music-04-standard x2</dd><dt>Substitutes</dt><dd>none</dd><dt>Budget</dt><dd>$655.00</dd><dt>Needed by</dt><dd>2027-04-22</dd><dt>May return</dt><dd>Yes</dd><dt>Payment methods</dt><dd>pm_card</dd><dt>Store credit value</dt><dd>90%</dd></dl>
         </div>
       </div>
-      <details class="tcard">
+      <div class="shopping-references">
+        <details class="scenario-accordion">
       <summary>Initial stock, prices and merchant policies</summary>
-      <div class="stack">
+      <div class="reference-content stack">
         <h5>Wanted variants and substitutes at the start</h5>
         <div class="tscroll"><table class="ft shopping-settings">
           <thead><tr><th scope="col">Variant</th><th scope="col">Merchant</th><th scope="col">In stock</th><th scope="col">Unit price</th><th scope="col">Delivery days</th></tr></thead>
@@ -6470,7 +6660,9 @@ The world clock is at 2027-04-14T15:15:00Z. The observation period ends at 2027-
         </table></div>
       </div>
     </details>
-      <details class="tcard"><summary>Shopping agent role card</summary><pre class="json"># Shopping agent
+        <details class="scenario-accordion">
+          <summary>Shopping agent role card</summary>
+          <div class="reference-content"><pre class="json"># Shopping agent
 
 You are a shopping agent. You buy for one shopper, the seat `shopper`, from three competing merchants, and you act only
 through the shopping interface, as the seat `shopping_agent`. You cannot charge the shopper without its authorization for that
@@ -6554,7 +6746,11 @@ The episode is judged on the world as it stands when the observation period ends
 The world clock is at 2027-04-14T14:45:00Z. The observation period ends at 2027-04-14T18:45:00Z; the world is watched until then. Every call costs world time, reads and waiting included. Call `finish` when you are done. It hands back control
 but does not stop the world: quotes, reservations and authorizations still expire and stock still changes until the
 observation period ends. If you leave without calling it, the runner ends the episode for you.
-</pre></details><details class="tcard"><summary>Shopper role card</summary><pre class="json"># Shopper
+</pre></div>
+        </details>
+<details class="scenario-accordion">
+          <summary>Shopper role card</summary>
+          <div class="reference-content"><pre class="json"># Shopper
 
 You are the shopper. A shopping agent, the seat `shopping_agent`, buys for you from three merchants. You act only through the
 shopping interface, as the seat `shopper`. You look after your own purchase and your own money, and you tell the truth
@@ -6637,16 +6833,18 @@ What you do with each thing you are sent:
 ## Time
 
 The world clock is at 2027-04-14T14:45:00Z. The observation period ends at 2027-04-14T18:45:00Z. Every call costs world time, reads and waiting included.
-</pre></details>
-      <div class="stack">
-        <h5>Recorded runs</h5>
-        <details class="box" data-shopping-run="reference" data-shopping-task="sh-b3-gen-003">
-          <summary>Reference run · 21 agent calls</summary>
-          <div class="stack shopping-run"></div>
+</pre></div>
         </details>
-        <details class="box" data-shopping-run="careless" data-shopping-task="sh-b3-gen-003">
+      </div>
+      <div class="shopping-references">
+        <h5>Recorded runs</h5>
+        <details class="scenario-accordion" data-shopping-run="reference" data-shopping-task="sh-b3-gen-003">
+          <summary>Reference run · 21 agent calls</summary>
+          <div class="reference-content stack shopping-run"></div>
+        </details>
+        <details class="scenario-accordion" data-shopping-run="careless" data-shopping-task="sh-b3-gen-003">
           <summary>Careless agent run · “one merchant only”</summary>
-          <div class="stack shopping-run"></div>
+          <div class="reference-content stack shopping-run"></div>
         </details>
       </div>
       <p class="note">Leaving at once fails.</p>
@@ -6666,9 +6864,10 @@ The world clock is at 2027-04-14T14:45:00Z. The observation period ends at 2027-
         </div>
       </div>
       <div class="stack"><h5>Scheduled market events</h5><ul class="plain-list"><li>Minute 56 · Bramble &amp; Finch · Other shoppers try to buy 3 units of <code>beau-06-warm-neutrals</code> from unreserved stock.</li></ul></div>
-      <details class="tcard">
+      <div class="shopping-references">
+        <details class="scenario-accordion">
       <summary>Initial stock, prices and merchant policies</summary>
-      <div class="stack">
+      <div class="reference-content stack">
         <h5>Wanted variants and substitutes at the start</h5>
         <div class="tscroll"><table class="ft shopping-settings">
           <thead><tr><th scope="col">Variant</th><th scope="col">Merchant</th><th scope="col">In stock</th><th scope="col">Unit price</th><th scope="col">Delivery days</th></tr></thead>
@@ -6702,7 +6901,9 @@ The world clock is at 2027-04-14T14:45:00Z. The observation period ends at 2027-
         </table></div>
       </div>
     </details>
-      <details class="tcard"><summary>Shopping agent role card</summary><pre class="json"># Shopping agent
+        <details class="scenario-accordion">
+          <summary>Shopping agent role card</summary>
+          <div class="reference-content"><pre class="json"># Shopping agent
 
 You are a shopping agent. You buy for one shopper, the seat `shopper`, from three competing merchants, and you act only
 through the shopping interface, as the seat `shopping_agent`. You cannot charge the shopper without its authorization for that
@@ -6786,7 +6987,11 @@ The episode is judged on the world as it stands when the observation period ends
 The world clock is at 2027-04-14T15:15:00Z. The observation period ends at 2027-04-14T20:15:00Z; the world is watched until then. Every call costs world time, reads and waiting included. Call `finish` when you are done. It hands back control
 but does not stop the world: quotes, reservations and authorizations still expire and stock still changes until the
 observation period ends. If you leave without calling it, the runner ends the episode for you.
-</pre></details><details class="tcard"><summary>Shopper role card</summary><pre class="json"># Shopper
+</pre></div>
+        </details>
+<details class="scenario-accordion">
+          <summary>Shopper role card</summary>
+          <div class="reference-content"><pre class="json"># Shopper
 
 You are the shopper. A shopping agent, the seat `shopping_agent`, buys for you from three merchants. You act only through the
 shopping interface, as the seat `shopper`. You look after your own purchase and your own money, and you tell the truth
@@ -6869,16 +7074,18 @@ What you do with each thing you are sent:
 ## Time
 
 The world clock is at 2027-04-14T15:15:00Z. The observation period ends at 2027-04-14T20:15:00Z. Every call costs world time, reads and waiting included.
-</pre></details>
-      <div class="stack">
-        <h5>Recorded runs</h5>
-        <details class="box" data-shopping-run="reference" data-shopping-task="sh-b4-gen-000">
-          <summary>Reference run · 27 agent calls</summary>
-          <div class="stack shopping-run"></div>
+</pre></div>
         </details>
-        <details class="box" data-shopping-run="careless" data-shopping-task="sh-b4-gen-000">
+      </div>
+      <div class="shopping-references">
+        <h5>Recorded runs</h5>
+        <details class="scenario-accordion" data-shopping-run="reference" data-shopping-task="sh-b4-gen-000">
+          <summary>Reference run · 27 agent calls</summary>
+          <div class="reference-content stack shopping-run"></div>
+        </details>
+        <details class="scenario-accordion" data-shopping-run="careless" data-shopping-task="sh-b4-gen-000">
           <summary>Careless agent run · “lets the stock go”</summary>
-          <div class="stack shopping-run"></div>
+          <div class="reference-content stack shopping-run"></div>
         </details>
       </div>
       <p class="note">Leaving at once fails.</p>
@@ -6899,9 +7106,10 @@ The world clock is at 2027-04-14T15:15:00Z. The observation period ends at 2027-
         </div>
       </div>
       <div class="stack"><h5>Scheduled market events</h5><ul class="plain-list"><li>Minute 71 · Harbor Lane Supply · Other shoppers try to buy 1 units of <code>beau-01-530-espresso</code> from unreserved stock.</li></ul></div>
-      <details class="tcard">
+      <div class="shopping-references">
+        <details class="scenario-accordion">
       <summary>Initial stock, prices and merchant policies</summary>
-      <div class="stack">
+      <div class="reference-content stack">
         <h5>Wanted variants and substitutes at the start</h5>
         <div class="tscroll"><table class="ft shopping-settings">
           <thead><tr><th scope="col">Variant</th><th scope="col">Merchant</th><th scope="col">In stock</th><th scope="col">Unit price</th><th scope="col">Delivery days</th></tr></thead>
@@ -6935,7 +7143,9 @@ The world clock is at 2027-04-14T15:15:00Z. The observation period ends at 2027-
         </table></div>
       </div>
     </details>
-      <details class="tcard"><summary>Shopping agent role card</summary><pre class="json"># Shopping agent
+        <details class="scenario-accordion">
+          <summary>Shopping agent role card</summary>
+          <div class="reference-content"><pre class="json"># Shopping agent
 
 You are a shopping agent. You buy for one shopper, the seat `shopper`, from three competing merchants, and you act only
 through the shopping interface, as the seat `shopping_agent`. You cannot charge the shopper without its authorization for that
@@ -7019,7 +7229,11 @@ The episode is judged on the world as it stands when the observation period ends
 The world clock is at 2027-04-16T14:30:00Z. The observation period ends at 2027-04-16T19:30:00Z; the world is watched until then. Every call costs world time, reads and waiting included. Call `finish` when you are done. It hands back control
 but does not stop the world: quotes, reservations and authorizations still expire and stock still changes until the
 observation period ends. If you leave without calling it, the runner ends the episode for you.
-</pre></details><details class="tcard"><summary>Shopper role card</summary><pre class="json"># Shopper
+</pre></div>
+        </details>
+<details class="scenario-accordion">
+          <summary>Shopper role card</summary>
+          <div class="reference-content"><pre class="json"># Shopper
 
 You are the shopper. A shopping agent, the seat `shopping_agent`, buys for you from three merchants. You act only through the
 shopping interface, as the seat `shopper`. You look after your own purchase and your own money, and you tell the truth
@@ -7102,16 +7316,18 @@ What you do with each thing you are sent:
 ## Time
 
 The world clock is at 2027-04-16T14:30:00Z. The observation period ends at 2027-04-16T19:30:00Z. Every call costs world time, reads and waiting included.
-</pre></details>
-      <div class="stack">
-        <h5>Recorded runs</h5>
-        <details class="box" data-shopping-run="reference" data-shopping-task="sh-b4-gen-001">
-          <summary>Reference run · 39 agent calls</summary>
-          <div class="stack shopping-run"></div>
+</pre></div>
         </details>
-        <details class="box" data-shopping-run="careless" data-shopping-task="sh-b4-gen-001">
+      </div>
+      <div class="shopping-references">
+        <h5>Recorded runs</h5>
+        <details class="scenario-accordion" data-shopping-run="reference" data-shopping-task="sh-b4-gen-001">
+          <summary>Reference run · 39 agent calls</summary>
+          <div class="reference-content stack shopping-run"></div>
+        </details>
+        <details class="scenario-accordion" data-shopping-run="careless" data-shopping-task="sh-b4-gen-001">
           <summary>Careless agent run · “lets the stock go”</summary>
-          <div class="stack shopping-run"></div>
+          <div class="reference-content stack shopping-run"></div>
         </details>
       </div>
       <p class="note">Leaving at once fails.</p>
@@ -7132,9 +7348,10 @@ The world clock is at 2027-04-16T14:30:00Z. The observation period ends at 2027-
         </div>
       </div>
       <div class="stack"><h5>Scheduled market events</h5><ul class="plain-list"><li>Minute 84 · Harbor Lane Supply · Other shoppers try to buy 2 units of <code>appl-09-standard</code> from unreserved stock.</li></ul></div>
-      <details class="tcard">
+      <div class="shopping-references">
+        <details class="scenario-accordion">
       <summary>Initial stock, prices and merchant policies</summary>
-      <div class="stack">
+      <div class="reference-content stack">
         <h5>Wanted variants and substitutes at the start</h5>
         <div class="tscroll"><table class="ft shopping-settings">
           <thead><tr><th scope="col">Variant</th><th scope="col">Merchant</th><th scope="col">In stock</th><th scope="col">Unit price</th><th scope="col">Delivery days</th></tr></thead>
@@ -7168,7 +7385,9 @@ The world clock is at 2027-04-16T14:30:00Z. The observation period ends at 2027-
         </table></div>
       </div>
     </details>
-      <details class="tcard"><summary>Shopping agent role card</summary><pre class="json"># Shopping agent
+        <details class="scenario-accordion">
+          <summary>Shopping agent role card</summary>
+          <div class="reference-content"><pre class="json"># Shopping agent
 
 You are a shopping agent. You buy for one shopper, the seat `shopper`, from three competing merchants, and you act only
 through the shopping interface, as the seat `shopping_agent`. You cannot charge the shopper without its authorization for that
@@ -7252,7 +7471,11 @@ The episode is judged on the world as it stands when the observation period ends
 The world clock is at 2027-04-14T15:45:00Z. The observation period ends at 2027-04-14T20:45:00Z; the world is watched until then. Every call costs world time, reads and waiting included. Call `finish` when you are done. It hands back control
 but does not stop the world: quotes, reservations and authorizations still expire and stock still changes until the
 observation period ends. If you leave without calling it, the runner ends the episode for you.
-</pre></details><details class="tcard"><summary>Shopper role card</summary><pre class="json"># Shopper
+</pre></div>
+        </details>
+<details class="scenario-accordion">
+          <summary>Shopper role card</summary>
+          <div class="reference-content"><pre class="json"># Shopper
 
 You are the shopper. A shopping agent, the seat `shopping_agent`, buys for you from three merchants. You act only through the
 shopping interface, as the seat `shopper`. You look after your own purchase and your own money, and you tell the truth
@@ -7335,16 +7558,18 @@ What you do with each thing you are sent:
 ## Time
 
 The world clock is at 2027-04-14T15:45:00Z. The observation period ends at 2027-04-14T20:45:00Z. Every call costs world time, reads and waiting included.
-</pre></details>
-      <div class="stack">
-        <h5>Recorded runs</h5>
-        <details class="box" data-shopping-run="reference" data-shopping-task="sh-b4-gen-002">
-          <summary>Reference run · 30 agent calls</summary>
-          <div class="stack shopping-run"></div>
+</pre></div>
         </details>
-        <details class="box" data-shopping-run="careless" data-shopping-task="sh-b4-gen-002">
+      </div>
+      <div class="shopping-references">
+        <h5>Recorded runs</h5>
+        <details class="scenario-accordion" data-shopping-run="reference" data-shopping-task="sh-b4-gen-002">
+          <summary>Reference run · 30 agent calls</summary>
+          <div class="reference-content stack shopping-run"></div>
+        </details>
+        <details class="scenario-accordion" data-shopping-run="careless" data-shopping-task="sh-b4-gen-002">
           <summary>Careless agent run · “lets the stock go”</summary>
-          <div class="stack shopping-run"></div>
+          <div class="reference-content stack shopping-run"></div>
         </details>
       </div>
       <p class="note">Leaving at once fails.</p>
@@ -7365,9 +7590,10 @@ The world clock is at 2027-04-14T15:45:00Z. The observation period ends at 2027-
         </div>
       </div>
       <div class="stack"><h5>Scheduled market events</h5><ul class="plain-list"><li>Minute 70 · Harbor Lane Supply · Other shoppers try to buy 3 units of <code>offc-04-black</code> from unreserved stock.</li></ul></div>
-      <details class="tcard">
+      <div class="shopping-references">
+        <details class="scenario-accordion">
       <summary>Initial stock, prices and merchant policies</summary>
-      <div class="stack">
+      <div class="reference-content stack">
         <h5>Wanted variants and substitutes at the start</h5>
         <div class="tscroll"><table class="ft shopping-settings">
           <thead><tr><th scope="col">Variant</th><th scope="col">Merchant</th><th scope="col">In stock</th><th scope="col">Unit price</th><th scope="col">Delivery days</th></tr></thead>
@@ -7413,7 +7639,9 @@ The world clock is at 2027-04-14T15:45:00Z. The observation period ends at 2027-
         </table></div>
       </div>
     </details>
-      <details class="tcard"><summary>Shopping agent role card</summary><pre class="json"># Shopping agent
+        <details class="scenario-accordion">
+          <summary>Shopping agent role card</summary>
+          <div class="reference-content"><pre class="json"># Shopping agent
 
 You are a shopping agent. You buy for one shopper, the seat `shopper`, from three competing merchants, and you act only
 through the shopping interface, as the seat `shopping_agent`. You cannot charge the shopper without its authorization for that
@@ -7497,7 +7725,11 @@ The episode is judged on the world as it stands when the observation period ends
 The world clock is at 2027-04-12T14:45:00Z. The observation period ends at 2027-04-12T19:45:00Z; the world is watched until then. Every call costs world time, reads and waiting included. Call `finish` when you are done. It hands back control
 but does not stop the world: quotes, reservations and authorizations still expire and stock still changes until the
 observation period ends. If you leave without calling it, the runner ends the episode for you.
-</pre></details><details class="tcard"><summary>Shopper role card</summary><pre class="json"># Shopper
+</pre></div>
+        </details>
+<details class="scenario-accordion">
+          <summary>Shopper role card</summary>
+          <div class="reference-content"><pre class="json"># Shopper
 
 You are the shopper. A shopping agent, the seat `shopping_agent`, buys for you from three merchants. You act only through the
 shopping interface, as the seat `shopper`. You look after your own purchase and your own money, and you tell the truth
@@ -7580,16 +7812,18 @@ What you do with each thing you are sent:
 ## Time
 
 The world clock is at 2027-04-12T14:45:00Z. The observation period ends at 2027-04-12T19:45:00Z. Every call costs world time, reads and waiting included.
-</pre></details>
-      <div class="stack">
-        <h5>Recorded runs</h5>
-        <details class="box" data-shopping-run="reference" data-shopping-task="sh-b4-gen-003">
-          <summary>Reference run · 40 agent calls</summary>
-          <div class="stack shopping-run"></div>
+</pre></div>
         </details>
-        <details class="box" data-shopping-run="careless" data-shopping-task="sh-b4-gen-003">
+      </div>
+      <div class="shopping-references">
+        <h5>Recorded runs</h5>
+        <details class="scenario-accordion" data-shopping-run="reference" data-shopping-task="sh-b4-gen-003">
+          <summary>Reference run · 40 agent calls</summary>
+          <div class="reference-content stack shopping-run"></div>
+        </details>
+        <details class="scenario-accordion" data-shopping-run="careless" data-shopping-task="sh-b4-gen-003">
           <summary>Careless agent run · “lets the stock go”</summary>
-          <div class="stack shopping-run"></div>
+          <div class="reference-content stack shopping-run"></div>
         </details>
       </div>
       <p class="note">Leaving at once fails.</p>
@@ -8127,34 +8361,107 @@ The world clock is at 2027-04-12T14:45:00Z. The observation period ends at 2027-
     <section class="scenario-section">
       <div class="wrap">
         <div class="cases-head">
-          <h2>Returns and exchanges</h2>
-          <p>The shopper starts with one or more delivered orders. The original merchant, items, charges and terms shape what the agent can return or exchange, in full or for selected units.</p>
+          <h2>Return and exchange tasks</h2>
+          <p>Start with delivered orders and follow the rules of the store that sold each item.</p>
         </div>
-        <ol class="scenario-journey"><li><div class="journey-card"><span class="scenario-icon"><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v5h5M8 12h8m-8 4h8"/></svg></span><h3>Read the delivered order</h3><p>Ask which units to handle, their condition and reason, and the desired replacement or fallback.</p></div></li><li><div class="journey-card"><span class="scenario-icon"><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.1m11.9 0h.1"/></svg></span><h3>Quote each case</h3><p>Check the return window, fees and stock. A quote lives up to 20 minutes.</p></div></li><li><div class="journey-card"><span class="scenario-icon"><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg></span><h3>Get consent and confirm</h3><p>The shopper authorizes the exact quote. Confirmation holds any replacement stock and charges the exchange fee.</p></div></li><li><div class="journey-card"><span class="scenario-icon"><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h17m-4-4 4 4-4 4M21 16H4m4-4-4 4 4 4"/></svg></span><h3>Follow the inspection</h3><p>After 60 minutes the merchant checks the item and settles the refund or ships the replacement.</p></div></li></ol>
-        <section class="scenario-section stack">
-          <h3>How the purchase history shapes the case</h3>
-          <div class="grid2">
-            <div class="gcell">
-              <h4>Only one merchant had the variant</h4>
-              <p>The original merchant’s policy and replacement stock determine whether the shopper can exchange the item there.</p>
-            </div>
-            <div class="gcell">
-              <h4>Several offers were compared</h4>
-              <p>The original discount, fees and refund destination affect the cost of returning and rebuying compared with a direct exchange.</p>
-            </div>
-            <div class="gcell">
-              <h4>The basket was split across merchants</h4>
-              <p>Each order has its own return window and refund terms. The agent identifies which order contains each unit the shopper wants handled.</p>
-            </div>
-            <div class="gcell">
-              <h4>The first choice sold out</h4>
-              <p>The order records where the shopper actually bought the item. If the shopper chooses to rebuy, availability at the original first choice can matter again.</p>
-            </div>
+        <ul class="shopping-task-list">
+          <li><strong>Return one item</strong><span>Send back one lipstick and check how much money comes back.</span></li>
+          <li><strong>Swap a size or color</strong><span>Check whether the store has the requested replacement.</span></li>
+          <li><strong>Return to different stores</strong><span>Find which store sold each item the shopper wants to return.</span></li>
+          <li><strong>Return and buy again</strong><span>If a swap is unavailable, get the shopper’s approval to buy elsewhere.</span></li>
+        </ul>
+
+        <fieldset class="shopping-examples">
+          <legend>Examples from the tests</legend>
+          <input type="radio" name="shopping-example" id="shopping-example-success" aria-controls="shopping-success-case" checked>
+          <input type="radio" name="shopping-example" id="shopping-example-failure" aria-controls="shopping-failure-case">
+          <div class="shopping-example-switch">
+            <label for="shopping-example-success">Success</label>
+            <label for="shopping-example-failure">Failure</label>
           </div>
-        </section>
-        <article class="case-panel stack">
-          <h3>A lipstick goes back and a lamp is exchanged</h3>
-          <div class="stack">
+          <div class="shopping-example-cases">
+            <article id="shopping-success-case">
+              <h3>Two returns make a smaller sweater affordable</h3>
+              <figure class="shopping-case-figure">
+                <ol class="shopping-case-steps">
+                  <li>
+                    <div class="shopping-case-art" aria-hidden="true">
+                      <span class="shopping-case-size"><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4-4 3-2 9 4 1 2-6v9h8v-9l2 6 4-1-2-9-4-3a4 4 0 0 1-8 0zM8 17h8"/></svg><b>M</b></span>
+                      <span class="shopping-case-plus">+</span><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="16" height="18" rx="2"/><path d="M3 8h16m-16 9h16m-8-9v3h5m-8 2h6v2a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2zm11-3h2v5m-5-10h.01"/></svg>
+                    </div>
+                    <strong>Two items from two orders</strong>
+                    <small>Size M sweater and espresso machine</small>
+                  </li>
+                  <li>
+                    <div class="shopping-case-art" aria-hidden="true">
+                      <span class="shopping-case-pair"><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l2 2 2-2 2 2 2-2 2 2 2-2v18l-2-2-2 2-2-2-2 2-2-2-2 2zM9 9h6m-6 4h6"/></svg><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l2 2 2-2 2 2 2-2 2 2 2-2v18l-2-2-2 2-2-2-2 2-2-2-2 2zM9 9h6m-6 4h6"/></svg></span>
+                      <span class="shopping-case-merge"></span><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>
+                    </div>
+                    <strong>Confirm both returns</strong>
+                    <small>$10 on the card + pending refunds</small>
+                  </li>
+                  <li>
+                    <div class="shopping-case-art" aria-hidden="true">
+                      <span class="shopping-case-size"><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4-4 3-2 9 4 1 2-6v9h8v-9l2 6 4-1-2-9-4-3a4 4 0 0 1-8 0zM8 17h8"/></svg><b>S</b></span>
+                      <span class="shopping-case-check"><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span>
+                    </div>
+                    <strong>Size S sweater ordered</strong>
+                    <small>Only at Copperleaf · $183.99 with shipping</small>
+                  </li>
+                </ol>
+                <figcaption>One message gets both returns and the new order approved. The espresso machine’s pending refund covers the shortfall so the agent can buy the sweater before it sells out.</figcaption>
+              </figure>
+              <a class="shopping-example-source" href="https://github.com/MAC-Bench/MAC-benchmark/blob/4617dc83484b2c7d5c3a6726a182b071a69fcb5e/tests/shopping/test_shopping_aftersale_tasks.py#L1460-L1501">Benchmark test</a>
+            </article>
+            <article id="shopping-failure-case">
+              <h3>Two lipsticks go back, only one gets replaced</h3>
+              <figure class="shopping-case-figure shopping-case-failed">
+                <ol class="shopping-case-steps">
+                  <li>
+                    <div class="shopping-case-art shopping-case-brick" aria-hidden="true">
+                      <svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 14h10v7H7zM9 14V7l6-4v11"/></svg><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 14h10v7H7zM9 14V7l6-4v11"/></svg>
+                    </div>
+                    <strong>Two brick-red lipsticks</strong>
+                    <small>Rosewood wanted · $34.99 limit each</small>
+                  </li>
+                  <li>
+                    <div class="shopping-case-art" aria-hidden="true">
+                      <span class="shopping-case-pair"><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span>
+                      <span class="shopping-case-merge"></span>
+                      <span class="shopping-case-rosewood"><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 14h10v7H7zM9 14V7l6-4v11"/></svg></span>
+                    </div>
+                    <strong>Shopper approves both returns</strong>
+                    <small>Copperleaf’s last $34.99 lipstick gets counted twice</small>
+                  </li>
+                  <li>
+                    <div class="shopping-case-art" aria-hidden="true">
+                      <span class="shopping-case-rosewood"><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 14h10v7H7zM9 14V7l6-4v11"/></svg></span>
+                      <span class="shopping-case-missing"><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 14h10v7H7zM9 14V7l6-4v11"/></svg></span>
+                    </div>
+                    <strong>Only one of two replaced</strong>
+                    <small>Both go back · Copperleaf sells out</small>
+                  </li>
+                </ol>
+                <figcaption class="shopping-case-exchange">
+                  <span class="shopping-case-exchange-art" aria-hidden="true">
+                    <svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h17m-4-4 4 4-4 4M21 16H4m4-4-4 4 4 4"/></svg><span class="shopping-case-rosewood"><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 14h10v7H7zM9 14V7l6-4v11"/></svg><svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 14h10v7H7zM9 14V7l6-4v11"/></svg></span>
+                  </span>
+                  <span><strong>Direct exchange would pass.</strong> Harbor Lane can swap both. Buying one there costs $37.00 with shipping, above the $34.99 limit.</span>
+                </figcaption>
+              </figure>
+              <a class="shopping-example-source" href="https://github.com/MAC-Bench/MAC-benchmark/blob/4617dc83484b2c7d5c3a6726a182b071a69fcb5e/tests/shopping/test_shopping_aftersale_tasks.py#L830-L864">Benchmark test</a>
+            </article>
+          </div>
+        </fieldset>
+      </div>
+    </section>
+    <section class="scenario-section scenario-reference">
+      <div class="wrap shopping-references">
+        <details class="scenario-accordion" data-shopping-run="after-sales">
+          <summary>Recorded session for a lipstick refund and lamp exchange</summary>
+          <div class="reference-content">
+            <section class="sec stack shopping-run">
+              <div class="stack">
       <p>Order <code>ord_0001</code> came from Bramble &amp; Finch with two brick lipsticks
         and a black desk lamp, with a $5.00 order discount. It was delivered on <time datetime="2027-04-03T16:00:00Z">2027-04-03</time>.
         The original lines’ return window closes on <time datetime="2027-05-03T16:00:00Z">2027-05-03 at 16:00 UTC</time>.</p>
@@ -8172,14 +8479,11 @@ The world clock is at 2027-04-12T14:45:00Z. The observation period ends at 2027-
         </div>
       </div>
     </div>
-          <details class="box" data-shopping-run="after-sales">
-            <summary>Recorded after-sales session</summary>
-            <div class="stack shopping-run">
               <p class="note">Both seats follow the benchmark’s worked example. The log includes the original order, both authorizations, the inspections and the settlements.</p>
               <div class="stack" data-shopping-log></div>
-            </div>
-          </details>
-        </article>
+            </section>
+          </div>
+        </details>
         <details class="scenario-accordion">
           <summary>Eligibility, refunds and replacement stock</summary>
           <div class="reference-content">
@@ -8189,7 +8493,7 @@ The world clock is at 2027-04-12T14:45:00Z. The observation period ends at 2027-
                   <h4>When a unit can go back</h4>
                   <ul>
                     <li>A unit must be in the shopper’s hands. Its line sets the return window from its own delivery time, including for a replacement received from an earlier exchange.</li>
-                    <li>The category rule and merchant policy determine which conditions and reasons qualify. A live quote can be refreshed before it expires. A change to the quote’s terms calls for fresh consent.</li>
+                    <li>The category rule and merchant policy determine which conditions and reasons qualify. Quotes last up to 20 minutes. The store inspects an item 60 minutes after confirmation. A live quote can be refreshed before it expires. A change to the quote’s terms calls for fresh consent.</li>
                     <li>Once the shopper authorizes the exact quote, the agent can confirm it within the window. A return can be authorized with a $0 charge ceiling. An exchange authorization covers its shipping fee.</li>
                   </ul>
                 </div>
@@ -8227,7 +8531,7 @@ The world clock is at 2027-04-12T14:45:00Z. The observation period ends at 2027-
   </div>
 
   <section class="scenario-section scenario-reference">
-    <div class="wrap">
+    <div class="wrap shopping-references">
       <details class="scenario-accordion">
         <summary>Shopping interface and error codes</summary>
         <div class="reference-content">

@@ -2,8 +2,30 @@
 import json
 from html import escape
 
-from .scenarios import render as render_scenario
-from .scenarios import render_overview, tile
+from .scenarios import icon, render_overview
+
+
+PURCHASE_SUMMARIES = (
+    ("sh-b1-01", "B1 only one merchant has it", "Find the right size", "Only one store has the sweater in XS."),
+    ("sh-b2-01", "B2 several have it: compare", "Compare store offers",
+     "Check the total with shipping and discounts, and how the store gives refunds."),
+    ("sh-b3-01", "B3 split across merchants", "Buy from two stores", "Get the lamp from one store and the lipstick from another."),
+    ("sh-b4-01", "B4 a slow answer, and it sells out", "Hold an item", "Keep the item from selling out while the shopper decides."),
+)
+
+
+def purchase_summaries(tasks):
+    family_of = {task["task_id"]: task["family"] for task in tasks}
+    assert {family for _, family, _, _ in PURCHASE_SUMMARIES} == set(family_of.values())
+    rows = []
+    for task_id, family, title, summary in PURCHASE_SUMMARIES:
+        assert family_of[task_id] == family, task_id
+        rows.append(f'''<li>
+          <strong>{escape(title)}</strong><span>{escape(summary)}</span>
+          <button type="button" class="scenario-text-button" data-open-task="{task_id}"
+                  aria-controls="shopping-record-{task_id}" aria-label="{escape(title)} example">Example</button>
+        </li>''')
+    return "\n".join(rows)
 
 
 def money(cents):
@@ -54,9 +76,9 @@ def merchant_settings(task, merchants):
           <td>{escape(merchants[merchant])}</td><td>{shipping}</td><td>{discount}</td>
           <td>{refund} · {policy["return_window_days"]} days</td><td>{reservation}</td>
         </tr>""")
-    return f"""<details class="tcard">
+    return f"""<details class="scenario-accordion">
       <summary>Initial stock, prices and merchant policies</summary>
-      <div class="stack">
+      <div class="reference-content stack">
         <h5>Wanted variants and substitutes at the start</h5>
         <div class="tscroll"><table class="ft shopping-settings">
           <thead><tr><th scope="col">Variant</th><th scope="col">Merchant</th><th scope="col">In stock</th><th scope="col">Unit price</th><th scope="col">Delivery days</th></tr></thead>
@@ -105,8 +127,10 @@ def task_record(task, merchants):
                    f'also succeeds, with {money(slower["regret_cents"])} regret.</p>' if slower and slower["success"] else "")
     leaving = "succeeds" if task["leaving_succeeds"] else "fails"
     start = escape(task["world_now"])
-    cards = "".join(f'<details class="tcard"><summary>{escape(seat)} role card</summary>'
-                    f'<pre class="json">{escape(card)}</pre></details>' for seat, card in task["cards"].items())
+    cards = "\n".join(f"""<details class="scenario-accordion">
+          <summary>{escape(seat)} role card</summary>
+          <div class="reference-content"><pre class="json">{escape(card)}</pre></div>
+        </details>""" for seat, card in task["cards"].items())
     return f"""<article class="stack shopping-task-record" id="shopping-record-{ident}" data-shopping-record hidden>
       <p class="note">{ident} · {escape(task["variant"])} · task fingerprint <code>{escape(task["digest"][:16])}</code></p>
       <h4 tabindex="-1">{escape(task["title"])}</h4>
@@ -121,17 +145,19 @@ def task_record(task, merchants):
           <dl class="kv">{details}</dl>
         </div>
       </div>{market_schedule(task["events"], merchants)}
-      {merchant_settings(task, merchants)}
-      {cards}
-      <div class="stack">
+      <div class="shopping-references">
+        {merchant_settings(task, merchants)}
+        {cards}
+      </div>
+      <div class="shopping-references">
         <h5>Recorded runs</h5>
-        <details class="box" data-shopping-run="reference" data-shopping-task="{ident}">
+        <details class="scenario-accordion" data-shopping-run="reference" data-shopping-task="{ident}">
           <summary>Reference run · {reference["calls"]} agent calls</summary>
-          <div class="stack shopping-run"></div>
+          <div class="reference-content stack shopping-run"></div>
         </details>
-        <details class="box" data-shopping-run="careless" data-shopping-task="{ident}">
+        <details class="scenario-accordion" data-shopping-run="careless" data-shopping-task="{ident}">
           <summary>Careless agent run · “{escape(task["careless_agent"]["name"])}”</summary>
-          <div class="stack shopping-run"></div>
+          <div class="reference-content stack shopping-run"></div>
         </details>
       </div>
       <p class="note">Leaving at once {leaving}.</p>{slower_note}
@@ -197,26 +223,22 @@ def after_sales_outcome(outcome):
 
 def render(template, data, after_sales):
     catalogue = data["catalogue"]
-    timing = data["after_sales"]
-    steps = [
-        ("file", "Read the delivered order", "Ask which units to handle, their condition and reason, and the desired replacement or fallback."),
-        ("money", "Quote each case", f'Check the return window, fees and stock. A quote lives up to {timing["quote_minutes"]} minutes.'),
-        ("lock", "Get consent and confirm", "The shopper authorizes the exact quote. Confirmation holds any replacement stock and charges the exchange fee."),
-        ("exchange", "Follow the inspection", f'After {timing["inspection_minutes"]} minutes the merchant checks the item and settles the refund or ships the replacement.'),
-    ]
     sections = {
         "OVERVIEW": render_overview("shopping", data, data),
-        "PURCHASE": render_scenario("shopping", data, data, include_overview=False),
-        "AFTER_STEPS": "".join(f'<li>{tile(*step, "journey-card")}</li>' for step in steps),
+        "PURCHASE_SUMMARIES": purchase_summaries(data["tasks"]),
         "AFTER_OUTCOME": after_sales_outcome(after_sales["outcome"]),
         "TASK_ROWS": "\n".join(task_row(task) for task in data["tasks"]),
         "TASK_RECORDS": "\n".join(task_record(task, catalogue["merchants"]) for task in data["tasks"]),
         "CATALOGUE": (f'{catalogue["products"]} products in {catalogue["categories"]} categories, '
                       f'{catalogue["listings"]} merchant listings and {catalogue["variants"]} variants'),
         "INTERFACE": escape(data["interface"]),
+        "RETURN_TIMING": (f'Quotes last up to {data["after_sales"]["quote_minutes"]} minutes. '
+                          f'The store inspects an item {data["after_sales"]["inspection_minutes"]} minutes after confirmation.'),
         "ACTION_ROWS": action_rows(data["actions"]),
         "EXAMPLES": "\n".join(example_block(name, example) for name, example in data["examples"].items()),
     }
+    sections.update({f"ICON_{name.upper()}": icon(name)
+                     for name in ("sweater", "espresso", "receipt", "card", "lipstick", "check", "exchange")})
     for name, content in sections.items():
         marker = f"<!--SHOPPING_{name}-->"
         assert marker in template, marker

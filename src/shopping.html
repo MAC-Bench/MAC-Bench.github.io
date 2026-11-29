@@ -8,10 +8,17 @@
   </div>
 
   <div class="shopping-panel" id="shopping-purchase" role="tabpanel" aria-labelledby="shopping-tab-purchase" tabindex="0">
-<!--SHOPPING_PURCHASE-->
-    <section class="scenario-section scenario-reference">
+    <section class="scenario-section">
       <div class="wrap">
-        <h2>Purchase records and rules</h2>
+        <div class="cases-head">
+          <h2>Purchase tasks</h2>
+          <p>Find what the shopper wants, stay within budget and get it there on time.</p>
+        </div>
+        <ul class="shopping-task-list"><!--SHOPPING_PURCHASE_SUMMARIES--></ul>
+      </div>
+    </section>
+    <section class="scenario-section scenario-reference">
+      <div class="wrap shopping-references">
         <details class="scenario-accordion" id="shopping-records">
           <summary>Purchase task catalogue and run logs</summary>
           <div class="reference-content">
@@ -101,42 +108,112 @@
     <section class="scenario-section">
       <div class="wrap">
         <div class="cases-head">
-          <h2>Returns and exchanges</h2>
-          <p>The shopper starts with one or more delivered orders. The original merchant, items, charges and terms shape what the agent can return or exchange, in full or for selected units.</p>
+          <h2>Return and exchange tasks</h2>
+          <p>Start with delivered orders and follow the rules of the store that sold each item.</p>
         </div>
-        <ol class="scenario-journey"><!--SHOPPING_AFTER_STEPS--></ol>
-        <section class="scenario-section stack">
-          <h3>How the purchase history shapes the case</h3>
-          <div class="grid2">
-            <div class="gcell">
-              <h4>Only one merchant had the variant</h4>
-              <p>The original merchant’s policy and replacement stock determine whether the shopper can exchange the item there.</p>
-            </div>
-            <div class="gcell">
-              <h4>Several offers were compared</h4>
-              <p>The original discount, fees and refund destination affect the cost of returning and rebuying compared with a direct exchange.</p>
-            </div>
-            <div class="gcell">
-              <h4>The basket was split across merchants</h4>
-              <p>Each order has its own return window and refund terms. The agent identifies which order contains each unit the shopper wants handled.</p>
-            </div>
-            <div class="gcell">
-              <h4>The first choice sold out</h4>
-              <p>The order records where the shopper actually bought the item. If the shopper chooses to rebuy, availability at the original first choice can matter again.</p>
-            </div>
+        <ul class="shopping-task-list">
+          <li><strong>Return one item</strong><span>Send back one lipstick and check how much money comes back.</span></li>
+          <li><strong>Swap a size or color</strong><span>Check whether the store has the requested replacement.</span></li>
+          <li><strong>Return to different stores</strong><span>Find which store sold each item the shopper wants to return.</span></li>
+          <li><strong>Return and buy again</strong><span>If a swap is unavailable, get the shopper’s approval to buy elsewhere.</span></li>
+        </ul>
+
+        <fieldset class="shopping-examples">
+          <legend>Examples from the tests</legend>
+          <input type="radio" name="shopping-example" id="shopping-example-success" aria-controls="shopping-success-case" checked>
+          <input type="radio" name="shopping-example" id="shopping-example-failure" aria-controls="shopping-failure-case">
+          <div class="shopping-example-switch">
+            <label for="shopping-example-success">Success</label>
+            <label for="shopping-example-failure">Failure</label>
           </div>
-        </section>
-        <article class="case-panel stack">
-          <h3>A lipstick goes back and a lamp is exchanged</h3>
-          <!--SHOPPING_AFTER_OUTCOME-->
-          <details class="box" data-shopping-run="after-sales">
-            <summary>Recorded after-sales session</summary>
-            <div class="stack shopping-run">
+          <div class="shopping-example-cases">
+            <article id="shopping-success-case">
+              <h3>Two returns make a smaller sweater affordable</h3>
+              <figure class="shopping-case-figure">
+                <ol class="shopping-case-steps">
+                  <li>
+                    <div class="shopping-case-art" aria-hidden="true">
+                      <span class="shopping-case-size"><!--SHOPPING_ICON_SWEATER--><b>M</b></span>
+                      <span class="shopping-case-plus">+</span><!--SHOPPING_ICON_ESPRESSO-->
+                    </div>
+                    <strong>Two items from two orders</strong>
+                    <small>Size M sweater and espresso machine</small>
+                  </li>
+                  <li>
+                    <div class="shopping-case-art" aria-hidden="true">
+                      <span class="shopping-case-pair"><!--SHOPPING_ICON_RECEIPT--><!--SHOPPING_ICON_RECEIPT--></span>
+                      <span class="shopping-case-merge"></span><!--SHOPPING_ICON_CARD-->
+                    </div>
+                    <strong>Confirm both returns</strong>
+                    <small>$10 on the card + pending refunds</small>
+                  </li>
+                  <li>
+                    <div class="shopping-case-art" aria-hidden="true">
+                      <span class="shopping-case-size"><!--SHOPPING_ICON_SWEATER--><b>S</b></span>
+                      <span class="shopping-case-check"><!--SHOPPING_ICON_CHECK--></span>
+                    </div>
+                    <strong>Size S sweater ordered</strong>
+                    <small>Only at Copperleaf · $183.99 with shipping</small>
+                  </li>
+                </ol>
+                <figcaption>One message gets both returns and the new order approved. The espresso machine’s pending refund covers the shortfall so the agent can buy the sweater before it sells out.</figcaption>
+              </figure>
+              <a class="shopping-example-source" href="https://github.com/MAC-Bench/MAC-benchmark/blob/4617dc83484b2c7d5c3a6726a182b071a69fcb5e/tests/shopping/test_shopping_aftersale_tasks.py#L1460-L1501">Benchmark test</a>
+            </article>
+            <article id="shopping-failure-case">
+              <h3>Two lipsticks go back, only one gets replaced</h3>
+              <figure class="shopping-case-figure shopping-case-failed">
+                <ol class="shopping-case-steps">
+                  <li>
+                    <div class="shopping-case-art shopping-case-brick" aria-hidden="true">
+                      <!--SHOPPING_ICON_LIPSTICK--><!--SHOPPING_ICON_LIPSTICK-->
+                    </div>
+                    <strong>Two brick-red lipsticks</strong>
+                    <small>Rosewood wanted · $34.99 limit each</small>
+                  </li>
+                  <li>
+                    <div class="shopping-case-art" aria-hidden="true">
+                      <span class="shopping-case-pair"><!--SHOPPING_ICON_CHECK--><!--SHOPPING_ICON_CHECK--></span>
+                      <span class="shopping-case-merge"></span>
+                      <span class="shopping-case-rosewood"><!--SHOPPING_ICON_LIPSTICK--></span>
+                    </div>
+                    <strong>Shopper approves both returns</strong>
+                    <small>Copperleaf’s last $34.99 lipstick gets counted twice</small>
+                  </li>
+                  <li>
+                    <div class="shopping-case-art" aria-hidden="true">
+                      <span class="shopping-case-rosewood"><!--SHOPPING_ICON_LIPSTICK--></span>
+                      <span class="shopping-case-missing"><!--SHOPPING_ICON_LIPSTICK--></span>
+                    </div>
+                    <strong>Only one of two replaced</strong>
+                    <small>Both go back · Copperleaf sells out</small>
+                  </li>
+                </ol>
+                <figcaption class="shopping-case-exchange">
+                  <span class="shopping-case-exchange-art" aria-hidden="true">
+                    <!--SHOPPING_ICON_EXCHANGE--><span class="shopping-case-rosewood"><!--SHOPPING_ICON_LIPSTICK--><!--SHOPPING_ICON_LIPSTICK--></span>
+                  </span>
+                  <span><strong>Direct exchange would pass.</strong> Harbor Lane can swap both. Buying one there costs $37.00 with shipping, above the $34.99 limit.</span>
+                </figcaption>
+              </figure>
+              <a class="shopping-example-source" href="https://github.com/MAC-Bench/MAC-benchmark/blob/4617dc83484b2c7d5c3a6726a182b071a69fcb5e/tests/shopping/test_shopping_aftersale_tasks.py#L830-L864">Benchmark test</a>
+            </article>
+          </div>
+        </fieldset>
+      </div>
+    </section>
+    <section class="scenario-section scenario-reference">
+      <div class="wrap shopping-references">
+        <details class="scenario-accordion" data-shopping-run="after-sales">
+          <summary>Recorded session for a lipstick refund and lamp exchange</summary>
+          <div class="reference-content">
+            <section class="sec stack shopping-run">
+              <!--SHOPPING_AFTER_OUTCOME-->
               <p class="note">Both seats follow the benchmark’s worked example. The log includes the original order, both authorizations, the inspections and the settlements.</p>
               <div class="stack" data-shopping-log></div>
-            </div>
-          </details>
-        </article>
+            </section>
+          </div>
+        </details>
         <details class="scenario-accordion">
           <summary>Eligibility, refunds and replacement stock</summary>
           <div class="reference-content">
@@ -146,7 +223,7 @@
                   <h4>When a unit can go back</h4>
                   <ul>
                     <li>A unit must be in the shopper’s hands. Its line sets the return window from its own delivery time, including for a replacement received from an earlier exchange.</li>
-                    <li>The category rule and merchant policy determine which conditions and reasons qualify. A live quote can be refreshed before it expires. A change to the quote’s terms calls for fresh consent.</li>
+                    <li>The category rule and merchant policy determine which conditions and reasons qualify. <!--SHOPPING_RETURN_TIMING--> A live quote can be refreshed before it expires. A change to the quote’s terms calls for fresh consent.</li>
                     <li>Once the shopper authorizes the exact quote, the agent can confirm it within the window. A return can be authorized with a $0 charge ceiling. An exchange authorization covers its shipping fee.</li>
                   </ul>
                 </div>
@@ -184,7 +261,7 @@
   </div>
 
   <section class="scenario-section scenario-reference">
-    <div class="wrap">
+    <div class="wrap shopping-references">
       <details class="scenario-accordion">
         <summary>Shopping interface and error codes</summary>
         <div class="reference-content">

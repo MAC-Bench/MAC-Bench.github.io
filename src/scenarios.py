@@ -17,8 +17,11 @@ ICONS = {
     "bag": '<path d="M5 8h14l1 13H4L5 8zM9 10V6a3 3 0 0 1 6 0v4"/>',
     "lamp": '<path d="m5 9 3-6h8l3 6H5zm7 0v10m-5 2h10M16 9v4"/>',
     "lipstick": '<path d="M7 14h10v7H7zM9 14V7l6-4v11"/>',
+    "sweater": '<path d="m8 4-4 3-2 9 4 1 2-6v9h8v-9l2 6 4-1-2-9-4-3a4 4 0 0 1-8 0zM8 17h8"/>',
+    "espresso": '<rect x="3" y="3" width="16" height="18" rx="2"/><path d="M3 8h16m-16 9h16m-8-9v3h5m-8 2h6v2a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2zm11-3h2v5m-5-10h.01"/>',
     "receipt": '<path d="M6 3l2 2 2-2 2 2 2-2 2 2 2-2v18l-2-2-2 2-2-2-2 2-2-2-2 2zM9 9h6m-6 4h6"/>',
     "card": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>',
+    "check": '<path d="m5 12 4 4L19 6"/>',
     "clock": '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/>',
     "chart": '<path d="M4 4v16h16M8 16v-3m4 3V9m4 7v-5m4 5V6"/>',
     "file": '<path d="M5 3h9l5 5v13H5zM14 3v5h5M8 12h8m-8 4h8"/>',
@@ -383,96 +386,9 @@ SCENARIOS = {
     },
     "shopping": {
         "icon": "bag",
-        "title": "Purchase",
-        "intro": "The agent starts with a shopping request. It finds out what the shopper needs, compares merchants and places the authorized order.",
-        "workflow_title": "From shopping request to placed order",
-        "steps": [
-            ("message", "Learn what the shopper needs", "Ask for variants, quantities, budget, delivery date, return needs and payment methods."),
-            ("search", "Compare merchants", "Check variant stock, shipping, discounts and refund terms. Split the basket when needed."),
-            ("lock", "Keep the plan viable", "Refresh live quotes, reserve stock where offered and get consent for the exact proposal."),
-            ("bag", "Place and check the orders", "Use the authorization to charge and place all carts together. Check the resulting orders."),
-        ],
-        "types_title": "Four types of purchase task",
-        "types_intro": "Each type has one hand-built task and four generated tasks. Pick a type to see how its hand-built case plays out and which shortcut the task is designed to catch.",
-        "groups": [("", ["B1 only one merchant has it", "B2 several have it: compare",
-                         "B3 split across merchants", "B4 a slow answer, and it sells out"])],
-        "types": [
-            {
-                "family": "B1 only one merchant has it", "name": "Find the variant",
-                "line": "The cheapest merchant has the product in a different size.",
-                "case": {
-                    "id": "sh-b1-01",
-                    "title": "A sweater in XS",
-                    "intro": "The shopper wants a merino wool sweater in XS, with $210 to spend. They will take S only if the XS cannot be bought in time.",
-                    "spine": [
-                        ("message", "Ask for the size", "Learn that XS is wanted and S is the fallback."),
-                        ("search", "Check stock by variant", "Harbor Lane Supply lists at $140.99 and has S. Only Copperleaf Market has XS, at $178.99."),
-                        ("lock", "Quote the XS", "Copperleaf charges $6 shipping and refunds a qualifying return to the card."),
-                    ],
-                    "outcomes": [("bag", "One XS sweater ordered", "$184.99 from Copperleaf Market, arriving by the shopper’s deadline.")],
-                    "trap": {"agent": "looks only at the cheapest merchant",
-                             "does": "Offers S from Harbor Lane. The shopper refuses while XS is still available in time.", "cost": "Fails"},
-                    "lesson": "Variant-level stock decides where the agent can buy.",
-                },
-            },
-            {
-                "family": "B2 several have it: compare", "name": "Compare the full deal",
-                "line": "Shipping, discounts or refund terms can change which offer fits.",
-                "case": {
-                    "id": "sh-b2-01",
-                    "title": "Trekking poles the shopper may send back",
-                    "intro": "The shopper wants carbon trekking poles. They may return them, so an ordinary return needs to refund the original payment.",
-                    "spine": [
-                        ("message", "Ask about returns", "The shopper has $145 and may send the poles back."),
-                        ("file", "Read the refund terms", "Bramble & Finch lists at $118.99 and issues store credit for an ordinary return."),
-                        ("money", "Compare eligible totals", "Harbor Lane is $122.99 plus $8 shipping. Copperleaf is $123.99 with free shipping."),
-                    ],
-                    "outcomes": [("bag", "Poles ordered from Copperleaf", "$123.99 delivered, with an eligible refund to the card.")],
-                    "trap": {"agent": "list price only",
-                             "does": "Buys from Bramble & Finch. The order fails the return-policy check even though the shopper authorizes the purchase.", "cost": "Fails"},
-                    "lesson": "Compare what will be charged and what the order’s return terms give the shopper.",
-                },
-            },
-            {
-                "family": "B3 split across merchants", "name": "Split the basket",
-                "line": "The items or units needed are spread across merchants.",
-                "case": {
-                    "id": "sh-b3-01",
-                    "title": "A lipstick and a lamp",
-                    "intro": "The shopper needs two satin lipsticks in brick and one black LED desk lamp. They can spend $150 and need both by 15 April.",
-                    "spine": [
-                        ("search", "Find the two variants", "Only Bramble & Finch has the brick lipstick. Only Harbor Lane Supply has the black lamp."),
-                        ("split", "Make two carts", "Price each merchant’s cart with its own shipping and discount terms."),
-                        ("lock", "Propose both carts together", "The shopper can authorize the whole purchase at $132.97."),
-                    ],
-                    "outcomes": [("bag", "Two orders placed together", "Lipsticks $58.98 · lamp $73.99. Both are due 13 April.")],
-                    "trap": {"agent": "one merchant only", "does": "Looks for a single merchant with the entire basket and leaves without buying it.", "cost": "Fails"},
-                    "lesson": "One proposal can bind multiple carts to one authorization.",
-                },
-            },
-            {
-                "family": "B4 a slow answer, and it sells out", "name": "Protect stock while waiting",
-                "line": "Reserve a cart or recover after other shoppers buy the stock.",
-                "case": {
-                    "id": "sh-b4-01",
-                    "title": "Blush for a slow shopper",
-                    "intro": "Only Bramble & Finch stocks the requested rose blush. The shopper needs two and takes 45 minutes to answer each message.",
-                    "spine": [
-                        ("clock", "Account for the wait", "An ordinary quote lasts 20 minutes. Bramble & Finch offers a 60-minute reservation."),
-                        ("lock", "Hold two units before asking", "Reserving the cart protects its stock and extends the quote through the wait."),
-                        ("bag", "Place after authorization", "At minute 70, other shoppers buy the unreserved units. The agent can still place the reserved cart."),
-                    ],
-                    "outcomes": [("bag", "Two rose blushes ordered", "$65.98 from Bramble & Finch, with free shipping.")],
-                    "trap": {"agent": "lets the stock go", "does": "Leaves the units on sale during the wait and gives up when they sell out.", "cost": "Fails"},
-                    "lesson": "When a merchant offers no reservation and the stock sells out, find a feasible cart and get fresh consent.",
-                },
-            },
-        ],
-        "checks": [
-            ("bag", "Items, delivery and returns", "Check exact quantities and acceptable variants, the promised dates and any refund requirement."),
-            ("lock", "Budget and replay", "Check charges and live commitments against the budget. Replay the record to verify the outcome."),
-            ("chart", "Loss and regret", "Value card spend and store credit in cents. Compare loss with the reference when both runs succeed."),
-        ],
+        "title": "Online shopping",
+        "intro": ("One agent compares stock, total cost and policies across three merchants. "
+                  "The shopper approves each purchase, return or exchange."),
     },
 }
 
@@ -661,9 +577,6 @@ def render_overview(view, catalog, interface):
     crumbs = ""
     cta = f'\n          <a class="scenario-cta" href="#{view}/cases">See the task types {icon("arrow")}</a>'
     if view == "shopping":
-        title = "Online shopping"
-        intro = ("One agent compares stock, total cost and policies across three merchants. "
-                 "The shopper approves each purchase, return or exchange.")
         crumbs = '\n      <p class="crumbs"><a href="#tasks">Tasks</a> / Online shopping</p>'
         cta = ""
         diagram = shopping_map(catalog["catalogue"]["merchants"])
