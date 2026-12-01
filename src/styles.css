@@ -1,48 +1,30 @@
 /* Layout: a sticky wayfinding-style nav; a left-aligned hero beside three document stubs
    (boarding pass, claim form, receipt); full-width sections on a 1120px inner wrapper;
-   tool pages use a two-pane explorer. The one loud element is signage yellow. */
+   tool pages use a two-pane explorer. Light pastel palette; the highlight is a soft amber. */
 :root {
-  --bg: #f6f7f4;
+  /* Light pastel palette, one theme only (the figures are light PNGs). Scene hues follow the overview figure:
+     green for the task world, purple for the agents, amber for evaluation and shopping, blue for links. */
+  --bg: #f7f8fc;
   --surface: #ffffff;
-  --ink: #0e2424;
-  --muted: #556664;
-  --line: #d8dedb;
-  --line-strong: #a8b5b1;
-  --tint: #e9eeeb;
-  --signal: #f4c20d;
-  --signal-ink: #1d1a05;
-  --accent: #0b6a61;
-  --task: #0b6a61;   --task-tint: #dcefe9;
-  --agent: #4350b0;  --agent-tint: #e7e9f8;
-  --eval: #96580a;   --eval-tint: #f7ebd7;
-  --ok: #1a7f4b;
-  --warn: #a35b00;
+  --ink: #232a40;
+  --muted: #5b6279;
+  --line: #e3e6f0;
+  --line-strong: #bcc3d5;
+  --tint: #eff1f8;
+  --signal: #fcdc96;
+  --signal-ink: #6b4508;
+  --accent: #3a5fb4;
+  --fill: #e4ebfa;   --fill-ink: #24448e;
+  --task: #2f7d57;   --task-tint: #e3f3ea;
+  --agent: #6a4fb5;  --agent-tint: #eee8fb;
+  --eval: #a4600f;   --eval-tint: #fcefdc;
+  --ok: #2f8a5f;
+  --warn: #b0650f;
   --display: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
   --sans: "IBM Plex Sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --measure: 62ch;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0b1615; --surface: #101f1d; --ink: #e6eeec; --muted: #9ab0ab;
-    --line: #213a36; --line-strong: #3f5a55; --tint: #162926;
-    --signal: #f4c20d; --signal-ink: #1d1a05; --accent: #5ad1c3;
-    --task: #5ad1c3; --task-tint: #103431;
-    --agent: #a5aeff; --agent-tint: #22274d;
-    --eval: #eeb65e; --eval-tint: #3a2d14;
-    --ok: #58c98b; --warn: #e9a94a;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0b1615; --surface: #101f1d; --ink: #e6eeec; --muted: #9ab0ab;
-  --line: #213a36; --line-strong: #3f5a55; --tint: #162926;
-  --signal: #f4c20d; --signal-ink: #1d1a05; --accent: #5ad1c3;
-  --task: #5ad1c3; --task-tint: #103431;
-  --agent: #a5aeff; --agent-tint: #22274d;
-  --eval: #eeb65e; --eval-tint: #3a2d14;
-  --ok: #58c98b; --warn: #e9a94a;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -111,9 +93,9 @@ code { font-size: .88em; background: var(--tint); padding: .08em .34em; border-r
 .btn {
   display: inline-flex; align-items: center; padding: 10px 18px; cursor: pointer; text-decoration: none;
   font-family: var(--display); font-stretch: 92%; font-weight: 650; font-size: 15px;
-  background: var(--ink); color: var(--bg); border: 1px solid var(--ink);
+  background: var(--fill); color: var(--fill-ink); border: 1px solid color-mix(in srgb, var(--fill-ink) 25%, var(--fill));
 }
-.btn:hover { background: var(--accent); border-color: var(--accent); }
+.btn:hover { background: color-mix(in srgb, var(--fill-ink) 14%, var(--fill)); border-color: var(--fill-ink); }
 .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line-strong); }
 .btn.ghost:hover { border-color: var(--ink); background: transparent; }
 .btn.small { padding: 6px 12px; font-size: 13.5px; }
@@ -208,7 +190,7 @@ code { font-size: .88em; background: var(--tint); padding: .08em .34em; border-r
 .pitem > summary:hover .ptitle { text-decoration: underline; text-underline-offset: 4px; }
 .pmark { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--line-strong); display: grid; place-items: center; }
 .pmark svg { width: 13px; height: 13px; display: none; }
-.pitem[data-status="done"] .pmark { background: var(--ok); border-color: var(--ok); color: var(--bg); }
+.pitem[data-status="done"] .pmark { background: var(--ok); border-color: var(--ok); color: #fff; }
 .pitem[data-status="done"] .pmark svg { display: block; }
 .pitem[data-status="next"] .pmark { border-color: var(--warn); border-style: dashed; }
 .ptitle { font-weight: 600; }
@@ -235,7 +217,7 @@ code { font-size: .88em; background: var(--tint); padding: .08em .34em; border-r
 .seg { display: inline-flex; flex-wrap: wrap; max-width: 100%; border: 1px solid var(--line-strong); background: var(--surface); }
 .seg button { padding: 8px 16px; border: 0; background: transparent; color: var(--muted); cursor: pointer; font-family: var(--display); font-stretch: 92%; font-weight: 650; font-size: 14.5px; }
 .seg button + button { border-left: 1px solid var(--line-strong); }
-.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.seg button[aria-pressed="true"] { background: var(--fill); color: var(--fill-ink); }
 .role-note { color: var(--muted); max-width: var(--measure); margin-top: 12px; font-size: 15px; }
 
 .explorer { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 24px; }
@@ -324,7 +306,7 @@ img { max-width: 100%; }
 
 /* ---------- ticketing world ---------- */
 .steps li.done { color: var(--ink); }
-.steps li.done::before { content: "\2713"; background: var(--ok); color: var(--bg); }
+.steps li.done::before { content: "\2713"; background: var(--ok); color: #fff; }
 .wbar { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; margin: 20px 0 12px; }
 .wbar label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); min-width: 0; }
 .wbar select { max-width: 100%; padding: 8px 10px; font-family: var(--sans); font-size: 15px; color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 0; }

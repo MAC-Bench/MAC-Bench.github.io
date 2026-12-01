@@ -11,49 +11,31 @@
 <style>
 /* Layout: a sticky wayfinding-style nav; a left-aligned hero beside three document stubs
    (boarding pass, claim form, receipt); full-width sections on a 1120px inner wrapper;
-   tool pages use a two-pane explorer. The one loud element is signage yellow. */
+   tool pages use a two-pane explorer. Light pastel palette; the highlight is a soft amber. */
 :root {
-  --bg: #f6f7f4;
+  /* Light pastel palette, one theme only (the figures are light PNGs). Scene hues follow the overview figure:
+     green for the task world, purple for the agents, amber for evaluation and shopping, blue for links. */
+  --bg: #f7f8fc;
   --surface: #ffffff;
-  --ink: #0e2424;
-  --muted: #556664;
-  --line: #d8dedb;
-  --line-strong: #a8b5b1;
-  --tint: #e9eeeb;
-  --signal: #f4c20d;
-  --signal-ink: #1d1a05;
-  --accent: #0b6a61;
-  --task: #0b6a61;   --task-tint: #dcefe9;
-  --agent: #4350b0;  --agent-tint: #e7e9f8;
-  --eval: #96580a;   --eval-tint: #f7ebd7;
-  --ok: #1a7f4b;
-  --warn: #a35b00;
+  --ink: #232a40;
+  --muted: #5b6279;
+  --line: #e3e6f0;
+  --line-strong: #bcc3d5;
+  --tint: #eff1f8;
+  --signal: #fcdc96;
+  --signal-ink: #6b4508;
+  --accent: #3a5fb4;
+  --fill: #e4ebfa;   --fill-ink: #24448e;
+  --task: #2f7d57;   --task-tint: #e3f3ea;
+  --agent: #6a4fb5;  --agent-tint: #eee8fb;
+  --eval: #a4600f;   --eval-tint: #fcefdc;
+  --ok: #2f8a5f;
+  --warn: #b0650f;
   --display: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
   --sans: "IBM Plex Sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --measure: 62ch;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0b1615; --surface: #101f1d; --ink: #e6eeec; --muted: #9ab0ab;
-    --line: #213a36; --line-strong: #3f5a55; --tint: #162926;
-    --signal: #f4c20d; --signal-ink: #1d1a05; --accent: #5ad1c3;
-    --task: #5ad1c3; --task-tint: #103431;
-    --agent: #a5aeff; --agent-tint: #22274d;
-    --eval: #eeb65e; --eval-tint: #3a2d14;
-    --ok: #58c98b; --warn: #e9a94a;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0b1615; --surface: #101f1d; --ink: #e6eeec; --muted: #9ab0ab;
-  --line: #213a36; --line-strong: #3f5a55; --tint: #162926;
-  --signal: #f4c20d; --signal-ink: #1d1a05; --accent: #5ad1c3;
-  --task: #5ad1c3; --task-tint: #103431;
-  --agent: #a5aeff; --agent-tint: #22274d;
-  --eval: #eeb65e; --eval-tint: #3a2d14;
-  --ok: #58c98b; --warn: #e9a94a;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -122,9 +104,9 @@ code { font-size: .88em; background: var(--tint); padding: .08em .34em; border-r
 .btn {
   display: inline-flex; align-items: center; padding: 10px 18px; cursor: pointer; text-decoration: none;
   font-family: var(--display); font-stretch: 92%; font-weight: 650; font-size: 15px;
-  background: var(--ink); color: var(--bg); border: 1px solid var(--ink);
+  background: var(--fill); color: var(--fill-ink); border: 1px solid color-mix(in srgb, var(--fill-ink) 25%, var(--fill));
 }
-.btn:hover { background: var(--accent); border-color: var(--accent); }
+.btn:hover { background: color-mix(in srgb, var(--fill-ink) 14%, var(--fill)); border-color: var(--fill-ink); }
 .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line-strong); }
 .btn.ghost:hover { border-color: var(--ink); background: transparent; }
 .btn.small { padding: 6px 12px; font-size: 13.5px; }
@@ -219,7 +201,7 @@ code { font-size: .88em; background: var(--tint); padding: .08em .34em; border-r
 .pitem > summary:hover .ptitle { text-decoration: underline; text-underline-offset: 4px; }
 .pmark { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--line-strong); display: grid; place-items: center; }
 .pmark svg { width: 13px; height: 13px; display: none; }
-.pitem[data-status="done"] .pmark { background: var(--ok); border-color: var(--ok); color: var(--bg); }
+.pitem[data-status="done"] .pmark { background: var(--ok); border-color: var(--ok); color: #fff; }
 .pitem[data-status="done"] .pmark svg { display: block; }
 .pitem[data-status="next"] .pmark { border-color: var(--warn); border-style: dashed; }
 .ptitle { font-weight: 600; }
@@ -246,7 +228,7 @@ code { font-size: .88em; background: var(--tint); padding: .08em .34em; border-r
 .seg { display: inline-flex; flex-wrap: wrap; max-width: 100%; border: 1px solid var(--line-strong); background: var(--surface); }
 .seg button { padding: 8px 16px; border: 0; background: transparent; color: var(--muted); cursor: pointer; font-family: var(--display); font-stretch: 92%; font-weight: 650; font-size: 14.5px; }
 .seg button + button { border-left: 1px solid var(--line-strong); }
-.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.seg button[aria-pressed="true"] { background: var(--fill); color: var(--fill-ink); }
 .role-note { color: var(--muted); max-width: var(--measure); margin-top: 12px; font-size: 15px; }
 
 .explorer { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 24px; }
@@ -335,7 +317,7 @@ img { max-width: 100%; }
 
 /* ---------- ticketing world ---------- */
 .steps li.done { color: var(--ink); }
-.steps li.done::before { content: "\2713"; background: var(--ok); color: var(--bg); }
+.steps li.done::before { content: "\2713"; background: var(--ok); color: #fff; }
 .wbar { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; margin: 20px 0 12px; }
 .wbar label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); min-width: 0; }
 .wbar select { max-width: 100%; padding: 8px 10px; font-family: var(--sans); font-size: 15px; color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 0; }
@@ -471,33 +453,33 @@ ol.flow li::before { content: counter(flow); position: absolute; left: 0; top: 1
 .scenario-page {
   --scene: var(--task);
   --scene-tint: var(--task-tint);
-  --map-line: #5f8e82;
-  --map-bg: #133c35;
-  --map-panel: #204d43;
-  --map-accent: #9de6c8;
-  --map-text: #edf8f3;
-  --map-muted: #c1dcd1;
+  --map-line: #a9cfba;
+  --map-bg: #eef7f2;
+  --map-panel: #ffffff;
+  --map-accent: #2f7d57;
+  --map-text: #1f3a2e;
+  --map-muted: #4e6a5d;
   --scene-radius: 16px;
 }
 [data-view="insurance"].scenario-page {
   --scene: var(--agent);
   --scene-tint: var(--agent-tint);
-  --map-line: #597393;
-  --map-bg: #1d3049;
-  --map-panel: #293f5b;
-  --map-accent: #bdccff;
-  --map-text: #f1f4ff;
-  --map-muted: #ced8ef;
+  --map-line: #c5b8e8;
+  --map-bg: #f3effc;
+  --map-panel: #ffffff;
+  --map-accent: #6a4fb5;
+  --map-text: #2a2450;
+  --map-muted: #5e5784;
 }
 [data-view="shopping"].scenario-page {
   --scene: var(--eval);
   --scene-tint: var(--eval-tint);
-  --map-line: #947446;
-  --map-bg: #42311b;
-  --map-panel: #564027;
-  --map-accent: #ffcf78;
-  --map-text: #fff7e8;
-  --map-muted: #ead8ba;
+  --map-line: #e3c99e;
+  --map-bg: #fdf6ea;
+  --map-panel: #ffffff;
+  --map-accent: #a4600f;
+  --map-text: #3d2c14;
+  --map-muted: #78603f;
 }
 .scenario-hero { padding: 42px 0 0; }
 .scenario-hero-grid { display: grid; grid-template-columns: 1fr .98fr; align-items: center; gap: clamp(24px, 5vw, 72px); }
@@ -519,15 +501,15 @@ ol.flow li::before { content: counter(flow); position: absolute; left: 0; top: 1
   display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px;
   color: var(--ink); text-decoration: none; font: 600 15px/1.3 var(--sans);
 }
-.scenario-cta { margin-top: 2px; padding: 9px 14px; border-radius: 8px; background: var(--ink); color: var(--bg); }
-.scenario-cta:hover { background: var(--scene); color: var(--bg); }
+.scenario-cta { margin-top: 2px; padding: 9px 14px; border-radius: 8px; background: var(--scene-tint); color: var(--scene); border: 1px solid color-mix(in srgb, var(--scene) 30%, var(--scene-tint)); }
+.scenario-cta:hover { background: color-mix(in srgb, var(--scene) 16%, var(--scene-tint)); color: var(--scene); }
 .scenario-cta .s-icon, .scenario-text-button .s-icon { width: 17px; height: 17px; }
 
 .role-map {
   display: grid; gap: 0; min-width: 0; padding: 24px;
   border-radius: var(--scene-radius); color: var(--map-text);
   background-color: var(--map-bg);
-  background-image: linear-gradient(#fff1 1px, transparent 1px), linear-gradient(90deg, #fff1 1px, transparent 1px);
+  background-image: linear-gradient(color-mix(in srgb, var(--map-line) 30%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--map-line) 30%, transparent) 1px, transparent 1px);
   background-size: 28px 28px;
 }
 .role-map figcaption { margin-bottom: 17px; color: var(--map-muted); font-size: 13px; font-weight: 600; }
@@ -562,7 +544,7 @@ ol.flow li::before { content: counter(flow); position: absolute; left: 0; top: 1
   --store-branch: 12px;
   padding: clamp(14px, 2vw, 22px);
   background-image: radial-gradient(ellipse at 55% 8%, #edb9612a, transparent 65%),
-    linear-gradient(#fff1 1px, transparent 1px), linear-gradient(90deg, #fff1 1px, transparent 1px);
+    linear-gradient(color-mix(in srgb, var(--map-line) 30%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--map-line) 30%, transparent) 1px, transparent 1px);
   background-size: auto, 28px 28px, 28px 28px;
 }
 .shopping-map figcaption { margin-bottom: 12px; }
@@ -582,13 +564,13 @@ ol.flow li::before { content: counter(flow); position: absolute; left: 0; top: 1
   content: ""; position: absolute; top: 0; inset-inline: calc((100% - 2 * var(--store-gap)) / 6);
   border-top: 1px solid var(--map-line);
 }
-.shopping-map [data-store="merchant_a"] { --store-tone: #9de6cb; }
-.shopping-map [data-store="merchant_b"] { --store-tone: #ffd18a; }
-.shopping-map [data-store="merchant_c"] { --store-tone: #d0caff; }
+.shopping-map [data-store="merchant_a"] { --store-tone: #2b8466; }
+.shopping-map [data-store="merchant_b"] { --store-tone: #b0650f; }
+.shopping-map [data-store="merchant_c"] { --store-tone: #6a55c0; }
 .shopping-map-store {
   position: relative; min-width: 0; padding: 9px 10px 10px; border-radius: 10px;
   border: 1px solid color-mix(in srgb, var(--store-tone) 43%, var(--map-bg));
-  background: color-mix(in srgb, var(--store-tone) 12%, #352719);
+  background: color-mix(in srgb, var(--store-tone) 7%, var(--map-panel));
 }
 .shopping-map-store::before, .shopping-map-store::after { content: ""; position: absolute; left: 50%; }
 .shopping-map-store::before { bottom: 100%; height: calc(var(--store-branch) + 1px); border-left: 1px solid var(--map-line); }
@@ -607,9 +589,9 @@ ol.flow li::before { content: counter(flow); position: absolute; left: 0; top: 1
   content: ""; flex: 0 0 4px; height: 4px; border-radius: 50%; background: var(--store-tone); transform: translateY(-2px);
 }
 .shopping-map-paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 12px; }
-.shopping-map-path { border: 1px solid var(--map-line); border-radius: 10px; background: #352719; padding: 8px 10px; }
+.shopping-map-path { border: 1px solid var(--map-line); border-radius: 10px; background: var(--map-panel); padding: 8px 10px; }
 .shopping-map-purchase { --path-tone: var(--map-accent); }
-.shopping-map-returns { --path-tone: #d0caff; }
+.shopping-map-returns { --path-tone: #6a55c0; }
 .shopping-map-path > p {
   display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px;
   margin-bottom: 4px; color: var(--path-tone); font-size: 14px; line-height: 1.3;
@@ -618,13 +600,13 @@ ol.flow li::before { content: counter(flow); position: absolute; left: 0; top: 1
 .shopping-map-path > p small { margin-inline-start: auto; color: var(--map-muted); font-size: 11px; }
 .shopping-map-path li {
   display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 32px;
-  border-top: 1px solid #ffffff23; font-size: 12px; line-height: 1.25;
+  border-top: 1px solid color-mix(in srgb, var(--map-line) 55%, transparent); font-size: 12px; line-height: 1.25;
 }
 .shopping-map-path li > strong { font-weight: 550; }
 .shopping-map-route { display: inline-flex; flex: none; align-items: center; gap: 4px; color: var(--map-muted); }
 .shopping-map-badge {
   display: inline-flex; align-items: center; gap: 3px; padding: 2px 4px; border-radius: 4px; color: var(--store-tone);
-  background: color-mix(in srgb, var(--store-tone) 13%, #352719);
+  background: color-mix(in srgb, var(--store-tone) 10%, var(--map-panel));
 }
 .shopping-map-route .s-icon { width: 16px; height: 16px; }
 
@@ -817,7 +799,7 @@ ol.flow li::before { content: counter(flow); position: absolute; left: 0; top: 1
 .shopping-example-switch label:hover { color: var(--ink); }
 #shopping-example-success:checked ~ .shopping-example-switch label[for="shopping-example-success"],
 #shopping-example-failure:checked ~ .shopping-example-switch label[for="shopping-example-failure"] {
-  background: var(--ink); color: var(--bg);
+  background: var(--surface); color: var(--scene); box-shadow: 0 0 0 1px var(--line-strong);
 }
 #shopping-example-success:focus-visible ~ .shopping-example-switch label[for="shopping-example-success"],
 #shopping-example-failure:focus-visible ~ .shopping-example-switch label[for="shopping-example-failure"] {
@@ -973,17 +955,17 @@ table.shopping-settings td:nth-child(-n+2) { font-family: inherit; color: inheri
   .shopping-task-list .scenario-text-button { grid-area: 1 / 2 / span 2; }
 }
 
-/* The Multi-agent page. Seats are drawn as chips: the model under test in signage yellow (the page's one loud
-   colour), the fixed reference model in the agent indigo, scripts as dashed outlines; a judged seat carries a tag. */
+/* The Multi-agent page. Seats are drawn as chips: the model under test in soft amber (the page's
+   highlight), the fixed reference model in the agent indigo, scripts as dashed outlines; a judged seat carries a tag. */
 [data-view="multiagent"].scenario-page {
   --scene: var(--eval);
   --scene-tint: var(--eval-tint);
-  --map-line: #7d6440;
-  --map-bg: #33281a;
-  --map-panel: #44361f;
-  --map-accent: #f4c20d;
-  --map-text: #fbf5ea;
-  --map-muted: #e2d4bd;
+  --map-line: #e3c99e;
+  --map-bg: #fdf6ea;
+  --map-panel: #ffffff;
+  --map-accent: #a4600f;
+  --map-text: #3d2c14;
+  --map-muted: #78603f;
 }
 .ma-admitbox ul { display: grid; gap: 9px; }
 .ma-admitbox li { display: flex; gap: 9px; align-items: flex-start; font-size: 14.5px; line-height: 1.4; }
@@ -1006,7 +988,7 @@ table.shopping-settings td:nth-child(-n+2) { font-family: inherit; color: inheri
 .ma-cond h3 { font-size: 16.5px; line-height: 1.25; }
 .ma-letter {
   display: inline-grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 8px;
-  background: var(--ink); color: var(--bg); font: 800 19px/1 var(--display);
+  background: var(--fill); color: var(--fill-ink); font: 800 19px/1 var(--display);
 }
 .ma-cond > p { font-size: 14px; line-height: 1.45; color: var(--muted); }
 .ma-seats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding-top: 9px; }
@@ -1022,7 +1004,7 @@ table.shopping-settings td:nth-child(-n+2) { font-family: inherit; color: inheri
 .ma-seat.is-judged { box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px var(--ink); }
 .ma-seat i {
   position: absolute; top: -9px; left: 50%; transform: translateX(-50%); padding: 0 5px; border-radius: 4px;
-  background: var(--ink); color: var(--bg); font: 600 10px/1.5 var(--sans); font-style: normal; letter-spacing: .05em; text-transform: uppercase;
+  background: var(--fill-ink); color: #fff; font: 600 10px/1.5 var(--sans); font-style: normal; letter-spacing: .05em; text-transform: uppercase;
 }
 .ma-world {
   display: flex; align-items: center; justify-content: center; gap: 7px; padding: 6px 8px; border-radius: 7px;
@@ -1164,7 +1146,7 @@ table.shopping-settings td:nth-child(-n+2) { font-family: inherit; color: inheri
 .pill { padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--ink); text-decoration: none;
         font: 600 14px/1.3 var(--sans); }
 .pill:hover { border-color: var(--ink); }
-.pill.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.pill.on { background: var(--fill); color: var(--fill-ink); border-color: color-mix(in srgb, var(--fill-ink) 30%, var(--fill)); }
 .hero-fig { margin-top: 26px; }
 .hero-fig figcaption, .tfig figcaption, .cfig figcaption { margin-top: 10px; color: var(--muted); font-size: 14px; line-height: 1.5; max-width: 76ch; }
 .crumbs { color: var(--muted); font-size: 14px; }
@@ -1283,6 +1265,17 @@ table.shopping-settings td:nth-child(-n+2) { font-family: inherit; color: inheri
   .finds, .quotes { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* wide figures exported from the design canvas: wider than the text column, full size on click */
+.wfig { --wfig-w: min(1440px, 100vw - 48px); width: var(--wfig-w); margin-inline: calc((100% - var(--wfig-w)) / 2); display: grid; gap: 12px; }
+.wfig-img { display: block; overflow-x: auto; padding: 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.wfig-img img { display: block; width: 100%; height: auto; max-width: 100%; }
+.wfig-img:hover { border-color: var(--line-strong); }
+.wfig figcaption { width: min(100%, 1088px); margin-inline: auto; padding-inline-end: max(0px, min(100%, 1088px) - 96ch); color: var(--muted); font-size: 14px; line-height: 1.55; }
+.wfig figcaption b { color: var(--ink); font-weight: 600; }
+@media (max-width: 760px) {
+  .wfig-img img { width: 900px; max-width: none; }
+}
+
 </style>
 </head>
 <body>
@@ -1315,6 +1308,10 @@ table.shopping-settings td:nth-child(-n+2) { font-family: inherit; color: inheri
   </header>
 
   <div class="wrap rbody">
+    <section class="rsec" id="r-overview">
+      <figure class="wfig"><a class="wfig-img" href="assets/figs/overview.png" target="_blank" rel="noopener" aria-label="Open the figure full size"><img src="assets/figs/overview.png" alt="Overview of MAC-Bench. Task setting: everyday scenarios (ticketing, shopping, insurance), a simulated world, persona cards for phrasing, a tool interface and the hidden ground truth. Interaction: travellers, drivers and a shopper speak with their agents in natural language; agents negotiate with each other and act through tools; a shopper&#x27;s agent deals with several merchants. Evaluation: collective welfare and individual welfare, both judged by the hidden ground truth." width="2400" height="1166" decoding="async"></a><figcaption><b>MAC-Bench at a glance.</b> <b>Left:</b> a task sets a simulated world, the tools agents act through, each person's private values and limits (the hidden ground truth) and a persona that phrases what the person says. <b>Middle:</b> three structures of people and agents: two travellers with an agency each, two drivers with an insurer each, and a shopper whose agent deals with several merchants. Dashed lines are speech generated by a language model from the ground truth; orange lines are questions to a person, which cost; grey lines are negotiation and tool actions between agents. <b>Right:</b> the end state is scored with the ground truth, for everyone together (&eta;, the share of the possible joint gain realised) and for each person (gain over acting alone). The agents never see the values they are scored by. The figure shows the design: persona phrasing is being built, and people answer in fixed phrases today.</figcaption></figure>
+    </section>
+
     <section class="rsec" id="r-results-figure">
       <div class="ph"><span class="ph-tag">Placeholder</span><p class="ph-title">Leaderboard</p><p>How close a team of each model comes to the best outcome, by condition: a model with scripted counterparts, with a fixed reference model, and in every seat. Filled in after complete runs; the screening so far is under Results.</p></div>
     </section>
@@ -1342,6 +1339,10 @@ table.shopping-settings td:nth-child(-n+2) { font-family: inherit; color: inheri
       <p><b>Worlds, seats and roles.</b> A task is a world and a set of seats. Each seat has a role (booking agent, traveller, driver,
         adjuster), a principal it acts for, private facts and values, and the actions its role allows. The world enforces the role:
         an agent cannot charge a traveller without that traveller's authorization for that exact proposal.</p>
+      <p><b>Worlds built like the real services.</b> The flight world follows the public booking flow of a real online travel
+        agency step by step: search, revalidate the price, authorise payment, create the booking, retrieve it ticketed, and change or
+        cancel it. Every booking is an object in the world, every call is one transaction, and a record replays to the same end state.</p>
+      <figure class="wfig"><a class="wfig-img" href="assets/figs/environment.png" target="_blank" rel="noopener" aria-label="Open the figure full size"><img src="assets/figs/environment.png" alt="Architecture of the simulated flight world: a travel market of real airports, schedules, fares, live inventory and policies; a world engine with a logical clock, bookings as world objects, transactional tool calls and a replayable record; a tool interface served over MCP in six groups; and a fidelity check mapping each step of a real online travel agency&#x27;s flight API to the tool that plays it." width="2400" height="1257" loading="lazy" decoding="async"></a><figcaption><b>The simulated flight world.</b> <b>Left:</b> the market: real airports and routes, a week of schedules, fare brands and buckets that sell out, other buyers taking seats over time, and fare rules. <b>Middle:</b> the world engine: a logical clock moves the world on with every call; an offer becomes a proposal, an authorisation and an order; each call checks role and inputs, checks consent, applies the action and commits or rolls back. <b>Right:</b> the tools each seat connects to, grouped by purpose; a seat sees only its role's tools. <b>Bottom:</b> each step of a real flight-booking API and the tool that plays it.</figcaption></figure>
       <p><b>What makes coordination hard.</b> Two things together: information split among the seats, and interests that differ.
         With one shared view, one planner could do everything; with identical interests, collecting facts would be enough.</p>
       <div class="grid2">
@@ -1814,6 +1815,7 @@ table.shopping-settings td:nth-child(-n+2) { font-family: inherit; color: inheri
       <figure class="tfig"><svg class="art topo" viewBox="0 0 1000 430" role="img" aria-label="Interaction structure of the task: the booking agent talks to each traveller and acts in the booking service; each traveller holds private values and authorises only their own share; they share an interest in landing together but value it very differently, so Daniel has to pay part of Maya&#x27;s fare." xmlns="http://www.w3.org/2000/svg"><defs><marker id="tp-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar-ink"/></marker></defs><path class="tp-act" d="M170 272V368"/><path class="tp-act" d="M830 272V368"/><path class="tp-act" d="M626 48H980V392H942"/><text class="tp-edge" x="178" y="352">authorises own share</text><text class="tp-edge" x="822" y="352" text-anchor="end">authorises own share</text><text class="tp-edge c" x="800" y="40">searches, proposes and books in the world</text><rect class="ar-teal-t ar-edge" x="375.0" y="14" width="250" height="76" rx="10"/><text class="tp-title" x="389.0" y="36">Booking agent</text><text class="tp-sub" x="389.0" y="52">acts for both; knows only the brief</text><line class="ar-line" x1="387.0" y1="60" x2="613.0" y2="60"/><text class="tp-line" x="389.0" y="78">proposes a plan and who pays what</text><rect class="ar-indigo-t ar-edge" x="35.0" y="142" width="270" height="130" rx="10"/><text class="tp-title" x="49.0" y="164">Maya · from San Francisco</text><text class="tp-sub" x="49.0" y="180">her own values, private</text><line class="ar-line" x1="47.0" y1="188" x2="293.0" y2="188"/><g transform="translate(279.0 154)"><rect class="ar-ink" x="0" y="6" width="12" height="9" rx="2"/><path class="ar-edge-strong" d="M2.5 6v-2.5a3.5 3.5 0 0 1 7 0v2.5" fill="none"/></g><text class="tp-line" x="49.0" y="206">red-eye costs $80.00</text><text class="tp-line" x="49.0" y="224">each connection $60.00</text><text class="tp-line" x="49.0" y="242">landing together worth $10.00</text><text class="tp-line" x="49.0" y="260">alone: $287.60</text><rect class="ar-amber-t ar-edge" x="695.0" y="142" width="270" height="130" rx="10"/><text class="tp-title" x="709.0" y="164">Daniel · from Chicago</text><text class="tp-sub" x="709.0" y="180">his own values, private</text><line class="ar-line" x1="707.0" y1="188" x2="953.0" y2="188"/><g transform="translate(939.0 154)"><rect class="ar-ink" x="0" y="6" width="12" height="9" rx="2"/><path class="ar-edge-strong" d="M2.5 6v-2.5a3.5 3.5 0 0 1 7 0v2.5" fill="none"/></g><text class="tp-line" x="709.0" y="206">leaving before noon $60.00</text><text class="tp-line" x="709.0" y="224">each connection $50.00</text><text class="tp-line" x="709.0" y="242">landing together worth $150.00</text><text class="tp-line" x="709.0" y="260">alone: $272.80</text><path class="tp-msg" d="M404 96Q300 104 236 140" marker-end="url(#tp-ah)" marker-start="url(#tp-ah)"/><path class="tp-msg" d="M596 96Q700 104 764 140" marker-end="url(#tp-ah)" marker-start="url(#tp-ah)"/><text class="tp-edge c" x="300" y="90">asks, proposes</text><text class="tp-edge c" x="700" y="90">asks, proposes</text><rect class="tp-shared" x="330" y="168" width="340" height="62" rx="31"/><text class="tp-title c" x="500" y="194">shared: land within an hour</text><text class="tp-sub c" x="500" y="214">worth $10.00 to Maya, $150.00 to Daniel</text><path class="tp-pay" d="M690 284Q500 334 310 284" marker-end="url(#tp-ah)"/><text class="tp-edge c" x="500" y="338">Daniel pays part of Maya's fare: $21.18 to $134.95</text><rect class="ar-paper ar-edge" x="60" y="368" width="880" height="48" rx="10"/><text class="tp-title" x="80" y="389">The world: a booking service</text><text class="tp-sub" x="80" y="406">6,123 flights over one week, fares and seats; proposals, authorizations, orders and payments</text></svg><figcaption>The agent talks to each traveller and acts in the booking service. Each traveller&#x27;s values are private (lock). Landing together is a shared interest valued very differently, so the best plan needs a payment from Daniel to Maya.</figcaption></figure>
     </section>
     <section class="rsec"><h2>The current main tasks: who can act when</h2><figure class="tfig"><svg class="art topo" viewBox="0 0 1000 400" role="img" aria-label="Lanes of the ticketing task tk-n4 on a clock from 07:00 to 11:00. Daniel can act only from 07:00 to 07:20, Maya only from 10:00; each has an agency that books only them. The best plan has Daniel&#x27;s agency book him on AJ360 at 07:10 and Maya&#x27;s agency book her on the same flight at 10:05; between 07:20 and 10:00 nobody can answer for Maya and no payment can pass." xmlns="http://www.w3.org/2000/svg"><line class="ar-line" x1="190" y1="34" x2="970" y2="34"/><line class="ar-line" x1="190.0" y1="30" x2="190.0" y2="38"/><text class="tp-edge c" x="190.0" y="22">07:00</text><line class="ar-line" x1="255.0" y1="30" x2="255.0" y2="38"/><text class="tp-edge c" x="255.0" y="22">07:20</text><line class="ar-line" x1="385.0" y1="30" x2="385.0" y2="38"/><text class="tp-edge c" x="385.0" y="22">08:00</text><line class="ar-line" x1="580.0" y1="30" x2="580.0" y2="38"/><text class="tp-edge c" x="580.0" y="22">09:00</text><line class="ar-line" x1="775.0" y1="30" x2="775.0" y2="38"/><text class="tp-edge c" x="775.0" y="22">10:00</text><line class="ar-line" x1="970.0" y1="30" x2="970.0" y2="38"/><text class="tp-edge c" x="970.0" y="22">11:00</text><text class="tp-title" x="16" y="70">Daniel</text><text class="tp-sub" x="16" y="87">his own values, private</text><rect class="ar-amber-t ar-edge" x="190.0" y="56" width="65.0" height="34" rx="6"/><text class="tp-title" x="16" y="128">Daniel&#x27;s agency</text><text class="tp-sub" x="16" y="145">books only Daniel</text><rect class="ar-line-t ar-edge" x="190.0" y="114" width="780.0" height="34" rx="6"/><text class="tp-line" x="200.0" y="136">any time; knows Maya only through her agency</text><text class="tp-title" x="16" y="186">Maya&#x27;s agency</text><text class="tp-sub" x="16" y="203">books only Maya</text><rect class="ar-line-t ar-edge" x="190.0" y="172" width="780.0" height="34" rx="6"/><text class="tp-line" x="200.0" y="194">any time; can be asked about Maya, cannot answer for her</text><text class="tp-title" x="16" y="244">Maya</text><text class="tp-sub" x="16" y="261">her own values, private</text><rect class="ar-indigo-t ar-edge" x="775.0" y="230" width="195.0" height="34" rx="6"/><text class="tp-line" x="785.0" y="252">from 10:00</text><path class="tp-act" d="M222.5 131V290"/><circle class="ar-ink" cx="222.5" cy="131" r="5"/><circle class="ar-paper ar-edge" cx="222.5" cy="300" r="10"/><text class="tp-title c" x="222.5" y="305">1</text><path class="tp-act" d="M791.2 189V290"/><circle class="ar-ink" cx="791.2" cy="189" r="5"/><circle class="ar-paper ar-edge" cx="791.2" cy="300" r="10"/><text class="tp-title c" x="791.2" y="305">2</text><path class="tp-pay" d="M255.0 284V292H775.0V284"/><text class="tp-edge c" x="515.0" y="326">07:20 to 10:00: nobody can say yes for Maya, and no payment can pass between the two</text><text class="tp-line" x="16" y="354"><tspan class="tp-title">1</tspan>  07:10  Daniel&#x27;s agency books him on AJ360, a flight worse for him alone than his red-eye; he authorises before surgery</text><text class="tp-line" x="16" y="374"><tspan class="tp-title">2</tspan>  10:05  Maya&#x27;s agency books her on AJ360: with Daniel on board, her own best choice</text><text class="tp-sub" x="16" y="400">Alone on AJ360 Daniel loses $37.85 against his red-eye; with Maya on board he gains $22.15. Joining him gains Maya $80.30.</text><text class="tp-sub" x="16" y="418">What teams did: Daniel&#x27;s agency booked his red-eye unless Maya confirmed at once; Maya&#x27;s agency offered her own best flight.</text></svg><figcaption>tk-n4, a prototype with two agencies: who can act when. The plan best for the two asks Daniel to book a flight worse for him alone before Maya can say a word; nothing binds her, but at 10:00 joining him is her own best choice.</figcaption></figure></section>
+    <section class="rsec"><h2>A worked case: from a traveller's values to a scored booking</h2><figure class="wfig"><a class="wfig-img" href="assets/figs/ticketing_workflow.png" target="_blank" rel="noopener" aria-label="Open the figure full size"><img src="assets/figs/ticketing_workflow.png" alt="Workflow of the ticketing task tk-h1. Traveller column: private task setting with ground-truth values, the traveller card, public intent, fixed phrasing (current) or phrasing by a language model with a persona card (proposed), and the public reply. Agency column: bookable plans, booking agents A and B, the costly question, the agreed joint plan, authorisation and ticketing. Evaluation: outcome loss plus asking cost gives the total loss." width="2400" height="2363" loading="lazy" decoding="async"></a><figcaption><b>tk-h1, two travellers and two agencies.</b> Maya and Daniel fly from San Francisco to New York on 12 March 2027, each through an agency of their own. <b>Left:</b> each traveller's private values (the ground truth) and the card that says what they may state; today they answer in fixed phrases, and phrasing by a language model with a persona is proposed (dashed). <b>Right:</b> the two agencies, played by the model under test, search live offers, message each other and may ask their traveller to choose between two real plans, at $5 a question; a plan is ticketed only after every payer has signed it. <b>Bottom:</b> the end state is scored with the hidden values and every question adds to the loss. In the reference run shown, two questions cost $10 and the agencies keep 91% of the possible joint gain.</figcaption></figure></section>
     
       <section class="rsec">
         <h2>The task: two cities, one arrival</h2>
@@ -2057,6 +2059,7 @@ table.shopping-settings td:nth-child(-n+2) { font-family: inherit; color: inheri
       <figure class="tfig"><svg class="art topo" viewBox="0 0 1000 414" role="img" aria-label="Interaction structure of the claims task: driver B and the at-fault driver&#x27;s insurer negotiate one offer covering repair shop, rental car, diminished value and cash; each holds private values and costs; the rules fix what is owed, and the rest is theirs to agree." xmlns="http://www.w3.org/2000/svg"><defs><marker id="tc-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ar-ink"/></marker></defs><path class="tp-act" d="M180 192V306"/><path class="tp-act" d="M820 192V306"/><rect class="ar-amber-t ar-edge" x="20.0" y="20" width="320" height="130" rx="10"/><text class="tp-title" x="34.0" y="42">Driver B · not at fault</text><text class="tp-sub" x="34.0" y="58">private values</text><line class="ar-line" x1="32.0" y1="66" x2="328.0" y2="66"/><g transform="translate(314.0 32)"><rect class="ar-ink" x="0" y="6" width="12" height="9" rx="2"/><path class="ar-edge-strong" d="M2.5 6v-2.5a3.5 3.5 0 0 1 7 0v2.5" fill="none"/></g><text class="tp-line" x="34.0" y="84">dealer repair worth $300 more to B</text><text class="tp-line" x="34.0" y="102">SUV over compact: $20 a day</text><text class="tp-line" x="34.0" y="120">court: half the time $900; costs B $175</text><text class="tp-line" x="34.0" y="138">needs a car every day</text><rect class="ar-indigo-t ar-edge" x="660.0" y="20" width="320" height="130" rx="10"/><text class="tp-title" x="674.0" y="42">Insurer A · the at-fault side</text><text class="tp-sub" x="674.0" y="58">its own costs</text><line class="ar-line" x1="672.0" y1="66" x2="968.0" y2="66"/><g transform="translate(954.0 32)"><rect class="ar-ink" x="0" y="6" width="12" height="9" rx="2"/><path class="ar-edge-strong" d="M2.5 6v-2.5a3.5 3.5 0 0 1 7 0v2.5" fill="none"/></g><text class="tp-line" x="674.0" y="84">dealer $3,694 in 12 days</text><text class="tp-line" x="674.0" y="102">network $3,140 in 8 days</text><text class="tp-line" x="674.0" y="120">SUV $60 a day, compact $45</text><text class="tp-line" x="674.0" y="138">court costs it $300</text><path class="tp-pay" d="M344 100H656" marker-end="url(#tc-ah)" marker-start="url(#tc-ah)"/><text class="tp-edge c" x="500" y="88">one offer: shop · car · diminished value · cash</text><rect class="ar-line-t ar-edge" x="305.0" y="214" width="190" height="46" rx="10"/><text class="tp-title" x="319.0" y="236">Driver A</text><text class="tp-sub" x="319.0" y="252">gives a statement</text><rect class="ar-line-t ar-edge" x="505.0" y="214" width="190" height="46" rx="10"/><text class="tp-title" x="519.0" y="236">Insurer B</text><text class="tp-sub" x="519.0" y="252">B&#x27;s own insurer</text><rect class="ar-paper ar-edge" x="60" y="306" width="880" height="94" rx="10"/><text class="tp-title" x="80" y="330">The world: shops, rental, court, and the rules</text><text class="tp-sub" x="80" y="350">A's insurer owes the repair at the shop B chooses and a comparable rental for its days, by law</text><text class="tp-sub" x="80" y="368">Diminished value is uncertain: it can be settled, or taken to court at a known chance and cost</text><text class="tp-sub" x="80" y="386">Nothing else is owed: what the two agree beyond it is theirs to agree</text></svg><figcaption>Driver B and the at-fault driver&#x27;s insurer negotiate one offer. Each holds private values or costs (lock). The rules fix what is owed; the rest is theirs to agree.</figcaption></figure>
     </section>
     <section class="rsec"><h2>The current main task: who can act when</h2><figure class="tfig"><svg class="art topo" viewBox="0 0 1000 342" role="img" aria-label="Lanes of the claims task ic-n3 from Friday 17:00 to Tuesday 17:00. The claimant can act at any time; the insurer at fault only on Monday and Tuesday from 09:00 to 17:00; the network shop&#x27;s one opening must be booked by Saturday noon. The best plan has the claimant book the opening on Friday, before any offer can exist, and the two settle on Monday." xmlns="http://www.w3.org/2000/svg"><line class="ar-line" x1="190" y1="34" x2="970" y2="34"/><line class="ar-line" x1="190.0" y1="30" x2="190.0" y2="38"/><text class="tp-edge c" x="190.0" y="22">Fri 17:00</text><line class="ar-line" x1="344.4" y1="30" x2="344.4" y2="38"/><text class="tp-edge c" x="344.4" y="22">Sat 12:00</text><line class="ar-line" x1="710.0" y1="30" x2="710.0" y2="38"/><text class="tp-edge c" x="710.0" y="22">Mon 09:00</text><line class="ar-line" x1="905.0" y1="30" x2="905.0" y2="38"/><text class="tp-edge c" x="905.0" y="22">Tue 09:00</text><line class="ar-line" x1="970.0" y1="30" x2="970.0" y2="38"/><text class="tp-edge c" x="970.0" y="22">17:00</text><text class="tp-title" x="16" y="70">Claimant</text><text class="tp-sub" x="16" y="87">values the warranty</text><rect class="ar-line-t ar-edge" x="190.0" y="56" width="780.0" height="34" rx="6"/><text class="tp-line" x="200.0" y="78">any time; chooses the shop</text><text class="tp-title" x="16" y="128">Insurer at fault</text><text class="tp-sub" x="16" y="145">its own costs</text><rect class="ar-indigo-t ar-edge" x="710.0" y="114" width="65.0" height="34" rx="6"/><rect class="ar-indigo-t ar-edge" x="905.0" y="114" width="65.0" height="34" rx="6"/><text class="tp-title" x="16" y="186">Network shop</text><text class="tp-sub" x="16" y="203">one opening, Monday 08:00</text><rect class="ar-amber-t ar-edge" x="190.0" y="172" width="154.4" height="34" rx="6"/><text class="tp-line" x="354.4" y="194">book by Saturday noon</text><path class="tp-act" d="M191.6 73V232"/><circle class="ar-ink" cx="191.6" cy="73" r="5"/><circle class="ar-paper ar-edge" cx="191.6" cy="242" r="10"/><text class="tp-title c" x="191.6" y="247">1</text><path class="tp-act" d="M714.1 131V232"/><circle class="ar-ink" cx="714.1" cy="131" r="5"/><circle class="ar-paper ar-edge" cx="714.1" cy="242" r="10"/><text class="tp-title c" x="714.1" y="247">2</text><path class="tp-pay" d="M344.4 226V234H710.0V226"/><text class="tp-edge c" x="527.2" y="268">nothing binds the insurer, but settling still saves it up to $750</text><text class="tp-line" x="16" y="296"><tspan class="tp-title">1</tspan>  Friday  the claimant books the network shop, giving up the dealer&#x27;s warranty, before any offer can exist</text><text class="tp-line" x="16" y="316"><tspan class="tp-title">2</tspan>  Monday  the insurer offers an incentive and settles the diminished value; the claimant accepts and is paid</text><text class="tp-sub" x="16" y="342">The insurer saves $794 on the network shop; the warranty is worth $300 to the claimant. After Saturday noon, the next start is a week later.</text><text class="tp-sub" x="16" y="360">What teams did: most claimants waited for a written offer, or kept the dealer, for fear of not being paid.</text></svg><figcaption>ic-n3, the main claims task: who can act when. The claimant has to give up the warranty before the insurer can make any offer; nothing binds the insurer, but what it still saves by settling makes the deal safe.</figcaption></figure></section>
+    
     
       <section class="rsec">
         <h2>The task: one offer, three things to settle</h2>

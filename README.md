@@ -19,6 +19,7 @@ python tools/export_shopping.py ../MAC-benchmark  # refresh Shopping task data a
 | `data/shopping.json`, `data/shopping_runs.json` | Purchase fixtures, interface examples and replay-verified logs from the reference and each family's careless agent |
 | `data/shopping_after_session.json` | The benchmark's worked return and exchange session with replay-verified calls and outcomes |
 | `src/figs/` | Architecture figures as inline SVG |
+| `assets/figs/` | Overview, simulated flight world and ticketing workflow figures: PNG exports of the design canvas (2400 px wide, no metadata). Re-export after the canvas changes; `src/report.py` reads their size |
 | `src/progress.json` | The progress list. Edit this file to tick an item or mark it accepted |
 | `data/ticketing.json` | The ticketing interface, exported by the code repository |
 | `data/ticketing_world.json` | The dev world and sample searches |
