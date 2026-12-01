@@ -485,9 +485,7 @@ def placeholder(title: str, text: str) -> str:
 
 
 def render_report(ma2: dict) -> str:
-    tk = next(t for t in ma2["tasks"] if t["id"] == "tk-n1")
-    contents = ["Introduction", "Benchmark design", "Tasks", "Evaluation", "Experimental setup", "Results", "Qualitative analysis",
-                "Open source", "Citation"]
+    contents = ["Introduction", "Benchmark design", "Tasks"]
     toc = "".join(f'<li><a href="#report" data-jump="r-{escape(c.lower().replace(" ", "-"))}">{escape(c)}</a></li>' for c in contents)
     return f"""
   <header class="rhead">
@@ -521,11 +519,6 @@ def render_report(ma2: dict) -> str:
                 eager=True)}
     </section>
 
-    <section class="rsec" id="r-results-figure">
-      {placeholder("Leaderboard", "How close a team of each model comes to the best outcome, by condition: a model with scripted counterparts, "
-                   "with a fixed reference model, and in every seat. Filled in after complete runs; the screening so far is under Results.")}
-    </section>
-
     <nav class="rtoc" aria-label="Contents"><p class="lbl">Contents</p><ol>{toc}</ol></nav>
 
     <section class="rsec" id="r-introduction">
@@ -540,8 +533,6 @@ def render_report(ma2: dict) -> str:
       <p>The tasks are built so that collecting facts is not enough. In a first look, a light model solved nearly every task whose right
         answer was obvious once the facts were gathered. The current tasks give the seats legitimate interests that pull apart, and a
         best outcome that has to be negotiated.</p>
-      <h3 class="rsub">What the screening so far shows</h3>
-      {findings()}
     </section>
 
     <section class="rsec" id="r-benchmark-design">
@@ -604,7 +595,21 @@ def render_report(ma2: dict) -> str:
         outcome. <a href="#tasks">Open the tasks</a>.</p>
       {task_cards()}
     </section>
+  </div>""".strip()
 
+
+def report_later(ma2: dict) -> str:
+    """The report's sections after Tasks, and the screening findings and leaderboard placeholder: held back from the page
+    since 2026-11-30, until the evaluation and the results are of report quality. Not rendered; render_report shows the
+    report up to Tasks. To bring a section back, move it into render_report."""
+    tk = next(t for t in ma2["tasks"] if t["id"] == "tk-n1")
+    return f"""
+    <section class="rsec" id="r-results-figure">
+      {placeholder("Leaderboard", "How close a team of each model comes to the best outcome, by condition: a model with scripted counterparts, "
+                   "with a fixed reference model, and in every seat. Filled in after complete runs; the screening so far is under Results.")}
+    </section>
+    <h3 class="rsub">What the screening so far shows</h3>
+    {findings()}
     <section class="rsec" id="r-evaluation">
       <h2>Evaluation</h2>
       <p><b>The world keeps the truth.</b> Requirements are read from the final state and the rules: who holds which ticket, who paid
@@ -674,7 +679,7 @@ def render_report(ma2: dict) -> str:
       <h2>Citation</h2>
       {placeholder("Citation", "A citation entry will be added with the first public report.")}
     </section>
-  </div>""".strip()
+""".strip()
 
 
 def render_tasks() -> str:
