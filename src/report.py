@@ -495,6 +495,8 @@ def render_report(ma2: dict) -> str:
         information, powers and interests of its own, and have to coordinate to reach an outcome a program can check.</p>
       <p class="rby">The MAC-Bench team · working draft, November 2026</p>
       <div class="pills"><a class="pill on" href="#report">Report</a><a class="pill" href="#tasks">Tasks</a><a class="pill" href="#progress">Progress</a></div>
+      <p class="sim-cta"><a class="btn" href="sim/">Enter the simulation</a>
+        <span>The flight-booking world of the benchmark, playable in your browser: the same site, rules and scoring the agents get.</span></p>
     </div>
     <div class="wrap"><figure class="hero-fig">{hero_art()}
       <figcaption>Three everyday services, each a world with several seats. Every seat acts for someone, knows what only they know,

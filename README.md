@@ -20,6 +20,7 @@ python tools/export_shopping.py ../MAC-benchmark  # refresh Shopping task data a
 | `data/shopping_after_session.json` | The benchmark's worked return and exchange session with replay-verified calls and outcomes |
 | `src/figs/` | Architecture figures as inline SVG |
 | `assets/figs/` | Overview, architecture of the flight world and ticketing workflow figures: PNG exports of the design canvas (2400 px wide, no metadata). Re-export after the canvas changes; `src/report.py` reads their size |
+| `sim/` | The simulated travel site, playable in the browser: a page with a browser window (`index.html`, `shell.js`, `shell.css`), the modules of the flight world the site needs (`macbench.zip`) and the scenarios offered (`tasks.json`). A Python runtime loaded in the visitor's browser holds one episode; nothing is sent to a server. Written by `tools/export_site_demo.py --out sim` of the code repository; do not edit by hand |
 | `src/progress.json` | The progress list. Edit this file to tick an item or mark it accepted |
 | `data/ticketing.json` | The ticketing interface, exported by the code repository |
 | `data/ticketing_world.json` | The dev world and sample searches |

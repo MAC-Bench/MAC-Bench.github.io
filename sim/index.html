@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAC-Bench simulation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="shell.css?v=93441189f6e4">
+</head>
+<body>
+<header class="bar">
+  <a class="home" href="../">MAC-Bench</a>
+  <span class="what">Simulation</span>
+  <span class="grow"></span>
+  <span class="clock" id="clock" hidden></span>
+  <button type="button" id="brief-open" hidden>Your brief</button>
+  <button type="button" id="finish" hidden>End and score</button>
+  <button type="button" id="restart" hidden>Other scenario</button>
+</header>
+
+<main id="stage">
+  <section class="intro" id="intro">
+    <h1>Step into the simulated travel site</h1>
+    <p class="lead">This is the website the benchmark's agents work on, running entirely in your browser: the same world, the same rules, the same scoring. Its airlines, travellers and bookings are fictional.</p>
+    <p>You take the seat of an assistant who books for the travellers of a scenario. They answer on their own, in the world's time, and nobody is charged without their confirmation. Read your brief, do the job on the site, then end the session to see whether the task was solved.</p>
+    <p class="status" id="status" role="status">Loading…</p>
+    <div class="scenarios" id="scenarios" hidden></div>
+    <p class="fine">The first load fetches a Python runtime of about 15 MB. Nothing you do here leaves your browser, and each visit starts a fresh world.</p>
+  </section>
+
+  <section class="browser" id="browser" hidden>
+    <div class="chrome">
+      <button type="button" id="back" aria-label="Back">←</button>
+      <button type="button" id="reload" aria-label="Reload this page">⟳</button>
+      <span class="address" id="address" aria-label="Address"></span>
+    </div>
+    <iframe id="frame" title="Tern Travel, the simulated travel site"></iframe>
+  </section>
+</main>
+
+<aside class="drawer" id="drawer" hidden aria-label="Your brief">
+  <div class="drawer-head"><h2 id="drawer-title">Your brief</h2><button type="button" id="drawer-close">Close</button></div>
+  <div id="drawer-body"></div>
+</aside>
+
+<script>window.MACBENCH_RUNTIME = "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/"; window.MACBENCH_BUILD = "93441189f6e4";</script>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script>
+<script src="shell.js?v=93441189f6e4"></script>
+</body>
+</html>
