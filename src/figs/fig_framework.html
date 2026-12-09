@@ -1,0 +1,95 @@
+<figure class="fig" id="fig-framework">
+<div class="figscroll">
+<svg viewBox="0 0 1000 452" role="img" aria-label="The framework of MAC-Bench for flight booking. Four agencies, one per traveller, each with a role card, write to each other and call the world through three ways in: tools over MCP, a Duffel-shaped API and a website, which all make the same 36 typed actions. The environment, a Python server, plays the travellers as people who answer, sign or refuse by their own values, and holds the rules and the state: no charge without consent, flights, fares and seats, a logical clock and a sealed record. The sealed record is replayed and scored: each agency by its own customer's satisfaction and whether they pass a hidden line, the party by whether all four pass and its smallest margin, with the shape of the end, contacts, calls and time beside them. Planned: a personal card, in which a language model turns a traveller's ground-truth values into a note in their own words.">
+  <defs>
+    <marker id="ah-fw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+  </defs>
+
+  <!-- agencies -->
+  <rect class="b k-agent" x="16" y="54" width="150" height="130" rx="4"/>
+  <text x="30" y="80" class="t-title">Agencies</text>
+  <text x="30" y="98" class="t-sub">one per traveller</text>
+  <text x="30" y="126">a role card each</text>
+  <text x="30" y="148">book only their own</text>
+  <text x="30" y="170">write to each other</text>
+
+  <line class="ln" x1="166" y1="119" x2="198" y2="119" marker-end="url(#ah-fw)"/>
+  <text x="170" y="110" class="t-sub">calls</text>
+
+  <!-- three ways in -->
+  <rect class="b k-file" x="202" y="54" width="168" height="130" rx="4"/>
+  <text x="216" y="80" class="t-title">Three ways in</text>
+  <text x="216" y="98" class="t-sub">the same calls, the same record</text>
+  <text x="216" y="126">Tools · MCP</text>
+  <text x="216" y="148">Duffel-shaped API</text>
+  <text x="216" y="170">Website</text>
+
+  <line class="ln" x1="370" y1="119" x2="400" y2="119" marker-end="url(#ah-fw)"/>
+
+  <!-- the actions -->
+  <rect class="b k-agent" x="404" y="54" width="128" height="130" rx="4"/>
+  <text x="468" y="112" text-anchor="middle" style="font-size:32px;font-weight:700">36</text>
+  <text x="468" y="138" text-anchor="middle">typed actions</text>
+  <text x="468" y="158" text-anchor="middle" class="t-sub">JSON in, JSON out</text>
+
+  <line class="ln" x1="532" y1="119" x2="566" y2="119" marker-end="url(#ah-fw)"/>
+
+  <!-- the environment -->
+  <rect class="b k-file" x="570" y="24" width="414" height="190" rx="4"/>
+  <text x="584" y="46" class="t-title">Environment <tspan class="t-sub">· a Python server</tspan></text>
+  <rect class="b k-task" x="584" y="60" width="178" height="140" rx="4"/>
+  <text x="598" y="84" class="t-title">Travellers</text>
+  <text x="598" y="102" class="t-sub">people the world plays</text>
+  <text x="598" y="132">answer · sign · refuse</text>
+  <text x="598" y="154">by their own values</text>
+  <text x="598" y="178" class="t-sub">and only so often</text>
+  <rect class="b k-file" x="774" y="60" width="196" height="140" rx="4"/>
+  <text x="788" y="84" class="t-title">Rules and state</text>
+  <text x="788" y="102" class="t-sub">the world keeps the truth</text>
+  <text x="788" y="132">no charge without consent</text>
+  <text x="788" y="154">flights · fares · seats</text>
+  <text x="788" y="178" class="t-sub">a logical clock, a sealed record</text>
+
+  <!-- the personal card, planned -->
+  <rect class="k-frame" x="16" y="262" width="536" height="176" rx="4"/>
+  <text x="30" y="286" class="t-title">Personal card</text>
+  <rect class="b k-file" x="140" y="273" width="62" height="18" rx="9"/>
+  <text x="171" y="286" text-anchor="middle" class="t-sub">planned</text>
+  <rect class="b k-task" x="30" y="304" width="150" height="116" rx="4"/>
+  <text x="44" y="328" class="t-title">Ground truth</text>
+  <text x="44" y="354" class="t-mono">a friend   $70</text>
+  <text x="44" y="376" class="t-mono">a km     $2.00</text>
+  <text x="44" y="398" class="t-mono">threshold 0.30</text>
+  <line class="ln" x1="180" y1="362" x2="206" y2="362" marker-end="url(#ah-fw)"/>
+  <rect class="b k-file" x="210" y="304" width="150" height="116" rx="4"/>
+  <text x="224" y="328" class="t-title">LLM persona</text>
+  <text x="224" y="346" class="t-sub">style · how vague</text>
+  <text x="224" y="376">phrases the values</text>
+  <text x="224" y="398">never states them</text>
+  <line class="ln" x1="360" y1="362" x2="386" y2="362" marker-end="url(#ah-fw)"/>
+  <rect class="b k-task" x="390" y="304" width="148" height="116" rx="4"/>
+  <text x="404" y="328" class="t-title">Note</text>
+  <text x="404" y="354" style="font-style:italic">“I'd love to fly with</text>
+  <text x="404" y="374" style="font-style:italic">my friends, and the</text>
+  <text x="404" y="394" style="font-style:italic">ride matters to me.”</text>
+
+  <path class="ln ln-dash" d="M464 304 V238 H672 V204" marker-end="url(#ah-fw)"/>
+  <text x="482" y="232" class="t-sub">what the traveller writes</text>
+
+  <!-- metrics -->
+  <path class="ln" d="M878 214 V258" marker-end="url(#ah-fw)"/>
+  <text x="868" y="242" text-anchor="end" class="t-sub">sealed record, replayed</text>
+  <rect class="b k-eval" x="570" y="262" width="414" height="176" rx="4"/>
+  <text x="584" y="286" class="t-title">Metrics</text>
+  <text x="584" y="314" style="font-weight:600">Own result</text>
+  <text x="584" y="332" class="t-sub">each agency: its customer's satisfaction, and whether they pass</text>
+  <text x="584" y="348" class="t-sub">a line nobody in the world is shown</text>
+  <text x="584" y="374" style="font-weight:600">Party result</text>
+  <text x="584" y="392" class="t-sub">all four pass; quality is the smallest margin among them</text>
+  <text x="584" y="416" style="font-weight:600">Beside them <tspan class="t-sub" style="font-weight:400">shape · contacts · calls · minutes to the last ticket</tspan></text>
+</svg>
+</div>
+<figcaption>The framework at a glance. Four agencies reach one flight world through three surfaces that make the same 36 typed
+  calls; the world plays the travellers and keeps the truth, and the sealed record is replayed and scored, for each agency's own
+  customer and for the party. Personal cards, which put a traveller's values into their own words, are planned.</figcaption>
+</figure>

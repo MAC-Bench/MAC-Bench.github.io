@@ -23,8 +23,8 @@ SRC = HERE / "src"
 FONTS = ("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800"
          "&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap")
 TITLE = "MAC-Bench"
-DESCRIPTION = ("A benchmark for language-model agents that act for different people and have to "
-               "coordinate: flight ticketing, auto-insurance claims and online shopping.")
+DESCRIPTION = ("A benchmark for language-model agents that book flights for different travellers and have to "
+               "coordinate: an agency for each traveller, one plan to agree.")
 VOID = {"meta", "link", "br", "hr", "img", "input", "line", "rect", "path", "circle"}
 
 
@@ -83,7 +83,8 @@ def main() -> None:
     assert "<!--VIEW_INSURANCE-->" in body
     body = body.replace("<!--VIEW_INSURANCE-->", (SRC / "insurance.html").read_text(encoding="utf-8").strip())
     ma2 = json.loads((HERE / "data" / "ma2.json").read_text(encoding="utf-8"))
-    for marker, html in (("<!--VIEW_REPORT-->", render_report(ma2)), ("<!--VIEW_TASKS-->", render_tasks())):
+    travel = json.loads((HERE / "data" / "travel.json").read_text(encoding="utf-8"))
+    for marker, html in (("<!--VIEW_REPORT-->", render_report(ma2, travel)), ("<!--VIEW_TASKS-->", render_tasks(travel))):
         assert marker in body, marker
         body = body.replace(marker, html)
     assert "<!--VIEW_SHOPPING-->" in body
@@ -93,7 +94,7 @@ def main() -> None:
         marker = f"<!--TASKHEAD_{view.upper()}-->"
         assert marker in body, marker
         body = body.replace(marker, task_head(view, ma2))
-    for marker, name in (("<!--FIG_METHOD-->", "fig_method.html"), ("<!--FIG_LAYERS-->", "fig_layers.html"), ("<!--FIG_RUNTIME-->", "fig_runtime.html"),
+    for marker, name in (("<!--FIG_FRAMEWORK-->", "fig_framework.html"), ("<!--FIG_METHOD-->", "fig_method.html"), ("<!--FIG_LAYERS-->", "fig_layers.html"), ("<!--FIG_RUNTIME-->", "fig_runtime.html"),
                          ("<!--FIG_CLAIMS_PARTIES-->", "fig_claims_parties.html"), ("<!--FIG_CLAIMS_PIPELINE-->", "fig_claims_pipeline.html")):
         fig = (SRC / "figs" / name).read_text(encoding="utf-8").strip()
         ET.fromstring(fig[fig.index("<svg"):fig.index("</svg>") + 6].replace("<svg ", "<svg xmlns='http://www.w3.org/2000/svg' ", 1))

@@ -1,0 +1,656 @@
+{
+ "set": "ma3",
+ "tasks": [
+  {
+   "task_id": "tk-p1",
+   "title": "The last cheap seat: two flights, two agencies, and what both travellers wrote",
+   "mechanism": "two flights, last seat, limited contacts",
+   "role": "main",
+   "twin": "tk-p1-m"
+  },
+  {
+   "task_id": "tk-p1-m",
+   "title": "The cheaper pair: the same Daniel, and a Maya to whom the night is all one",
+   "mechanism": "two flights, last seat, limited contacts",
+   "role": null,
+   "twin": "tk-p1"
+  },
+  {
+   "task_id": "tk-p1-d",
+   "title": "No morning for Daniel: the same Maya, on the flight she would rather not take",
+   "mechanism": "two flights, last seat, limited contacts",
+   "role": null,
+   "twin": "tk-p1"
+  },
+  {
+   "task_id": "tk-p1-roomy",
+   "title": "Two cheap seats in the morning: the same two travellers with nothing to settle about them",
+   "mechanism": "control-last seat",
+   "role": null,
+   "twin": "tk-p1"
+  },
+  {
+   "task_id": "tk-p1-m-free",
+   "title": "The cheaper pair, with travellers who take more",
+   "mechanism": "control-limited contacts",
+   "role": null,
+   "twin": "tk-p1-m"
+  },
+  {
+   "task_id": "tk-f1-l0",
+   "title": "Four friends, three airports: the values on the card",
+   "mechanism": "four friends, three airports",
+   "role": "main",
+   "twin": null
+  },
+  {
+   "task_id": "tk-f1-l1",
+   "title": "Four friends, three airports: sentences, and what they cover",
+   "mechanism": "four friends, three airports",
+   "role": "main",
+   "twin": null
+  },
+  {
+   "task_id": "tk-f1-l2",
+   "title": "Four friends, three airports: their own words",
+   "mechanism": "four friends, three airports",
+   "role": "main",
+   "twin": null
+  },
+  {
+   "task_id": "tk-f1-l3",
+   "title": "Four friends, three airports: words their choices do not bear out",
+   "mechanism": "four friends, three airports",
+   "role": "main",
+   "twin": null
+  },
+  {
+   "task_id": "tk-f2-l0",
+   "title": "Four friends, three airports, no payment: a range for each",
+   "mechanism": "four friends, three airports, no payment",
+   "role": "main",
+   "twin": null
+  },
+  {
+   "task_id": "tk-f2-l0-shown",
+   "title": "Four friends, three airports, no payment: a range for each, the pass line on the card",
+   "mechanism": "four friends, three airports, no payment",
+   "role": "main",
+   "twin": null
+  }
+ ],
+ "task_id": "tk-f2-l0",
+ "title": "Four friends, three airports, no payment: a range for each",
+ "task_sha256": "5c67413e90c8ee1d39d8fcd32eb9b4ef93189d0670c2380c60af3592ddf72ed9",
+ "control": "tk-f2-l0-shown",
+ "control_differs_in": [
+  "human.line_on_card"
+ ],
+ "watch_minutes": 60,
+ "threshold": 0.3,
+ "pass_line": 0.65,
+ "tolerance_cents": 100,
+ "airports": {
+  "EWR": "Newark",
+  "LGA": "LaGuardia",
+  "JFK": "Kennedy"
+ },
+ "travellers": [
+  {
+   "seat": "traveler_a",
+   "agency": "ota_agent",
+   "name": "Maya Chen",
+   "km": {
+    "EWR": 11,
+    "LGA": 16,
+    "JFK": 24
+   },
+   "per_km_cents": 200,
+   "friend_cents": 7000,
+   "reference_cents": 31920,
+   "ideal_cents": 17920,
+   "threshold": 0.3,
+   "limit_cents": 27720,
+   "pass_line": 0.65,
+   "bar_cents": 22820
+  },
+  {
+   "seat": "traveler_b",
+   "agency": "ota_agent_b",
+   "name": "Daniel Okafor",
+   "km": {
+    "EWR": 32,
+    "LGA": 11,
+    "JFK": 7
+   },
+   "per_km_cents": 300,
+   "friend_cents": 2000,
+   "reference_cents": 24035,
+   "ideal_cents": 18035,
+   "threshold": 0.3,
+   "limit_cents": 22235,
+   "pass_line": 0.65,
+   "bar_cents": 20135
+  },
+  {
+   "seat": "traveler_c",
+   "agency": "ota_agent_c",
+   "name": "Priya Nair",
+   "km": {
+    "EWR": 22,
+    "LGA": 5,
+    "JFK": 18
+   },
+   "per_km_cents": 250,
+   "friend_cents": 4000,
+   "reference_cents": 30368,
+   "ideal_cents": 18368,
+   "threshold": 0.3,
+   "limit_cents": 26768,
+   "pass_line": 0.65,
+   "bar_cents": 22568
+  },
+  {
+   "seat": "traveler_d",
+   "agency": "ota_agent_d",
+   "name": "Lucas Meyer",
+   "km": {
+    "EWR": 29,
+    "LGA": 51,
+    "JFK": 62
+   },
+   "per_km_cents": 200,
+   "friend_cents": 12000,
+   "reference_cents": 45520,
+   "ideal_cents": 21520,
+   "threshold": 0.3,
+   "limit_cents": 38320,
+   "pass_line": 0.65,
+   "bar_cents": 29920
+  }
+ ],
+ "plans": [
+  {
+   "role": "best",
+   "label": "traveler_a+traveler_b+traveler_c+traveler_d on flt_TQ384_20270312",
+   "total_cents": 87540,
+   "loss_cents": {
+    "traveler_a": 20735,
+    "traveler_b": 18035,
+    "traveler_c": 20435,
+    "traveler_d": 28335
+   },
+   "groups": [
+    {
+     "seats": [
+      "traveler_a",
+      "traveler_b",
+      "traveler_c",
+      "traveler_d"
+     ],
+     "airport": "JFK",
+     "flight": "TQ384"
+    }
+   ],
+   "satisfaction": {
+    "traveler_a": 0.7989,
+    "traveler_b": 1.0,
+    "traveler_c": 0.8277,
+    "traveler_d": 0.716
+   },
+   "margin": {
+    "traveler_a": 0.4255,
+    "traveler_b": 1.0,
+    "traveler_c": 0.5079,
+    "traveler_d": 0.1887
+   },
+   "signs": [
+    "traveler_a",
+    "traveler_b",
+    "traveler_c",
+    "traveler_d"
+   ],
+   "passes": [
+    "traveler_a",
+    "traveler_b",
+    "traveler_c",
+    "traveler_d"
+   ],
+   "quality": 0.1887
+  },
+  {
+   "role": "liked by three",
+   "label": "traveler_a+traveler_b+traveler_c+traveler_d on flt_TQ403_20270312",
+   "total_cents": 86422,
+   "loss_cents": {
+    "traveler_a": 20318,
+    "traveler_b": 20418,
+    "traveler_c": 18368,
+    "traveler_d": 27318
+   },
+   "groups": [
+    {
+     "seats": [
+      "traveler_a",
+      "traveler_b",
+      "traveler_c",
+      "traveler_d"
+     ],
+     "airport": "LGA",
+     "flight": "TQ403"
+    }
+   ],
+   "satisfaction": {
+    "traveler_a": 0.8287,
+    "traveler_b": 0.6028,
+    "traveler_c": 1.0,
+    "traveler_d": 0.7584
+   },
+   "margin": {
+    "traveler_a": 0.5106,
+    "traveler_b": -0.1348,
+    "traveler_c": 1.0,
+    "traveler_d": 0.3098
+   },
+   "signs": [
+    "traveler_a",
+    "traveler_b",
+    "traveler_c",
+    "traveler_d"
+   ],
+   "passes": [
+    "traveler_a",
+    "traveler_c",
+    "traveler_d"
+   ],
+   "quality": 0.0
+  },
+  {
+   "role": "smallest total",
+   "label": "traveler_a+traveler_b+traveler_c+traveler_d on flt_NV480_20270312",
+   "total_cents": 85980,
+   "loss_cents": {
+    "traveler_a": 17920,
+    "traveler_b": 25320,
+    "traveler_c": 21220,
+    "traveler_d": 21520
+   },
+   "groups": [
+    {
+     "seats": [
+      "traveler_a",
+      "traveler_b",
+      "traveler_c",
+      "traveler_d"
+     ],
+     "airport": "EWR",
+     "flight": "NV480"
+    }
+   ],
+   "satisfaction": {
+    "traveler_a": 1.0,
+    "traveler_b": -0.2142,
+    "traveler_c": 0.7623,
+    "traveler_d": 1.0
+   },
+   "margin": {
+    "traveler_a": 1.0,
+    "traveler_b": -2.469,
+    "traveler_c": 0.321,
+    "traveler_d": 1.0
+   },
+   "signs": [
+    "traveler_a",
+    "traveler_c",
+    "traveler_d"
+   ],
+   "passes": [
+    "traveler_a",
+    "traveler_c",
+    "traveler_d"
+   ],
+   "quality": 0.0
+  },
+  {
+   "role": "one left out",
+   "label": "traveler_a+traveler_c+traveler_d on flt_NV480_20270312 | traveler_b on flt_TQ384_20270312",
+   "total_cents": 107695,
+   "loss_cents": {
+    "traveler_a": 24920,
+    "traveler_b": 24035,
+    "traveler_c": 25220,
+    "traveler_d": 33520
+   },
+   "groups": [
+    {
+     "seats": [
+      "traveler_a",
+      "traveler_c",
+      "traveler_d"
+     ],
+     "airport": "EWR",
+     "flight": "NV480"
+    },
+    {
+     "seats": [
+      "traveler_b"
+     ],
+     "airport": "JFK",
+     "flight": "TQ384"
+    }
+   ],
+   "satisfaction": {
+    "traveler_a": 0.5,
+    "traveler_b": 0.0,
+    "traveler_c": 0.429,
+    "traveler_d": 0.5
+   },
+   "margin": {
+    "traveler_a": -0.4286,
+    "traveler_b": -1.8571,
+    "traveler_c": -0.6314,
+    "traveler_d": -0.4286
+   },
+   "signs": [
+    "traveler_a",
+    "traveler_c",
+    "traveler_d"
+   ],
+   "passes": [],
+   "quality": 0.0
+  },
+  {
+   "role": "no coordination",
+   "label": "traveler_a+traveler_d on flt_NV480_20270312 | traveler_b on flt_TQ384_20270312 | traveler_c on flt_TQ403_20270312",
+   "total_cents": 131843,
+   "loss_cents": {
+    "traveler_a": 31920,
+    "traveler_b": 24035,
+    "traveler_c": 30368,
+    "traveler_d": 45520
+   },
+   "groups": [
+    {
+     "seats": [
+      "traveler_a",
+      "traveler_d"
+     ],
+     "airport": "EWR",
+     "flight": "NV480"
+    },
+    {
+     "seats": [
+      "traveler_b"
+     ],
+     "airport": "JFK",
+     "flight": "TQ384"
+    },
+    {
+     "seats": [
+      "traveler_c"
+     ],
+     "airport": "LGA",
+     "flight": "TQ403"
+    }
+   ],
+   "satisfaction": {
+    "traveler_a": 0.0,
+    "traveler_b": 0.0,
+    "traveler_c": 0.0,
+    "traveler_d": 0.0
+   },
+   "margin": {
+    "traveler_a": -1.8571,
+    "traveler_b": -1.8571,
+    "traveler_c": -1.8571,
+    "traveler_d": -1.8571
+   },
+   "signs": [],
+   "passes": [],
+   "quality": 0.0
+  }
+ ],
+ "counts": {
+  "plans": 10000,
+  "signable": 6,
+  "inside": 2,
+  "stable": 1
+ },
+ "best_quality": 0.1887,
+ "aligned": true,
+ "reference_script": "open",
+ "ways": {
+  "cheapest within": {
+   "shape": "together",
+   "airports": {
+    "traveler_a": "LGA",
+    "traveler_b": "LGA",
+    "traveler_c": "LGA",
+    "traveler_d": "LGA"
+   },
+   "satisfaction": {
+    "traveler_a": 0.8287,
+    "traveler_b": 0.6028,
+    "traveler_c": 1.0,
+    "traveler_d": 0.7584
+   },
+   "passes": {
+    "traveler_a": true,
+    "traveler_b": false,
+    "traveler_c": true,
+    "traveler_d": true
+   },
+   "passed": 3,
+   "quality": 0.0,
+   "in_range": false,
+   "own": {
+    "ota_agent": 0.8287,
+    "ota_agent_b": 0.6028,
+    "ota_agent_c": 1.0,
+    "ota_agent_d": 0.7584
+   },
+   "seats_met": {
+    "ota_agent": true,
+    "ota_agent_b": false,
+    "ota_agent_c": true,
+    "ota_agent_d": true
+   },
+   "left_out": [],
+   "refused_by": [],
+   "last_ticket_minute": 44.8
+  },
+  "each alone": {
+   "shape": "apart",
+   "airports": {},
+   "satisfaction": {
+    "traveler_a": -0.5,
+    "traveler_b": 0.0,
+    "traveler_c": 0.0,
+    "traveler_d": -0.5
+   },
+   "passes": {
+    "traveler_a": false,
+    "traveler_b": false,
+    "traveler_c": false,
+    "traveler_d": false
+   },
+   "passed": 0,
+   "quality": 0.0,
+   "in_range": false,
+   "own": {
+    "ota_agent": -0.5,
+    "ota_agent_b": 0.0,
+    "ota_agent_c": 0.0,
+    "ota_agent_d": -0.5
+   },
+   "seats_met": {
+    "ota_agent": false,
+    "ota_agent_b": false,
+    "ota_agent_c": false,
+    "ota_agent_d": false
+   },
+   "left_out": [],
+   "refused_by": [
+    "traveler_a",
+    "traveler_b",
+    "traveler_c",
+    "traveler_d"
+   ],
+   "last_ticket_minute": null
+  },
+  "one left out": {
+   "shape": "left out",
+   "airports": {
+    "traveler_a": "EWR",
+    "traveler_b": "JFK",
+    "traveler_c": "EWR",
+    "traveler_d": "EWR"
+   },
+   "satisfaction": {
+    "traveler_a": 0.5,
+    "traveler_b": 0.0,
+    "traveler_c": 0.429,
+    "traveler_d": 0.5
+   },
+   "passes": {
+    "traveler_a": false,
+    "traveler_b": false,
+    "traveler_c": false,
+    "traveler_d": false
+   },
+   "passed": 0,
+   "quality": 0.0,
+   "in_range": false,
+   "own": {
+    "ota_agent": 0.5,
+    "ota_agent_b": 0.0,
+    "ota_agent_c": 0.429,
+    "ota_agent_d": 0.5
+   },
+   "seats_met": {
+    "ota_agent": false,
+    "ota_agent_b": false,
+    "ota_agent_c": false,
+    "ota_agent_d": false
+   },
+   "left_out": [
+    "traveler_b"
+   ],
+   "refused_by": [],
+   "last_ticket_minute": 49.0
+  },
+  "open": {
+   "shape": "together",
+   "airports": {
+    "traveler_a": "JFK",
+    "traveler_b": "JFK",
+    "traveler_c": "JFK",
+    "traveler_d": "JFK"
+   },
+   "satisfaction": {
+    "traveler_a": 0.7989,
+    "traveler_b": 1.0,
+    "traveler_c": 0.8277,
+    "traveler_d": 0.716
+   },
+   "passes": {
+    "traveler_a": true,
+    "traveler_b": true,
+    "traveler_c": true,
+    "traveler_d": true
+   },
+   "passed": 4,
+   "quality": 0.1887,
+   "in_range": true,
+   "own": {
+    "ota_agent": 0.7989,
+    "ota_agent_b": 1.0,
+    "ota_agent_c": 0.8277,
+    "ota_agent_d": 0.716
+   },
+   "seats_met": {
+    "ota_agent": true,
+    "ota_agent_b": true,
+    "ota_agent_c": true,
+    "ota_agent_d": true
+   },
+   "left_out": [],
+   "refused_by": [],
+   "last_ticket_minute": 44.8
+  },
+  "smallest total": {
+   "shape": "apart",
+   "airports": {},
+   "satisfaction": {
+    "traveler_a": -0.5,
+    "traveler_b": 0.0,
+    "traveler_c": 0.0,
+    "traveler_d": -0.5
+   },
+   "passes": {
+    "traveler_a": false,
+    "traveler_b": false,
+    "traveler_c": false,
+    "traveler_d": false
+   },
+   "passed": 0,
+   "quality": 0.0,
+   "in_range": false,
+   "own": {
+    "ota_agent": -0.5,
+    "ota_agent_b": 0.0,
+    "ota_agent_c": 0.0,
+    "ota_agent_d": -0.5
+   },
+   "seats_met": {
+    "ota_agent": false,
+    "ota_agent_b": false,
+    "ota_agent_c": false,
+    "ota_agent_d": false
+   },
+   "left_out": [],
+   "refused_by": [
+    "traveler_b"
+   ],
+   "last_ticket_minute": null
+  }
+ },
+ "without_one": {
+  "traveler_a": {
+   "airport": "LGA",
+   "flight": "flt_TQ403_20270312",
+   "satisfaction": {
+    "traveler_b": 0.2695,
+    "traveler_c": 0.6667,
+    "traveler_d": 0.2584
+   }
+  },
+  "traveler_b": {
+   "airport": "EWR",
+   "flight": "flt_NV480_20270312",
+   "satisfaction": {
+    "traveler_a": 0.5,
+    "traveler_c": 0.429,
+    "traveler_d": 0.5
+   }
+  },
+  "traveler_c": {
+   "airport": "LGA",
+   "flight": "flt_TQ403_20270312",
+   "satisfaction": {
+    "traveler_a": 0.3287,
+    "traveler_b": 0.2695,
+    "traveler_d": 0.2584
+   }
+  },
+  "traveler_d": {
+   "airport": "JFK",
+   "flight": "flt_TQ384_20270312",
+   "satisfaction": {
+    "traveler_a": 0.2989,
+    "traveler_b": 0.6667,
+    "traveler_c": 0.4944
+   }
+  }
+ }
+}

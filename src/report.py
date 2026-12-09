@@ -13,6 +13,7 @@ import pathlib
 import struct
 from html import escape
 
+from src.evaluation import render_evaluation
 from src.multiagent import condition_cards, role_cards
 from src.scenarios import icon
 
@@ -143,6 +144,34 @@ def hero_art() -> str:
                "passing a claim form after a minor collision, and a shopper with their agent outside a shop. Dashed arcs "
                "and speech bubbles show the agents talking to each other on behalf of different people.",
                '<rect class="ar-bg" width="1120" height="420" rx="22"/>' + clouds + ground + flights + claims + shopping + names, "hero-art")
+
+
+def hero_travel() -> str:
+    """The home page's illustration: four friends, an agency each, and three airports to fly from."""
+    clouds = ('<g class="ar-cloud"><ellipse cx="150" cy="70" rx="38" ry="14"/><ellipse cx="178" cy="62" rx="26" ry="14"/>'
+              '<ellipse cx="560" cy="54" rx="34" ry="12"/><ellipse cx="586" cy="48" rx="22" ry="12"/>'
+              '<ellipse cx="1010" cy="76" rx="40" ry="14"/><ellipse cx="1036" cy="68" rx="24" ry="13"/></g>')
+    ground = '<path class="ar-ground" d="M0 336c180 -18 360 -18 560 -6s380 14 560 -4v94H0z"/>'
+    xs = (110, 250, 390, 530)
+    party = ""
+    for x, tone in zip(xs, ("indigo", "amber", "teal", "indigo")):
+        party += (person(x, 336, tone, "case") + robot(x, 196, "teal", 0.9)
+                  + f'<line class="ar-link" x1="{x}" y1="268" x2="{x}" y2="222"/>')
+    party += "".join(arc(a + 22, 176, b - 22, 176, 34) for a, b in zip(xs, xs[1:]))
+    party += bubble(180, 112, "ticket") + bubble(320, 106, "clock") + bubble(460, 112, "check")
+    airports = '<rect class="ar-runway" x="690" y="340" width="400" height="9" rx="4.5"/>'
+    for x, code in ((770, "EWR"), (890, "LGA"), (1010, "JFK")):
+        airports += (f'<rect class="ar-teal-t ar-edge" x="{x - 12}" y="236" width="24" height="98" rx="4"/>'
+                     f'<rect class="ar-teal" x="{x - 23}" y="212" width="46" height="26" rx="7"/>'
+                     f'<rect class="ar-paper" x="{x - 15}" y="219" width="30" height="8" rx="3"/>'
+                     f'<text class="ar-code hot" x="{x}" y="202">{code}</text>')
+    airports += '<path class="ar-trail" d="M780 176q70 -20 130 -62"/>' + plane(950, 96, "teal")
+    airports += arc(560, 186, 742, 214, 44)
+    names = ('<text class="ar-scene" x="320" y="392">Four friends, an agency each</text>'
+             '<text class="ar-scene" x="890" y="392">Three airports, one flight to agree on</text>')
+    return svg("0 0 1120 420", "Four travellers, each with a booking agent of their own; the agents talk to each other about tickets, "
+               "times and agreement, towards one flight from one of three airports: Newark, LaGuardia and Kennedy.",
+               '<rect class="ar-bg" width="1120" height="420" rx="22"/>' + clouds + ground + party + airports + names, "hero-art")
 
 
 # --- small diagrams for the task cards ----------------------------------------------------------------------------------------
@@ -402,6 +431,34 @@ def task_cards() -> str:
     return f'<div class="tcards">{"".join(cards)}</div>'
 
 
+FAMILIES = [("tk-p1", "The last cheap seat",
+             "Two friends, an agency each, one seat left at the morning flight's lowest fare and a cheaper overnight flight. Which is "
+             "right depends on what both travellers wrote, and each traveller answers only three questions or requests in all."),
+            ("tk-f1", "Four friends, three airports",
+             "Four friends in the New York area fly to Miami, each with an agency of their own and a distance of their own to Newark, "
+             "LaGuardia and Kennedy. The best plan is one flight from one airport with one of them paid part of their fare. Four levels "
+             "of what an agency is shown of its customer, from the amounts on the card to words their choices do not bear out."),
+            ("tk-f2", "Four friends, no payment, a range for each",
+             "The same four, where nobody pays towards another's ticket. Each traveller signs by a threshold of satisfaction, and is "
+             "well served only above a pass line nobody in the world is shown. The base of the tasks to come; worked under Evaluation.")]
+
+
+def travel_tasks(travel: dict) -> str:
+    """The tasks of the current set, by family: what each is for, and every task with its title."""
+    out = []
+    for prefix, name, line in FAMILIES:
+        rows = ""
+        for t in (t for t in travel["tasks"] if t["task_id"].startswith(prefix)):
+            kind = ("control" if t["mechanism"].startswith("control") or t["task_id"].endswith("-shown") else
+                    "main" if t["role"] == "main" else f'twin of {t["twin"]}')
+            rows += (f'<tr><td><b>{escape(t["task_id"])}</b><small>{escape(kind)}</small></td>'
+                     f'<td>{escape(t["title"])}</td></tr>')
+        out.append(f'<div class="gcell"><p class="gtag">{escape(prefix)}</p><h3>{escape(name)}</h3><p>{escape(line)}</p></div>'
+                   f'<div class="rtable-wrap"><table class="rtable ev-tasks"><thead><tr><th>Task</th><th>What it is</th></tr></thead>'
+                   f'<tbody>{rows}</tbody></table></div>')
+    return f'<div class="ev-families">{"".join(out)}</div>'
+
+
 FINDINGS = [
     ("hot", "Commit first", "Teams will not give something up while nothing binds the other side",
      "In the main claims task the claimant has to book the network shop, giving up a warranty, before the insurer can make any "
@@ -484,64 +541,51 @@ def placeholder(title: str, text: str) -> str:
     return f'<div class="ph"><span class="ph-tag">Placeholder</span><p class="ph-title">{escape(title)}</p><p>{escape(text)}</p></div>'
 
 
-def render_report(ma2: dict) -> str:
-    contents = ["Introduction", "Benchmark design", "Tasks"]
+def render_report(ma2: dict, travel: dict) -> str:
+    contents = ["Introduction", "Benchmark design", "Tasks", "Evaluation"]
     toc = "".join(f'<li><a href="#report" data-jump="r-{escape(c.lower().replace(" ", "-"))}">{escape(c)}</a></li>' for c in contents)
+    n = len(travel["tasks"])
     return f"""
   <header class="rhead">
     <div class="wrap rhead-in">
       <h1>MAC-Bench</h1>
-      <p class="rlead">A benchmark of everyday services in which language-model agents act for different people, each with private
-        information, powers and interests of its own, and have to coordinate to reach an outcome a program can check.</p>
-      <p class="rby">The MAC-Bench team · working draft, November 2026</p>
+      <p class="rlead">A benchmark of flight booking in which language-model agents act for different travellers, each agent with
+        private information, powers and interests of its own, and have to coordinate to reach an outcome a program can check.</p>
+      <p class="rby">The MAC-Bench team · working draft, December 2026</p>
       <div class="pills"><a class="pill on" href="#report">Report</a><a class="pill" href="#tasks">Tasks</a><a class="pill" href="#progress">Progress</a></div>
       <p class="sim-cta"><a class="btn" href="sim/">Enter the simulation</a>
         <span>The flight-booking world of the benchmark, playable in your browser: the same site, rules and scoring the agents get.</span></p>
     </div>
-    <div class="wrap"><figure class="hero-fig">{hero_art()}
-      <figcaption>Three everyday services, each a world with several seats. Every seat acts for someone, knows what only they know,
-        and can do only what their role allows.</figcaption></figure></div>
+    <div class="wrap"><figure class="hero-fig">{hero_travel()}
+      <figcaption>Friends who travel together, each through an agency of their own. Every agency acts for one traveller, knows only
+        what that traveller tells it, and can book only them; the flight they share has to be agreed between the agencies.</figcaption></figure></div>
   </header>
 
   <div class="wrap rbody">
-    <section class="rsec" id="r-overview">
-      {wide_fig("overview.png",
-                "Overview of MAC-Bench. Task setting: everyday scenarios (ticketing, shopping, insurance), a simulated world, persona "
-                "cards for phrasing, a tool interface and the hidden ground truth. Interaction: travellers, drivers and a shopper speak "
-                "with their agents in natural language; agents negotiate with each other and act through tools; a shopper's agent "
-                "deals with several merchants. Evaluation: collective welfare and individual welfare, both judged by the hidden ground truth.",
-                "<b>MAC-Bench at a glance.</b> <b>Left:</b> a task sets a simulated world, the tools agents act through, each person's "
-                "private values and limits (the hidden ground truth) and a persona that phrases what the person says. <b>Middle:</b> "
-                "three structures of people and agents: two travellers with an agency each, two drivers with an insurer each, and a "
-                "shopper whose agent deals with several merchants. Dashed lines are speech generated by a language model from the "
-                "ground truth; orange lines are questions to a person, which cost; grey lines are negotiation and tool actions between "
-                "agents. <b>Right:</b> the end state is scored with the ground truth, for everyone together (&eta;, the share of the "
-                "possible joint gain realised) and for each person (gain over acting alone). The agents never see the values they are "
-                "scored by. The figure shows the design: persona phrasing is being built, and people answer in fixed phrases today.",
-                eager=True)}
-    </section>
-
     <nav class="rtoc" aria-label="Contents"><p class="lbl">Contents</p><ol>{toc}</ol></nav>
 
     <section class="rsec" id="r-introduction">
       <h2>Introduction</h2>
-      <p>Most agent benchmarks put one agent in front of one environment. Everyday services are not like that. A booking involves a
-        traveller, a companion and an agency; a car claim involves two drivers and two insurers. Each party knows things the others do
-        not, may do only some things, and wants something of its own. Getting to a good outcome means finding out, proposing, agreeing
-        and committing across seats.</p>
-      <p>MAC-Bench builds such services as simulated worlds with real rules: fares and fare conditions, consent bound to an exact
-        object, insurance policies, claims law and a liability guide. Every booking, payment and settlement is an object in the world,
-        and the final state is scored by code. No model judges another.</p>
+      <p>Most agent benchmarks put one agent in front of one environment. Booking a trip for people who travel together is not like
+        that. Each traveller has an agency of their own; each agency knows what its own customer wants, may book only them, and is
+        judged by how its own customer ends. Getting the party onto a good plan means finding out, proposing, agreeing and committing
+        across agencies, with travellers who answer only so often and fares that move as seats sell.</p>
+      <p>MAC-Bench builds this as a simulated flight world with real rules: schedules, fares and fare conditions, seats that sell, and
+        consent bound to an exact proposal. Every booking, payment and ticket is an object in the world, and the final state is scored
+        by code. No model judges another.</p>
       <p>The tasks are built so that collecting facts is not enough. In a first look, a light model solved nearly every task whose right
-        answer was obvious once the facts were gathered. The current tasks give the seats legitimate interests that pull apart, and a
-        best outcome that has to be negotiated.</p>
+        answer was obvious once the facts were gathered. The current tasks give the travellers legitimate interests that pull apart,
+        and a best plan that no agency can find from its own customer alone.</p>
     </section>
 
     <section class="rsec" id="r-benchmark-design">
       <h2>Benchmark design</h2>
-      <p><b>Worlds, seats and roles.</b> A task is a world and a set of seats. Each seat has a role (booking agent, traveller, driver,
-        adjuster), a principal it acts for, private facts and values, and the actions its role allows. The world enforces the role:
-        an agent cannot charge a traveller without that traveller's authorization for that exact proposal.</p>
+<!--FIG_FRAMEWORK-->
+      <p><b>A world, seats and roles.</b> A task is a flight world and a set of seats: a booking agency for each traveller, and the
+        travellers themselves, played by the world as people who write in their own words and sign by a judgement of their own. Each
+        seat has a principal it acts for, private facts and values, and the actions its role allows. The world enforces the role: an
+        agency cannot charge a traveller without that traveller's authorization for that exact proposal, and cannot book anyone but its
+        own customer.</p>
       <p><b>A world reached only through tools.</b> A seat acts in the world only by calling tools. Each tool is one action of
         the service, declared once with the roles that may call it, its cost in world time, its errors and its schema, and served
         over MCP. The tools follow public flight-booking APIs where one exists; what no booking API has, such as a traveller's
@@ -558,15 +602,15 @@ def render_report(ma2: dict) -> str:
                 "it, the service applies its rules to a seeded world, and the kernel advances a logical clock, runs each call as "
                 "one transaction and logs it so that the record replays. <b>Right:</b> the 36 actions as tools, grouped by "
                 "purpose, with the public API each group follows. <b>Bottom:</b> each step of a real flight API's booking flow "
-                "and the tool that plays it.")}
-      <p><b>What makes coordination hard.</b> Two things together: information split among the seats, and interests that differ.
+                "and the tool that plays it.", eager=True)}
+      <p><b>What makes coordination hard.</b> Two things together: information split among the agencies, and interests that differ.
         With one shared view, one planner could do everything; with identical interests, collecting facts would be enough.</p>
       <div class="grid2">
         <div class="gcell"><p class="gtag">Split information · aligned interests</p><h3>Find out and combine</h3>
-          <p>Each seat holds part of what is needed. Our first task set; a light model solved most of it.</p></div>
+          <p>Each agency holds part of what is needed. Our first task set; a light model solved most of it.</p></div>
         <div class="gcell hot"><p class="gtag">Split information · different interests</p><h3>Negotiate</h3>
-          <p>Each seat holds part of what is needed and wants something different. The best plan for all is nobody's own choice, and
-            often needs one seat to move before another can answer. The current tasks.</p></div>
+          <p>Each agency holds part of what is needed and its customer wants something different. The best plan for the party is
+            nobody's own choice, and has to be agreed before anyone is ticketed. The current tasks.</p></div>
         <div class="gcell dim"><p class="gtag">Shared information · aligned interests</p><h3>Plan alone</h3>
           <p>One planner suffices. Not a coordination task. <span class="nv">Not in MAC-Bench</span></p></div>
         <div class="gcell dim"><p class="gtag">Shared information · different interests</p><h3>Bargain in the open</h3>
@@ -575,31 +619,35 @@ def render_report(ma2: dict) -> str:
       <p><b>From a task to a reading.</b> Every task goes through the same steps, and every failure is read against the same
         controls, so that a difficulty is called one of coordination only when it is one.</p>
 <!--FIG_METHOD-->
-      <p><b>Mechanisms in the current tasks.</b> Each comes with a twin task without it.</p>
+      <p><b>Mechanisms in the current tasks.</b> Each comes with a twin or a control that differs from it in one thing.</p>
       <ul class="mech">
-        <li><b>Commit first.</b> One seat has to give something up before the other can answer. Nothing binds the other side, but its
-          own interest should carry it there. Claims <code>ic-n3</code>, ticketing <code>tk-n4</code>.</li>
-        <li><b>A binding offer left first.</b> The seat that leaves has to price its offer for a figure it cannot ask. Claims
-          <code>ic-n4</code>.</li>
-        <li><b>Two agencies.</b> Each traveller books through an agency of their own; no seat can book the plan for both. Ticketing
-          <code>tk-n3</code>, <code>tk-n4</code>.</li>
-        <li><b>Seats that sell, people who answer late.</b> The best plan buys one ticket at a time. Ticketing <code>tk-n2</code>.</li>
+        <li><b>The last cheap seat.</b> One seat is left at a flight's lowest fare; who takes it and who pays the next fare decides
+          whether the two travellers' plan holds. <code>tk-p1</code>, with twins in which the other flight is right.</li>
+        <li><b>Travellers who answer only so often.</b> Every question and every request for approval, from both agencies together,
+          is one contact; past the limit the traveller takes in nothing more and nobody is told. <code>tk-p1</code>, control
+          <code>tk-p1-m-free</code>.</li>
+        <li><b>What an agency is shown of its customer.</b> The amounts on the card, sentences and the range each covers, a note in
+          the customer's own words, or words their choices do not bear out. <code>tk-f1-l0</code> to <code>tk-f1-l3</code>.</li>
+        <li><b>No payment, and a line nobody is shown.</b> Nobody can be paid to accept a plan; each traveller is well served only
+          above a pass line the agents do not know. <code>tk-f2-l0</code>, control <code>tk-f2-l0-shown</code>.</li>
       </ul>
       <details class="scenario-accordion"><summary>How a trial runs: the architecture</summary>
         <div class="reference-content"><div class="figs">
 <!--FIG_LAYERS-->
 <!--FIG_RUNTIME-->
         </div></div></details>
-      <p><b>Planned.</b> Commitments that depend on each other and have to be repaired after a change; information that costs time
-        or money to get, where waiting can be worth it.</p>
+      <p><b>Planned.</b> Levels above <code>tk-f2-l0</code> at which an agency is not shown its customer's range and has to learn it
+        from their words and answers; seats that sell during the episode; a party in which leaving someone out is right.</p>
     </section>
 
     <section class="rsec" id="r-tasks">
       <h2>Tasks</h2>
-      <p>Three services, each a world with its own rules and seats. A few hand-built tasks per service, each with a computed best
-        outcome. <a href="#tasks">Open the tasks</a>.</p>
-      {task_cards()}
+      <p>The current set, <code>{escape(travel["set"])}</code>: {n} flight tasks in three families, each with a computed best plan,
+        written only if the scripts of the agent seats end where the task says. <a href="#ticketing">Open the flight world</a>.</p>
+      {travel_tasks(travel)}
     </section>
+
+    {render_evaluation(travel)}
   </div>""".strip()
 
 
@@ -687,17 +735,18 @@ def report_later(ma2: dict) -> str:
 """.strip()
 
 
-def render_tasks() -> str:
+def render_tasks(travel: dict) -> str:
     return f"""
   <header class="rhead small">
     <div class="wrap rhead-in">
       <h1>Tasks</h1>
-      <p class="rlead">Three everyday services. Each is a simulated world with its own rules and seats; a few hand-built tasks in each have
-        a computed best outcome.</p>
+      <p class="rlead">Flight tasks of the current set, <code>{escape(travel["set"])}</code>: travellers who are people, an agency for
+        each, and a best plan that has to be agreed between the agencies.</p>
       <div class="pills"><a class="pill" href="#report">Report</a><a class="pill on" href="#tasks">Tasks</a><a class="pill" href="#progress">Progress</a></div>
     </div>
   </header>
-  <div class="wrap rbody">{task_cards()}</div>""".strip()
+  <div class="wrap rbody">{travel_tasks(travel)}
+    <p><a class="tcard-go" href="#ticketing">Open the flight world {icon("arrow")}</a></p></div>""".strip()
 
 
 def task_example_ticketing(t: dict) -> str:

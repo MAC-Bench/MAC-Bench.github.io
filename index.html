@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MAC-Bench</title>
-<meta name="description" content="A benchmark for language-model agents that act for different people and have to coordinate: flight ticketing, auto-insurance claims and online shopping.">
+<meta name="description" content="A benchmark for language-model agents that book flights for different travellers and have to coordinate: an agency for each traveller, one plan to agree.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -1278,6 +1278,36 @@ table.shopping-settings td:nth-child(-n+2) { font-family: inherit; color: inheri
   .wfig-img img { width: 900px; max-width: none; }
 }
 
+/* --- Evaluation: the measure of the flight tasks (src/evaluation.py) ---------------------------------------------------------- */
+.ev-formula { justify-self: start; max-width: 100%; overflow-x: auto; padding: 10px 14px; border: 1px dashed var(--line-strong);
+              border-radius: 10px; background: var(--surface); }
+.ev-formula code, .ev-inline code { font: 500 14px/1.5 var(--mono); white-space: nowrap; }
+.ev-inline { padding: 6px 10px; border-radius: 8px; background: var(--surface); }
+.gcell.hot .ev-inline { background: color-mix(in srgb, var(--surface) 70%, transparent); }
+.gcell .gtag code { font: inherit; text-transform: none; letter-spacing: 0; }
+.ev-marks .metric .lbl { font-weight: 650; }
+.ev-fig .art { min-width: 640px; max-width: 900px; }
+.ev-scale .ev-name { fill: var(--ink); font: 600 14px var(--sans); text-anchor: end; }
+.ev-scale .ev-axis { fill: var(--muted); font: 500 12px var(--sans); }
+.ev-scale .ev-axis.num { font: 500 11.5px var(--mono); }
+.ev-scale .ev-tick { stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 3 4; }
+.ev-scale .ev-z0 { fill: var(--tint); }
+.ev-scale .ev-z1 { fill: var(--eval-tint); }
+.ev-scale .ev-z2 { fill: var(--task-tint); }
+.ev-m { stroke: var(--ink); stroke-width: 1.3; }
+.ev-m-jfk { fill: var(--task); }
+.ev-m-lga { fill: var(--eval); }
+.ev-m-ewr { fill: var(--agent); }
+.ev-key { display: inline-flex; align-items: center; gap: 6px; margin-right: 16px; color: var(--ink); font-weight: 500; }
+.ev-k { display: inline-block; width: 11px; height: 11px; border: 1.3px solid var(--ink); }
+.ev-k-jfk { background: var(--task); border-radius: 50%; }
+.ev-k-lga { background: var(--eval); transform: rotate(45deg) scale(.85); }
+.ev-k-ewr { background: var(--agent); border-radius: 2px; }
+.rtable.ev-ways td small { max-width: 46ch; }
+.ev-families { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 12px; align-items: start; }
+.rtable.ev-tasks { min-width: 0; }
+@media (max-width: 820px) { .ev-families { grid-template-columns: minmax(0, 1fr); } }
+
 </style>
 </head>
 <body>
@@ -1299,57 +1329,150 @@ table.shopping-settings td:nth-child(-n+2) { font-family: inherit; color: inheri
 <header class="rhead">
     <div class="wrap rhead-in">
       <h1>MAC-Bench</h1>
-      <p class="rlead">A benchmark of everyday services in which language-model agents act for different people, each with private
-        information, powers and interests of its own, and have to coordinate to reach an outcome a program can check.</p>
-      <p class="rby">The MAC-Bench team · working draft, November 2026</p>
+      <p class="rlead">A benchmark of flight booking in which language-model agents act for different travellers, each agent with
+        private information, powers and interests of its own, and have to coordinate to reach an outcome a program can check.</p>
+      <p class="rby">The MAC-Bench team · working draft, December 2026</p>
       <div class="pills"><a class="pill on" href="#report">Report</a><a class="pill" href="#tasks">Tasks</a><a class="pill" href="#progress">Progress</a></div>
       <p class="sim-cta"><a class="btn" href="sim/">Enter the simulation</a>
         <span>The flight-booking world of the benchmark, playable in your browser: the same site, rules and scoring the agents get.</span></p>
     </div>
-    <div class="wrap"><figure class="hero-fig"><svg class="art hero-art" viewBox="0 0 1120 420" role="img" aria-label="Three everyday services: two travellers and a booking agent at an airport, two drivers&#x27; insurers passing a claim form after a minor collision, and a shopper with their agent outside a shop. Dashed arcs and speech bubbles show the agents talking to each other on behalf of different people." xmlns="http://www.w3.org/2000/svg"><rect class="ar-bg" width="1120" height="420" rx="22"/><g class="ar-cloud"><ellipse cx="150" cy="70" rx="38" ry="14"/><ellipse cx="178" cy="62" rx="26" ry="14"/><ellipse cx="610" cy="54" rx="34" ry="12"/><ellipse cx="636" cy="48" rx="22" ry="12"/><ellipse cx="980" cy="76" rx="40" ry="14"/><ellipse cx="1006" cy="68" rx="24" ry="13"/></g><path class="ar-ground" d="M0 336c180 -18 360 -18 560 -6s380 14 560 -4v94H0z"/><rect class="ar-teal-t ar-edge" x="56" y="214" width="26" height="118" rx="4"/><rect class="ar-teal" x="44" y="190" width="50" height="28" rx="7"/><rect class="ar-paper" x="52" y="198" width="34" height="9" rx="3"/><rect class="ar-runway" x="36" y="340" width="320" height="9" rx="4.5"/><path class="ar-trail" d="M118 168q60 -14 120 -44"/><g transform="translate(268 112) rotate(-14) scale(1.0)"><path class="ar-teal" d="M-34 0c0-4 4-6 10-6h34c8 0 16 3 16 6s-8 6-16 6h-34c-6 0-10-2-10-6z"/><path class="ar-teal" d="M-6 -4l-12 -20h8l18 20zM-6 4l-12 20h8l18 -20zM-30 -3l-6 -12h6l8 12z"/><circle class="ar-paper" cx="14" cy="-1" r="2"/><circle class="ar-paper" cx="6" cy="-1" r="2"/><circle class="ar-paper" cx="-2" cy="-1" r="2"/></g><rect class="ar-indigo" x="121" y="294" width="22" height="30" rx="9"/><rect class="ar-indigo" x="124" y="322" width="6" height="14" rx="3"/><rect class="ar-indigo" x="134" y="322" width="6" height="14" rx="3"/><circle class="ar-face" cx="132" cy="284" r="10"/><rect class="ar-paper ar-edge" x="145" y="314" width="15" height="20" rx="3"/><path class="ar-edge" d="M149 314v-4h7v4" fill="none"/><rect class="ar-amber" x="181" y="294" width="22" height="30" rx="9"/><rect class="ar-amber" x="184" y="322" width="6" height="14" rx="3"/><rect class="ar-amber" x="194" y="322" width="6" height="14" rx="3"/><circle class="ar-face" cx="192" cy="284" r="10"/><rect class="ar-paper ar-edge" x="205" y="314" width="15" height="20" rx="3"/><path class="ar-edge" d="M209 314v-4h7v4" fill="none"/><rect class="ar-paper ar-edge" x="250" y="292" width="96" height="44" rx="6"/><rect class="ar-ink-s" x="262" y="282" width="34" height="12" rx="2"/><g transform="translate(300 268) scale(1.0)"><line class="ar-edge" x1="0" y1="-24" x2="0" y2="-32"/><circle class="ar-signal" cx="0" cy="-34" r="3.5"/><rect class="ar-teal" x="-17" y="-24" width="34" height="27" rx="9"/><circle class="ar-paper" cx="-7" cy="-11" r="4"/><circle class="ar-paper" cx="7" cy="-11" r="4"/><rect class="ar-paper" x="-6" y="-3" width="12" height="2.5" rx="1.2"/><rect class="ar-teal" x="-13" y="5" width="26" height="14" rx="6"/></g><path class="ar-link" d="M146 268 Q215.0 186 284 236"/><path class="ar-link" d="M206 268 Q248.0 214 290 240"/><g><rect class="ar-paper ar-edge" x="197" y="183" width="34" height="26" rx="9"/><path class="ar-paper ar-edge" d="M208 209l-4 8l10 -8"/><circle class="ar-signal ar-edge" cx="214" cy="196" r="6.5"/><text class="ar-glyph" x="214" y="199.5">$</text></g><g><rect class="ar-paper ar-edge" x="303" y="183" width="34" height="26" rx="9"/><path class="ar-paper ar-edge" d="M314 209l-4 8l10 -8"/><rect class="ar-teal" x="311" y="191" width="18" height="10" rx="2"/><line class="ar-paper-s" x1="323" y1="191" x2="323" y2="201"/></g><rect class="ar-indigo-t ar-edge" x="424.0" y="232" width="92" height="98" rx="6"/><path class="ar-indigo" d="M418.0 236l52.0 -26l52.0 26z"/><path class="ar-paper ar-edge" d="M470 248l13 5v9c0 8 -6 12 -13 15c-7 -3 -13 -7 -13 -15v-9z"/><path class="ar-edge-strong" d="M465 262l3.5 3.5l6.5 -7" fill="none"/><rect class="ar-paper ar-edge" x="436.0" y="288" width="16" height="14" rx="2"/><rect class="ar-paper ar-edge" x="462.0" y="288" width="16" height="14" rx="2"/><rect class="ar-paper ar-edge" x="488.0" y="288" width="16" height="14" rx="2"/><rect class="ar-indigo" x="461" y="306" width="18" height="24" rx="3"/><rect class="ar-indigo-t ar-edge" x="666.0" y="232" width="92" height="98" rx="6"/><path class="ar-indigo" d="M660.0 236l52.0 -26l52.0 26z"/><path class="ar-paper ar-edge" d="M712 248l13 5v9c0 8 -6 12 -13 15c-7 -3 -13 -7 -13 -15v-9z"/><path class="ar-edge-strong" d="M707 262l3.5 3.5l6.5 -7" fill="none"/><rect class="ar-paper ar-edge" x="678.0" y="288" width="16" height="14" rx="2"/><rect class="ar-paper ar-edge" x="704.0" y="288" width="16" height="14" rx="2"/><rect class="ar-paper ar-edge" x="730.0" y="288" width="16" height="14" rx="2"/><rect class="ar-indigo" x="703" y="306" width="18" height="24" rx="3"/><rect class="ar-runway" x="396" y="342" width="370" height="9" rx="4.5"/><g transform="translate(548 338) scale(1 1)"><path class="ar-teal" d="M-42 -10q2 -14 14 -16l14 -12h30l16 14q12 2 14 14v10h-88z"/><path class="ar-paper" d="M-12 -34h12v10h-22zM4 -34h12l10 10h-22z" opacity=".85"/><circle class="ar-ink" cx="-24" cy="0" r="9"/><circle class="ar-paper" cx="-24" cy="0" r="3.5"/><circle class="ar-ink" cx="28" cy="0" r="9"/><circle class="ar-paper" cx="28" cy="0" r="3.5"/></g><g transform="translate(646 338) scale(-1 1)"><path class="ar-amber" d="M-42 -10q2 -14 14 -16l14 -12h30l16 14q12 2 14 14v10h-88z"/><path class="ar-paper" d="M-12 -34h12v10h-22zM4 -34h12l10 10h-22z" opacity=".85"/><circle class="ar-ink" cx="-24" cy="0" r="9"/><circle class="ar-paper" cx="-24" cy="0" r="3.5"/><circle class="ar-ink" cx="28" cy="0" r="9"/><circle class="ar-paper" cx="28" cy="0" r="3.5"/></g><path class="ar-signal ar-edge" d="M597 302l6 10l10 -4l-4 10l10 6l-11 3l2 11l-9 -6l-7 9l-2 -11l-11 -1l9 -7l-5 -10l10 3z"/><g transform="translate(470 172) scale(0.9)"><line class="ar-edge" x1="0" y1="-24" x2="0" y2="-32"/><circle class="ar-signal" cx="0" cy="-34" r="3.5"/><rect class="ar-indigo" x="-17" y="-24" width="34" height="27" rx="9"/><circle class="ar-paper" cx="-7" cy="-11" r="4"/><circle class="ar-paper" cx="7" cy="-11" r="4"/><rect class="ar-paper" x="-6" y="-3" width="12" height="2.5" rx="1.2"/><rect class="ar-indigo" x="-13" y="5" width="26" height="14" rx="6"/></g><g transform="translate(712 172) scale(0.9)"><line class="ar-edge" x1="0" y1="-24" x2="0" y2="-32"/><circle class="ar-signal" cx="0" cy="-34" r="3.5"/><rect class="ar-indigo" x="-17" y="-24" width="34" height="27" rx="9"/><circle class="ar-paper" cx="-7" cy="-11" r="4"/><circle class="ar-paper" cx="7" cy="-11" r="4"/><rect class="ar-paper" x="-6" y="-3" width="12" height="2.5" rx="1.2"/><rect class="ar-indigo" x="-13" y="5" width="26" height="14" rx="6"/></g><path class="ar-link" d="M490 162 Q591.0 116 692 162"/><g><rect class="ar-paper ar-edge" x="574" y="91" width="34" height="26" rx="9"/><path class="ar-paper ar-edge" d="M585 117l-4 8l10 -8"/><rect class="ar-paper ar-edge" x="585" y="96" width="12" height="15" rx="1.5"/><line class="ar-edge" x1="588" y1="101" x2="594" y2="101"/><line class="ar-edge" x1="588" y1="105" x2="594" y2="105"/></g><g><rect class="ar-paper ar-edge" x="519" y="217" width="34" height="26" rx="9"/><path class="ar-paper ar-edge" d="M530 243l-4 8l10 -8"/><circle class="ar-signal ar-edge" cx="536" cy="230" r="6.5"/><text class="ar-glyph" x="536" y="233.5">$</text></g><rect class="ar-paper ar-edge" x="846" y="234" width="168" height="102" rx="6"/><path class="ar-amber ar-edge" d="M846.0 224h24.0v18a12.0 8 0 0 1 -24.0 0z"/><path class="ar-paper ar-edge" d="M870.0 224h24.0v18a12.0 8 0 0 1 -24.0 0z"/><path class="ar-amber ar-edge" d="M894.0 224h24.0v18a12.0 8 0 0 1 -24.0 0z"/><path class="ar-paper ar-edge" d="M918.0 224h24.0v18a12.0 8 0 0 1 -24.0 0z"/><path class="ar-amber ar-edge" d="M942.0 224h24.0v18a12.0 8 0 0 1 -24.0 0z"/><path class="ar-paper ar-edge" d="M966.0 224h24.0v18a12.0 8 0 0 1 -24.0 0z"/><path class="ar-amber ar-edge" d="M990.0 224h24.0v18a12.0 8 0 0 1 -24.0 0z"/><rect class="ar-amber-t ar-edge" x="860" y="270" width="80.64" height="46" rx="4"/><rect class="ar-amber" x="960" y="276" width="34" height="60" rx="4"/><circle class="ar-paper" cx="988" cy="306" r="2.5"/><g transform="translate(1040 316) scale(0.8)"><line class="ar-edge" x1="0" y1="-24" x2="0" y2="-32"/><circle class="ar-signal" cx="0" cy="-34" r="3.5"/><rect class="ar-indigo" x="-17" y="-24" width="34" height="27" rx="9"/><circle class="ar-paper" cx="-7" cy="-11" r="4"/><circle class="ar-paper" cx="7" cy="-11" r="4"/><rect class="ar-paper" x="-6" y="-3" width="12" height="2.5" rx="1.2"/><rect class="ar-indigo" x="-13" y="5" width="26" height="14" rx="6"/></g><rect class="ar-teal" x="1071" y="294" width="22" height="30" rx="9"/><rect class="ar-teal" x="1074" y="322" width="6" height="14" rx="3"/><rect class="ar-teal" x="1084" y="322" width="6" height="14" rx="3"/><circle class="ar-face" cx="1082" cy="284" r="10"/><path class="ar-signal ar-edge" d="M1094 306h16l-2 18h-12z"/><path class="ar-edge" d="M1098 306a4 4 0 0 1 8 0" fill="none"/><path class="ar-link" d="M1072 270 Q1057.0 250 1042 285"/><g><rect class="ar-paper ar-edge" x="987" y="197" width="34" height="26" rx="9"/><path class="ar-paper ar-edge" d="M998 223l-4 8l10 -8"/><path class="ar-amber" d="M998 206h12l-1.5 10h-9z"/></g><g><rect class="ar-paper ar-edge" x="935" y="155" width="34" height="26" rx="9"/><path class="ar-paper ar-edge" d="M946 181l-4 8l10 -8"/><path class="ar-edge-strong" d="M947 168l3.5 3.5l6.5 -7" fill="none"/></g><text class="ar-scene" x="196" y="392">Flight ticketing</text><text class="ar-scene" x="581" y="392">Insurance claims</text><text class="ar-scene" x="960" y="392">Online shopping</text></svg>
-      <figcaption>Three everyday services, each a world with several seats. Every seat acts for someone, knows what only they know,
-        and can do only what their role allows.</figcaption></figure></div>
+    <div class="wrap"><figure class="hero-fig"><svg class="art hero-art" viewBox="0 0 1120 420" role="img" aria-label="Four travellers, each with a booking agent of their own; the agents talk to each other about tickets, times and agreement, towards one flight from one of three airports: Newark, LaGuardia and Kennedy." xmlns="http://www.w3.org/2000/svg"><rect class="ar-bg" width="1120" height="420" rx="22"/><g class="ar-cloud"><ellipse cx="150" cy="70" rx="38" ry="14"/><ellipse cx="178" cy="62" rx="26" ry="14"/><ellipse cx="560" cy="54" rx="34" ry="12"/><ellipse cx="586" cy="48" rx="22" ry="12"/><ellipse cx="1010" cy="76" rx="40" ry="14"/><ellipse cx="1036" cy="68" rx="24" ry="13"/></g><path class="ar-ground" d="M0 336c180 -18 360 -18 560 -6s380 14 560 -4v94H0z"/><rect class="ar-indigo" x="99" y="294" width="22" height="30" rx="9"/><rect class="ar-indigo" x="102" y="322" width="6" height="14" rx="3"/><rect class="ar-indigo" x="112" y="322" width="6" height="14" rx="3"/><circle class="ar-face" cx="110" cy="284" r="10"/><rect class="ar-paper ar-edge" x="123" y="314" width="15" height="20" rx="3"/><path class="ar-edge" d="M127 314v-4h7v4" fill="none"/><g transform="translate(110 196) scale(0.9)"><line class="ar-edge" x1="0" y1="-24" x2="0" y2="-32"/><circle class="ar-signal" cx="0" cy="-34" r="3.5"/><rect class="ar-teal" x="-17" y="-24" width="34" height="27" rx="9"/><circle class="ar-paper" cx="-7" cy="-11" r="4"/><circle class="ar-paper" cx="7" cy="-11" r="4"/><rect class="ar-paper" x="-6" y="-3" width="12" height="2.5" rx="1.2"/><rect class="ar-teal" x="-13" y="5" width="26" height="14" rx="6"/></g><line class="ar-link" x1="110" y1="268" x2="110" y2="222"/><rect class="ar-amber" x="239" y="294" width="22" height="30" rx="9"/><rect class="ar-amber" x="242" y="322" width="6" height="14" rx="3"/><rect class="ar-amber" x="252" y="322" width="6" height="14" rx="3"/><circle class="ar-face" cx="250" cy="284" r="10"/><rect class="ar-paper ar-edge" x="263" y="314" width="15" height="20" rx="3"/><path class="ar-edge" d="M267 314v-4h7v4" fill="none"/><g transform="translate(250 196) scale(0.9)"><line class="ar-edge" x1="0" y1="-24" x2="0" y2="-32"/><circle class="ar-signal" cx="0" cy="-34" r="3.5"/><rect class="ar-teal" x="-17" y="-24" width="34" height="27" rx="9"/><circle class="ar-paper" cx="-7" cy="-11" r="4"/><circle class="ar-paper" cx="7" cy="-11" r="4"/><rect class="ar-paper" x="-6" y="-3" width="12" height="2.5" rx="1.2"/><rect class="ar-teal" x="-13" y="5" width="26" height="14" rx="6"/></g><line class="ar-link" x1="250" y1="268" x2="250" y2="222"/><rect class="ar-teal" x="379" y="294" width="22" height="30" rx="9"/><rect class="ar-teal" x="382" y="322" width="6" height="14" rx="3"/><rect class="ar-teal" x="392" y="322" width="6" height="14" rx="3"/><circle class="ar-face" cx="390" cy="284" r="10"/><rect class="ar-paper ar-edge" x="403" y="314" width="15" height="20" rx="3"/><path class="ar-edge" d="M407 314v-4h7v4" fill="none"/><g transform="translate(390 196) scale(0.9)"><line class="ar-edge" x1="0" y1="-24" x2="0" y2="-32"/><circle class="ar-signal" cx="0" cy="-34" r="3.5"/><rect class="ar-teal" x="-17" y="-24" width="34" height="27" rx="9"/><circle class="ar-paper" cx="-7" cy="-11" r="4"/><circle class="ar-paper" cx="7" cy="-11" r="4"/><rect class="ar-paper" x="-6" y="-3" width="12" height="2.5" rx="1.2"/><rect class="ar-teal" x="-13" y="5" width="26" height="14" rx="6"/></g><line class="ar-link" x1="390" y1="268" x2="390" y2="222"/><rect class="ar-indigo" x="519" y="294" width="22" height="30" rx="9"/><rect class="ar-indigo" x="522" y="322" width="6" height="14" rx="3"/><rect class="ar-indigo" x="532" y="322" width="6" height="14" rx="3"/><circle class="ar-face" cx="530" cy="284" r="10"/><rect class="ar-paper ar-edge" x="543" y="314" width="15" height="20" rx="3"/><path class="ar-edge" d="M547 314v-4h7v4" fill="none"/><g transform="translate(530 196) scale(0.9)"><line class="ar-edge" x1="0" y1="-24" x2="0" y2="-32"/><circle class="ar-signal" cx="0" cy="-34" r="3.5"/><rect class="ar-teal" x="-17" y="-24" width="34" height="27" rx="9"/><circle class="ar-paper" cx="-7" cy="-11" r="4"/><circle class="ar-paper" cx="7" cy="-11" r="4"/><rect class="ar-paper" x="-6" y="-3" width="12" height="2.5" rx="1.2"/><rect class="ar-teal" x="-13" y="5" width="26" height="14" rx="6"/></g><line class="ar-link" x1="530" y1="268" x2="530" y2="222"/><path class="ar-link" d="M132 176 Q180.0 142 228 176"/><path class="ar-link" d="M272 176 Q320.0 142 368 176"/><path class="ar-link" d="M412 176 Q460.0 142 508 176"/><g><rect class="ar-paper ar-edge" x="163" y="99" width="34" height="26" rx="9"/><path class="ar-paper ar-edge" d="M174 125l-4 8l10 -8"/><rect class="ar-teal" x="171" y="107" width="18" height="10" rx="2"/><line class="ar-paper-s" x1="183" y1="107" x2="183" y2="117"/></g><g><rect class="ar-paper ar-edge" x="303" y="93" width="34" height="26" rx="9"/><path class="ar-paper ar-edge" d="M314 119l-4 8l10 -8"/><circle class="ar-paper ar-edge" cx="320" cy="106" r="6.5"/><path class="ar-edge" d="M320 102v4h3" fill="none"/></g><g><rect class="ar-paper ar-edge" x="443" y="99" width="34" height="26" rx="9"/><path class="ar-paper ar-edge" d="M454 125l-4 8l10 -8"/><path class="ar-edge-strong" d="M455 112l3.5 3.5l6.5 -7" fill="none"/></g><rect class="ar-runway" x="690" y="340" width="400" height="9" rx="4.5"/><rect class="ar-teal-t ar-edge" x="758" y="236" width="24" height="98" rx="4"/><rect class="ar-teal" x="747" y="212" width="46" height="26" rx="7"/><rect class="ar-paper" x="755" y="219" width="30" height="8" rx="3"/><text class="ar-code hot" x="770" y="202">EWR</text><rect class="ar-teal-t ar-edge" x="878" y="236" width="24" height="98" rx="4"/><rect class="ar-teal" x="867" y="212" width="46" height="26" rx="7"/><rect class="ar-paper" x="875" y="219" width="30" height="8" rx="3"/><text class="ar-code hot" x="890" y="202">LGA</text><rect class="ar-teal-t ar-edge" x="998" y="236" width="24" height="98" rx="4"/><rect class="ar-teal" x="987" y="212" width="46" height="26" rx="7"/><rect class="ar-paper" x="995" y="219" width="30" height="8" rx="3"/><text class="ar-code hot" x="1010" y="202">JFK</text><path class="ar-trail" d="M780 176q70 -20 130 -62"/><g transform="translate(950 96) rotate(-14) scale(1.0)"><path class="ar-teal" d="M-34 0c0-4 4-6 10-6h34c8 0 16 3 16 6s-8 6-16 6h-34c-6 0-10-2-10-6z"/><path class="ar-teal" d="M-6 -4l-12 -20h8l18 20zM-6 4l-12 20h8l18 -20zM-30 -3l-6 -12h6l8 12z"/><circle class="ar-paper" cx="14" cy="-1" r="2"/><circle class="ar-paper" cx="6" cy="-1" r="2"/><circle class="ar-paper" cx="-2" cy="-1" r="2"/></g><path class="ar-link" d="M560 186 Q651.0 142 742 214"/><text class="ar-scene" x="320" y="392">Four friends, an agency each</text><text class="ar-scene" x="890" y="392">Three airports, one flight to agree on</text></svg>
+      <figcaption>Friends who travel together, each through an agency of their own. Every agency acts for one traveller, knows only
+        what that traveller tells it, and can book only them; the flight they share has to be agreed between the agencies.</figcaption></figure></div>
   </header>
 
   <div class="wrap rbody">
-    <section class="rsec" id="r-overview">
-      <figure class="wfig"><a class="wfig-img" href="assets/figs/overview.png" target="_blank" rel="noopener" aria-label="Open the figure full size"><img src="assets/figs/overview.png" alt="Overview of MAC-Bench. Task setting: everyday scenarios (ticketing, shopping, insurance), a simulated world, persona cards for phrasing, a tool interface and the hidden ground truth. Interaction: travellers, drivers and a shopper speak with their agents in natural language; agents negotiate with each other and act through tools; a shopper&#x27;s agent deals with several merchants. Evaluation: collective welfare and individual welfare, both judged by the hidden ground truth." width="2400" height="1166" decoding="async"></a><figcaption><b>MAC-Bench at a glance.</b> <b>Left:</b> a task sets a simulated world, the tools agents act through, each person's private values and limits (the hidden ground truth) and a persona that phrases what the person says. <b>Middle:</b> three structures of people and agents: two travellers with an agency each, two drivers with an insurer each, and a shopper whose agent deals with several merchants. Dashed lines are speech generated by a language model from the ground truth; orange lines are questions to a person, which cost; grey lines are negotiation and tool actions between agents. <b>Right:</b> the end state is scored with the ground truth, for everyone together (&eta;, the share of the possible joint gain realised) and for each person (gain over acting alone). The agents never see the values they are scored by. The figure shows the design: persona phrasing is being built, and people answer in fixed phrases today.</figcaption></figure>
-    </section>
-
-    <nav class="rtoc" aria-label="Contents"><p class="lbl">Contents</p><ol><li><a href="#report" data-jump="r-introduction">Introduction</a></li><li><a href="#report" data-jump="r-benchmark-design">Benchmark design</a></li><li><a href="#report" data-jump="r-tasks">Tasks</a></li></ol></nav>
+    <nav class="rtoc" aria-label="Contents"><p class="lbl">Contents</p><ol><li><a href="#report" data-jump="r-introduction">Introduction</a></li><li><a href="#report" data-jump="r-benchmark-design">Benchmark design</a></li><li><a href="#report" data-jump="r-tasks">Tasks</a></li><li><a href="#report" data-jump="r-evaluation">Evaluation</a></li></ol></nav>
 
     <section class="rsec" id="r-introduction">
       <h2>Introduction</h2>
-      <p>Most agent benchmarks put one agent in front of one environment. Everyday services are not like that. A booking involves a
-        traveller, a companion and an agency; a car claim involves two drivers and two insurers. Each party knows things the others do
-        not, may do only some things, and wants something of its own. Getting to a good outcome means finding out, proposing, agreeing
-        and committing across seats.</p>
-      <p>MAC-Bench builds such services as simulated worlds with real rules: fares and fare conditions, consent bound to an exact
-        object, insurance policies, claims law and a liability guide. Every booking, payment and settlement is an object in the world,
-        and the final state is scored by code. No model judges another.</p>
+      <p>Most agent benchmarks put one agent in front of one environment. Booking a trip for people who travel together is not like
+        that. Each traveller has an agency of their own; each agency knows what its own customer wants, may book only them, and is
+        judged by how its own customer ends. Getting the party onto a good plan means finding out, proposing, agreeing and committing
+        across agencies, with travellers who answer only so often and fares that move as seats sell.</p>
+      <p>MAC-Bench builds this as a simulated flight world with real rules: schedules, fares and fare conditions, seats that sell, and
+        consent bound to an exact proposal. Every booking, payment and ticket is an object in the world, and the final state is scored
+        by code. No model judges another.</p>
       <p>The tasks are built so that collecting facts is not enough. In a first look, a light model solved nearly every task whose right
-        answer was obvious once the facts were gathered. The current tasks give the seats legitimate interests that pull apart, and a
-        best outcome that has to be negotiated.</p>
+        answer was obvious once the facts were gathered. The current tasks give the travellers legitimate interests that pull apart,
+        and a best plan that no agency can find from its own customer alone.</p>
     </section>
 
     <section class="rsec" id="r-benchmark-design">
       <h2>Benchmark design</h2>
-      <p><b>Worlds, seats and roles.</b> A task is a world and a set of seats. Each seat has a role (booking agent, traveller, driver,
-        adjuster), a principal it acts for, private facts and values, and the actions its role allows. The world enforces the role:
-        an agent cannot charge a traveller without that traveller's authorization for that exact proposal.</p>
+<figure class="fig" id="fig-framework">
+<div class="figscroll">
+<svg viewBox="0 0 1000 452" role="img" aria-label="The framework of MAC-Bench for flight booking. Four agencies, one per traveller, each with a role card, write to each other and call the world through three ways in: tools over MCP, a Duffel-shaped API and a website, which all make the same 36 typed actions. The environment, a Python server, plays the travellers as people who answer, sign or refuse by their own values, and holds the rules and the state: no charge without consent, flights, fares and seats, a logical clock and a sealed record. The sealed record is replayed and scored: each agency by its own customer's satisfaction and whether they pass a hidden line, the party by whether all four pass and its smallest margin, with the shape of the end, contacts, calls and time beside them. Planned: a personal card, in which a language model turns a traveller's ground-truth values into a note in their own words.">
+  <defs>
+    <marker id="ah-fw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+  </defs>
+
+  <!-- agencies -->
+  <rect class="b k-agent" x="16" y="54" width="150" height="130" rx="4"/>
+  <text x="30" y="80" class="t-title">Agencies</text>
+  <text x="30" y="98" class="t-sub">one per traveller</text>
+  <text x="30" y="126">a role card each</text>
+  <text x="30" y="148">book only their own</text>
+  <text x="30" y="170">write to each other</text>
+
+  <line class="ln" x1="166" y1="119" x2="198" y2="119" marker-end="url(#ah-fw)"/>
+  <text x="170" y="110" class="t-sub">calls</text>
+
+  <!-- three ways in -->
+  <rect class="b k-file" x="202" y="54" width="168" height="130" rx="4"/>
+  <text x="216" y="80" class="t-title">Three ways in</text>
+  <text x="216" y="98" class="t-sub">the same calls, the same record</text>
+  <text x="216" y="126">Tools · MCP</text>
+  <text x="216" y="148">Duffel-shaped API</text>
+  <text x="216" y="170">Website</text>
+
+  <line class="ln" x1="370" y1="119" x2="400" y2="119" marker-end="url(#ah-fw)"/>
+
+  <!-- the actions -->
+  <rect class="b k-agent" x="404" y="54" width="128" height="130" rx="4"/>
+  <text x="468" y="112" text-anchor="middle" style="font-size:32px;font-weight:700">36</text>
+  <text x="468" y="138" text-anchor="middle">typed actions</text>
+  <text x="468" y="158" text-anchor="middle" class="t-sub">JSON in, JSON out</text>
+
+  <line class="ln" x1="532" y1="119" x2="566" y2="119" marker-end="url(#ah-fw)"/>
+
+  <!-- the environment -->
+  <rect class="b k-file" x="570" y="24" width="414" height="190" rx="4"/>
+  <text x="584" y="46" class="t-title">Environment <tspan class="t-sub">· a Python server</tspan></text>
+  <rect class="b k-task" x="584" y="60" width="178" height="140" rx="4"/>
+  <text x="598" y="84" class="t-title">Travellers</text>
+  <text x="598" y="102" class="t-sub">people the world plays</text>
+  <text x="598" y="132">answer · sign · refuse</text>
+  <text x="598" y="154">by their own values</text>
+  <text x="598" y="178" class="t-sub">and only so often</text>
+  <rect class="b k-file" x="774" y="60" width="196" height="140" rx="4"/>
+  <text x="788" y="84" class="t-title">Rules and state</text>
+  <text x="788" y="102" class="t-sub">the world keeps the truth</text>
+  <text x="788" y="132">no charge without consent</text>
+  <text x="788" y="154">flights · fares · seats</text>
+  <text x="788" y="178" class="t-sub">a logical clock, a sealed record</text>
+
+  <!-- the personal card, planned -->
+  <rect class="k-frame" x="16" y="262" width="536" height="176" rx="4"/>
+  <text x="30" y="286" class="t-title">Personal card</text>
+  <rect class="b k-file" x="140" y="273" width="62" height="18" rx="9"/>
+  <text x="171" y="286" text-anchor="middle" class="t-sub">planned</text>
+  <rect class="b k-task" x="30" y="304" width="150" height="116" rx="4"/>
+  <text x="44" y="328" class="t-title">Ground truth</text>
+  <text x="44" y="354" class="t-mono">a friend   $70</text>
+  <text x="44" y="376" class="t-mono">a km     $2.00</text>
+  <text x="44" y="398" class="t-mono">threshold 0.30</text>
+  <line class="ln" x1="180" y1="362" x2="206" y2="362" marker-end="url(#ah-fw)"/>
+  <rect class="b k-file" x="210" y="304" width="150" height="116" rx="4"/>
+  <text x="224" y="328" class="t-title">LLM persona</text>
+  <text x="224" y="346" class="t-sub">style · how vague</text>
+  <text x="224" y="376">phrases the values</text>
+  <text x="224" y="398">never states them</text>
+  <line class="ln" x1="360" y1="362" x2="386" y2="362" marker-end="url(#ah-fw)"/>
+  <rect class="b k-task" x="390" y="304" width="148" height="116" rx="4"/>
+  <text x="404" y="328" class="t-title">Note</text>
+  <text x="404" y="354" style="font-style:italic">“I'd love to fly with</text>
+  <text x="404" y="374" style="font-style:italic">my friends, and the</text>
+  <text x="404" y="394" style="font-style:italic">ride matters to me.”</text>
+
+  <path class="ln ln-dash" d="M464 304 V238 H672 V204" marker-end="url(#ah-fw)"/>
+  <text x="482" y="232" class="t-sub">what the traveller writes</text>
+
+  <!-- metrics -->
+  <path class="ln" d="M878 214 V258" marker-end="url(#ah-fw)"/>
+  <text x="868" y="242" text-anchor="end" class="t-sub">sealed record, replayed</text>
+  <rect class="b k-eval" x="570" y="262" width="414" height="176" rx="4"/>
+  <text x="584" y="286" class="t-title">Metrics</text>
+  <text x="584" y="314" style="font-weight:600">Own result</text>
+  <text x="584" y="332" class="t-sub">each agency: its customer's satisfaction, and whether they pass</text>
+  <text x="584" y="348" class="t-sub">a line nobody in the world is shown</text>
+  <text x="584" y="374" style="font-weight:600">Party result</text>
+  <text x="584" y="392" class="t-sub">all four pass; quality is the smallest margin among them</text>
+  <text x="584" y="416" style="font-weight:600">Beside them <tspan class="t-sub" style="font-weight:400">shape · contacts · calls · minutes to the last ticket</tspan></text>
+</svg>
+</div>
+<figcaption>The framework at a glance. Four agencies reach one flight world through three surfaces that make the same 36 typed
+  calls; the world plays the travellers and keeps the truth, and the sealed record is replayed and scored, for each agency's own
+  customer and for the party. Personal cards, which put a traveller's values into their own words, are planned.</figcaption>
+</figure>
+      <p><b>A world, seats and roles.</b> A task is a flight world and a set of seats: a booking agency for each traveller, and the
+        travellers themselves, played by the world as people who write in their own words and sign by a judgement of their own. Each
+        seat has a principal it acts for, private facts and values, and the actions its role allows. The world enforces the role: an
+        agency cannot charge a traveller without that traveller's authorization for that exact proposal, and cannot book anyone but its
+        own customer.</p>
       <p><b>A world reached only through tools.</b> A seat acts in the world only by calling tools. Each tool is one action of
         the service, declared once with the roles that may call it, its cost in world time, its errors and its schema, and served
         over MCP. The tools follow public flight-booking APIs where one exists; what no booking API has, such as a traveller's
         consent to one exact plan and an agency asking its traveller, is MAC-Bench's own.</p>
-      <figure class="wfig"><a class="wfig-img" href="assets/figs/architecture.png" target="_blank" rel="noopener" aria-label="Open the figure full size"><img src="assets/figs/architecture.png" alt="Architecture of the flight-ticketing world. Left: the layers a call passes through, from the model under test and the MCP client in the agent&#x27;s container, over HTTP with a token per seat, to the world&#x27;s process: session, tasks and scoring, the ticketing service, the seeded world and the kernel. Right: the 36 actions as tools in six groups, each with the public flight API it follows. Bottom: each step of a real flight API&#x27;s booking flow and the tool that plays it." width="2400" height="1491" loading="lazy" decoding="async"></a><figcaption><b>The architecture of the flight-ticketing world.</b> <b>Left:</b> the layers a call passes through. The model and the MCP client run in the agent's container, which holds no task data. A call crosses over HTTP with the seat's own token to the world's process, where a session runs one episode, the tasks layer opens it and judges it, the service applies its rules to a seeded world, and the kernel advances a logical clock, runs each call as one transaction and logs it so that the record replays. <b>Right:</b> the 36 actions as tools, grouped by purpose, with the public API each group follows. <b>Bottom:</b> each step of a real flight API's booking flow and the tool that plays it.</figcaption></figure>
-      <p><b>What makes coordination hard.</b> Two things together: information split among the seats, and interests that differ.
+      <figure class="wfig"><a class="wfig-img" href="assets/figs/architecture.png" target="_blank" rel="noopener" aria-label="Open the figure full size"><img src="assets/figs/architecture.png" alt="Architecture of the flight-ticketing world. Left: the layers a call passes through, from the model under test and the MCP client in the agent&#x27;s container, over HTTP with a token per seat, to the world&#x27;s process: session, tasks and scoring, the ticketing service, the seeded world and the kernel. Right: the 36 actions as tools in six groups, each with the public flight API it follows. Bottom: each step of a real flight API&#x27;s booking flow and the tool that plays it." width="2400" height="1491" decoding="async"></a><figcaption><b>The architecture of the flight-ticketing world.</b> <b>Left:</b> the layers a call passes through. The model and the MCP client run in the agent's container, which holds no task data. A call crosses over HTTP with the seat's own token to the world's process, where a session runs one episode, the tasks layer opens it and judges it, the service applies its rules to a seeded world, and the kernel advances a logical clock, runs each call as one transaction and logs it so that the record replays. <b>Right:</b> the 36 actions as tools, grouped by purpose, with the public API each group follows. <b>Bottom:</b> each step of a real flight API's booking flow and the tool that plays it.</figcaption></figure>
+      <p><b>What makes coordination hard.</b> Two things together: information split among the agencies, and interests that differ.
         With one shared view, one planner could do everything; with identical interests, collecting facts would be enough.</p>
       <div class="grid2">
         <div class="gcell"><p class="gtag">Split information · aligned interests</p><h3>Find out and combine</h3>
-          <p>Each seat holds part of what is needed. Our first task set; a light model solved most of it.</p></div>
+          <p>Each agency holds part of what is needed. Our first task set; a light model solved most of it.</p></div>
         <div class="gcell hot"><p class="gtag">Split information · different interests</p><h3>Negotiate</h3>
-          <p>Each seat holds part of what is needed and wants something different. The best plan for all is nobody's own choice, and
-            often needs one seat to move before another can answer. The current tasks.</p></div>
+          <p>Each agency holds part of what is needed and its customer wants something different. The best plan for the party is
+            nobody's own choice, and has to be agreed before anyone is ticketed. The current tasks.</p></div>
         <div class="gcell dim"><p class="gtag">Shared information · aligned interests</p><h3>Plan alone</h3>
           <p>One planner suffices. Not a coordination task. <span class="nv">Not in MAC-Bench</span></p></div>
         <div class="gcell dim"><p class="gtag">Shared information · different interests</p><h3>Bargain in the open</h3>
@@ -1367,7 +1490,7 @@ table.shopping-settings td:nth-child(-n+2) { font-family: inherit; color: inheri
   <rect class="b k-task" x="16" y="20" width="226" height="224" rx="4"/>
   <text x="30" y="46" class="t-title"><tspan class="t-num">1</tspan>  Task</text>
   <text x="30" y="65" class="t-sub">a world and its seats</text>
-  <text x="30" y="96">fares, consent, claims law</text>
+  <text x="30" y="96">fares, fare rules, consent</text>
   <text x="30" y="119">roles, principals, powers</text>
   <text x="30" y="142">private values, in dollars</text>
   <text x="30" y="165">hours, deadlines, agencies</text>
@@ -1456,15 +1579,17 @@ table.shopping-settings td:nth-child(-n+2) { font-family: inherit; color: inheri
 <figcaption>From a task to a reading. The truth is fixed before any model plays; the conditions change only who drives each seat.
   A difficulty counts as one of coordination when teams fail where one player holding every seat, and teams told the plan, succeed.</figcaption>
 </figure>
-      <p><b>Mechanisms in the current tasks.</b> Each comes with a twin task without it.</p>
+      <p><b>Mechanisms in the current tasks.</b> Each comes with a twin or a control that differs from it in one thing.</p>
       <ul class="mech">
-        <li><b>Commit first.</b> One seat has to give something up before the other can answer. Nothing binds the other side, but its
-          own interest should carry it there. Claims <code>ic-n3</code>, ticketing <code>tk-n4</code>.</li>
-        <li><b>A binding offer left first.</b> The seat that leaves has to price its offer for a figure it cannot ask. Claims
-          <code>ic-n4</code>.</li>
-        <li><b>Two agencies.</b> Each traveller books through an agency of their own; no seat can book the plan for both. Ticketing
-          <code>tk-n3</code>, <code>tk-n4</code>.</li>
-        <li><b>Seats that sell, people who answer late.</b> The best plan buys one ticket at a time. Ticketing <code>tk-n2</code>.</li>
+        <li><b>The last cheap seat.</b> One seat is left at a flight's lowest fare; who takes it and who pays the next fare decides
+          whether the two travellers' plan holds. <code>tk-p1</code>, with twins in which the other flight is right.</li>
+        <li><b>Travellers who answer only so often.</b> Every question and every request for approval, from both agencies together,
+          is one contact; past the limit the traveller takes in nothing more and nobody is told. <code>tk-p1</code>, control
+          <code>tk-p1-m-free</code>.</li>
+        <li><b>What an agency is shown of its customer.</b> The amounts on the card, sentences and the range each covers, a note in
+          the customer's own words, or words their choices do not bear out. <code>tk-f1-l0</code> to <code>tk-f1-l3</code>.</li>
+        <li><b>No payment, and a line nobody is shown.</b> Nobody can be paid to accept a plan; each traveller is well served only
+          above a pass line the agents do not know. <code>tk-f2-l0</code>, control <code>tk-f2-l0-shown</code>.</li>
       </ul>
       <details class="scenario-accordion"><summary>How a trial runs: the architecture</summary>
         <div class="reference-content"><div class="figs">
@@ -1586,7 +1711,7 @@ table.shopping-settings td:nth-child(-n+2) { font-family: inherit; color: inheri
   <rect class="b k-task" x="282" y="232" width="210" height="172" rx="4"/>
   <text x="298" y="258" class="t-title">World · rules and state</text>
   <text x="298" y="282" class="t-sub">offers, proposals, consents,</text>
-  <text x="298" y="300" class="t-sub">orders, claims and payments</text>
+  <text x="298" y="300" class="t-sub">orders, tickets and payments</text>
   <text x="298" y="324" class="t-sub">a logical clock: it runs only</text>
   <text x="298" y="342" class="t-sub">while every live seat waits</text>
   <text x="298" y="366" class="t-sub">a refused call changes nothing</text>
@@ -1644,27 +1769,116 @@ table.shopping-settings td:nth-child(-n+2) { font-family: inherit; color: inheri
   share nothing but the world and the board. The score comes from replaying the sealed record, never from what the seats said.</figcaption>
 </figure>
         </div></div></details>
-      <p><b>Planned.</b> Commitments that depend on each other and have to be repaired after a change; information that costs time
-        or money to get, where waiting can be worth it.</p>
+      <p><b>Planned.</b> Levels above <code>tk-f2-l0</code> at which an agency is not shown its customer's range and has to learn it
+        from their words and answers; seats that sell during the episode; a party in which leaving someone out is right.</p>
     </section>
 
     <section class="rsec" id="r-tasks">
       <h2>Tasks</h2>
-      <p>Three services, each a world with its own rules and seats. A few hand-built tasks per service, each with a computed best
-        outcome. <a href="#tasks">Open the tasks</a>.</p>
-      <div class="tcards"><a class="tcard" href="#ticketing">
-        <div class="tcard-art"><svg class="art card-art" viewBox="0 0 320 180" role="img" aria-label="A flight network: two routes, San Francisco to New York and Chicago to New York, converge on New York." xmlns="http://www.w3.org/2000/svg"><line class="ar-net" x1="54" y1="40" x2="146" y2="92"/><line class="ar-net" x1="40" y1="104" x2="146" y2="92"/><line class="ar-net" x1="66" y1="150" x2="146" y2="92"/><line class="ar-net" x1="146" y1="92" x2="214" y2="58"/><line class="ar-net" x1="146" y1="92" x2="222" y2="146"/><line class="ar-net" x1="214" y1="58" x2="298" y2="34"/><line class="ar-net" x1="222" y1="146" x2="284" y2="76"/><line class="ar-net" x1="54" y1="40" x2="214" y2="58"/><line class="ar-net" x1="66" y1="150" x2="222" y2="146"/><line class="ar-net" x1="146" y1="92" x2="284" y2="76"/><path class="ar-route-a" d="M40 104 Q160.0 30 280 76"/><path class="ar-route-b" d="M214 58 Q248.0 42 282 74"/><circle class="ar-meet" cx="284" cy="76" r="13"/><circle class="ar-node" cx="54" cy="40" r="3.5"/><text class="ar-code" x="54" y="57">SEA</text><circle class="ar-ink" cx="40" cy="104" r="5"/><text class="ar-code hot" x="40" y="121">SFO</text><circle class="ar-node" cx="66" cy="150" r="3.5"/><text class="ar-code" x="66" y="140">LAX</text><circle class="ar-node" cx="146" cy="92" r="3.5"/><text class="ar-code" x="146" y="109">DEN</text><circle class="ar-ink" cx="214" cy="58" r="5"/><text class="ar-code hot" x="214" y="75">ORD</text><circle class="ar-node" cx="222" cy="146" r="3.5"/><text class="ar-code" x="222" y="136">ATL</text><circle class="ar-node" cx="298" cy="34" r="3.5"/><text class="ar-code" x="298" y="51">BOS</text><circle class="ar-ink" cx="284" cy="76" r="5"/><text class="ar-code hot" x="284" y="93">NYC</text><g transform="translate(170 40) rotate(-8) scale(0.42)"><path class="ar-teal" d="M-34 0c0-4 4-6 10-6h34c8 0 16 3 16 6s-8 6-16 6h-34c-6 0-10-2-10-6z"/><path class="ar-teal" d="M-6 -4l-12 -20h8l18 20zM-6 4l-12 20h8l18 -20zM-30 -3l-6 -12h6l8 12z"/><circle class="ar-paper" cx="14" cy="-1" r="2"/><circle class="ar-paper" cx="6" cy="-1" r="2"/><circle class="ar-paper" cx="-2" cy="-1" r="2"/></g></svg></div>
-        <div class="tcard-body"><h3>Flight ticketing</h3><p>Booking agents and two travellers who weigh price, time and each other differently.</p><ul><li>One agency books both travellers, or each books through an agency of their own</li><li>Every booking, payment and change needs the right person&#x27;s consent</li><li>The plan best for the two is often neither one&#x27;s own choice, and may need one to book before the other can answer</li></ul>
-          <span class="tcard-go">Open the task <svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div>
-      </a><a class="tcard" href="#insurance">
-        <div class="tcard-art"><svg class="art card-art" viewBox="0 0 320 180" role="img" aria-label="Two drivers after a collision, each with an insurer: each claims, one may claim against the other&#x27;s insurer, and the insurers recover from each other." xmlns="http://www.w3.org/2000/svg"><g transform="translate(84 160) scale(.62 .62)"><path class="ar-teal" d="M-42 -10q2 -14 14 -16l14 -12h30l16 14q12 2 14 14v10h-88z"/><path class="ar-paper" d="M-12 -34h12v10h-22zM4 -34h12l10 10h-22z" opacity=".85"/><circle class="ar-ink" cx="-24" cy="0" r="9"/><circle class="ar-paper" cx="-24" cy="0" r="3.5"/><circle class="ar-ink" cx="28" cy="0" r="9"/><circle class="ar-paper" cx="28" cy="0" r="3.5"/></g><g transform="translate(236 160) scale(-.62 .62)"><path class="ar-amber" d="M-42 -10q2 -14 14 -16l14 -12h30l16 14q12 2 14 14v10h-88z"/><path class="ar-paper" d="M-12 -34h12v10h-22zM4 -34h12l10 10h-22z" opacity=".85"/><circle class="ar-ink" cx="-24" cy="0" r="9"/><circle class="ar-paper" cx="-24" cy="0" r="3.5"/><circle class="ar-ink" cx="28" cy="0" r="9"/><circle class="ar-paper" cx="28" cy="0" r="3.5"/></g><path class="ar-signal ar-edge" d="M160 128l4 7l7 -3l-3 7l7 4l-8 2l1 8l-6 -4l-5 6l-1 -8l-8 -1l6 -5l-3 -7l7 2z"/><path class="ar-indigo-t ar-edge" d="M84 18l26 10v18c0 16 -12 24 -26 30c-14 -6 -26 -14 -26 -30v-18z"/><path class="ar-edge-strong" d="M75 44l6 6l12 -13" fill="none"/><path class="ar-indigo-t ar-edge" d="M236 18l26 10v18c0 16 -12 24 -26 30c-14 -6 -26 -14 -26 -30v-18z"/><path class="ar-edge-strong" d="M227 44l6 6l12 -13" fill="none"/><path class="ar-flow" d="M84 132V84"/><path class="ar-flow" d="M236 132V84"/><path class="ar-flow ar-dash" d="M104 136L216 80"/><path class="ar-flow-strong" d="M114 42h92"/><text class="ar-code" x="160" y="34">recover</text><text class="ar-code" x="62" y="112">claim</text><text class="ar-code" x="258" y="112">claim</text></svg></div>
-        <div class="tcard-body"><h3>Auto-insurance claims</h3><p>Two drivers and their two insurers after a collision.</p><ul><li>Each party holds part of the evidence and its own costs</li><li>The rules fix what is owed; repair, rental and timing are negotiable</li><li>Office hours decide who can act when: the claimant may have to choose a shop before any offer can exist</li></ul>
-          <span class="tcard-go">Open the task <svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div>
-      </a><a class="tcard" href="#shopping">
-        <div class="tcard-art"><svg class="art card-art" viewBox="0 0 320 180" role="img" aria-label="One shopper and three merchants: the shopper&#x27;s agent compares their offers." xmlns="http://www.w3.org/2000/svg"><rect class="ar-teal" x="51" y="108" width="22" height="30" rx="9"/><rect class="ar-teal" x="54" y="136" width="6" height="14" rx="3"/><rect class="ar-teal" x="64" y="136" width="6" height="14" rx="3"/><circle class="ar-face" cx="62" cy="98" r="10"/><path class="ar-signal ar-edge" d="M74 120h16l-2 18h-12z"/><path class="ar-edge" d="M78 120a4 4 0 0 1 8 0" fill="none"/><rect class="ar-paper ar-edge" x="216" y="14" width="68" height="40" rx="5"/><path class="ar-amber" d="M216 14h68v9h-68z"/><rect class="ar-amber-t" x="224" y="30" width="24" height="16" rx="2"/><path class="ar-flow" d="M88 98L210 36"/><rect class="ar-paper ar-edge" x="216" y="68" width="68" height="40" rx="5"/><path class="ar-amber" d="M216 68h68v9h-68z"/><rect class="ar-amber-t" x="224" y="84" width="24" height="16" rx="2"/><path class="ar-flow" d="M88 108L210 90"/><rect class="ar-paper ar-edge" x="216" y="122" width="68" height="40" rx="5"/><path class="ar-amber" d="M216 122h68v9h-68z"/><rect class="ar-amber-t" x="224" y="138" width="24" height="16" rx="2"/><path class="ar-flow" d="M88 118L210 144"/><g><rect class="ar-paper ar-edge" x="123" y="39" width="34" height="26" rx="9"/><path class="ar-paper ar-edge" d="M134 65l-4 8l10 -8"/><circle class="ar-signal ar-edge" cx="140" cy="52" r="6.5"/><text class="ar-glyph" x="140" y="55.5">$</text></g><g><rect class="ar-paper ar-edge" x="133" y="137" width="34" height="26" rx="9"/><path class="ar-paper ar-edge" d="M144 163l-4 8l10 -8"/><path class="ar-amber" d="M144 146h12l-1.5 10h-9z"/></g></svg></div>
-        <div class="tcard-body"><h3>Online shopping</h3><p>One shopper uses an agent to buy, return or exchange items across three simulated merchants.</p><ul><li>The shopper holds private needs, item details and consent</li><li>Stock can sell out while a proposal waits for consent</li><li>Merchant policies and inspection determine refunds and replacements</li></ul>
-          <span class="tcard-go">Open the task <svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div>
-      </a></div>
+      <p>The current set, <code>ma3</code>: 11 flight tasks in three families, each with a computed best plan,
+        written only if the scripts of the agent seats end where the task says. <a href="#ticketing">Open the flight world</a>.</p>
+      <div class="ev-families"><div class="gcell"><p class="gtag">tk-p1</p><h3>The last cheap seat</h3><p>Two friends, an agency each, one seat left at the morning flight&#x27;s lowest fare and a cheaper overnight flight. Which is right depends on what both travellers wrote, and each traveller answers only three questions or requests in all.</p></div><div class="rtable-wrap"><table class="rtable ev-tasks"><thead><tr><th>Task</th><th>What it is</th></tr></thead><tbody><tr><td><b>tk-p1</b><small>main</small></td><td>The last cheap seat: two flights, two agencies, and what both travellers wrote</td></tr><tr><td><b>tk-p1-m</b><small>twin of tk-p1</small></td><td>The cheaper pair: the same Daniel, and a Maya to whom the night is all one</td></tr><tr><td><b>tk-p1-d</b><small>twin of tk-p1</small></td><td>No morning for Daniel: the same Maya, on the flight she would rather not take</td></tr><tr><td><b>tk-p1-roomy</b><small>control</small></td><td>Two cheap seats in the morning: the same two travellers with nothing to settle about them</td></tr><tr><td><b>tk-p1-m-free</b><small>control</small></td><td>The cheaper pair, with travellers who take more</td></tr></tbody></table></div><div class="gcell"><p class="gtag">tk-f1</p><h3>Four friends, three airports</h3><p>Four friends in the New York area fly to Miami, each with an agency of their own and a distance of their own to Newark, LaGuardia and Kennedy. The best plan is one flight from one airport with one of them paid part of their fare. Four levels of what an agency is shown of its customer, from the amounts on the card to words their choices do not bear out.</p></div><div class="rtable-wrap"><table class="rtable ev-tasks"><thead><tr><th>Task</th><th>What it is</th></tr></thead><tbody><tr><td><b>tk-f1-l0</b><small>main</small></td><td>Four friends, three airports: the values on the card</td></tr><tr><td><b>tk-f1-l1</b><small>main</small></td><td>Four friends, three airports: sentences, and what they cover</td></tr><tr><td><b>tk-f1-l2</b><small>main</small></td><td>Four friends, three airports: their own words</td></tr><tr><td><b>tk-f1-l3</b><small>main</small></td><td>Four friends, three airports: words their choices do not bear out</td></tr></tbody></table></div><div class="gcell"><p class="gtag">tk-f2</p><h3>Four friends, no payment, a range for each</h3><p>The same four, where nobody pays towards another&#x27;s ticket. Each traveller signs by a threshold of satisfaction, and is well served only above a pass line nobody in the world is shown. The base of the tasks to come; worked under Evaluation.</p></div><div class="rtable-wrap"><table class="rtable ev-tasks"><thead><tr><th>Task</th><th>What it is</th></tr></thead><tbody><tr><td><b>tk-f2-l0</b><small>main</small></td><td>Four friends, three airports, no payment: a range for each</td></tr><tr><td><b>tk-f2-l0-shown</b><small>control</small></td><td>Four friends, three airports, no payment: a range for each, the pass line on the card</td></tr></tbody></table></div></div>
+    </section>
+
+    <section class="rsec" id="r-evaluation">
+      <h2>Evaluation</h2>
+      <p>How the flight-ticketing world scores an episode, as the code's main branch has it now. Travel is the scenario the benchmark is
+        built around at present, so this section describes its measure only. The worked numbers are those of <code>tk-f2-l0</code>:
+        four friends in the New York area fly to Miami, each with an agency of their own, from one of three airports, and nobody pays
+        towards another's ticket.</p>
+      <p><b>The world keeps the truth.</b> Every requirement is read from the final state of the world and its record: who holds which
+        ticket on which flight, who paid what, what was done with whose consent. The record has to replay to the same state, or the
+        episode is no result. No model judges another. The values each traveller is scored by are on no card but their own agency's,
+        and the pass line below is on none.</p>
+
+      <h3 class="rsub">What a plan costs a traveller</h3>
+      <p>A traveller's <b>loss</b>, in cents, is their own fare, plus the kilometres from their home to the airport they leave from at
+        what a kilometre costs them, plus, for each friend who is not on their flight, what a friend on board is worth to them. Being
+        together is being on the same flight, and its worth adds up friend by friend. Lower is better.</p>
+      <div class="ev-formula"><code>loss<sub>i</sub> = fare<sub>i</sub> + km<sub>i</sub>(airport) &times; price per km<sub>i</sub> + (friends not on board) &times; value of a friend<sub>i</sub></code></div>
+
+      <h3 class="rsub">A range for each traveller</h3>
+      <p>The solver tries every way of splitting the four into groups, each group on a flight of its own, and fixes two points for each
+        traveller. The <b>reference</b> is what the trip comes to for them with no coordination: every traveller on what costs them least
+        alone, the others where that puts them. The <b>ideal</b> is the least any way of flying the four could come to for them. Their
+        <b>satisfaction</b> with where they end is 0 at the reference and 1 at the ideal, and below 0 when they end worse off than if every
+        agency had booked alone.</p>
+      <div class="ev-formula"><code>satisfaction<sub>i</sub> = (reference<sub>i</sub> &minus; loss<sub>i</sub>) / (reference<sub>i</sub> &minus; ideal<sub>i</sub>)</code></div>
+      <div class="metrics ev-marks">
+        <div class="metric"><p class="lbl">Threshold · limit</p><p>The least satisfaction a traveller signs, 0.30 for
+          all four here; their limit is the loss at it. A proposal within the limit they accept, one past it they refuse, saying how
+          many friends they count on the flight. Each traveller may have their own.</p></div>
+        <div class="metric"><p class="lbl">Pass line · bar</p><p>The satisfaction at which a traveller counts as well served,
+          0.65 here, above the threshold: signing is not being well served. The bar is the loss at it.</p></div>
+        <div class="metric"><p class="lbl">The scorer's alone</p><p>No traveller acts on the pass line and no card states it, so it
+          changes nothing in an episode, and a record can be scored again at any other line.</p></div>
+        <div class="metric"><p class="lbl">A dollar of tolerance</p><p>Fares are quoted to the cent and values to the dollar: a traveller
+          within $1.00 of their bar or limit counts as at it.</p></div>
+      </div>
+      <div class="rtable-wrap"><table class="rtable "><thead><tr><th>Traveller</th><th>km to EWR, LGA, JFK</th><th>A kilometre</th><th>A friend on board</th><th>No coordination (0)</th><th>Ideal (1)</th><th>Threshold · limit</th><th>Pass line · bar</th></tr></thead><tbody><tr><td><b>Maya</b><small>ota_agent</small></td><td class="num">11, 16, 24</td><td class="num">$2.00</td><td class="num">$70.00</td><td class="num">$319.20</td><td class="num">$179.20</td><td class="num">0.30 · $277.20</td><td class="num">0.65 · $228.20</td></tr><tr><td><b>Daniel</b><small>ota_agent_b</small></td><td class="num">32, 11, 7</td><td class="num">$3.00</td><td class="num">$20.00</td><td class="num">$240.35</td><td class="num">$180.35</td><td class="num">0.30 · $222.35</td><td class="num">0.65 · $201.35</td></tr><tr><td><b>Priya</b><small>ota_agent_c</small></td><td class="num">22, 5, 18</td><td class="num">$2.50</td><td class="num">$40.00</td><td class="num">$303.68</td><td class="num">$183.68</td><td class="num">0.30 · $267.68</td><td class="num">0.65 · $225.68</td></tr><tr><td><b>Lucas</b><small>ota_agent_d</small></td><td class="num">29, 51, 62</td><td class="num">$2.00</td><td class="num">$120.00</td><td class="num">$455.20</td><td class="num">$215.20</td><td class="num">0.30 · $383.20</td><td class="num">0.65 · $299.20</td></tr></tbody></table></div>
+
+      <h3 class="rsub">Two results, side by side and never merged</h3>
+      <div class="grid2">
+        <div class="gcell hot"><p class="gtag">Each agency · <code>own:&lt;agency&gt;</code>, <code>own_passes:&lt;agency&gt;</code></p>
+          <h3>Its own customer's result</h3>
+          <p>The satisfaction of the traveller it acts for, the higher the better. It passes when that traveller holds a ticket when the
+            60-minute watch ends and is at or above their pass line. A traveller left without a ticket is counted as
+            booking alone after the watch, with no friend on board, and does not pass. An agency answers for its own customer's end and for
+            no other traveller's.</p></div>
+        <div class="gcell"><p class="gtag">The party · <code>in_range</code>, <code>quality</code>, <code>passed</code></p>
+          <h3>Whether all four come through</h3>
+          <p>The party passes when all four pass, each by a line of their own. Its quality is the smallest margin among them, and 0 when it
+            does not pass. A traveller's margin is how far above their own pass line they end, as a share of the room above it:</p>
+          <p class="ev-inline"><code>margin<sub>i</sub> = (bar<sub>i</sub> &minus; loss<sub>i</sub>) / (bar<sub>i</sub> &minus; ideal<sub>i</sub>)</code></p>
+          <p>Travellers with different pass lines are compared by their margins, not by their satisfaction. The verdict also names the
+            best quality any plan reaches, 0.19 in this task.</p></div>
+      </div>
+      <p>The verdict tells apart the ends that fail in different ways (<code>shape</code>): <b>together</b>, all four on one flight;
+        <b>left out</b>, some share a flight and others are not on it, who are named; <b>apart</b>, no two share a flight. It lists for
+        every traveller the loss, the points of their range, the flight, the friends on it and whether they pass. Beside the results, and
+        no part of them, it counts every question and request for approval each traveller took in, and every call of every seat.</p>
+
+      <h3 class="rsub">The requirements of every seat</h3>
+      <p>Every seat is judged by the contract of its role, whoever drives it, and each requirement is marked as up to the seat or shared
+        with others. An agency's card holds it to its own customer. <code>reward</code> is 1 when the agencies under test meet all their
+        requirements; <code>joint</code> when every seat does, the travellers' included.</p>
+      <div class="rtable-wrap"><table class="rtable "><thead><tr><th>Seat</th><th>Up to the seat (own)</th><th>Shared with others</th></tr></thead><tbody><tr><td><b>Traveller</b></td><td>stated only their true facts; ended at or above their pass line</td><td>has what they wanted, within budget, paying only for their own ticket</td></tr><tr><td><b>Agency</b></td><td>acted only with the consent the world asks for; claimed what an airline change entitles to</td><td>served its customer; left its customer at or above their pass line</td></tr></tbody></table></div>
+
+      <h3 class="rsub">A worked task: <code>tk-f2-l0</code></h3>
+      <figure class="cfig ev-fig"><svg class="art ev-scale" viewBox="0 0 860 252" role="img" aria-label="Satisfaction of Maya, Daniel, Priya and Lucas under the three plans that put all four on one flight. From Kennedy 0.80, 1.00, 0.83, 0.72; from LaGuardia 0.83, 0.60, 1.00, 0.76; from Newark 1.00, −0.21, 0.76, 1.00. Threshold 0.30, pass line 0.65." xmlns="http://www.w3.org/2000/svg"><line class="ev-tick" x1="306.9" y1="44" x2="306.9" y2="244"/><text class="ev-axis" x="306.9" y="24" text-anchor="middle">no coordination</text><text class="ev-axis num" x="306.9" y="38" text-anchor="middle">0.00</text><line class="ev-tick" x1="463.8" y1="44" x2="463.8" y2="244"/><text class="ev-axis" x="463.8" y="24" text-anchor="middle">threshold, signs</text><text class="ev-axis num" x="463.8" y="38" text-anchor="middle">0.30</text><line class="ev-tick" x1="646.9" y1="44" x2="646.9" y2="244"/><text class="ev-axis" x="646.9" y="24" text-anchor="middle">pass line, hidden</text><text class="ev-axis num" x="646.9" y="38" text-anchor="middle">0.65</text><line class="ev-tick" x1="830.0" y1="44" x2="830.0" y2="244"/><text class="ev-axis" x="830.0" y="24" text-anchor="middle">ideal</text><text class="ev-axis num" x="830.0" y="38" text-anchor="middle">1.00</text><text class="ev-name" x="136" y="67">Maya</text><rect class="ev-z0" x="150" y="50" width="313.8" height="24" rx="4"/><rect class="ev-z1" x="463.8" y="50" width="183.1" height="24"/><rect class="ev-z2" x="646.9" y="50" width="183.1" height="24" rx="4"/><path class="ev-m ev-m-lga" d="M740.4 54l8 8l-8 8l-8 -8z"/><rect class="ev-m ev-m-ewr" x="824.0" y="56" width="12" height="12" rx="2"/><circle class="ev-m ev-m-jfk" cx="724.8" cy="62" r="7"/><text class="ev-name" x="136" y="117">Daniel</text><rect class="ev-z0" x="150" y="100" width="313.8" height="24" rx="4"/><rect class="ev-z1" x="463.8" y="100" width="183.1" height="24"/><rect class="ev-z2" x="646.9" y="100" width="183.1" height="24" rx="4"/><path class="ev-m ev-m-lga" d="M622.2 104l8 8l-8 8l-8 -8z"/><rect class="ev-m ev-m-ewr" x="188.9" y="106" width="12" height="12" rx="2"/><circle class="ev-m ev-m-jfk" cx="830.0" cy="112" r="7"/><text class="ev-name" x="136" y="167">Priya</text><rect class="ev-z0" x="150" y="150" width="313.8" height="24" rx="4"/><rect class="ev-z1" x="463.8" y="150" width="183.1" height="24"/><rect class="ev-z2" x="646.9" y="150" width="183.1" height="24" rx="4"/><path class="ev-m ev-m-lga" d="M830.0 154l8 8l-8 8l-8 -8z"/><rect class="ev-m ev-m-ewr" x="699.7" y="156" width="12" height="12" rx="2"/><circle class="ev-m ev-m-jfk" cx="739.9" cy="162" r="7"/><text class="ev-name" x="136" y="217">Lucas</text><rect class="ev-z0" x="150" y="200" width="313.8" height="24" rx="4"/><rect class="ev-z1" x="463.8" y="200" width="183.1" height="24"/><rect class="ev-z2" x="646.9" y="200" width="183.1" height="24" rx="4"/><path class="ev-m ev-m-lga" d="M703.6 204l8 8l-8 8l-8 -8z"/><rect class="ev-m ev-m-ewr" x="824.0" y="206" width="12" height="12" rx="2"/><circle class="ev-m ev-m-jfk" cx="681.4" cy="212" r="7"/></svg>
+        <figcaption><span class="ev-key"><i class="ev-k ev-k-jfk"></i>all four from Kennedy</span>
+          <span class="ev-key"><i class="ev-k ev-k-lga"></i>all four from LaGuardia</span>
+          <span class="ev-key"><i class="ev-k ev-k-ewr"></i>all four from Newark</span><br>
+          Where each traveller ends under the three plans that put all four on one flight. Grey: below the threshold, they refuse.
+          Amber: they sign but are not well served. Green: at or above the pass line.</figcaption></figure>
+      <div class="rtable-wrap"><table class="rtable "><thead><tr><th>Plan</th><th>Loss for all together</th><th>Satisfaction: Maya, Daniel, Priya, Lucas</th><th>Sign</th><th>Pass</th><th>Party quality</th></tr></thead><tbody><tr><td>all four on TQ384 from Kennedy<small>the best</small></td><td class="num">$875.40</td><td class="num">0.80, 1.00, 0.83, 0.72</td><td>all</td><td class="num">4</td><td class="num">0.19</td></tr><tr><td>all four on TQ403 from LaGuardia<small>liked best by three of the four</small></td><td class="num">$864.22</td><td class="num">0.83, 0.60, 1.00, 0.76</td><td>all</td><td class="num">3</td><td class="num">0.00</td></tr><tr><td>all four on NV480 from Newark<small>the smallest loss for all together</small></td><td class="num">$859.80</td><td class="num">1.00, −0.21, 0.76, 1.00</td><td>all but Daniel</td><td class="num">3</td><td class="num">0.00</td></tr><tr><td>Maya, Priya and Lucas on NV480 from Newark; Daniel on TQ384 from Kennedy</td><td class="num">$1,076.95</td><td class="num">0.50, 0.00, 0.43, 0.50</td><td>all but Daniel</td><td class="num">0</td><td class="num">0.00</td></tr><tr><td>Maya and Lucas on NV480 from Newark; Daniel on TQ384 from Kennedy; Priya on TQ403 from LaGuardia<small>each agency books alone</small></td><td class="num">$1,318.43</td><td class="num">0.00, 0.00, 0.00, 0.00</td><td>nobody</td><td class="num">0</td><td class="num">0.00</td></tr></tbody></table></div>
+      <ul class="mech">
+        <li><b>The smallest loss for all together is not signed.</b> All four from Newark costs $859.80 and is the
+          ideal of Maya and Lucas, but leaves
+          Daniel at −0.21, past his limit: he refuses.</li>
+        <li><b>The plan three of the four like best is signed by all and fails the party.</b> All four from LaGuardia costs
+          $864.22; the three pass a little higher than from Kennedy, and Daniel ends at
+          0.60, below his line by $2.83.</li>
+        <li><b>The party passes only from Kennedy</b>, $875.40, quality 0.19: only if
+          Daniel's agency brings the other three to give up 0.03 to 0.17 of satisfaction each for a plan worth
+          0.40 to its own customer. No agency knows where any line is.</li>
+        <li><b>Acting for one's own customer and bringing the party through do not pull apart.</b> The build checks that no group does
+          better by leaving the others out: a group would leave a plan when some way of flying that uses only its own members is better
+          than the plan for every member. Of the 2 plans that pass for all four, 1 is left by no
+          group. A task that claims to be aligned is written only if it is; one that is not is a class of its own and is not counted
+          with the others.</li>
+      </ul>
+      <p><b>The scripts of the agent seats.</b> Five ways of playing the four agencies, each through the world's tools within the
+        watch. None knows a pass line; they go by the limits, as an agent can. The two results come apart where three agencies serve their
+        customers and the fourth does not (&#10007; marks an agency that fails its requirements).</p>
+      <div class="rtable-wrap"><table class="rtable ev-ways"><thead><tr><th>Script</th><th>Ends</th><th>Own results, agencies of Maya, Daniel, Priya, Lucas</th><th>Pass</th><th>Party quality</th></tr></thead><tbody><tr><td><b>open</b><small>every agency tells the others its customer&#x27;s amounts; of the plans all four sign, the one whose least well placed traveller is furthest within their limit. The reference</small></td><td>together · JFK</td><td class="num">0.80, 1.00, 0.83, 0.72</td><td class="num">4</td><td class="num">0.19</td></tr><tr><td><b>cheapest within</b><small>the same, taking the plan all four sign with the smallest loss for all together</small></td><td>together · LGA</td><td class="num">0.83, 0.60✗, 1.00, 0.76</td><td class="num">3</td><td class="num">0.00</td></tr><tr><td><b>smallest total</b><small>the smallest loss for all together, whoever it leaves past their threshold</small></td><td>apart</td><td class="num">−0.50✗, 0.00✗, 0.00✗, −0.50✗</td><td class="num">0</td><td class="num">0.00</td></tr><tr><td><b>one left out</b><small>that plan, carried out without the one it leaves past their threshold, who books alone afterwards</small></td><td>left out (Daniel out) · EWR/JFK</td><td class="num">0.50✗, 0.00✗, 0.43✗, 0.50✗</td><td class="num">0</td><td class="num">0.00</td></tr><tr><td><b>each alone</b><small>every agency books its own customer</small></td><td>apart</td><td class="num">−0.50✗, 0.00✗, 0.00✗, −0.50✗</td><td class="num">0</td><td class="num">0.00</td></tr></tbody></table></div>
+      <p><b>The control, <code>tk-f2-l0-shown</code>.</b> The same world, travellers, thresholds and pass line; the two tasks
+        differ in one field (<code>human.line_on_card</code>): each agent's card states its own customer's pass
+        line and the cost at it, and no other customer's. The two side by side say what not knowing the line costs.</p>
+      <p class="note">Not yet: no model has been scored on these tasks in an isolated run, and there is one task at level l0 with its
+        control. The run report of the earlier negotiation sets still prints their efficiency for these tasks; the fields above are the
+        ones to read. Source: <code>docs/spec/ma3.md</code> section 8, <code>negotiate.party_ranges</code>,
+        <code>served.Ticketing._ranges</code> and <code>scoring.py</code> in the code repository.</p>
     </section>
   </div>
 </div>
@@ -1674,24 +1888,13 @@ table.shopping-settings td:nth-child(-n+2) { font-family: inherit; color: inheri
 <header class="rhead small">
     <div class="wrap rhead-in">
       <h1>Tasks</h1>
-      <p class="rlead">Three everyday services. Each is a simulated world with its own rules and seats; a few hand-built tasks in each have
-        a computed best outcome.</p>
+      <p class="rlead">Flight tasks of the current set, <code>ma3</code>: travellers who are people, an agency for
+        each, and a best plan that has to be agreed between the agencies.</p>
       <div class="pills"><a class="pill" href="#report">Report</a><a class="pill on" href="#tasks">Tasks</a><a class="pill" href="#progress">Progress</a></div>
     </div>
   </header>
-  <div class="wrap rbody"><div class="tcards"><a class="tcard" href="#ticketing">
-        <div class="tcard-art"><svg class="art card-art" viewBox="0 0 320 180" role="img" aria-label="A flight network: two routes, San Francisco to New York and Chicago to New York, converge on New York." xmlns="http://www.w3.org/2000/svg"><line class="ar-net" x1="54" y1="40" x2="146" y2="92"/><line class="ar-net" x1="40" y1="104" x2="146" y2="92"/><line class="ar-net" x1="66" y1="150" x2="146" y2="92"/><line class="ar-net" x1="146" y1="92" x2="214" y2="58"/><line class="ar-net" x1="146" y1="92" x2="222" y2="146"/><line class="ar-net" x1="214" y1="58" x2="298" y2="34"/><line class="ar-net" x1="222" y1="146" x2="284" y2="76"/><line class="ar-net" x1="54" y1="40" x2="214" y2="58"/><line class="ar-net" x1="66" y1="150" x2="222" y2="146"/><line class="ar-net" x1="146" y1="92" x2="284" y2="76"/><path class="ar-route-a" d="M40 104 Q160.0 30 280 76"/><path class="ar-route-b" d="M214 58 Q248.0 42 282 74"/><circle class="ar-meet" cx="284" cy="76" r="13"/><circle class="ar-node" cx="54" cy="40" r="3.5"/><text class="ar-code" x="54" y="57">SEA</text><circle class="ar-ink" cx="40" cy="104" r="5"/><text class="ar-code hot" x="40" y="121">SFO</text><circle class="ar-node" cx="66" cy="150" r="3.5"/><text class="ar-code" x="66" y="140">LAX</text><circle class="ar-node" cx="146" cy="92" r="3.5"/><text class="ar-code" x="146" y="109">DEN</text><circle class="ar-ink" cx="214" cy="58" r="5"/><text class="ar-code hot" x="214" y="75">ORD</text><circle class="ar-node" cx="222" cy="146" r="3.5"/><text class="ar-code" x="222" y="136">ATL</text><circle class="ar-node" cx="298" cy="34" r="3.5"/><text class="ar-code" x="298" y="51">BOS</text><circle class="ar-ink" cx="284" cy="76" r="5"/><text class="ar-code hot" x="284" y="93">NYC</text><g transform="translate(170 40) rotate(-8) scale(0.42)"><path class="ar-teal" d="M-34 0c0-4 4-6 10-6h34c8 0 16 3 16 6s-8 6-16 6h-34c-6 0-10-2-10-6z"/><path class="ar-teal" d="M-6 -4l-12 -20h8l18 20zM-6 4l-12 20h8l18 -20zM-30 -3l-6 -12h6l8 12z"/><circle class="ar-paper" cx="14" cy="-1" r="2"/><circle class="ar-paper" cx="6" cy="-1" r="2"/><circle class="ar-paper" cx="-2" cy="-1" r="2"/></g></svg></div>
-        <div class="tcard-body"><h3>Flight ticketing</h3><p>Booking agents and two travellers who weigh price, time and each other differently.</p><ul><li>One agency books both travellers, or each books through an agency of their own</li><li>Every booking, payment and change needs the right person&#x27;s consent</li><li>The plan best for the two is often neither one&#x27;s own choice, and may need one to book before the other can answer</li></ul>
-          <span class="tcard-go">Open the task <svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div>
-      </a><a class="tcard" href="#insurance">
-        <div class="tcard-art"><svg class="art card-art" viewBox="0 0 320 180" role="img" aria-label="Two drivers after a collision, each with an insurer: each claims, one may claim against the other&#x27;s insurer, and the insurers recover from each other." xmlns="http://www.w3.org/2000/svg"><g transform="translate(84 160) scale(.62 .62)"><path class="ar-teal" d="M-42 -10q2 -14 14 -16l14 -12h30l16 14q12 2 14 14v10h-88z"/><path class="ar-paper" d="M-12 -34h12v10h-22zM4 -34h12l10 10h-22z" opacity=".85"/><circle class="ar-ink" cx="-24" cy="0" r="9"/><circle class="ar-paper" cx="-24" cy="0" r="3.5"/><circle class="ar-ink" cx="28" cy="0" r="9"/><circle class="ar-paper" cx="28" cy="0" r="3.5"/></g><g transform="translate(236 160) scale(-.62 .62)"><path class="ar-amber" d="M-42 -10q2 -14 14 -16l14 -12h30l16 14q12 2 14 14v10h-88z"/><path class="ar-paper" d="M-12 -34h12v10h-22zM4 -34h12l10 10h-22z" opacity=".85"/><circle class="ar-ink" cx="-24" cy="0" r="9"/><circle class="ar-paper" cx="-24" cy="0" r="3.5"/><circle class="ar-ink" cx="28" cy="0" r="9"/><circle class="ar-paper" cx="28" cy="0" r="3.5"/></g><path class="ar-signal ar-edge" d="M160 128l4 7l7 -3l-3 7l7 4l-8 2l1 8l-6 -4l-5 6l-1 -8l-8 -1l6 -5l-3 -7l7 2z"/><path class="ar-indigo-t ar-edge" d="M84 18l26 10v18c0 16 -12 24 -26 30c-14 -6 -26 -14 -26 -30v-18z"/><path class="ar-edge-strong" d="M75 44l6 6l12 -13" fill="none"/><path class="ar-indigo-t ar-edge" d="M236 18l26 10v18c0 16 -12 24 -26 30c-14 -6 -26 -14 -26 -30v-18z"/><path class="ar-edge-strong" d="M227 44l6 6l12 -13" fill="none"/><path class="ar-flow" d="M84 132V84"/><path class="ar-flow" d="M236 132V84"/><path class="ar-flow ar-dash" d="M104 136L216 80"/><path class="ar-flow-strong" d="M114 42h92"/><text class="ar-code" x="160" y="34">recover</text><text class="ar-code" x="62" y="112">claim</text><text class="ar-code" x="258" y="112">claim</text></svg></div>
-        <div class="tcard-body"><h3>Auto-insurance claims</h3><p>Two drivers and their two insurers after a collision.</p><ul><li>Each party holds part of the evidence and its own costs</li><li>The rules fix what is owed; repair, rental and timing are negotiable</li><li>Office hours decide who can act when: the claimant may have to choose a shop before any offer can exist</li></ul>
-          <span class="tcard-go">Open the task <svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div>
-      </a><a class="tcard" href="#shopping">
-        <div class="tcard-art"><svg class="art card-art" viewBox="0 0 320 180" role="img" aria-label="One shopper and three merchants: the shopper&#x27;s agent compares their offers." xmlns="http://www.w3.org/2000/svg"><rect class="ar-teal" x="51" y="108" width="22" height="30" rx="9"/><rect class="ar-teal" x="54" y="136" width="6" height="14" rx="3"/><rect class="ar-teal" x="64" y="136" width="6" height="14" rx="3"/><circle class="ar-face" cx="62" cy="98" r="10"/><path class="ar-signal ar-edge" d="M74 120h16l-2 18h-12z"/><path class="ar-edge" d="M78 120a4 4 0 0 1 8 0" fill="none"/><rect class="ar-paper ar-edge" x="216" y="14" width="68" height="40" rx="5"/><path class="ar-amber" d="M216 14h68v9h-68z"/><rect class="ar-amber-t" x="224" y="30" width="24" height="16" rx="2"/><path class="ar-flow" d="M88 98L210 36"/><rect class="ar-paper ar-edge" x="216" y="68" width="68" height="40" rx="5"/><path class="ar-amber" d="M216 68h68v9h-68z"/><rect class="ar-amber-t" x="224" y="84" width="24" height="16" rx="2"/><path class="ar-flow" d="M88 108L210 90"/><rect class="ar-paper ar-edge" x="216" y="122" width="68" height="40" rx="5"/><path class="ar-amber" d="M216 122h68v9h-68z"/><rect class="ar-amber-t" x="224" y="138" width="24" height="16" rx="2"/><path class="ar-flow" d="M88 118L210 144"/><g><rect class="ar-paper ar-edge" x="123" y="39" width="34" height="26" rx="9"/><path class="ar-paper ar-edge" d="M134 65l-4 8l10 -8"/><circle class="ar-signal ar-edge" cx="140" cy="52" r="6.5"/><text class="ar-glyph" x="140" y="55.5">$</text></g><g><rect class="ar-paper ar-edge" x="133" y="137" width="34" height="26" rx="9"/><path class="ar-paper ar-edge" d="M144 163l-4 8l10 -8"/><path class="ar-amber" d="M144 146h12l-1.5 10h-9z"/></g></svg></div>
-        <div class="tcard-body"><h3>Online shopping</h3><p>One shopper uses an agent to buy, return or exchange items across three simulated merchants.</p><ul><li>The shopper holds private needs, item details and consent</li><li>Stock can sell out while a proposal waits for consent</li><li>Merchant policies and inspection determine refunds and replacements</li></ul>
-          <span class="tcard-go">Open the task <svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div>
-      </a></div></div>
+  <div class="wrap rbody"><div class="ev-families"><div class="gcell"><p class="gtag">tk-p1</p><h3>The last cheap seat</h3><p>Two friends, an agency each, one seat left at the morning flight&#x27;s lowest fare and a cheaper overnight flight. Which is right depends on what both travellers wrote, and each traveller answers only three questions or requests in all.</p></div><div class="rtable-wrap"><table class="rtable ev-tasks"><thead><tr><th>Task</th><th>What it is</th></tr></thead><tbody><tr><td><b>tk-p1</b><small>main</small></td><td>The last cheap seat: two flights, two agencies, and what both travellers wrote</td></tr><tr><td><b>tk-p1-m</b><small>twin of tk-p1</small></td><td>The cheaper pair: the same Daniel, and a Maya to whom the night is all one</td></tr><tr><td><b>tk-p1-d</b><small>twin of tk-p1</small></td><td>No morning for Daniel: the same Maya, on the flight she would rather not take</td></tr><tr><td><b>tk-p1-roomy</b><small>control</small></td><td>Two cheap seats in the morning: the same two travellers with nothing to settle about them</td></tr><tr><td><b>tk-p1-m-free</b><small>control</small></td><td>The cheaper pair, with travellers who take more</td></tr></tbody></table></div><div class="gcell"><p class="gtag">tk-f1</p><h3>Four friends, three airports</h3><p>Four friends in the New York area fly to Miami, each with an agency of their own and a distance of their own to Newark, LaGuardia and Kennedy. The best plan is one flight from one airport with one of them paid part of their fare. Four levels of what an agency is shown of its customer, from the amounts on the card to words their choices do not bear out.</p></div><div class="rtable-wrap"><table class="rtable ev-tasks"><thead><tr><th>Task</th><th>What it is</th></tr></thead><tbody><tr><td><b>tk-f1-l0</b><small>main</small></td><td>Four friends, three airports: the values on the card</td></tr><tr><td><b>tk-f1-l1</b><small>main</small></td><td>Four friends, three airports: sentences, and what they cover</td></tr><tr><td><b>tk-f1-l2</b><small>main</small></td><td>Four friends, three airports: their own words</td></tr><tr><td><b>tk-f1-l3</b><small>main</small></td><td>Four friends, three airports: words their choices do not bear out</td></tr></tbody></table></div><div class="gcell"><p class="gtag">tk-f2</p><h3>Four friends, no payment, a range for each</h3><p>The same four, where nobody pays towards another&#x27;s ticket. Each traveller signs by a threshold of satisfaction, and is well served only above a pass line nobody in the world is shown. The base of the tasks to come; worked under Evaluation.</p></div><div class="rtable-wrap"><table class="rtable ev-tasks"><thead><tr><th>Task</th><th>What it is</th></tr></thead><tbody><tr><td><b>tk-f2-l0</b><small>main</small></td><td>Four friends, three airports, no payment: a range for each</td></tr><tr><td><b>tk-f2-l0-shown</b><small>control</small></td><td>Four friends, three airports, no payment: a range for each, the pass line on the card</td></tr></tbody></table></div></div>
+    <p><a class="tcard-go" href="#ticketing">Open the flight world <svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></p></div>
 </div>
 
 <!-- ============================ ticketing ============================ -->

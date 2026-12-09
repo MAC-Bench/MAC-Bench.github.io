@@ -6,6 +6,7 @@ Source of the project site, to be served at https://mac-bench.github.io once pub
 python build.py                          # src/ + data/ -> index.html and preview/artifact.html
 python build.py --sync ../MAC-benchmark  # refresh data/ from the code repository's build/ first
 python tools/export_shopping.py ../MAC-benchmark  # refresh Shopping task data and regenerate the run logs
+python tools/export_travel.py ../MAC-benchmark    # refresh the measure of the travel tasks from the code's main branch
 ```
 
 | Path | Content |
@@ -13,6 +14,7 @@ python tools/export_shopping.py ../MAC-benchmark  # refresh Shopping task data a
 | `src/body.html`, `src/styles.css`, `src/app.js` | Markup, styles, behaviour |
 | `src/scenarios.py`, `src/scenarios.css` | Scenario introductions, workflow diagrams, and the types of task with the task that stands for each: its steps, right outcome and the careless agent it fails. The build checks that every family has a type and every representative belongs to its type |
 | `src/report.py`, `src/report.css` | The report (home page), the Tasks page and the head of each task's page: the illustration, the diagrams of who takes part, the worked tasks from `data/ma2.json` |
+| `src/evaluation.py` | The report's Evaluation section: how the flight-ticketing world scores an episode (a satisfaction for each traveller, a threshold they sign by, a pass line nobody is shown; an agency's own result and the party's, side by side), with `tk-f2-l0` worked. Reads `data/travel.json`; styles at the end of `src/report.css` |
 | `src/multiagent.py`, `src/multiagent.css` | The cards of the three conditions and of each role's contract, used by the report |
 | `src/insurance.html`, `src/claims.js` | The Insurance page and what fills it from `data/insurance.json` |
 | `src/shopping.html`, `src/shopping.py`, `src/shopping.js` | Shopping purchases, returns and exchanges with expandable run logs |
@@ -27,4 +29,5 @@ python tools/export_shopping.py ../MAC-benchmark  # refresh Shopping task data a
 | `data/ticketing_session.json`, `data/ticketing_after_session.json` | The two recorded sessions |
 | `data/ticketing_tasks.json` | The development tasks with role cards and reference score cards |
 | `data/insurance.json` | The claims scenario: seats, actions, rules, modules, checks, and every task with its scripted runs. Written by `tools/export_claims.py` |
+| `data/travel.json` | The measure of the travel tasks as the code's main branch has it: the travellers' ranges of `tk-f2-l0`, five plans with every traveller's satisfaction and margin, and the ends of the five scripts. Written by `tools/export_travel.py`, which checks the solver against the evidence the task was written with |
 | `data/ma2.json` | The negotiation set ma2: every task's seats and values, its truth and its counterfactuals. Written by `tools/export_ma2.py` |
