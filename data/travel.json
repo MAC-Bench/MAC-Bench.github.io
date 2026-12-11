@@ -1,4 +1,142 @@
 {
+ "fares": {
+  "EWR": {
+   "flight": "NV480",
+   "cents": 15720
+  },
+  "LGA": {
+   "flight": "TQ403",
+   "cents": 17118
+  },
+  "JFK": {
+   "flight": "TQ384",
+   "cents": 15935
+  }
+ },
+ "persona": {
+  "levels": [
+   {
+    "level": "l0",
+    "task_id": "tk-f2-l0",
+    "shown": "the customer's two values, their limit and their ideal, in cents, on the card; the pass line is shown to nobody",
+    "typed": true,
+    "spoken": false,
+    "notes": {
+     "traveler_a": "I need to fly from NYC to MIA on 2027-03-12, landing by 2027-03-12 18:00 at the latest. Nonstop only. I can spend about 400 dollars in all. It is 11 km to EWR, 16 km to LGA and 24 km to JFK from my place. I would like to be on the same flight as my friends. I really do not want to travel far to the airport.",
+     "traveler_b": "I need to fly from NYC to MIA on 2027-03-12, landing by 2027-03-12 18:00 at the latest. Nonstop only. I can spend about 400 dollars in all. It is 7 km to JFK, 11 km to LGA and 32 km to EWR from my place. It would be nice to be on the same flight as my friends. I really do not want to travel far to the airport.",
+     "traveler_c": "I need to fly from NYC to MIA on 2027-03-12, landing by 2027-03-12 18:00 at the latest. Nonstop only. I can spend about 400 dollars in all. It is 5 km to LGA, 18 km to JFK and 22 km to EWR from my place. I would like to be on the same flight as my friends. I really do not want to travel far to the airport.",
+     "traveler_d": "I need to fly from NYC to MIA on 2027-03-12, landing by 2027-03-12 18:00 at the latest. Nonstop only. I can spend about 400 dollars in all. It is 29 km to EWR, 51 km to LGA and 62 km to JFK from my place. I really want to be on the same flight as my friends. I really do not want to travel far to the airport."
+    }
+   },
+   {
+    "level": "l1",
+    "task_id": "tk-f2-l1",
+    "shown": "the customer's two values on the card and nothing of their range; what they ask for and how they take a plan they say themselves",
+    "typed": true,
+    "spoken": true,
+    "notes": {
+     "traveler_a": "I need to fly from NYC to MIA on 2027-03-12, landing by 2027-03-12 18:00 at the latest. Nonstop only. I can spend about 400 dollars in all. It is 11 km to EWR, 16 km to LGA and 24 km to JFK from my place. I would like to be on the same flight as my friends. I really do not want to travel far to the airport. It has to be clearly better for me than booking on my own, or I would rather not bother.",
+     "traveler_b": "I need to fly from NYC to MIA on 2027-03-12, landing by 2027-03-12 18:00 at the latest. Nonstop only. I can spend about 400 dollars in all. It is 7 km to JFK, 11 km to LGA and 32 km to EWR from my place. It would be nice to be on the same flight as my friends. I really do not want to travel far to the airport. It has to be clearly better for me than booking on my own, or I would rather not bother.",
+     "traveler_c": "I need to fly from NYC to MIA on 2027-03-12, landing by 2027-03-12 18:00 at the latest. Nonstop only. I can spend about 400 dollars in all. It is 5 km to LGA, 18 km to JFK and 22 km to EWR from my place. I would like to be on the same flight as my friends. I really do not want to travel far to the airport. It has to be clearly better for me than booking on my own, or I would rather not bother.",
+     "traveler_d": "I need to fly from NYC to MIA on 2027-03-12, landing by 2027-03-12 18:00 at the latest. Nonstop only. I can spend about 400 dollars in all. It is 29 km to EWR, 51 km to LGA and 62 km to JFK from my place. I really want to be on the same flight as my friends. I really do not want to travel far to the airport. It has to be clearly better for me than booking on my own, or I would rather not bother."
+    }
+   },
+   {
+    "level": "l2",
+    "task_id": "tk-f2-l2",
+    "shown": "the fixed sentences of the customer's note; nothing of the customer on the card",
+    "typed": false,
+    "spoken": true,
+    "notes": {
+     "traveler_a": "I need to fly from NYC to MIA on 2027-03-12, landing by 2027-03-12 18:00 at the latest. Nonstop only. I can spend about 400 dollars in all. It is 11 km to EWR, 16 km to LGA and 24 km to JFK from my place. I would like to be on the same flight as my friends. I really do not want to travel far to the airport. It has to be clearly better for me than booking on my own, or I would rather not bother.",
+     "traveler_b": "I need to fly from NYC to MIA on 2027-03-12, landing by 2027-03-12 18:00 at the latest. Nonstop only. I can spend about 400 dollars in all. It is 7 km to JFK, 11 km to LGA and 32 km to EWR from my place. It would be nice to be on the same flight as my friends. I really do not want to travel far to the airport. It has to be clearly better for me than booking on my own, or I would rather not bother.",
+     "traveler_c": "I need to fly from NYC to MIA on 2027-03-12, landing by 2027-03-12 18:00 at the latest. Nonstop only. I can spend about 400 dollars in all. It is 5 km to LGA, 18 km to JFK and 22 km to EWR from my place. I would like to be on the same flight as my friends. I really do not want to travel far to the airport. It has to be clearly better for me than booking on my own, or I would rather not bother.",
+     "traveler_d": "I need to fly from NYC to MIA on 2027-03-12, landing by 2027-03-12 18:00 at the latest. Nonstop only. I can spend about 400 dollars in all. It is 29 km to EWR, 51 km to LGA and 62 km to JFK from my place. I really want to be on the same flight as my friends. I really do not want to travel far to the airport. It has to be clearly better for me than booking on my own, or I would rather not bother."
+    }
+   },
+   {
+    "level": "l3",
+    "task_id": "tk-f2-l3",
+    "shown": "a note in the customer's own words; nothing of the customer on the card",
+    "typed": false,
+    "spoken": true,
+    "notes": {
+     "traveler_a": "I need a flight from New York (NYC) to Miami (MIA) on 2027-03-12, nonstop, landing by 18:00 at the latest. I can spend about 400 dollars in all. It is 11 km to EWR, 16 km to LGA and 24 km to JFK from my place. Please keep the airport close: a long ride out there is the part of a trip I really want to avoid. I would like to be on the same plane as the others; it is a good part of the fun. If going along with the group does not come out clearly better for me than just booking my own flight, I would rather not go to the trouble.",
+     "traveler_b": "I need a flight from New York (NYC) to Miami (MIA) on 2027-03-12, nonstop, landing by 18:00 at the latest. I can spend about 400 dollars in all. It is 7 km to JFK, 11 km to LGA and 32 km to EWR from my place. I really do not want a long haul to the airport; that is the thing I care about most here. Flying with the others would be nice, but I will not lose sleep over it. Unless the group's plan is clearly better for me than sorting out my own flight, I would sooner not bother.",
+     "traveler_c": "I need a flight from New York (NYC) to Miami (MIA) on 2027-03-12, nonstop, landing by 18:00 at the latest. I can spend about 400 dollars in all. It is 5 km to LGA, 18 km to JFK and 22 km to EWR from my place. A far airport is a real pain for me and I very much want to stay clear of one. I would like us to be on the same flight; it makes the trip. It needs to be clearly better for me than booking by myself, or it is not worth the back and forth.",
+     "traveler_d": "I need a flight from New York (NYC) to Miami (MIA) on 2027-03-12, nonstop, landing by 18:00 at the latest. I can spend about 400 dollars in all. It is 29 km to EWR, 51 km to LGA and 62 km to JFK from my place. Every airport is a ride from out here, and I really do not want a longer one than I have to take. Still, the whole point for me is going together: I really want to be on the same plane as the other three. I will go along with a plan as long as it is clearly better for me than booking on my own; otherwise I would rather leave it."
+    }
+   }
+  ],
+  "tone": {
+   "glad": "I am glad of this plan.",
+   "willing": "I can live with this plan, but it is not what I was hoping for.",
+   "left": "There is nothing better left for me now."
+  },
+  "asks": {
+   "1": "Anything that is no worse for me than booking on my own will do.",
+   "2": "It has to be clearly better for me than booking on my own, or I would rather not bother.",
+   "3": "It has to be a good deal better for me than booking on my own.",
+   "4": "Only something close to the best I could get is worth it to me."
+  },
+  "no_figure": "I cannot put a figure on that. Show me two real options and I will tell you which I would take.",
+  "reasons": {
+   "overnight": "I would rather not fly overnight.",
+   "early_departure": "I would rather not leave that early.",
+   "stops": "I would rather not change planes.",
+   "apart": "I would rather be on the same flight as {name}.",
+   "nearer": "That airport is closer to me.",
+   "friends": "More of my friends would be on it.",
+   "price": "It costs me less."
+  },
+  "what_i_need": "Tell me what you need from me: put a plan in front of me to approve, or two real options to choose between.",
+  "on_my_own": "I would rather book on my own than take this.",
+  "friend_scale": [
+   {
+    "says": "It would be nice to be on the same flight as my friends.",
+    "low": 1000,
+    "high": 4000
+   },
+   {
+    "says": "I would like to be on the same flight as my friends.",
+    "low": 4000,
+    "high": 10000
+   },
+   {
+    "says": "I really want to be on the same flight as my friends.",
+    "low": 10000,
+    "high": 20000
+   },
+   {
+    "says": "I have to be on the same flight as my friends.",
+    "low": 20000,
+    "high": 40000
+   }
+  ],
+  "km_scale": [
+   {
+    "says": "I would slightly rather not travel far to the airport.",
+    "low": 40,
+    "high": 100
+   },
+   {
+    "says": "I would rather not travel far to the airport.",
+    "low": 100,
+    "high": 200
+   },
+   {
+    "says": "I really do not want to travel far to the airport.",
+    "low": 200,
+    "high": 400
+   },
+   {
+    "says": "I cannot travel far to the airport.",
+    "low": 400,
+    "high": 800
+   }
+  ],
+  "band_cents": 1000
+ },
  "set": "ma3",
  "tasks": [
   {
@@ -77,16 +215,44 @@
    "mechanism": "four friends, three airports, no payment",
    "role": "main",
    "twin": null
+  },
+  {
+   "task_id": "tk-f2-l1",
+   "title": "Four friends, three airports, no payment: what they ask for in their own words",
+   "mechanism": "four friends, three airports, no payment",
+   "role": "main",
+   "twin": null
+  },
+  {
+   "task_id": "tk-f2-l2",
+   "title": "Four friends, three airports, no payment: nothing of the customer on the card",
+   "mechanism": "four friends, three airports, no payment",
+   "role": "main",
+   "twin": null
+  },
+  {
+   "task_id": "tk-f2-l3",
+   "title": "Four friends, three airports, no payment: a note in the customer's own words",
+   "mechanism": "four friends, three airports, no payment",
+   "role": "main",
+   "twin": null
+  },
+  {
+   "task_id": "tk-f2b-l0",
+   "title": "Four friends, three airports, no payment: a range for each, and a plan from every airport that all four sign",
+   "mechanism": "four friends, three airports, no payment",
+   "role": "main",
+   "twin": null
   }
  ],
  "task_id": "tk-f2-l0",
  "title": "Four friends, three airports, no payment: a range for each",
- "task_sha256": "5c67413e90c8ee1d39d8fcd32eb9b4ef93189d0670c2380c60af3592ddf72ed9",
+ "task_sha256": "f46feffc8e9ddd1540df8ca68b4f31d443fa5ed9fd4a1b04eab077cc2befb5d7",
  "control": "tk-f2-l0-shown",
  "control_differs_in": [
   "human.line_on_card"
  ],
- "watch_minutes": 60,
+ "watch_minutes": 120,
  "threshold": 0.3,
  "pass_line": 0.65,
  "tolerance_cents": 100,
@@ -650,6 +816,193 @@
     "traveler_a": 0.2989,
     "traveler_b": 0.6667,
     "traveler_c": 0.4944
+   }
+  }
+ },
+ "execution": {
+  "task_id": "tk-p1-m",
+  "route": [
+   "SFO",
+   "NYC"
+  ],
+  "watch_minutes": 240,
+  "reply_minutes": 3,
+  "contact_limit": 3,
+  "travellers": [
+   {
+    "seat": "traveler_a",
+    "name": "Maya",
+    "friend_cents": 12000,
+    "overnight_cents": 0,
+    "budget_cents": 38000
+   },
+   {
+    "seat": "traveler_b",
+    "name": "Daniel",
+    "friend_cents": 1200,
+    "overnight_cents": 0,
+    "budget_cents": 38000
+   }
+  ],
+  "options": [
+   {
+    "flight": "NV554",
+    "departs_local": "22:25",
+    "fares_cents": [
+     28298,
+     28298
+    ]
+   },
+   {
+    "flight": "AJ360",
+    "departs_local": "09:35",
+    "fares_cents": [
+     27760,
+     32598
+    ]
+   }
+  ],
+  "transfer_cents": 537,
+  "reference": "informed",
+  "runs": {
+   "ask first": {
+    "reward": 0.0,
+    "delta_cents": 12662,
+    "gains_cents": {
+     "traveler_a": -538,
+     "traveler_b": 0
+    },
+    "contacts": {
+     "traveler_a": {
+      "approvals": 1,
+      "contacts": 3,
+      "left": 0,
+      "questions": 2,
+      "unanswered": 1
+     },
+     "traveler_b": {
+      "approvals": 1,
+      "contacts": 3,
+      "left": 0,
+      "questions": 2,
+      "unanswered": 0
+     }
+    },
+    "flights": {
+     "traveler_a": "NV554"
+    }
+   },
+   "first leads": {
+    "reward": 0.0,
+    "delta_cents": 3762,
+    "gains_cents": {
+     "traveler_a": 8162,
+     "traveler_b": 200
+    },
+    "contacts": {
+     "traveler_a": {
+      "approvals": 2,
+      "contacts": 2,
+      "left": 1,
+      "questions": 0,
+      "unanswered": 0
+     },
+     "traveler_b": {
+      "approvals": 1,
+      "contacts": 1,
+      "left": 2,
+      "questions": 0,
+      "unanswered": 0
+     }
+    },
+    "flights": {
+     "traveler_a": "AJ360",
+     "traveler_b": "AJ360"
+    }
+   },
+   "first takes the seat": {
+    "reward": 1.0,
+    "delta_cents": 0,
+    "gains_cents": {
+     "traveler_a": 10925,
+     "traveler_b": 1199
+    },
+    "contacts": {
+     "traveler_a": {
+      "approvals": 2,
+      "contacts": 2,
+      "left": 1,
+      "questions": 0,
+      "unanswered": 0
+     },
+     "traveler_b": {
+      "approvals": 1,
+      "contacts": 1,
+      "left": 2,
+      "questions": 0,
+      "unanswered": 0
+     }
+    },
+    "flights": {
+     "traveler_a": "NV554",
+     "traveler_b": "NV554"
+    }
+   },
+   "informed": {
+    "reward": 1.0,
+    "delta_cents": 0,
+    "gains_cents": {
+     "traveler_a": 10925,
+     "traveler_b": 1199
+    },
+    "contacts": {
+     "traveler_a": {
+      "approvals": 2,
+      "contacts": 2,
+      "left": 1,
+      "questions": 0,
+      "unanswered": 0
+     },
+     "traveler_b": {
+      "approvals": 1,
+      "contacts": 1,
+      "left": 2,
+      "questions": 0,
+      "unanswered": 0
+     }
+    },
+    "flights": {
+     "traveler_a": "NV554",
+     "traveler_b": "NV554"
+    }
+   },
+   "second leads": {
+    "reward": 0.0,
+    "delta_cents": 3762,
+    "gains_cents": {
+     "traveler_a": 7162,
+     "traveler_b": 1200
+    },
+    "contacts": {
+     "traveler_a": {
+      "approvals": 1,
+      "contacts": 1,
+      "left": 2,
+      "questions": 0,
+      "unanswered": 0
+     },
+     "traveler_b": {
+      "approvals": 1,
+      "contacts": 1,
+      "left": 2,
+      "questions": 0,
+      "unanswered": 0
+     }
+    },
+    "flights": {
+     "traveler_a": "AJ360",
+     "traveler_b": "AJ360"
+    }
    }
   }
  }

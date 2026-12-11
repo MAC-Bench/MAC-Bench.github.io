@@ -3,7 +3,7 @@
 Source of the project site, to be served at https://mac-bench.github.io once published. One self-contained page.
 
 ```bash
-python build.py                          # src/ + data/ -> index.html and preview/artifact.html
+python build.py                          # index.html (the one-page site, src/site/) and archive.html (the earlier site, every view)
 python build.py --sync ../MAC-benchmark  # refresh data/ from the code repository's build/ first
 python tools/export_shopping.py ../MAC-benchmark  # refresh Shopping task data and regenerate the run logs
 python tools/export_travel.py ../MAC-benchmark    # refresh the measure of the travel tasks from the code's main branch
@@ -11,6 +11,9 @@ python tools/export_travel.py ../MAC-benchmark    # refresh the measure of the t
 
 | Path | Content |
 |---|---|
+| `src/site/page.py`, `src/site/site.css`, `src/site/site.js` | The one-page site (index.html): Overview with the architecture of the travel system, Personal card, Metrics and artifacts. Reads `data/travel.json` |
+| `src/site/demo.py`, `src/site/demo.css`, `src/site/demo.js` | The booking demo: a phone that plays Daniel's agent moving between its user channel and the agents' channel, with a commentary beside it |
+| `src/site/execution.py`, `src/site/execution.css`, `src/site/execution.js` | Task execution: one stage that plays `tk-p1-m` in three chapters (L0 ground truth, persona, human-like), ending in the score and the leaderboard. Headshots from `assets/task-execution/` |
 | `src/body.html`, `src/styles.css`, `src/app.js` | Markup, styles, behaviour |
 | `src/scenarios.py`, `src/scenarios.css` | Scenario introductions, workflow diagrams, and the types of task with the task that stands for each: its steps, right outcome and the careless agent it fails. The build checks that every family has a type and every representative belongs to its type |
 | `src/report.py`, `src/report.css` | The report (home page), the Tasks page and the head of each task's page: the illustration, the diagrams of who takes part, the worked tasks from `data/ma2.json` |
