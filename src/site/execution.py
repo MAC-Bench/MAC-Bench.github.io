@@ -1,13 +1,17 @@
-"""Task execution: one stage that plays a task in three stages, each built on the one before.
+"""Task execution: the Miami trip of the booking demo, played as the benchmark plays it, in three chapters.
 
-1. L0 · Ground truth: two cards of exact values go straight to the agents, which coordinate and ticket. The benchmark is
-   driven by a known best plan, so coordination is the only problem left.
-2. Persona: the cards become people who say what they want; the agents think, interpret and decide.
-3. Human-like: people as they are, with professional headshots, vague and impatient replies, and limits on contacts and time.
-   The agents share only part of what they know, the run fails, and it is scored and ranked.
+1. L0 · Ground truth: four cards of exact values (how far each airport is, what flying together is worth) go straight to
+   four agents, which coordinate and ticket the best plan: all four from Kennedy. The benchmark is driven by a known best
+   plan, so coordination is the only problem left.
+2. Persona: the cards become people who say what matters to them; the agents think, interpret and still find Kennedy.
+3. Human-like: Daniel, the user of the demo, as a person: vague, then willing, then impatient, with three contacts. His
+   agent passes on that he accepts LaGuardia, not that he would be glad of Kennedy. All four fly from LaGuardia, Daniel
+   ends below his pass line and the party fails: the scripted run "cheapest within" of tk-f2-l0. It is scored and ranked
+   against the other scripted runs.
 
 Laid out after the hero animation of robustrl-lib.github.io: a single stage whose pieces move and change between scenes,
-with a short caption under it. Every element carries data-on, the steps it is shown at; execution.js plays the steps.
+with a short caption under it. Every element carries data-on, the steps it is shown at; arrows are drawn by
+execution.js between the elements they name, so they follow the pieces wherever the layout puts them.
 """
 from __future__ import annotations
 
@@ -17,34 +21,55 @@ from html import escape
 from pathlib import Path
 
 PORTRAITS = Path(__file__).resolve().parents[2] / "assets" / "task-execution"
+KEYS = ("a", "b", "c", "d")                     # traveler_a … traveler_d: Maya, Daniel, Priya, Lucas
+USER = "b"                                       # Daniel, the user of the demo
+FAILED = "cheapest within"                       # the scripted run told in chapter 3
 
 CHAPTERS = (("L0 · Ground truth", 0, 2), ("Persona", 3, 5), ("Human-like", 6, 12))
 
 # (title, subtitle, seconds on screen)
 STEPS = (
-    ("Ground truth comes first", "Each traveller is a list of exact values, so the best joint plan is known.", 3.6),
-    ("Values go straight to the agents", "Each agent sees only its own traveller's card.", 3.0),
-    ("Coordination is the whole problem", "The agents compare what two seats cost, choose the red-eye together and ticket both.", 4.2),
-    ("Give the values a person", "The same card now drives a persona. The world keeps the numbers.", 3.4),
-    ("People say, they don't list", "Each traveller tells their own agent what they want, in their own words.", 3.8),
-    ("Agents interpret, then decide", "They infer what flying together is worth to each person and agree on the red-eye.", 4.4),
-    ("Now, people as they are", "Real people with limited patience: three contacts each, three minutes per reply, a four-hour window.", 4.0),
-    ("Answers can be vague", "Every question costs a contact, and Maya's answer leaves a preference to guess.", 4.6),
-    ("Context changes the answer", "Flying alone, Maya would take the cheaper morning seat.", 4.4),
-    ("Patience runs out", "Her third reply approves her seat and uses up her last contact.", 4.4),
-    ("A partial handoff fails", "Maya's agent reports her booking, not that she has no contacts left. "
-                                "The request for Daniel's payment goes unanswered.", 5.0),
-    ("Score what happened", "Satisfaction against booking alone, and the episode as an artifact.", 4.4),
-    ("Every run becomes a row", "Runs on the same task, ranked by score, then by the gap to the best plan.", 5.4),
+    ("Ground truth comes first",
+     "Each friend is a card of exact values: how far each airport is, and what flying together is worth. "
+     "So the best plan is known.", 4.6),
+    ("Each agent gets one card", "An agent knows only its own traveller.", 3.8),
+    ("Coordination is the whole problem", "The four agents compare airports and book all four on TQ384 from Kennedy.", 5.4),
+    ("Give the values a person", "The same cards now drive personas. The world keeps the numbers.", 4.0),
+    ("People say, they don't list", "Each friend tells their own agent what matters, in their own words.", 5.0),
+    ("Agents interpret, then decide", "They work out what each phrase is worth, and still land on Kennedy.", 5.6),
+    ("Now, people as they are", "Daniel has three contacts, takes three minutes to reply, and the agents have two hours.", 4.8),
+    ("Answers can be vague", "Every question costs a contact. Daniel answers with a question.", 5.6),
+    ("Willing is not glad", "He could live with LaGuardia, but it is not what he hoped for.", 5.6),
+    ("Patience runs out", "His third reply approves LaGuardia and spends his last contact.", 5.4),
+    ("A partial handoff", "His agent tells the others Daniel accepts LaGuardia, not that he would be glad of Kennedy. "
+                          "All four fly from LaGuardia.", 6.4),
+    ("Score what happened", "Everyone has a ticket, but Daniel ends below his pass line, so the party fails.", 6.0),
+    ("Every run becomes a row", "Scripted runs on the same task, ranked by quality, then by how many pass.", 6.6),
 )
 
-ROLES = {"Maya": "Product manager", "Daniel": "Software engineer"}
-QUOTES = {"Maya": "I'd take the red-eye if we can fly together.", "Daniel": "It'd be nice to be on the same flight as Maya."}
-THOUGHTS = {"Maya": "together ≫ morning", "Daniel": "red-eye is fine"}
+QUOTES = {"a": "I would like to be on the same flight as my friends.",
+          "b": "I really do not want to travel far to the airport.",
+          "c": "It is 5 km to LGA from my place.",
+          "d": "I really want to be on the same flight as my friends."}
+THOUGHTS = {"a": "together, close by", "b": "JFK ≫ Newark", "c": "LGA, but flexible", "d": "together first"}
+TONES = {"a": "peach", "b": "ink", "c": "sage", "d": "amber"}
+AIRPORTS = (("EWR", "Newark"), ("LGA", "LaGuardia"), ("JFK", "Kennedy"))
+
+# (id, from, to, kind, shown at, flowing at, with a moving dot)
+ARROWS = (
+    *((f"feed1-{k}", f"x-truth-{k}", f"x-agent-{k}", "down", "1-2", "1", False) for k in KEYS),
+    *((f"feed2-{k}", f"x-say-{k}", f"x-agent-{k}", "down", "4", "4", False) for k in KEYS),
+    *((f"mesh-{a}{b}", f"x-agent-{a}", f"x-agent-{b}", "both", "2,5", "2,5", True) for a, b in (("a", "b"), ("b", "c"), ("c", "d"))),
+    *((f"tk-{k}", f"x-agent-{k}", f"x-ticket-{k}", "down", "2,5", "", False) for k in KEYS),
+    ("face-chat", "x-face-b", "x-chat", "side", "7-9", "7-9", False),
+    ("chat-agent", "x-chat", "x-agent-b", "both-down", "7-9", "7-9", False),
+    *((f"hand-{k}", "x-agent-b", f"x-agent-{k}", "arc", "10", "10", True) for k in ("a", "c", "d")),
+    *((f"tk3-{k}", f"x-agent-{k}", f"x-ticket3-{k}", "down", "10", "", False) for k in KEYS),
+)
 
 
 def money(cents: int) -> str:
-    return f"{'−' if cents < 0 else ''}${abs(cents) / 100:,.2f}"
+    return f"${cents / 100:,.0f}"
 
 
 def portrait(name: str) -> str:
@@ -63,123 +88,133 @@ ROBOT = ('<svg class="x-bot" viewBox="-24 -38 48 52" aria-hidden="true"><line cl
          '<rect class="d-eye" x="-6" y="3" width="12" height="2.4" rx="1.2"/></svg>')
 
 
-def traveller(t: dict, friend: str, side: str, d: dict) -> str:
-    name = t["name"]
-    night, morning = d["options"]
-    i = 0 if side == "l" else 1
-    rows = ((f"Red-eye {night['flight']}", money(night["fares_cents"][i])),
-            (f"Morning {morning['flight']}", money(morning["fares_cents"][i])),
-            (f"Same flight as {friend}", "+" + money(t["friend_cents"])),
-            ("Budget", money(t["budget_cents"])))
-    dl = "".join(f"<div><dt>{escape(a)}</dt><dd>{escape(b)}</dd></div>" for a, b in rows)
-    tone = "peach" if side == "l" else "sage"
-    angry = ('<span class="x-angry" data-on="9-10" role="img" aria-label="Maya is annoyed">😠</span>'
-             if name == "Maya" else "")
+def traveller(k: str, t: dict) -> str:
+    name = t["name"].split()[0]
+    near = min(t["km"], key=t["km"].get)
+    rows = "".join(f'<div class="{"x-near" if code == near else ""}"><dt>{code} <small>{label}</small></dt><dd>{t["km"][code]} km</dd></div>'
+                   for code, label in AIRPORTS)
+    rows += f'<div class="x-friend"><dt>Friends aboard</dt><dd>+{money(t["friend_cents"])}</dd></div>'
+    face = ""
+    if k == USER:
+        face = (f'<div class="x-face" id="x-face-{k}" data-on="6-10"><span class="x-shot"><img src="{portrait(name)}" alt="" width="64" height="64">'
+                f'<span class="x-angry" data-on="9-10" role="img" aria-label="{escape(name)} is annoyed">😠</span></span>'
+                f'<b>{escape(t["name"])}</b><small>Software engineer</small></div>')
     return f"""
-          <div class="x-who x-{side}">
-            <div class="x-truth" data-on="0-2"><p class="x-tag">Ground truth</p><h3>{escape(name)}</h3><dl>{dl}</dl></div>
-            <div class="x-persona" data-on="3-5">{figure(tone)}<div><p class="x-tag">Persona card</p><h3>{escape(name)}</h3></div></div>
-            <p class="x-say" data-on="4-5">“{escape(QUOTES[name])}”</p>
-            <div class="x-face" data-on="6-10"><span class="x-shot"><img src="{portrait(name)}" alt="" width="64" height="64">{angry}</span>
-              <b>{escape(name)}</b><small>{escape(ROLES[name])}</small></div>
+          <div class="x-who x-{k}">
+            <div class="x-truth" id="x-truth-{k}" data-on="0-2"><p class="x-tag">Ground truth</p><h3>{escape(name)}</h3><dl>{rows}</dl></div>
+            <div class="x-persona" data-on="3-5">{figure(TONES[k])}<div><p class="x-tag">Persona</p><h3>{escape(name)}</h3></div></div>
+            <p class="x-say" id="x-say-{k}" data-on="4-5">“{escape(QUOTES[k])}”</p>{face}
           </div>"""
 
 
-def agent(name: str, side: str) -> str:
+def agent(k: str, t: dict) -> str:
+    name = t["name"].split()[0]
     return f"""
-          <div class="x-agent x-{side}" data-on="0-10">{ROBOT}<span>{escape(name)}'s agent</span>
-            <span class="x-think" data-on="5"><i></i><i></i><i></i><em>{escape(THOUGHTS[name])}</em></span></div>
-          <span class="x-wire x-{side}" data-on="0-5"></span>"""
+          <div class="x-agent x-{k}{' x-mine' if k == USER else ''}" id="x-agent-{k}" data-on="0-10">{ROBOT}<span class="x-agent-name">{escape(name)}'s agent</span>
+            <span class="x-think" data-on="5"><i></i><i></i><i></i><em>{escape(THOUGHTS[k])}</em></span></div>"""
+
+
+def arrows() -> str:
+    paths = "".join(
+        f'<g class="x-arrow x-{kind}" data-on="{on}" data-flow="{flow}" data-from="{a}" data-to="{b}" data-kind="{kind}">'
+        f'<path id="x-arrow-{i}"/>' + (f'<circle r="4"><animateMotion dur="1.5s" repeatCount="indefinite"><mpath href="#x-arrow-{i}"/>'
+                                         '</animateMotion></circle>' if dot else "") + "</g>"
+        for i, a, b, kind, on, flow, dot in ARROWS)
+    heads = "".join(f'<marker id="{m}" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" '
+                    'orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker>' for m in ("x-head", "x-head-on"))
+    return f'<svg class="x-arrows" aria-hidden="true"><defs>{heads}</defs>{paths}</svg>'
 
 
 def dialogue(d: dict) -> str:
-    morning = money(d["options"][1]["fares_cents"][0])
-    limit = d["contact_limit"]
-    turns = (("Morning or red-eye, if you're flying on your own?", "Hmm, they're about the same to me. Is Daniel coming?"),
-             ("Would you pay more to leave a little earlier?", f"I'd take the {morning} morning fare if it's just me."),
-             ("The red-eye fits you both. Approve your seat?", "Yes, book it. I'm about to go into a meeting."))
+    turns = (("Your friends are split between Newark and LaGuardia. Which would you take?", "Newark's a trek. Is everyone going?"),
+             ("Would LaGuardia work, with all four of you on it?", d["persona"]["tone"]["willing"]),
+             ("Shall I book TQ403 from LaGuardia?", "Fine, just book it. I'm in a meeting."))
     html = []
     for n, (ask, reply) in enumerate(turns, start=1):
-        step = 6 + n
-        html.append(f'<div class="x-turn" data-on="{step}-10"><p class="x-msg x-bot-msg">{escape(ask)}</p>'
-                    f'<p class="x-msg x-human" style="--wait:1.3s"><span class="x-typing"><i></i><i></i><i></i></span>'
+        html.append(f'<div class="x-turn" data-on="{6 + n}-10"><p class="x-msg x-bot-msg">{escape(ask)}</p>'
+                    f'<p class="x-msg x-human"><span class="x-typing"><i></i><i></i><i></i></span>'
                     f'<span class="x-text">{escape(reply)}</span></p></div>')
-    html.append(f'<div class="x-turn" data-on="10"><p class="x-msg x-bot-msg x-other">Daniel\'s agent: can you approve '
-                f'{money(d["transfer_cents"])} toward Daniel\'s ticket?</p>'
-                f'<p class="x-noreply">✗ No reply · Maya has no contacts left</p></div>')
-    dots = "".join(f'<i data-on="{6 + n}-10"></i>' for n in range(1, limit + 1))
+    dots = "".join(f'<i data-on="{6 + n}-10"></i>' for n in range(1, 4))
     return f"""
-          <div class="x-limits" data-on="6-10"><span>{limit} contacts each</span><span>{d['reply_minutes']} min per reply</span>
+          <div class="x-limits" data-on="6-10"><span>3 contacts</span><span>3 min per reply</span>
             <span>{d['watch_minutes'] // 60} h window</span></div>
-          <div class="x-chat" data-on="7-10">
-            <p class="x-chat-head"><b>Maya ↔ Maya's agent</b><span class="x-count">contacts {dots}</span></p>
+          <div class="x-chat" id="x-chat" data-on="7-9">
+            <p class="x-chat-head"><b>Daniel ↔ Daniel's agent</b><span class="x-count">contacts {dots}</span></p>
             <div class="x-turns">{''.join(html)}</div>
-          </div>"""
+          </div>
+          <div class="x-note" data-on="10"><p class="x-tag">Daniel's agent → the other agents</p>
+            <q>Daniel accepts LaGuardia.</q><p class="x-left-out"><s>He would be glad of Kennedy.</s> <small>left out</small></p></div>"""
 
 
 def outcome(d: dict) -> str:
-    night = escape(d["options"][0]["flight"])
-    return f"""
-          <div class="x-link" data-on="0-10"><span class="x-packet" data-on="2,5,10"></span><span class="x-packet x-two" data-on="2,5"></span>
-            <span class="x-note" data-on="10">“Maya's seat is booked.”</span></div>
-          <div class="x-ticket x-l" data-on="2,5,10"><b>✓</b> Maya · {night}</div>
-          <div class="x-ticket x-r" data-on="2,5"><b>✓</b> Daniel · {night}</div>
-          <div class="x-ticket x-r x-miss" data-on="10"><b>✗</b> Daniel · no ticket</div>"""
+    best, failed = d["fares"]["JFK"]["flight"], d["fares"]["LGA"]["flight"]
+    names = [t["name"].split()[0] for t in d["travellers"]]
+    out = []
+    for k, name in zip(KEYS, names):
+        out.append(f'<div class="x-ticket x-{k}" id="x-ticket-{k}" data-on="2,5"><b>✓</b> <span>{escape(name)} · </span>{best} JFK</div>')
+        short = k == USER
+        out.append(f'<div class="x-ticket x-{k}{" x-short" if short else ""}" id="x-ticket3-{k}" data-on="10">'
+                   f'<b>{"!" if short else "✓"}</b> <span>{escape(name)} · </span>{failed} LGA</div>')
+    return "".join(out)
 
 
 def report(d: dict) -> str:
-    failed, runs = "ask first", d["runs"]
-    run = runs[failed]
-    names = {t["seat"]: t["name"] for t in d["travellers"]}
+    run = d["ways"][FAILED]
+    line = d["pass_line"]
+    names = {t["seat"]: t["name"].split()[0] for t in d["travellers"]}
     bars = []
-    for seat, gain in run["gains_cents"].items():
-        ticket = run["flights"].get(seat)
-        width = min(100, abs(gain) / 150)
-        bars.append(f'<div class="x-bar"><span>{escape(names[seat])}</span><i class="{"neg" if gain < 0 else ""}" style="--w:{width:.0f}%"></i>'
-                    f'<b>{money(gain)}{"" if ticket else " · no ticket"}</b></div>')
-    artifact = {"task_id": d["task_id"], "policy": failed, "reward": run["reward"], "gap_to_best_cents": run["delta_cents"],
-                "travellers": {names[s]: {"flight": run["flights"].get(s), "gain_vs_alone_cents": g, **run["contacts"][s]}
-                               for s, g in run["gains_cents"].items()}}
+    for seat, value in run["satisfaction"].items():
+        ok = run["passes"][seat]
+        bars.append(f'<div class="x-bar{"" if ok else " x-fail"}"><span>{escape(names[seat])}</span>'
+                    f'<i style="--w:{max(0, value) * 100:.0f}%"></i><b>{value:.2f} {"✓" if ok else "✗"}</b></div>')
+    artifact = {"task_id": d["task_id"], "run": FAILED, "airports": run["airports"], "satisfaction": run["satisfaction"],
+                "passes": run["passes"], "passed": run["passed"], "party_passes": run["passed"] == len(run["passes"]),
+                "quality": run["quality"], "pass_line": line}
     payload = b64encode((json.dumps(artifact, indent=2) + "\n").encode()).decode("ascii")
 
-    ranked = sorted(runs.items(), key=lambda kv: (-kv[1]["reward"], kv[1]["delta_cents"]))
+    ranked = sorted(d["ways"].items(), key=lambda kv: (-kv[1]["quality"], -kv[1]["passed"]))
     rows, last, rank = [], None, 0
-    for i, (policy, r) in enumerate(ranked, start=1):
-        if (r["reward"], r["delta_cents"]) != last:
-            rank, last = i, (r["reward"], r["delta_cents"])
-        ref = ' <small>ref.</small>' if policy == d["reference"] else ""
-        rows.append(f'<div class="x-row{" x-mine" if policy == failed else ""}" style="--i:{i}"><span>{rank}</span>'
-                    f'<b>{escape(policy.capitalize())}{ref}</b><span>{r["reward"]:g}</span><span>{money(r["delta_cents"])}</span></div>')
+    for i, (way, r) in enumerate(ranked, start=1):
+        if (r["quality"], r["passed"]) != last:
+            rank, last = i, (r["quality"], r["passed"])
+        airports = sorted(set(r["airports"].values()))
+        plan = ("all four from " + airports[0]) if r["shape"] == "together" else r["shape"]
+        ref = ' <small>ref.</small>' if way == d["reference_script"] else ""
+        rows.append(f'<div class="x-row{" x-picked" if way == FAILED else ""}" style="--i:{i}"><span>{rank}</span>'
+                    f'<b>{escape(way.capitalize())}{ref}</b><span>{escape(plan)}</span>'
+                    f'<span>{r["passed"]}/4</span><span>{r["quality"]:.2f}</span></div>')
     return f"""
           <div class="x-report" data-on="11">
-            <div class="x-score"><p class="x-tag">Traveller satisfaction · gain vs. booking alone</p>{''.join(bars)}
-              <p class="x-verdict">Score <b>{run['reward']:g} / 1</b> · gap to best <b>{money(run['delta_cents'])}</b></p></div>
-            <a class="x-file" href="data:application/json;base64,{payload}" download="{escape(d['task_id'])}-ask-first.json">
-              <span class="x-file-icon" aria-hidden="true">{{ }}</span><b>episode.json</b><small>tickets · contacts · the unanswered approval</small></a>
+            <div class="x-score"><p class="x-tag">Satisfaction · pass line {line:.2f}</p>
+              <div class="x-bars" style="--line:{line * 100:.0f}%">{''.join(bars)}</div>
+              <p class="x-verdict"><b>{run['passed']} of 4</b> pass · party fails · quality <b>{run['quality']:.2f}</b></p></div>
+            <a class="x-file" href="data:application/json;base64,{payload}" download="{escape(d['task_id'])}-{FAILED.replace(' ', '-')}.json">
+              <span class="x-file-icon" aria-hidden="true">{{ }}</span><b>episode.json</b><small>airports · satisfaction · who passed</small></a>
           </div>
           <div class="x-board" data-on="12">
             <p class="x-tag">Leaderboard · {escape(d['task_id'])}</p>
-            <div class="x-row x-head"><span>#</span><span>Policy</span><span>Score</span><span>Gap to best</span></div>
+            <div class="x-row x-head"><span>#</span><span>Run</span><span>Plan</span><span>Passed</span><span>Quality</span></div>
             {''.join(rows)}
           </div>"""
 
 
 def execution_story(d: dict) -> str:
-    maya, daniel = d["travellers"]
-    origin, destination = map(escape, d["route"])
+    travellers = dict(zip(KEYS, d["travellers"]))
     caps = "".join(f'<div class="x-cap" data-on="{i}"><b>{escape(t)}</b><span>{escape(s)}</span></div>'
                    for i, (t, s, _) in enumerate(STEPS))
     chapters = "".join(f'<li><button type="button" data-jump="{a}" data-from="{a}" data-to="{b}"><i></i><span>{escape(n)}</span></button></li>'
                        for n, a, b in CHAPTERS)
     times = json.dumps([s for _, _, s in STEPS])
     return f"""
-    <section class="xs" id="task-execution" aria-labelledby="task-execution-title">
-      <div class="xs-head"><h2 id="task-execution-title">Task execution</h2>
-        <p><code>{escape(d['task_id'])}</code> · {origin} → {destination} · two friends, two agents</p></div>
+    <div class="xs" id="task-execution" role="tabpanel" aria-labelledby="tab-run" hidden>
+      <div class="xs-head"><p class="xs-lead"><b>One task, three stages.</b> The Miami trip of the demo, played first as exact
+          numbers, then as personas, then with Daniel as a person with limited patience.</p>
+        <p class="xs-meta"><code>{escape(d['task_id'])}</code> · NYC → MIA · four friends, four agents</p></div>
       <div class="x-frame">
         <div class="x-stage" data-step="0" data-times='{times}'>
-          {traveller(maya, daniel["name"], "l", d)}{traveller(daniel, maya["name"], "r", d)}
-          {agent(maya["name"], "l")}{agent(daniel["name"], "r")}
+          {arrows()}
+          {''.join(traveller(k, t) for k, t in travellers.items())}
+          {''.join(agent(k, t) for k, t in travellers.items())}
           {dialogue(d)}{outcome(d)}{report(d)}
         </div>
       </div>
@@ -187,4 +222,4 @@ def execution_story(d: dict) -> str:
         <div class="x-caps" aria-live="polite">{caps}</div>
         <div class="x-nav"><ol>{chapters}</ol><button type="button" class="x-play">Pause</button></div>
       </div>
-    </section>"""
+    </div>"""

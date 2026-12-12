@@ -156,16 +156,12 @@ def site() -> None:
     assert len(ids) == len(set(ids)), [x for x in ids if ids.count(x) > 1]
     css = "\n".join((SRC / "site" / name).read_text(encoding="utf-8") for name in ("site.css", "demo.css", "execution.css"))
     js = "\n".join((SRC / "site" / name).read_text(encoding="utf-8") for name in ("site.js", "demo.js", "execution.js"))
-    fonts = ("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600"
-             "&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap")
     description = ("A benchmark of flight booking in which every traveller has an agent of their own, and the agents have to "
                    "agree on one plan for the whole party.")
     page = ("<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
             "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
             f"<title>{TITLE}</title>\n<meta name=\"description\" content=\"{description}\">\n"
-            "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n"
-            "<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n"
-            f"<link rel=\"stylesheet\" href=\"{fonts}\">\n<style>\n{css}\n</style>\n</head>\n<body>\n{body}\n"
+            f"<style>\n{css}\n</style>\n</head>\n<body>\n{body}\n"
             f"<script>\n{js}\n</script>\n</body>\n</html>\n")
     (HERE / "index.html").write_text(page, encoding="utf-8")
     print(f"index.html {len(page.encode('utf-8'))} bytes; {len(travel['tasks'])} tasks of {travel['set']}")

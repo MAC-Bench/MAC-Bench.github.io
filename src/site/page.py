@@ -1,6 +1,6 @@
 """The site's one page, with animated stories of a booking and of a task's execution.
 
-Laid out after the report pages of research benchmarks: a serif title over a short lead, a contents column that follows
+Laid out after the report pages of research benchmarks: a title over a short lead, a contents column that follows
 the reader, few words, and figures that carry the argument. The benchmark measurements and personal cards come from
 data/travel.json, written by tools/export_travel.py from the code repository's main branch.
 """
@@ -213,10 +213,10 @@ def metrics(d: dict) -> str:
         another.</p>
       <div class="formula"><span>satisfaction</span> = <span class="frac"><span>loss alone − loss</span><span>loss alone − ideal</span></span></div>
       <figure class="fig">
-        {scale(d)}
+        <div class="plot" role="region" aria-label="Traveller satisfaction chart" tabindex="0">{scale(d)}</div>
         <figcaption><span class="key"><i class="k-jfk"></i>all four from Kennedy</span><span class="key"><i class="k-lga"></i>from LaGuardia</span>
           <span class="key"><i class="k-ewr"></i>from Newark</span><br>
-          <code>{escape(d["task_id"])}</code>. Grey: refuses. Amber: signs, not well served. Green: passes. From LaGuardia
+          <code>{escape(d["task_id"])}</code>. The three bands run from refusal, through signing below the pass line, to passing. From LaGuardia
           {escape(dan["name"].split()[0])} signs at {num(three["satisfaction"][dan["seat"]])}, short of his line by
           {money(three["loss_cents"][dan["seat"]] - dan["bar_cents"])}; only Kennedy passes for all four.</figcaption>
       </figure>
@@ -244,26 +244,46 @@ def metrics(d: dict) -> str:
 # --- the page -----------------------------------------------------------------------------------------------------------------
 
 def render(d: dict) -> str:
-    toc = [("task-execution", "Task execution"), ("overview", "Overview"), ("personal-card", "Personal card"),
+    toc = [("see-it-run", "See it run"), ("overview", "Overview"), ("personal-card", "Personal card"),
            ("metrics", "Metrics and artifacts")]
     nav = "".join(f'<a href="#{i}" data-sec="{i}">{escape(t)}</a>' for i, t in toc)
     n = len(d["tasks"])
+    flight = next(p for p in d["plans"] if p["role"] == "best")["groups"][0]
     return f"""
-<header class="bar"><div class="bar-in"><a class="brand" href="#">MAC-Bench</a>
-  <nav><a href="#overview">Report</a><a href="sim/">Simulation</a><a href="{CODE}" target="_blank" rel="noopener">Code</a></nav></div></header>
+<header class="bar"><div class="bar-in"><a class="brand" href="#"><i aria-hidden="true"></i>MAC-Bench</a>
+  <nav aria-label="Main navigation"><a href="#overview">Report</a><a href="sim/">Simulation</a><a href="{CODE}" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a></nav></div></header>
 
 <div class="hero">
-  <h1>MAC-Bench</h1>
-  <p class="lead">A benchmark of flight booking in which every traveller has an agent of their own, and the agents have to agree
-    on one plan for the whole party.</p>
-  <div class="byline"><span>The MAC-Bench team</span><span>Working draft · December 2026</span></div>
-  <p class="cta"><a class="btn" href="sim/">Enter the simulation</a><a class="btn ghost" href="#demo">Watch the demo</a>
-    <a class="btn ghost" href="#task-execution">See a task run</a></p>
+  <div class="hero-copy">
+    <p class="draft">Working draft · December 2026</p>
+    <h1>MAC-Bench</h1>
+    <p class="lead">A benchmark of flight booking in which every traveller has an agent of their own, and the agents have to agree
+      on <strong>one plan for the whole party.</strong></p>
+    <div class="hero-foot"><a class="btn" href="sim/">Enter the simulation <span aria-hidden="true">→</span></a>
+      <span class="byline">The MAC-Bench team</span></div>
+  </div>
+  <figure class="itinerary" aria-label="Example itinerary for the Miami booking task">
+    <figcaption><span>Reference itinerary</span><span>{escape(d["task_id"])}</span></figcaption>
+    <div class="route"><div><b>{escape(flight["airport"])}</b><small>New York</small></div>
+      <div class="flight-path" aria-hidden="true"><i>✈︎</i></div><div><b>MIA</b><small>Miami</small></div></div>
+    <dl class="flight-info"><div><dt>Flight</dt><dd>{escape(flight["flight"])}</dd></div>
+      <div><dt>Party</dt><dd>{len(flight["seats"])} travellers</dd></div></dl>
+  </figure>
 </div>
 
-{demo()}
-
-{execution_story(d["execution"])}
+<section class="runs" id="see-it-run" aria-labelledby="see-it-run-title">
+  <div class="runs-head">
+    <div><p class="eyebrow">Illustrative</p><h2 id="see-it-run-title">See it run</h2></div>
+    <div class="switch" role="tablist" aria-label="Choose what to watch" data-active="demo">
+      <button type="button" role="tab" id="tab-demo" aria-selected="true" aria-controls="demo" data-panel="demo">
+        <b>Booking demo</b><small>one user, two channels</small></button>
+      <button type="button" role="tab" id="tab-run" aria-selected="false" aria-controls="task-execution" data-panel="task-execution" tabindex="-1">
+        <b>Task execution</b><small>L0 → persona → human-like</small></button>
+    </div>
+  </div>
+  {demo().strip()}
+  {execution_story(d).strip()}
+</section>
 
 <div class="layout">
   <aside class="toc"><p class="eyebrow">Contents</p>{nav}</aside>
@@ -272,7 +292,7 @@ def render(d: dict) -> str:
       <h2>Overview</h2>
       <p>Four friends fly to Miami, each through an agency of their own. Each agency knows only its own customer and can book only
         them, so the plan has to be agreed between the agents, inside a flight world with real rules.</p>
-      <figure class="fig wide">{architecture()}
+      <figure class="fig wide"><div class="plot" role="region" aria-label="Travel system diagram" tabindex="0">{architecture()}</div>
         <figcaption>The travel system. Travellers speak only to their own agent; agents speak to each other and act only
           through the world's tools; the scorer reads the sealed record against a truth the agents never see.</figcaption></figure>
       <div class="three">

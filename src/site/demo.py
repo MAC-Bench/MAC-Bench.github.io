@@ -115,11 +115,9 @@ def demo() -> str:
         f'<b>{escape(title)}</b><span class="demo-text">{escape(text)}</span></button></li>'
         for i, (label, title, text) in enumerate(STEPS))
     return f"""
-    <section class="demo" id="demo" aria-labelledby="demo-title">
+    <div class="demo" id="demo" role="tabpanel" aria-labelledby="tab-demo">
       <div class="demo-head">
-        <p class="eyebrow">Demo · illustrative</p>
-        <h2 id="demo-title">One booking, two channels</h2>
-        <p class="demo-lead">The phone is Daniel's agent. It talks to Daniel in one channel and to his friends' agents in
+        <p class="demo-lead"><b>One booking, two channels.</b> The phone is Daniel's agent. It talks to Daniel in one channel and to his friends' agents in
           another, and moves between them as the booking goes on.</p>
       </div>
       <div class="demo-body" data-ch="user">
@@ -145,4 +143,4 @@ def demo() -> str:
         <ol class="demo-steps">{steps}</ol>
       </div>
       <script type="application/json" id="demo-script">{data}</script>
-    </section>"""
+    </div>"""

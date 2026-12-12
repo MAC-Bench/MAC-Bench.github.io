@@ -7,6 +7,7 @@
   var data = JSON.parse(document.getElementById('demo-script').textContent);
   var people = data.people, events = data.events;
   var body = root.querySelector('.demo-body');
+  var phone = root.querySelector('.phone');
   var tabs = root.querySelectorAll('.ph-tab');
   var notice = root.querySelector('.ph-switch');
   var lists = { user: root.querySelector('.ph-pane[data-ch="user"] .ph-msgs'), agents: root.querySelector('.ph-pane[data-ch="agents"] .ph-msgs') };
@@ -119,10 +120,27 @@
     list.appendChild(b.row);
   }
 
-  function scroll(ch) { lists[ch].scrollTop = lists[ch].scrollHeight; }
+  // Glide a channel to its bottom. Done here rather than with CSS smooth scrolling: two scroll requests in one frame
+  // (a message and the typing dots that answer it) can leave a smooth scroll stuck until the next one snaps it into place.
+  // A call during a glide restarts it from where the list is, so the list never jumps.
+  var glide = { user: 0, agents: 0 };
+  function scroll(ch) {
+    var l = lists[ch];
+    window.cancelAnimationFrame(glide[ch]);
+    glide[ch] = 0;
+    if (root.classList.contains('instant') || motion.matches) { l.scrollTop = l.scrollHeight; return; }
+    var from = l.scrollTop, t0 = 0;
+    glide[ch] = window.requestAnimationFrame(function step(now) {
+      if (!t0) t0 = now;
+      var k = Math.min((now - t0) / 360, 1), e = 1 - Math.pow(1 - k, 3);
+      l.scrollTop = from + (l.scrollHeight - l.clientHeight - from) * e;
+      glide[ch] = k < 1 ? window.requestAnimationFrame(step) : 0;
+    });
+  }
 
-  function typingFor(ev) {
+  function typingFor(ev, late) {
     var b = bubble(ev, null);
+    if (late) b.row.style.animationDelay = '.1s';  // fades in just after the message it answers, in the same scroll
     var dots = el('span', 'typing');
     dots.appendChild(el('i')); dots.appendChild(el('i')); dots.appendChild(el('i'));
     b.bub.appendChild(dots);
@@ -137,40 +155,56 @@
     timer = window.setTimeout(function () { if (mine === token) fn(); }, ms);
   }
 
-  // How long a turn takes: people type slowly, agents fast; reading time scales with the text.
-  function pace(ev) {
-    var human = ev.from === 'daniel';
-    var typing = ev.kind === 'pick' || ev.kind === 'press' ? 0 : human ? 1400 : 750;
-    var read = 900 + (ev.text ? ev.text.length * 22 : 0) + (ev.kind === 'board' ? 1600 : 0) + (ev.kind === 'choice' || ev.kind === 'confirm' ? 900 : 0);
-    if (ev.kind === 'pick' || ev.kind === 'press') read = 1100;
-    return { typing: typing, read: read };
+  // How much there is to read in an event.
+  function weight(ev) {
+    if (!ev) return 0;
+    return (ev.text ? ev.text.length : 0) + (ev.chip ? 20 : 0) + (ev.kind === 'board' ? 150 : 0) +
+      (ev.kind === 'choice' || ev.kind === 'confirm' ? 60 : 0);
+  }
+
+  // The pause before an event starts. An agent starts thinking as soon as a message lands: its typing dots are the
+  // reading time, so they go into the list with the message (one scroll, not two) and only fade in a moment later.
+  // Only a channel change, Daniel's taps and Daniel's own replies wait for the viewer to read.
+  function gap(prev, ev) {
+    if (!prev) return 300;
+    if (ev.ch !== prev.ch) return 600 + Math.min(weight(prev) * 8, 1250);
+    if (ev.kind === 'pick' || ev.kind === 'press') return 1500;
+    if (ev.from === 'daniel') return prev.kind === 'pick' || prev.kind === 'press' ? 300 : 800;
+    return 0;
+  }
+
+  // How long the typing dots show: an agent thinks about what it just read, Daniel types what he writes.
+  function typing(prev, ev) {
+    if (ev.kind === 'pick' || ev.kind === 'press') return 0;
+    if (ev.from === 'daniel') return 900 + Math.min(ev.text.length * 11, 900);
+    return 850 + Math.min(weight(prev) * 3, 350);
   }
 
   function next() {
     if (!playing) return;
     if (at >= events.length) { playing = false; sync(); return; }
-    var ev = events[at];
-    setStep(ev.step);
-    if (ev.ch !== channel) {
+    var ev = events[at], prev = events[at - 1], g = gap(prev, ev);
+    var start = function () {
+      setStep(ev.step);
+      if (ev.ch === channel) { show(ev, prev, g === 0); return; }
       notice.firstChild.textContent = '→ ' + names[ev.ch];
       notice.classList.add('on');
       root.querySelector('.ph-tab[data-ch="' + ev.ch + '"]').classList.add('unread');
-      wait(650, function () {
+      wait(300, function () {
         setChannel(ev.ch);
-        wait(700, function () { notice.classList.remove('on'); wait(250, next); });
+        wait(400, function () { notice.classList.remove('on'); show(ev, prev, false); });
       });
-      return;
-    }
-    var p = pace(ev);
-    var go = function () {
-      render(ev);
-      scroll(ev.ch);
-      at += 1;
-      wait(p.read, next);
     };
-    if (p.typing) {
-      var dots = typingFor(ev);
-      wait(p.typing, function () { dots.remove(); go(); });
+    if (g) wait(g, start); else start();
+  }
+
+  function show(ev, prev, late) {
+    var t = typing(prev, ev);
+    var go = function () { render(ev); scroll(ev.ch); at += 1; next(); };
+    if (t) {
+      if (late) t += 100;
+      var dots = typingFor(ev, late);
+      wait(t, function () { dots.remove(); go(); });
     } else go();
   }
 
@@ -179,6 +213,7 @@
   // Rebuild the state just before the first event of step n, without motion.
   function jump(n) {
     stop();
+    playing = false;                       // its timers are gone; the caller plays again if it should
     root.classList.add('instant');
     lists.user.textContent = '';
     lists.agents.textContent = '';
@@ -199,6 +234,7 @@
   }
 
   function play() {
+    if (playing) return;                   // a second chain of timers would play every event twice
     if (at >= events.length) jump(0);
     playing = true;
     started = true;
@@ -210,18 +246,25 @@
 
   playBtn.addEventListener('click', function () { if (playing) pause(); else play(); });
   replayBtn.addEventListener('click', function () { jump(0); play(); });
+  var resume = false;
   steps.forEach(function (s) {
-    s.querySelector('button').addEventListener('click', function () { jump(Number(s.getAttribute('data-step'))); play(); });
+    s.querySelector('button').addEventListener('click', function () {
+      jump(Number(s.getAttribute('data-step')));
+      if (inView) play();
+      else { pause(); resume = true; }
+    });
   });
 
-  var resume = false;
   new IntersectionObserver(function (entries) {
     inView = entries[0].isIntersecting;
-    if (inView && !started && !motion.matches) play();
-    else if (inView && resume) { resume = false; play(); }
+    if (inView && resume) { resume = false; play(); }
+    else if (inView && !started && !motion.matches) play();
     else if (!inView && playing) { resume = true; pause(); }
-  }, { threshold: 0.45 }).observe(root.querySelector('.phone'));
+  }, { threshold: 0.45 }).observe(phone);
 
   jump(0);
+  // Give the paused phone its opening message before it enters the viewport.
+  render(events[at]);
+  at += 1;
   sync();
 })();

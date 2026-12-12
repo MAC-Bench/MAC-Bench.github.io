@@ -5,60 +5,103 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MAC-Bench</title>
 <meta name="description" content="A benchmark of flight booking in which every traveller has an agent of their own, and the agents have to agree on one plan for the whole party.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap">
 <style>
-/* The one-page site: warm paper, deep teal ink, a serif for headings, few words, figures that carry the argument. */
+/* A white research page with blue reserved for emphasis and interaction. */
 :root {
-  --bg: #F7F4ED; --paper: #FFFDF8; --ink: #11484E; --deep: #0F3F44; --muted: #557A7D; --line: #D5DCD6;
-  --accent: #D9573A; --peach: #F7A57D; --peach-t: #FCE6D8; --sage: #8DB8A6; --sage-t: #DDEBE3; --amber: #E3A43D;
-  --amber-t: #F8E8C6; --grey-t: #E9E7DF; --serif: "Newsreader", Georgia, "Times New Roman", serif;
-  --sans: "Inter", ui-sans-serif, -apple-system, "Segoe UI", sans-serif; --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --bg: #fff;
+  --paper: #fff;
+  --ink: #171819;
+  --deep: #202124;
+  --muted: #575b62;
+  --line: #d7d9dc;
+  --surface: #f6f6f7;
+  --grey-t: #e8e9eb;
+  --accent: #174bd2;
+  --accent-soft: #edf2ff;
+  --accent-light: #a7c0ff;
+  --tone-a: #c5c7ca;
+  --tone-c: #93969c;
+  --tone-d: #f0f0f1;
+  --sans: "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", SimHei, sans-serif;
+  --mono: ui-monospace, Menlo, Consolas, monospace;
+  --measure: 1200px;
+  --gutter: clamp(18px, 4vw, 48px);
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.7 var(--sans); -webkit-font-smoothing: antialiased; }
-a { color: var(--ink); text-underline-offset: 3px; }
-code { font: 500 .88em var(--mono); background: rgba(17, 72, 78, .07); padding: .05em .35em; border-radius: 4px; }
-h1, h2, h3, h4 { font-family: var(--serif); font-weight: 350; margin: 0; letter-spacing: -.01em; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+::selection { color: #fff; background: var(--accent); }
+code { font: 500 .88em var(--mono); background: var(--surface); padding: .08em .35em; border-radius: 3px; }
+h1, h2, h3, h4 { font-weight: 500; margin: 0; letter-spacing: -.02em; }
 p { margin: 0; }
-.eyebrow { font: 600 11.5px/1.4 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.eyebrow, .draft, .itinerary figcaption, .flight-info dt {
+  font: 600 11px/1.4 var(--sans); letter-spacing: .085em; text-transform: uppercase; color: var(--muted);
+}
 
-/* top bar and hero */
-.bar { background: var(--deep); color: #fff; position: sticky; top: 0; z-index: 20; }
-.bar-in { max-width: 1240px; margin: 0 auto; padding: 14px 32px; display: flex; align-items: center; justify-content: space-between; }
-.brand { color: #fff; text-decoration: none; font: 600 15px var(--sans); letter-spacing: .02em; }
-.bar nav { display: flex; gap: 24px; }
-.bar nav a { color: rgba(255, 255, 255, .86); text-decoration: none; font-size: 14px; }
-.bar nav a:hover { color: #fff; text-decoration: underline; }
-.hero { max-width: 1240px; margin: 0 auto; padding: 88px 32px 40px 32px; }
-.hero h1 { font-size: clamp(52px, 8vw, 92px); line-height: 1; }
-.lead { margin-top: 26px; max-width: 46ch; font: 350 clamp(20px, 2.3vw, 26px)/1.4 var(--serif); }
-.byline { margin-top: 36px; max-width: 980px; display: flex; justify-content: space-between; padding-top: 14px;
-          border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
-.cta { margin-top: 30px; display: flex; gap: 12px; flex-wrap: wrap; }
-.btn { display: inline-block; padding: 10px 18px; background: var(--deep); color: #fff; text-decoration: none; font-size: 14px; font-weight: 500; }
-.btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+/* Masthead and reference itinerary */
+.bar { background: var(--paper); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+.bar-in, .hero, .layout, .runs, .foot { width: 100%; max-width: var(--measure); margin-inline: auto; padding-inline: var(--gutter); }
+.bar-in { min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); text-decoration: none; font: 600 17px var(--sans); letter-spacing: -.045em; }
+.brand i { width: 20px; height: 21px; background: var(--accent);
+  clip-path: polygon(0 100%, 0 60%, 35% 26%, 35% 55%, 70% 19%, 70% 43%, 100% 13%, 100% 51%, 53% 98%, 53% 72%, 22% 100%); }
+.bar nav { display: flex; align-items: center; gap: clamp(12px, 3vw, 32px); }
+.bar nav a { padding-block: 10px; color: var(--ink); text-decoration: none; font: 500 13px var(--sans); }
+.bar nav a:hover, .bar nav a:focus-visible { color: var(--accent); }
+.bar nav span { color: var(--muted); }
+.hero { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(275px, .95fr); align-items: center;
+  gap: clamp(32px, 6vw, 88px); padding-block: clamp(38px, 4.6vw, 66px); }
+.draft { display: flex; align-items: center; gap: 10px; }
+.draft::before { content: ""; width: 22px; height: 2px; background: var(--accent); }
+.hero h1 { margin: 15px 0 12px; font: 500 clamp(50px, 6.8vw, 88px)/1.02 var(--sans); letter-spacing: -.045em; }
+.lead { max-width: 60ch; color: var(--muted); font: 400 clamp(18px, 1.5vw, 21px)/1.45 var(--sans); }
+.lead strong { color: var(--accent); font-weight: 600; }
+.hero-foot { margin-top: 24px; display: flex; gap: 12px 22px; align-items: center; flex-wrap: wrap; }
+.byline { color: var(--muted); font-size: 13px; }
+.btn { display: inline-flex; gap: 20px; align-items: center; padding: 11px 16px; border-radius: 5px; background: var(--ink);
+  color: #fff; text-decoration: none; font: 500 14px/1.5 var(--sans); }
+.btn span { font-size: 18px; line-height: 1; }
+.btn:hover, .btn:focus-visible { background: var(--accent); }
 
+.itinerary { position: relative; margin: 0; border: 1px solid var(--line); border-top: 3px solid var(--ink); border-radius: 3px;
+  background: var(--paper); box-shadow: 0 8px 22px -15px #0004; }
+.itinerary figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 16px 20px 0; }
+.itinerary figcaption span:first-child { color: var(--ink); }
+.itinerary figcaption span:last-child { letter-spacing: .02em; text-transform: none; }
+.route { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px; }
+.route > div:last-child { text-align: right; }
+.route b { display: block; font: 600 clamp(36px, 3.4vw, 48px)/1 var(--sans); letter-spacing: -.065em; }
+.route small { color: var(--muted); font-size: 13px; }
+.flight-path { position: relative; flex: 1; max-width: 160px; height: 1px; border-top: 1px dashed #a2a6ad; margin-bottom: 12px; color: var(--accent); }
+.flight-path::before, .flight-path::after { content: ""; position: absolute; top: -3px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.flight-path::after { right: 0; }
+.flight-path i { position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%); background: var(--paper);
+  padding-inline: 6px; font: normal 23px/1 "Apple Symbols", sans-serif; }
+.flight-info { display: flex; align-items: center; gap: 32px; margin: 0; padding: 12px 20px; border-top: 1px dashed #bbbfc5;
+  background: var(--surface); }
+.flight-info dt { font-size: 10px; }
+.flight-info dd { margin: 2px 0 0; color: var(--accent); font: 500 13px/1.4 var(--mono); }
 /* layout: contents that follow the reader, one column of text */
-.layout { max-width: 1240px; margin: 0 auto; padding: 24px 32px 40px; display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 56px; }
+.layout { padding-block: 24px 40px; display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 56px; }
 .toc { position: sticky; top: 84px; align-self: start; display: grid; gap: 2px; padding-top: 34px; }
 .toc .eyebrow { margin-bottom: 10px; }
 .toc a { text-decoration: none; font-size: 14px; color: var(--muted); padding: 4px 0 4px 12px; border-left: 2px solid transparent; }
-.toc a.on { color: var(--ink); border-left-color: var(--accent); font-weight: 500; }
+.toc a:hover, .toc a.on { color: var(--accent); border-left-color: var(--accent); font-weight: 500; }
 main { min-width: 0; }
-.sec { padding: 34px 0 40px; border-top: 1px solid var(--line); display: grid; gap: 20px; }
+.sec { scroll-margin-top: 62px; padding: 34px 0 40px; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
 .sec:first-child { border-top: 0; }
 .sec > p, .sec > h3 { max-width: 760px; }
-.sec h2 { font-size: clamp(34px, 4vw, 46px); line-height: 1.1; }
+.sec h2, .runs-head h2 { font: 500 clamp(32px, 3.3vw, 45px)/1.1 var(--sans); letter-spacing: -.035em; }
 .sec h3 { font-size: 24px; margin-top: 10px; }
 .sec h4 { font-size: 20px; line-height: 1.25; }
 .aside { color: var(--muted); font-size: 14.5px; }
 
 /* figures */
-.fig { margin: 4px 0; padding: 22px; background: var(--paper); border: 1.5px solid var(--ink); }
+.fig { margin: 4px 0; padding: 22px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; }
 .fig.wide { padding: 26px 22px; }
+.plot { overflow-x: auto; }
 .fig figcaption { margin-top: 14px; color: var(--muted); font-size: 14px; line-height: 1.55; max-width: 820px; }
 .fig-svg { display: block; width: 100%; height: auto; font-family: var(--sans); }
 .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
@@ -68,19 +111,19 @@ main { min-width: 0; }
 /* drawing tokens */
 .d-head { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; }
 .d-body { stroke: var(--ink); stroke-width: 1.4; }
-.d-peach { fill: var(--peach); } .d-ink { fill: var(--ink); } .d-sage { fill: var(--sage); } .d-amber { fill: var(--amber); }
+.d-peach { fill: var(--tone-a); } .d-ink { fill: var(--ink); } .d-sage { fill: var(--tone-c); } .d-amber { fill: var(--tone-d); }
 .d-bot { fill: var(--deep); }
 .d-eye { fill: var(--paper); }
 .d-accent { fill: var(--accent); }
 .d-stroke { stroke: var(--ink); stroke-width: 1.4; }
 
 /* the architecture figure */
-.a-head { fill: var(--ink); font: 400 24px var(--serif); text-anchor: middle; }
+.a-head { fill: var(--ink); font: 600 22px var(--sans); text-anchor: middle; }
 .a-sub { fill: var(--muted); font: 400 13px var(--sans); text-anchor: middle; }
-.a-card { stroke: var(--ink); stroke-width: 1.3; }
-.a-peach { fill: var(--peach-t); } .a-ink { fill: #DDE7E6; } .a-sage { fill: var(--sage-t); } .a-amber { fill: var(--amber-t); }
+.a-card { stroke: #91949b; stroke-width: 1.1; }
+.a-peach { fill: var(--surface); } .a-ink { fill: var(--accent-soft); } .a-sage { fill: var(--grey-t); } .a-amber { fill: var(--surface); }
 .a-agent { fill: var(--paper); }
-.a-persona { fill: var(--peach-t); stroke-dasharray: 5 4; }
+.a-persona { fill: var(--surface); stroke-dasharray: 5 4; }
 .a-solver { fill: var(--paper); }
 .a-score { fill: var(--grey-t); }
 .a-name { fill: var(--ink); font: 600 15px var(--sans); }
@@ -91,22 +134,22 @@ main { min-width: 0; }
 .a-hot { fill: var(--accent); }
 .a-call { fill: none; stroke: var(--ink); stroke-width: 1.8; color: var(--ink); }
 .a-dash { fill: none; stroke: var(--ink); stroke-width: 1.3; stroke-dasharray: 5 4; color: var(--ink); }
-.a-world { fill: #ECF1EE; stroke: var(--ink); stroke-width: 1.5; }
+.a-world { fill: var(--surface); stroke: var(--ink); stroke-width: 1.5; }
 .a-row { fill: var(--paper); stroke: var(--line); }
 .a-k { fill: var(--accent); font: 600 12.5px var(--sans); letter-spacing: .06em; text-transform: uppercase; }
 .a-v { fill: var(--ink); font: 400 14px var(--sans); }
 
 /* the personal card */
-.pcard { display: grid; grid-template-columns: 1fr 26px 1fr 26px 1.25fr; align-items: stretch; background: var(--paper); border: 1.5px solid var(--ink); }
+.pcard { display: grid; grid-template-columns: 1fr 26px 1fr 26px 1.25fr; align-items: stretch; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; }
 .pcol { padding: 20px; display: grid; align-content: start; gap: 10px; }
-.pcol:first-child { background: var(--peach-t); }
-.pwords { background: #ECF1EE; }
+.pcol:first-child { background: var(--surface); }
+.pwords { background: var(--surface); }
 .parrow { display: grid; place-items: center; color: var(--accent); font-size: 20px; }
 .pvals { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font-size: 14px; }
 .pvals dt { color: var(--muted); }
 .pvals dd { margin: 0; font: 500 14px var(--mono); text-align: right; }
 .plist { margin: 0; padding-left: 18px; font-size: 14.5px; line-height: 1.55; display: grid; gap: 4px; }
-.pcol blockquote { margin: 0; font: italic 350 17px/1.45 var(--serif); }
+.pcol blockquote { margin: 0; font: italic 400 17px/1.45 var(--sans); }
 .ptags { display: flex; gap: 6px; }
 .ptags span { font: 500 12.5px var(--mono); padding: 1px 8px; border: 1px solid var(--ink); border-radius: 999px; }
 .psay { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
@@ -116,42 +159,70 @@ th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-botto
 tr:last-child td { border-bottom: 0; }
 th { font: 600 11.5px/1.4 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 td small { display: block; color: var(--muted); font: 500 12.5px var(--mono); margin-top: 2px; }
-td.lvl { font: 400 22px var(--serif); color: var(--accent); width: 40px; }
-.ladder { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border: 1.5px solid var(--ink); background: var(--paper); }
+td.lvl { font: 400 22px var(--sans); color: var(--accent); width: 40px; }
+.ladder { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); }
 .ladder li { padding: 14px 16px; display: grid; gap: 4px; border-left: 1px solid var(--line); }
 .ladder li:first-child { border-left: 0; }
 .ladder b { font: 600 20px var(--mono); color: var(--accent); text-transform: uppercase; }
 .ladder span { font-size: 14px; line-height: 1.45; }
 
 /* metrics */
-.formula { justify-self: start; display: flex; align-items: center; gap: 12px; font: 400 21px var(--serif); padding: 12px 20px; background: var(--paper); border: 1px solid var(--line); }
+.formula { justify-self: start; display: flex; align-items: center; gap: 12px; font: 400 21px var(--sans); padding: 12px 20px; background: var(--paper); border: 1px solid var(--line); }
 .frac { display: inline-grid; text-align: center; font-size: 17px; }
 .frac span:first-child { border-bottom: 1px solid var(--ink); padding: 0 6px 2px; }
 .frac span:last-child { padding: 2px 6px 0; }
 .m-name { fill: var(--ink); font: 500 15px var(--sans); text-anchor: end; }
 .m-axis { fill: var(--muted); font: 400 13px var(--sans); text-anchor: middle; }
 .m-num { fill: var(--muted); font: 500 12px var(--mono); text-anchor: middle; }
-.m-tick { stroke: rgba(17, 72, 78, .35); stroke-dasharray: 3 4; }
-.m-z0 { fill: var(--grey-t); } .m-z1 { fill: var(--amber-t); } .m-z2 { fill: var(--sage-t); }
+.m-tick { stroke: #a4a7ae; stroke-dasharray: 3 4; }
+.m-z0 { fill: var(--grey-t); } .m-z1 { fill: var(--surface); } .m-z2 { fill: #d9e5ff; }
 .m-mk { stroke: var(--ink); stroke-width: 1.3; }
-.m-jfk { fill: #2F7D63; } .m-lga { fill: var(--amber); } .m-ewr { fill: var(--accent); }
+.m-jfk { fill: var(--ink); } .m-lga { fill: white; } .m-ewr { fill: var(--accent); }
 .key { display: inline-flex; align-items: center; gap: 6px; margin-right: 18px; color: var(--ink); font-weight: 500; }
 .key i { width: 11px; height: 11px; border: 1.3px solid var(--ink); display: inline-block; }
-.k-jfk { background: #2F7D63; border-radius: 50%; } .k-lga { background: var(--amber); transform: rotate(45deg) scale(.85); } .k-ewr { background: var(--accent); border-radius: 2px; }
+.k-jfk { background: var(--ink); border-radius: 50%; } .k-lga { background: white; transform: rotate(45deg) scale(.85); } .k-ewr { background: var(--accent); border-radius: 2px; }
 .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.card { padding: 18px 20px; background: var(--paper); border: 1.5px solid var(--ink); display: grid; gap: 8px; align-content: start; }
+.card { padding: 18px 20px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; display: grid; gap: 8px; align-content: start; }
 .card p:last-child { font-size: 14.5px; color: var(--muted); line-height: 1.55; }
 .arts { display: grid; grid-template-columns: 1fr 1.5fr 1fr; gap: 16px; align-items: start; }
 .art { padding: 18px 20px; border-top: 2px solid var(--ink); background: var(--paper); display: grid; gap: 8px; }
 .art .eyebrow { color: var(--accent); }
 .art > p:not(.eyebrow) { font-size: 14.5px; color: var(--muted); line-height: 1.55; }
-.art pre { margin: 4px 0 0; padding: 12px 14px; background: var(--deep); color: #E8F0EE; overflow-x: auto; font-size: 12.5px; line-height: 1.55; }
+.art pre { margin: 4px 0 0; padding: 12px 14px; background: var(--deep); color: #f5f5f5; overflow-x: auto; font-size: 12.5px; line-height: 1.55; }
 .art pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
 
-.foot { max-width: 1240px; margin: 0 auto; padding: 36px 32px 60px; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+/* see it run: the booking demo and the task execution, one at a time behind a switch */
+.runs { margin-bottom: 40px; scroll-margin-top: 68px; }
+.runs-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 32px; flex-wrap: wrap;
+             padding-top: 22px; margin-bottom: 18px; border-top: 1px solid var(--ink); }
+.runs-head h2 { margin-top: 6px; }
+.runs > [role="tabpanel"] { scroll-margin-top: 68px; }
+.runs > [role="tabpanel"]:not([hidden]) { animation: runs-in .45s ease both; }
+.switch { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); }
+.switch button { flex: 1; min-width: 184px; padding: 7px 14px; display: grid; align-content: center; gap: 2px; border: 1px solid transparent; border-radius: 4px;
+  background: transparent; color: var(--muted); text-align: left; cursor: pointer; }
+.switch button b { font: 600 13px/1.3 var(--sans); }
+.switch button small { font: 400 11px/1.4 var(--sans); }
+.switch button:hover { color: var(--ink); }
+.switch button[aria-selected="true"] { border-color: var(--line); background: var(--paper); box-shadow: 0 1px 3px #0001; }
+.switch button[aria-selected="true"] b { color: var(--accent); }
+@keyframes runs-in { from { opacity: 0; transform: translateY(8px); } }
+
+.foot { padding-block: 30px 48px; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap;
         font-size: 14px; border-top: 1px solid var(--line); }
 .muted { color: var(--muted); }
 
+@media (max-width: 720px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 30px; }
+  .hero-foot { margin-top: 16px; }
+  .itinerary { max-width: 460px; width: 100%; }
+  .route { padding-block: 12px; }
+  .flight-info { gap: 24px; padding-block: 8px; }
+  .flight-info > div { display: flex; align-items: baseline; gap: 6px; }
+  .bar-in { min-height: 52px; }
+  .switch { width: 100%; }
+  .switch button { min-width: 0; padding: 8px 12px; }
+}
 @media (max-width: 980px) {
   .layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .toc { display: none; }
@@ -161,28 +232,31 @@ td.lvl { font: 400 22px var(--serif); color: var(--accent); width: 40px; }
   .ladder li { border-left: 0; border-top: 1px solid var(--line); }
   .ladder li:first-child { border-top: 0; }
   .fig { padding: 14px; }
-  .fig.wide { overflow-x: auto; }
   .fig.wide .fig-svg { min-width: 760px; }
+  .fig .m-axis { font-size: 14px; }
+  #metrics .fig-svg { min-width: 620px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .runs > [role="tabpanel"]:not([hidden]) { transition: none; animation: none; }
 }
 
 /* booking demo: a phone that plays the chat, a commentary that follows it */
-.demo { max-width: 1100px; margin: 0 auto 56px; padding: 0 32px; scroll-margin-top: 68px; }
-.demo-head { display: grid; gap: 8px; margin-bottom: 26px; }
-.demo-head h2 { font-size: clamp(30px, 3.4vw, 42px); line-height: 1.1; }
-.demo-lead { max-width: 62ch; color: var(--muted); font-size: 15px; line-height: 1.55; }
-.demo-body { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 56px; align-items: center; }
-.demo-phone-wrap { display: grid; justify-items: center; gap: 14px; }
+.demo-head { display: grid; gap: 8px; margin-bottom: 18px; }
+.demo-lead { max-width: 67ch; color: var(--muted); font-size: 17px; line-height: 1.5; }
+.demo-lead b { color: var(--ink); font-weight: 600; }
+.demo-body { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(24px, 4vw, 56px); align-items: center;
+  padding: clamp(16px, 3.2vw, 42px); border: 1px solid var(--line); border-radius: 8px;
+  background: linear-gradient(90deg, var(--surface) 0 45.5%, var(--paper) 45.5%); }
+.demo-phone-wrap { display: grid; justify-items: center; gap: 20px; min-width: 0; }
 
 /* the phone */
-.phone { --chan: var(--paper); width: 316px; height: 640px; padding: 11px; border-radius: 52px; background: #15191A;
-         box-shadow: 0 0 0 2px #3A4142, 0 30px 60px -24px rgba(15, 63, 68, .55); }
+.phone { --chan: var(--paper); font: 16px/1.65 var(--sans); width: min(316px, 100%); aspect-ratio: 316 / 640; padding: 11px; border-radius: 52px; background: #151618;
+         box-shadow: 0 0 0 2px #34363a, 0 30px 60px -24px rgba(0, 0, 0, .25); }
 .ph-screen { position: relative; height: 100%; border-radius: 42px; overflow: hidden; display: grid;
-             grid-template-rows: auto auto auto 1fr auto; background: var(--chan); transition: background .5s ease; }
+             grid-template-rows: auto auto auto 1fr auto; background: var(--chan); transition: background .35s ease; }
 .ph-status { display: flex; justify-content: space-between; align-items: center; padding: 14px 26px 4px; font: 600 13px var(--sans);
-             color: var(--ink); transition: color .5s ease; }
+             color: var(--ink); transition: color .35s ease; }
 .ph-island { position: absolute; left: 50%; top: 10px; width: 92px; height: 26px; margin-left: -46px; border-radius: 14px; background: #000; }
 .ph-icons { display: flex; align-items: flex-end; gap: 2px; }
 .ph-icons i { width: 3px; background: currentColor; border-radius: 1px; }
@@ -190,33 +264,32 @@ td.lvl { font: 400 22px var(--serif); color: var(--accent); width: 40px; }
 .ph-icons em { width: 20px; height: 9px; margin-left: 5px; border: 1.5px solid currentColor; border-radius: 3px;
                box-shadow: inset -6px 0 0 -2px currentColor; }
 .ph-app { display: flex; justify-content: space-between; align-items: center; padding: 8px 18px 6px; }
-.ph-app-title { font: 600 15px var(--sans); color: var(--ink); transition: color .5s ease; }
+.ph-app-title { font: 600 15px var(--sans); color: var(--ink); transition: color .35s ease; }
 .ph-live { font: 600 10px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
 .ph-live::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 5px; border-radius: 50%;
                    background: var(--accent); animation: ph-pulse 1.6s ease-in-out infinite; }
 .ph-tabs { position: relative; display: grid; grid-template-columns: 1fr 1fr; margin: 0 14px; border-bottom: 1px solid var(--line);
-           transition: border-color .5s ease; }
+           transition: border-color .35s ease; }
 .ph-tab { position: relative; padding: 8px 0; border: 0; background: none; font: 500 13px var(--sans); color: var(--muted);
           cursor: default; transition: color .3s ease; }
 .ph-tab.on { color: var(--ink); font-weight: 600; }
 .ph-dot { position: absolute; top: 9px; width: 7px; height: 7px; margin-left: 4px; border-radius: 50%; background: var(--accent);
           transform: scale(0); transition: transform .25s ease; }
 .ph-tab.unread .ph-dot { transform: scale(1); }
-.ph-tab-ink { position: absolute; left: 0; bottom: -1px; width: 50%; height: 2px; background: var(--accent); transition: transform .45s cubic-bezier(.6, 0, .2, 1); }
+.ph-tab-ink { position: absolute; left: 0; bottom: -1px; width: 50%; height: 2px; background: var(--accent); transition: transform .35s cubic-bezier(.6, 0, .2, 1); }
 .ph-switch { position: absolute; left: 50%; top: 128px; z-index: 3; transform: translate(-50%, -8px); opacity: 0; pointer-events: none;
              transition: opacity .25s ease, transform .25s ease; }
 .ph-switch span { display: block; padding: 5px 12px; border-radius: 99px; background: var(--accent); color: #fff;
                   font: 600 11px var(--sans); white-space: nowrap; box-shadow: 0 6px 16px -6px rgba(0, 0, 0, .4); }
 .ph-switch.on { opacity: 1; transform: translate(-50%, 0); }
 .ph-viewport { position: relative; overflow: hidden; min-height: 0; }
-.ph-track { display: flex; width: 200%; height: 100%; transition: transform .55s cubic-bezier(.6, 0, .2, 1); }
+.ph-track { display: flex; width: 200%; height: 100%; transition: transform .4s cubic-bezier(.6, 0, .2, 1); }
 .ph-pane { width: 50%; height: 100%; display: grid; grid-template-rows: auto 1fr; min-height: 0; }
 .ph-meta { padding: 8px 0 2px; text-align: center; font: 500 10.5px var(--sans); letter-spacing: .04em; color: var(--muted); }
-.ph-msgs { overflow-y: auto; scrollbar-width: none; padding: 6px 12px 12px; display: flex; flex-direction: column; gap: 7px;
-           scroll-behavior: smooth; }
+.ph-msgs { overflow-y: auto; scrollbar-width: none; padding: 6px 12px 12px; display: flex; flex-direction: column; gap: 7px; }
 .ph-msgs::-webkit-scrollbar { display: none; }
 .ph-input { display: flex; justify-content: space-between; align-items: center; margin: 6px 12px 6px; padding: 7px 7px 7px 14px;
-            border-radius: 99px; border: 1px solid var(--line); font-size: 13px; color: var(--muted); transition: border-color .5s ease, color .5s ease; }
+            border-radius: 99px; border: 1px solid var(--line); font-size: 13px; color: var(--muted); transition: border-color .35s ease, color .35s ease; }
 .ph-input i { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--line); color: #fff;
               font-style: normal; font-weight: 700; font-size: 13px; }
 .ph-home { justify-self: center; width: 118px; height: 4px; margin: 4px 0 8px; border-radius: 3px; background: var(--ink); opacity: .7; }
@@ -226,7 +299,7 @@ td.lvl { font: 400 22px var(--serif); color: var(--accent); width: 40px; }
 .m.right { align-self: flex-end; flex-direction: row-reverse; }
 .m-av { flex: 0 0 24px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; overflow: hidden;
         font: 700 8.5px var(--sans); color: var(--deep); background: var(--grey-t); }
-.m-av img { width: 100%; height: 100%; object-fit: cover; }
+.m-av img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); }
 .m-body { display: grid; gap: 2px; min-width: 0; }
 .m-who { font: 600 9.5px var(--sans); color: var(--muted); padding: 0 4px; }
 .m.right .m-who { text-align: right; }
@@ -237,32 +310,33 @@ td.lvl { font: 400 22px var(--serif); color: var(--accent); width: 40px; }
 .typing i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .4; animation: ph-dots 1s infinite; }
 .typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
 
-/* user channel: warm, rounded, like a text thread */
+/* User channel: light, with rounded messages. */
 .ph-pane[data-ch="user"] .m-bub { background: #fff; color: var(--ink); border: 1px solid var(--line); border-bottom-left-radius: 5px; }
 .ph-pane[data-ch="user"] .m.right .m-bub { background: var(--deep); color: #fff; border-color: var(--deep); border-radius: 16px 16px 5px 16px; }
-.ph-pane[data-ch="user"] .m-av { background: var(--peach-t); }
+.ph-pane[data-ch="user"] .m-av { background: var(--grey-t); }
 
 /* agents' channel: dark, square, named, structured */
-.demo-body[data-ch="agents"] .phone { --chan: #0F2D31; }
-.demo-body[data-ch="agents"] .ph-status, .demo-body[data-ch="agents"] .ph-app-title { color: #E7F0EE; }
-.demo-body[data-ch="agents"] .ph-tabs, .demo-body[data-ch="agents"] .ph-input { border-color: #2A4B4F; }
-.demo-body[data-ch="agents"] .ph-tab { color: #7FA3A4; }
+.demo-body[data-ch="agents"] .phone { --chan: #191a1d; }
+.demo-body[data-ch="agents"] .ph-status, .demo-body[data-ch="agents"] .ph-app-title { color: #f7f7f8; }
+.demo-body[data-ch="agents"] .ph-tabs, .demo-body[data-ch="agents"] .ph-input { border-color: #51535a; }
+.demo-body[data-ch="agents"] .ph-tab { color: #b7bac0; }
+.demo-body[data-ch="agents"] .ph-live { color: var(--accent-light); }
 .demo-body[data-ch="agents"] .ph-tab.on { color: #fff; }
 .demo-body[data-ch="agents"] .ph-tab-ink { transform: translateX(100%); }
 .demo-body[data-ch="agents"] .ph-track { transform: translateX(-50%); }
-.demo-body[data-ch="agents"] .ph-input { color: #7FA3A4; }
-.demo-body[data-ch="agents"] .ph-input i { background: #2A4B4F; }
-.demo-body[data-ch="agents"] .ph-home { background: #E7F0EE; }
-.ph-pane[data-ch="agents"] .ph-meta { color: #7FA3A4; font-family: var(--mono); }
-.ph-pane[data-ch="agents"] .m-who { font: 600 9.5px var(--mono); color: #9CBDBD; }
-.ph-pane[data-ch="agents"] .m-bub { background: #17393E; color: #E7F0EE; border-radius: 4px 10px 10px 10px; border-left: 3px solid var(--tone); }
-.ph-pane[data-ch="agents"] .m.right .m-bub { background: #1F4E52; border-left: 0; border-right: 3px solid var(--tone); border-radius: 10px 4px 10px 10px; }
-.ph-pane[data-ch="agents"] .m-av { border-radius: 6px; background: var(--tone); color: #0F2D31; }
-.ph-pane[data-ch="agents"] .chip { background: rgba(255, 255, 255, .08); color: #F4E2C4; }
-.ph-pane[data-ch="agents"] .typing { color: #9CBDBD; }
-.ph-pane[data-ch="user"] .chip { background: var(--sage-t); }
-.t-me { --tone: var(--accent); } .t-peach { --tone: var(--peach); } .t-sage { --tone: var(--sage); } .t-amber { --tone: var(--amber); }
-.t-human { --tone: var(--peach); }
+.demo-body[data-ch="agents"] .ph-input { color: #b7bac0; }
+.demo-body[data-ch="agents"] .ph-input i { background: #51535a; }
+.demo-body[data-ch="agents"] .ph-home { background: #f7f7f8; }
+.ph-pane[data-ch="agents"] .ph-meta { color: #b7bac0; font-family: var(--mono); }
+.ph-pane[data-ch="agents"] .m-who { font: 600 9.5px var(--mono); color: #d0d1d5; }
+.ph-pane[data-ch="agents"] .m-bub { background: #2e3035; color: #f7f7f8; border-radius: 4px 10px 10px 10px; border-left: 3px solid var(--tone); }
+.ph-pane[data-ch="agents"] .m.right .m-bub { background: #3b3e44; border-left: 0; border-right: 3px solid var(--tone); border-radius: 10px 4px 10px 10px; }
+.ph-pane[data-ch="agents"] .m-av { border-radius: 6px; background: var(--tone); color: #191a1d; }
+.ph-pane[data-ch="agents"] .chip { background: rgba(255, 255, 255, .08); color: #f0f0f2; }
+.ph-pane[data-ch="agents"] .typing { color: #d0d1d5; }
+.ph-pane[data-ch="user"] .chip { background: #ffffff20; }
+.t-me { --tone: var(--accent-light); } .t-peach { --tone: var(--tone-a); } .t-sage { --tone: var(--tone-c); } .t-amber { --tone: var(--tone-d); }
+.t-human { --tone: var(--tone-a); }
 
 /* cards: a choice, a confirmation, a board of bookings, a ticket */
 .ph-card { display: grid; gap: 6px; margin-top: 6px; }
@@ -281,37 +355,37 @@ td.lvl { font: 400 22px var(--serif); color: var(--accent); width: 40px; }
 .ph-card.pressed .cbtn { background: var(--accent); color: #fff; animation: tap .35s ease; }
 .ph-card.pressed .cbtn::after { content: " ✓"; }
 .board { display: grid; gap: 4px; margin-top: 4px; }
-.board-title { font: 600 10px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #9CBDBD; }
+.board-title { font: 600 10px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #d0d1d5; }
 .board div { display: flex; justify-content: space-between; padding: 5px 9px; border-radius: 6px; background: rgba(255, 255, 255, .06);
-             font: 500 11px var(--mono); color: #E7F0EE; animation: m-in .3s ease both; }
-.board div::after { content: "open ✓"; color: var(--sage); }
+             font: 500 11px var(--mono); color: #f7f7f8; animation: m-in .3s ease both; }
+.board div::after { content: "open ✓"; color: var(--accent-light); }
 .board div:nth-child(3) { animation-delay: .35s; } .board div:nth-child(4) { animation-delay: .7s; } .board div:nth-child(5) { animation-delay: 1.05s; }
-.ticket { margin-top: 6px; padding: 9px 11px; border-radius: 12px; background: #fff; color: var(--deep); border: 1px dashed var(--sage);
+.ticket { margin-top: 6px; padding: 9px 11px; border-radius: 12px; background: #fff; color: var(--deep); border: 1px dashed var(--tone-c);
           font: 500 11px var(--mono); display: grid; gap: 2px; }
 .ticket b { font: 700 14px var(--sans); color: var(--accent); }
 
 /* commentary */
-.demo-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; counter-reset: s; }
-.demo-step button { width: 100%; display: grid; gap: 3px; padding: 12px 16px 12px 18px; border: 0; border-left: 2px solid var(--line);
-                    background: none; text-align: left; color: var(--muted); font: inherit; cursor: pointer;
-                    transition: border-color .3s ease, background .3s ease, color .3s ease, opacity .3s ease; opacity: .55; }
-.demo-step button:hover { opacity: 1; }
-.demo-step b { font: 400 21px/1.2 var(--serif); color: var(--ink); }
-.demo-step b::before { counter-increment: s; content: counter(s) "  "; font: 600 12px var(--mono); color: var(--muted); }
-.demo-text { font-size: 14px; line-height: 1.5; max-height: 0; overflow: hidden; transition: max-height .45s ease; }
-.demo-step.on button { opacity: 1; border-left-color: var(--accent); background: var(--paper); }
-.demo-step.on .demo-text { max-height: 6em; }
-.demo-step.done button { opacity: .8; }
-.demo-chan { justify-self: start; padding: 1px 8px; border-radius: 99px; font: 600 10px/1.6 var(--sans); letter-spacing: .08em; text-transform: uppercase; }
-.demo-chan-user { background: var(--peach-t); color: #A53C27; }
-.demo-chan-agents { background: var(--deep); color: #E7F0EE; }
+.demo-steps { list-style: none; margin: 0; padding: 0; display: grid; counter-reset: s; }
+.demo-step { border-top: 1px solid var(--line); counter-increment: s; }
+.demo-step:last-child { border-bottom: 1px solid var(--line); }
+.demo-step button { width: 100%; display: grid; grid-template-columns: 2.2em minmax(0, 1fr); gap: 3px 8px; padding: 13px 10px;
+  border: 0; border-left: 2px solid transparent; background: none; text-align: left; color: var(--muted); font: inherit; cursor: pointer; }
+.demo-step button::before { content: counter(s, decimal-leading-zero); grid-row: 1 / span 3; justify-self: center;
+  color: var(--muted); font: 500 12px/1.65 var(--mono); }
+.demo-step b { font: 400 clamp(18px, 1.8vw, 24px)/1.2 var(--sans); color: var(--ink); }
+.demo-text { grid-column: 2; font-size: 14px; line-height: 1.5; }
+.demo-step button:hover { background: var(--surface); }
+.demo-step.on button { border-left-color: var(--accent); background: var(--accent-soft); }
+.demo-step.on b, .demo-step.on .demo-chan { color: var(--accent); }
+.demo-step.on button::before { color: var(--accent); }
+.demo-chan { font: 500 10px/1.6 var(--mono); letter-spacing: .075em; text-transform: uppercase; }
 .demo-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; }
 .demo-controls button { min-width: 64px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 5px; background: var(--paper);
                         color: var(--ink); font: 600 12px/1.4 var(--sans); cursor: pointer; }
 .demo-controls button:hover { border-color: var(--ink); }
 .demo-legend { display: inline-flex; align-items: center; gap: 5px; margin-left: 6px; font-size: 12px; color: var(--muted); }
 .demo-legend i { width: 10px; height: 10px; border-radius: 3px; margin-left: 6px; }
-.lg-user { background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); } .lg-agents { background: #0F2D31; }
+.lg-user { background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); } .lg-agents { background: #191a1d; }
 
 /* instant: rebuilding a past state without motion */
 .demo.instant .m, .demo.instant .board div, .demo.instant .ph-track, .demo.instant .ph-tab-ink, .demo.instant .ph-screen,
@@ -323,115 +397,123 @@ td.lvl { font: 400 22px var(--serif); color: var(--accent); width: 40px; }
 @keyframes tap { 40% { transform: scale(.95); } }
 
 @media (max-width: 860px) {
-  .demo { padding: 0 18px; }
-  .demo-body { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .demo-step:not(.on) .demo-text { max-height: 0; }
-}
-@media (max-width: 380px) {
-  .phone { transform: scale(.9); transform-origin: top center; margin-bottom: -60px; }
+  .demo-body { grid-template-columns: minmax(0, 1fr); gap: 24px; background: var(--paper); padding: 0; overflow: clip; }
+  .demo-phone-wrap { padding: 24px 14px 18px; background: var(--surface); }
+  .demo-steps { margin: 0 12px 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .m, .board div, .ph-track, .ph-tab-ink, .ph-screen, .opt, .cbtn, .ph-live::before, .typing i { animation: none !important; transition: none !important; }
 }
 
-/* task execution: one stage, three stages of the task, pieces that move and change between scenes */
-.xs { max-width: 1100px; margin: 0 auto 56px; padding: 0 32px; scroll-margin-top: 68px; }
-.xs-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
-.xs-head h2 { font-size: clamp(30px, 3.4vw, 42px); line-height: 1.1; }
-.xs-head p { font-size: 13px; color: var(--muted); }
-.x-frame { container-type: inline-size; }
-.x-stage { --u: 1cqw; --y-who: 7%; --y-wire: 41%; --h-wire: 12%; --y-agent: 63%; --y-ticket: 79%; --x-l: 26%; --x-r: 74%;
-           --w-card: 34; position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 18px;
-           background: radial-gradient(120% 90% at 50% 0%, var(--paper) 0%, #F3EFE5 100%); font-size: calc(var(--u) * 1.4); line-height: 1.4; }
-.x-stage h3 { font: 400 calc(var(--u) * 2.4)/1.1 var(--serif); }
-.x-tag { font: 600 calc(var(--u) * .95)/1.3 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+/* task execution: the Miami trip on one stage, three chapters, pieces that move and change between scenes */
+.xs-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px 24px; flex-wrap: wrap; margin-bottom: 18px; }
+.xs-lead { max-width: 67ch; color: var(--muted); font-size: 17px; line-height: 1.5; }
+.xs-lead b { color: var(--ink); font-weight: 600; }
+.xs-meta { font-size: 13px; color: var(--muted); }
+.x-frame { container-type: inline-size; font-family: var(--sans); }
+.x-stage { --u: 1cqw; --y-who: 5%; --y-agent: 60%; --y-ticket: 77%; --w-card: 21;
+           --c-a: 14%; --c-b: 38%; --c-c: 62%; --c-d: 86%;
+           position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--line); border-radius: 8px;
+           background: var(--surface) radial-gradient(circle, #d4d5d8 .8px, transparent 1px) 0 0 / 16px 16px; font-size: calc(var(--u) * 1.3); line-height: 1.4; }
+.x-stage > :not(.x-arrows) { z-index: 1; }
+.x-stage h3 { font: 400 calc(var(--u) * 2.1)/1.1 var(--sans); }
+.x-tag { font: 600 calc(var(--u) * .9)/1.3 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 
 /* showing and hiding: everything with data-on is shown only at its steps */
 .x-stage [data-on] { opacity: 0; visibility: hidden; scale: .94;
                      transition: opacity .5s ease, scale .6s cubic-bezier(.3, 0, .2, 1), visibility 0s .5s; }
 .x-stage [data-on].on { opacity: 1; visibility: visible; scale: 1; transition-delay: 0s; }
 
-/* travellers: a card of values, then a persona, then a person */
-.x-who { position: absolute; top: var(--y-who); left: var(--x-l); width: calc(var(--u) * var(--w-card)); translate: -50% 0; display: grid;
+/* columns: Maya, Daniel, Priya, Lucas */
+.x-a { --x: var(--c-a); } .x-b { --x: var(--c-b); } .x-c { --x: var(--c-c); } .x-d { --x: var(--c-d); }
+
+/* arrows, drawn by execution.js between the pieces they name */
+.x-arrows { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; overflow: visible; pointer-events: none; }
+.x-stage .x-arrows [data-on] { scale: 1; }
+.x-arrows marker path { fill: #a0a3a8; }
+.x-arrows #x-head-on path { fill: var(--accent); }
+.x-arrow path { fill: none; stroke: #a0a3a8; stroke-width: 1.6; stroke-linecap: round; marker-end: url(#x-head); }
+.x-arrow:is(.x-both, .x-both-down) path { marker-start: url(#x-head); }
+.x-arrow.on path { animation: x-draw .7s ease both; stroke-dasharray: 600; }
+.x-arrow.flow path { stroke: var(--accent); stroke-dasharray: 7 6; animation: x-dash .8s linear infinite; marker-end: url(#x-head-on); }
+.x-arrow.flow:is(.x-both, .x-both-down) path { marker-start: url(#x-head-on); }
+.x-arrow circle { fill: var(--accent); stroke: #fff; stroke-width: 1.5; }
+.x-arrow:not(.flow) circle { display: none; }
+
+/* travellers: a card of values, then a persona, then (Daniel only) a person */
+.x-who { position: absolute; top: var(--y-who); left: var(--x); width: calc(var(--u) * var(--w-card)); translate: -50% 0; display: grid;
          justify-items: center; transition: left .9s cubic-bezier(.6, 0, .2, 1), top .9s cubic-bezier(.6, 0, .2, 1); }
-.x-who.x-r { left: var(--x-r); }
 .x-who > * { grid-area: 1 / 1; }
-.x-truth { width: 100%; padding: calc(var(--u) * 1.4) calc(var(--u) * 1.7); border-radius: calc(var(--u) * 1.4); background: #E9F0EC;
-           border: 1px solid #CFDDD5; box-shadow: 0 calc(var(--u) * 1) calc(var(--u) * 2.4) calc(var(--u) * -1.4) rgba(15, 63, 68, .35); }
-.x-truth h3 { margin: calc(var(--u) * .3) 0 calc(var(--u) * .8); }
-.x-truth dl { margin: 0; display: grid; gap: calc(var(--u) * .35); }
-.x-truth dl div { display: flex; justify-content: space-between; gap: 8px; }
+.x-truth { width: 100%; padding: calc(var(--u) * 1.1) calc(var(--u) * 1.3); border-radius: calc(var(--u) * 1.2); background: var(--paper);
+           border: 1px solid var(--line); box-shadow: 0 calc(var(--u) * .8) calc(var(--u) * 2) calc(var(--u) * -1.2) rgba(0, 0, 0, .18); }
+.x-truth h3 { margin: calc(var(--u) * .2) 0 calc(var(--u) * .6); }
+.x-truth dl { margin: 0; display: grid; gap: calc(var(--u) * .25); font-size: calc(var(--u) * 1.15); }
+.x-truth dl div { display: flex; justify-content: space-between; gap: 6px; padding: 0 calc(var(--u) * .4); border-radius: calc(var(--u) * .4); }
 .x-truth dt { color: var(--muted); }
-.x-truth dd { margin: 0; font: 500 calc(var(--u) * 1.3) var(--mono); }
+.x-truth dt small { font-size: .85em; opacity: .8; }
+.x-truth dd { margin: 0; font: 500 calc(var(--u) * 1.15) var(--mono); }
+.x-truth .x-near { background: var(--accent-soft); }
+.x-truth .x-near dt, .x-truth .x-near dd { color: var(--accent); font-weight: 600; }
+.x-truth .x-friend { margin-top: calc(var(--u) * .3); padding-top: calc(var(--u) * .4); border-top: 1px dashed var(--line); border-radius: 0; }
 .x-truth:not(.on) { scale: .55; translate: 0 calc(var(--u) * -2); }
-.x-persona { display: flex; align-items: center; gap: calc(var(--u) * 1.2); padding: calc(var(--u) * 1.1) calc(var(--u) * 2) calc(var(--u) * 1.1) calc(var(--u) * 1.4);
-             border-radius: calc(var(--u) * 1.4); background: var(--peach-t); border: 1px solid #EBC9B6; align-self: start; }
-.x-r .x-persona { background: var(--sage-t); border-color: #C3DACC; }
+.x-persona { display: flex; align-items: center; gap: calc(var(--u) * 1); padding: calc(var(--u) * .9) calc(var(--u) * 1.6) calc(var(--u) * .9) calc(var(--u) * 1.1);
+             border-radius: calc(var(--u) * 1.2); background: var(--grey-t); border: 1px solid var(--line); align-self: start; }
+.x-b .x-persona { background: var(--accent-soft); border-color: #bccdf5; }
+.x-c .x-persona { background: var(--surface); border-color: var(--line); }
+.x-d .x-persona { background: var(--grey-t); border-color: var(--line); }
 .x-persona:not(.on) { scale: 1.3; }
-.x-fig { width: calc(var(--u) * 3.6); height: calc(var(--u) * 7.2); }
+.x-fig { width: calc(var(--u) * 3); height: calc(var(--u) * 6); }
 .x-persona.on .x-fig { animation: x-bob 2.4s ease-in-out infinite; }
-.x-say { align-self: start; margin-top: calc(var(--u) * 11.8); max-width: 100%; padding: calc(var(--u) * .9) calc(var(--u) * 1.3);
-         border-radius: calc(var(--u) * 1.3); background: #fff; border: 1px solid var(--line); font: italic 400 calc(var(--u) * 1.75)/1.3 var(--serif);
+.x-say { align-self: start; margin-top: calc(var(--u) * 10); max-width: 100%; padding: calc(var(--u) * .8) calc(var(--u) * 1.1);
+         border-radius: calc(var(--u) * 1.1); background: #fff; border: 1px solid var(--line); font: italic 400 calc(var(--u) * 1.45)/1.3 var(--sans);
          position: relative; text-align: center; }
-.x-say::before { content: ""; position: absolute; left: 50%; top: calc(var(--u) * -.7); width: calc(var(--u) * 1.3); height: calc(var(--u) * 1.3);
+.x-say::before { content: ""; position: absolute; left: 50%; top: calc(var(--u) * -.6); width: calc(var(--u) * 1.1); height: calc(var(--u) * 1.1);
                  background: #fff; border: 1px solid var(--line); border-right: 0; border-bottom: 0; rotate: 45deg; translate: -50% 0; }
 .x-say:not(.on) { translate: 0 calc(var(--u) * -2); }
 .x-face { display: grid; justify-items: center; gap: calc(var(--u) * .2); align-self: start; text-align: center; }
 .x-shot { position: relative; width: calc(var(--u) * 8); height: calc(var(--u) * 8); }
-.x-shot img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 calc(var(--u) * .3) #fff, 0 calc(var(--u) * .8) calc(var(--u) * 2) calc(var(--u) * -.8) rgba(0, 0, 0, .4); }
-.x-face b { margin-top: calc(var(--u) * .6); font: 600 calc(var(--u) * 1.5) var(--sans); }
-.x-face small { font-size: calc(var(--u) * 1.15); color: var(--muted); }
-.x-angry { position: absolute; right: calc(var(--u) * -1.2); top: calc(var(--u) * -1); font-size: calc(var(--u) * 3.4); line-height: 1; }
+.x-shot img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; filter: grayscale(1); box-shadow: 0 0 0 calc(var(--u) * .3) #fff, 0 calc(var(--u) * .8) calc(var(--u) * 2) calc(var(--u) * -.8) rgba(0, 0, 0, .4); }
+.x-face b { margin-top: calc(var(--u) * .6); font: 600 calc(var(--u) * 1.45) var(--sans); white-space: nowrap; }
+.x-face small { font-size: calc(var(--u) * 1.1); color: var(--muted); }
+.x-angry { filter: grayscale(1); position: absolute; right: calc(var(--u) * -1.2); top: calc(var(--u) * -1); font-size: calc(var(--u) * 3.4); line-height: 1; }
 .x-angry.on { animation: x-pop .5s cubic-bezier(.3, 1.6, .5, 1) both, x-shake .5s .6s ease-in-out 2; }
 
-/* agents, the wires that feed them, the link between them */
-.x-agent { position: absolute; top: var(--y-agent); left: var(--x-l); translate: -50% -50%; display: flex; align-items: center; gap: calc(var(--u) * .8);
-           padding: calc(var(--u) * .6) calc(var(--u) * 1.6) calc(var(--u) * .6) calc(var(--u) * .8); border-radius: 99px; background: #fff;
-           border: 1px solid var(--line); font: 600 calc(var(--u) * 1.35) var(--sans); white-space: nowrap; }
-.x-agent.x-r { left: var(--x-r); }
-.x-bot { width: calc(var(--u) * 4); height: calc(var(--u) * 4.3); }
+/* agents */
+.x-agent { position: absolute; top: var(--y-agent); left: var(--x); translate: -50% -50%; display: flex; align-items: center; gap: calc(var(--u) * .6);
+           padding: calc(var(--u) * .5) calc(var(--u) * 1.3) calc(var(--u) * .5) calc(var(--u) * .6); border-radius: 99px; background: #fff;
+           border: 1px solid var(--line); font: 600 calc(var(--u) * 1.2) var(--sans); white-space: nowrap; }
+.x-agent.x-mine { border-color: var(--accent); box-shadow: 0 0 0 calc(var(--u) * .3) rgba(23, 75, 210, .09); }
+.x-bot { width: calc(var(--u) * 3.4); height: calc(var(--u) * 3.7); }
 .x-eye { transform-box: fill-box; transform-origin: center; animation: x-blink 4s infinite; }
-.x-think { position: absolute; left: 50%; bottom: calc(100% + var(--u) * 1); translate: -50% 0; display: flex; align-items: center; gap: calc(var(--u) * .4);
-           padding: calc(var(--u) * .6) calc(var(--u) * 1.2); border-radius: 99px; background: var(--deep); color: #fff; font: 500 calc(var(--u) * 1.15) var(--mono); }
-.x-think::after { content: ""; position: absolute; left: 50%; bottom: calc(var(--u) * -.9); width: calc(var(--u) * .8); height: calc(var(--u) * .8);
+.x-think { position: absolute; left: 50%; bottom: calc(100% + var(--u) * 1.2); translate: -50% 0; display: flex; align-items: center; gap: calc(var(--u) * .35);
+           padding: calc(var(--u) * .5) calc(var(--u) * 1); border-radius: 99px; background: var(--deep); color: #fff; font: 500 calc(var(--u) * 1.05) var(--mono); }
+.x-think::after { content: ""; position: absolute; left: 50%; bottom: calc(var(--u) * -.8); width: calc(var(--u) * .7); height: calc(var(--u) * .7);
                   border-radius: 50%; background: var(--deep); }
-.x-think i { width: calc(var(--u) * .55); height: calc(var(--u) * .55); border-radius: 50%; background: #fff; animation: x-dots 1s infinite; }
+.x-think i { width: calc(var(--u) * .5); height: calc(var(--u) * .5); border-radius: 50%; background: #fff; animation: x-dots 1s infinite; }
 .x-think i:nth-child(2) { animation-delay: .15s; } .x-think i:nth-child(3) { animation-delay: .3s; }
-.x-think em { font-style: normal; max-width: 0; overflow: hidden; white-space: nowrap; transition: max-width .6s ease 1.6s, margin .6s ease 1.6s; }
-.x-think.on em { max-width: calc(var(--u) * 20); margin-left: calc(var(--u) * .4); }
-.x-wire { position: absolute; top: var(--y-wire); left: var(--x-l); height: var(--h-wire); width: calc(var(--u) * .3); translate: -50% 0;
-          background: repeating-linear-gradient(180deg, var(--sage) 0 calc(var(--u) * .8), transparent 0 calc(var(--u) * 1.4)); background-size: 100% calc(var(--u) * 2.8); }
-.x-wire.x-r { left: var(--x-r); }
-.x-wire::after { content: ""; position: absolute; left: 50%; bottom: calc(var(--u) * -.8); translate: -50% 0; border: calc(var(--u) * .7) solid transparent;
-                 border-top-color: var(--sage); border-bottom: 0; }
-.x-stage:is([data-step="1"], [data-step="4"]) .x-wire { animation: x-flow .6s linear infinite; background-image: repeating-linear-gradient(180deg, var(--accent) 0 calc(var(--u) * .8), transparent 0 calc(var(--u) * 1.4)); }
-.x-stage:is([data-step="1"], [data-step="4"]) .x-wire::after { border-top-color: var(--accent); }
-.x-link { position: absolute; top: var(--y-agent); left: calc(var(--x-l) + var(--u) * 11); right: calc(100% - var(--x-r) + var(--u) * 11); height: 0;
-          border-top: calc(var(--u) * .25) dashed #B9C8C2; }
-.x-packet { position: absolute; top: calc(var(--u) * -.75); left: 0; width: calc(var(--u) * 1.2); height: calc(var(--u) * 1.2); border-radius: 50%;
-            background: var(--accent); box-shadow: 0 0 0 calc(var(--u) * .4) rgba(217, 87, 58, .2); }
-.x-packet.on { animation: x-send 1.3s cubic-bezier(.5, 0, .5, 1) infinite; }
-.x-packet.x-two { background: var(--sage); box-shadow: 0 0 0 calc(var(--u) * .4) rgba(141, 184, 166, .3); }
-.x-packet.x-two.on { animation-direction: reverse; animation-delay: .65s; }
-.x-note { position: absolute; left: 50%; bottom: calc(var(--u) * .9); translate: -50% 0; white-space: nowrap; font: italic 400 calc(var(--u) * 1.5) var(--serif);
-          color: var(--ink); background: var(--paper); padding: 0 calc(var(--u) * .6); }
-.x-ticket { position: absolute; top: var(--y-ticket); left: var(--x-l); translate: -50% 0; padding: calc(var(--u) * .7) calc(var(--u) * 1.6);
-            border-radius: calc(var(--u) * .8); border: calc(var(--u) * .15) dashed var(--sage); background: #fff; font: 500 calc(var(--u) * 1.4) var(--mono); white-space: nowrap; }
-.x-ticket.x-r { left: var(--x-r); }
-.x-ticket b { color: #3C8A6A; }
-.x-ticket.on { animation: x-pop .5s cubic-bezier(.3, 1.6, .5, 1) both; animation-delay: .9s; }
-.x-ticket.x-miss { border-color: var(--accent); color: #A53C27; background: #FCEDE8; }
-.x-ticket.x-miss b { color: var(--accent); }
+.x-think em { font-style: normal; max-width: 0; overflow: hidden; white-space: nowrap; transition: max-width .6s ease 1.8s, margin .6s ease 1.8s; }
+.x-think.on em { max-width: calc(var(--u) * 18); margin-left: calc(var(--u) * .4); }
 
-/* human-like: limits, the dialogue, a contact count */
-.x-limits { position: absolute; top: 4.5%; left: 50%; translate: -50% 0; display: flex; gap: calc(var(--u) * .8); }
-.x-limits span { padding: calc(var(--u) * .3) calc(var(--u) * 1.1); border-radius: 99px; background: var(--amber-t); color: #7A5512;
-                 font: 600 calc(var(--u) * 1.1) var(--sans); white-space: nowrap; }
-.x-chat { position: absolute; top: 12%; left: 50%; translate: -50% 0; width: calc(var(--u) * 52); height: 41%; display: grid;
+/* tickets */
+.x-ticket { position: absolute; top: var(--y-ticket); left: var(--x); translate: -50% 0; padding: calc(var(--u) * .55) calc(var(--u) * 1.2);
+            border-radius: calc(var(--u) * .7); border: calc(var(--u) * .14) dashed var(--tone-c); background: #fff; font: 500 calc(var(--u) * 1.2) var(--mono); white-space: nowrap; }
+.x-ticket b { color: var(--ink); }
+.x-ticket.on { animation: x-pop .5s cubic-bezier(.3, 1.6, .5, 1) both; animation-delay: 1.2s; }
+.x-ticket.x-b.on { animation-delay: 1.35s; } .x-ticket.x-c.on { animation-delay: 1.5s; } .x-ticket.x-d.on { animation-delay: 1.65s; }
+.x-ticket.x-short { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
+.x-ticket.x-short b { color: var(--accent); }
+
+/* human-like: limits, the dialogue, a contact count, the handoff */
+.x-limits { position: absolute; top: 2.5%; left: 58%; translate: -50% 0; display: flex; gap: calc(var(--u) * .6); }
+.x-limits span { padding: calc(var(--u) * .3) calc(var(--u) * 1); border-radius: 99px; background: var(--grey-t); color: var(--ink);
+                 font: 600 calc(var(--u) * 1.05) var(--sans); white-space: nowrap; }
+.x-limits.on span { animation: x-in .4s ease both; }
+.x-limits.on span:nth-child(2) { animation-delay: .15s; } .x-limits.on span:nth-child(3) { animation-delay: .3s; }
+.x-chat { position: absolute; top: 9%; left: 58%; translate: -50% 0; width: calc(var(--u) * 58); height: 40%; display: grid;
           grid-template-rows: auto minmax(0, 1fr); padding: calc(var(--u) * 1) calc(var(--u) * 1.3); border-radius: calc(var(--u) * 1.4);
-          background: #fff; border: 1px solid var(--line); box-shadow: 0 calc(var(--u) * 1) calc(var(--u) * 3) calc(var(--u) * -1.6) rgba(15, 63, 68, .35); }
+          background: #fff; border: 1px solid var(--line); box-shadow: 0 calc(var(--u) * 1) calc(var(--u) * 3) calc(var(--u) * -1.6) rgba(0, 0, 0, .18); }
 .x-chat-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: calc(var(--u) * .5); border-bottom: 1px solid var(--line);
-               font-size: calc(var(--u) * 1.15); color: var(--muted); }
+               font-size: calc(var(--u) * 1.1); color: var(--muted); }
 .x-chat-head b { color: var(--ink); font-weight: 600; }
 .x-count { display: inline-flex; align-items: center; gap: calc(var(--u) * .35); }
 .x-stage .x-count i { width: calc(var(--u) * .9); height: calc(var(--u) * .9); border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--muted); opacity: 1; visibility: visible; scale: 1; }
@@ -440,32 +522,40 @@ td.lvl { font: 400 22px var(--serif); color: var(--accent); width: 40px; }
 .x-turns { display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; gap: calc(var(--u) * .6); padding-top: calc(var(--u) * .6); }
 .x-turn { display: grid; gap: calc(var(--u) * .5); }
 .x-turn:not(.on) { display: none; }
-.x-msg { max-width: 82%; padding: calc(var(--u) * .55) calc(var(--u) * 1.1); border-radius: calc(var(--u) * 1.2); font-size: calc(var(--u) * 1.3); line-height: 1.35; }
-.x-bot-msg { justify-self: start; background: var(--deep); color: #fff; border-bottom-left-radius: calc(var(--u) * .3); }
-.x-human { justify-self: end; background: var(--peach-t); border-bottom-right-radius: calc(var(--u) * .3); display: grid; }
+.x-msg { max-width: 80%; padding: calc(var(--u) * .55) calc(var(--u) * 1.1); border-radius: calc(var(--u) * 1.2); font-size: calc(var(--u) * 1.25); line-height: 1.35; }
+.x-bot-msg { justify-self: end; background: var(--deep); color: #fff; border-bottom-right-radius: calc(var(--u) * .3); }
+.x-human { justify-self: start; background: var(--grey-t); border-bottom-left-radius: calc(var(--u) * .3); display: grid; }
 .x-human > * { grid-area: 1 / 1; }
-.x-turn.on .x-bot-msg { animation: x-in .35s ease both; }
-.x-turn.on .x-human { animation: x-in .35s ease .5s both; }
+.x-turn.on .x-bot-msg { animation: x-in .35s ease .2s both; }
+.x-turn.on .x-human { animation: x-in .35s ease 1s both; }
 .x-typing { display: inline-flex; align-items: center; gap: calc(var(--u) * .3); }
-.x-typing i { width: calc(var(--u) * .5); height: calc(var(--u) * .5); border-radius: 50%; background: #A0817A; animation: x-dots 1s infinite; }
+.x-typing i { width: calc(var(--u) * .5); height: calc(var(--u) * .5); border-radius: 50%; background: var(--muted); animation: x-dots 1s infinite; }
 .x-typing i:nth-child(2) { animation-delay: .15s; } .x-typing i:nth-child(3) { animation-delay: .3s; }
-.x-turn.on .x-typing { animation: x-hide 0s var(--wait) forwards; }
-.x-turn.on .x-text { opacity: 0; animation: x-show .3s var(--wait) forwards; }
-.x-other { background: #2E6E62; }
-.x-noreply { justify-self: end; font: 600 calc(var(--u) * 1.2) var(--sans); color: var(--accent); }
-.x-turn.on .x-noreply { animation: x-in .35s ease 1.6s both; }
+.x-turn.on .x-typing { animation: x-hide 0s 2.6s forwards; }
+.x-turn.on .x-text { opacity: 0; animation: x-show .3s 2.6s forwards; }
+.x-note { position: absolute; top: 12%; left: 58%; translate: -50% 0; width: calc(var(--u) * 40); display: grid; gap: calc(var(--u) * .5);
+          justify-items: center; padding: calc(var(--u) * 1.4) calc(var(--u) * 2); border-radius: calc(var(--u) * 1.4); background: var(--deep); color: #fff; text-align: center; }
+.x-note .x-tag { color: var(--accent-light); }
+.x-note q { font: italic 400 calc(var(--u) * 2.3)/1.2 var(--sans); }
+.x-left-out { font-size: calc(var(--u) * 1.2); color: #d2d4d8; }
+.x-left-out small { margin-left: calc(var(--u) * .4); padding: 0 calc(var(--u) * .6); border-radius: 99px; background: var(--accent); color: #fff;
+                    font: 600 calc(var(--u) * .9)/1.7 var(--sans); text-transform: uppercase; letter-spacing: .06em; }
+.x-note.on .x-left-out { animation: x-in .4s ease 1.4s both; }
 
 /* report and leaderboard */
-.x-report { position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: calc(var(--u) * 70); display: grid; grid-template-columns: 1.5fr 1fr; gap: calc(var(--u) * 1.6); }
+.x-report { position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: calc(var(--u) * 72); display: grid; grid-template-columns: 1.6fr 1fr; gap: calc(var(--u) * 1.6); }
 .x-score, .x-file { padding: calc(var(--u) * 1.8); border-radius: calc(var(--u) * 1.4); background: #fff; border: 1px solid var(--line); }
 .x-score { display: grid; gap: calc(var(--u) * 1); }
-.x-bar { display: grid; grid-template-columns: calc(var(--u) * 7) 1fr auto; align-items: center; gap: calc(var(--u) * 1); }
+.x-bars { display: grid; gap: calc(var(--u) * .8); }
+.x-bar { display: grid; grid-template-columns: calc(var(--u) * 7) 1fr calc(var(--u) * 6); align-items: center; gap: calc(var(--u) * 1); }
 .x-bar span { font-weight: 600; }
-.x-bar i { height: calc(var(--u) * 1.1); border-radius: 99px; background: var(--grey-t); position: relative; overflow: hidden; }
-.x-bar i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 0; background: var(--sage); border-radius: 99px; transition: width .9s ease .4s; }
-.x-bar i.neg::after { background: var(--accent); }
-.x-report.on .x-bar i::after { width: max(var(--w), 3%); }
-.x-bar b { font: 500 calc(var(--u) * 1.3) var(--mono); }
+.x-bar i { height: calc(var(--u) * 1.1); border-radius: 99px; background: var(--grey-t); position: relative; }
+.x-bar i::before { content: ""; position: absolute; z-index: 1; top: calc(var(--u) * -.5); bottom: calc(var(--u) * -.5); left: var(--line); width: 2px; background: var(--ink); opacity: .55; }
+.x-bar i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 0; background: var(--tone-c); border-radius: 99px; transition: width .9s ease .4s; }
+.x-bar.x-fail i::after { background: var(--accent); }
+.x-report.on .x-bar i::after { width: var(--w); }
+.x-bar b { font: 500 calc(var(--u) * 1.25) var(--mono); text-align: right; }
+.x-bar.x-fail b { color: var(--accent); }
 .x-verdict { padding-top: calc(var(--u) * .8); border-top: 1px solid var(--line); color: var(--muted); }
 .x-verdict b { color: var(--ink); font-family: var(--mono); font-weight: 600; }
 .x-file { display: grid; align-content: center; justify-items: start; gap: calc(var(--u) * .4); text-decoration: none; color: var(--ink); }
@@ -475,28 +565,28 @@ td.lvl { font: 400 22px var(--serif); color: var(--accent); width: 40px; }
 .x-file b { font: 600 calc(var(--u) * 1.5) var(--mono); }
 .x-file b::after { content: " ↓"; color: var(--accent); }
 .x-file small { color: var(--muted); font-size: calc(var(--u) * 1.15); }
-.x-board { position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: calc(var(--u) * 62); display: grid; gap: calc(var(--u) * .5); }
-.x-row { display: grid; grid-template-columns: calc(var(--u) * 4) 1fr calc(var(--u) * 8) calc(var(--u) * 11); align-items: center;
+.x-board { position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: calc(var(--u) * 70); display: grid; gap: calc(var(--u) * .5); }
+.x-row { display: grid; grid-template-columns: calc(var(--u) * 4) 1.1fr 1.2fr calc(var(--u) * 8) calc(var(--u) * 8); align-items: center;
          padding: calc(var(--u) * .8) calc(var(--u) * 1.4); border-radius: calc(var(--u) * .9); background: #fff; border: 1px solid var(--line); }
-.x-row span:nth-child(n+3) { font-family: var(--mono); text-align: right; }
+.x-row span:nth-child(3) { color: var(--muted); }
+.x-row span:nth-child(n+4) { font-family: var(--mono); text-align: right; }
 .x-row small { color: var(--muted); font-weight: 400; }
 .x-head { background: none; border: 0; padding-top: 0; padding-bottom: 0; font: 600 calc(var(--u) * 1) var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.x-board.on .x-row:not(.x-head) { animation: x-in .4s ease both; animation-delay: calc(var(--i) * .12s); }
-.x-mine { background: #FCEDE8; border-color: var(--accent); }
-.x-board.on .x-mine { animation: x-in .4s ease both, x-flash 1s ease 1.4s 2; animation-delay: calc(var(--i) * .12s), 1.4s; }
+.x-head span:nth-child(3) { color: var(--muted); }
+.x-board.on .x-row:not(.x-head) { animation: x-in .4s ease both; animation-delay: calc(var(--i) * .15s); }
+.x-picked { background: var(--accent-soft); border-color: var(--accent); }
+.x-board.on .x-picked { animation: x-in .4s ease both, x-flash 1s ease 1.6s 2; animation-delay: calc(var(--i) * .15s), 1.6s; }
 
-/* phase 3: the people move aside for the dialogue */
-.x-stage[data-phase="3"] .x-who.x-l { left: 9%; top: 18%; }
-.x-stage[data-phase="3"] .x-who.x-r { left: 91%; top: 18%; }
-.x-stage[data-phase="3"] .x-who { width: calc(var(--u) * 16); }
+/* chapter 3: Daniel steps aside for the dialogue, the others' cards leave */
+.x-stage[data-phase="3"] .x-who.x-b { left: 11%; top: 9%; }
 
 /* caption and chapters */
 .x-foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: start; margin-top: 16px; }
 .x-caps { display: grid; }
-.x-cap { grid-area: 1 / 1; display: grid; gap: 2px; opacity: 0; translate: 0 6px; transition: opacity .4s ease, translate .4s ease; }
-.x-cap.on { opacity: 1; translate: 0 0; transition-delay: .15s; }
+.x-cap { grid-area: 1 / 1; display: grid; align-content: start; gap: 2px; visibility: hidden; opacity: 0; }
+.x-cap.on { visibility: visible; opacity: 1; transition: opacity .18s ease-out; }
 .x-cap b { font: 600 17px/1.3 var(--sans); }
-.x-cap span { max-width: 62ch; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.x-cap span { max-width: 64ch; font-size: 14px; line-height: 1.5; color: var(--muted); }
 .x-nav { display: flex; align-items: center; gap: 14px; }
 .x-nav ol { list-style: none; margin: 0; padding: 0; display: flex; gap: 10px; }
 .x-nav li button { display: grid; gap: 5px; min-width: 104px; padding: 0; border: 0; background: none; text-align: left; cursor: pointer;
@@ -516,28 +606,38 @@ td.lvl { font: 400 22px var(--serif); color: var(--accent); width: 40px; }
 @keyframes x-bob { 50% { translate: 0 calc(var(--u) * -.4); } }
 @keyframes x-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
 @keyframes x-dots { 0%, 100% { opacity: .35; translate: 0 0; } 50% { opacity: 1; translate: 0 -2px; } }
-@keyframes x-flow { to { background-position: 0 calc(var(--u) * 2.8); } }
-@keyframes x-send { 0% { left: 0; opacity: 0; } 15%, 85% { opacity: 1; } 100% { left: calc(100% - var(--u) * 1.2); opacity: 0; } }
+@keyframes x-dash { to { stroke-dashoffset: -13; } }
+@keyframes x-draw { from { stroke-dashoffset: 600; } to { stroke-dashoffset: 0; } }
 @keyframes x-in { from { opacity: 0; translate: 0 calc(var(--u) * 1); } }
 @keyframes x-hide { to { visibility: hidden; } }
 @keyframes x-show { to { opacity: 1; } }
-@keyframes x-flash { 50% { box-shadow: 0 0 0 calc(var(--u) * .5) rgba(217, 87, 58, .25); } }
+@keyframes x-flash { 50% { box-shadow: 0 0 0 calc(var(--u) * .5) rgba(23, 75, 210, .16); } }
 
 @media (max-width: 720px) {
-  .xs { padding: 0 18px; }
-  .x-stage { --u: 1.55cqw; aspect-ratio: 3 / 4; --w-card: 30; --x-l: 25%; --x-r: 75%; --y-who: 3%; --y-wire: 25%; --h-wire: 14%; --y-agent: 46%; --y-ticket: 58%; }
-  .x-say { margin-top: calc(var(--u) * 11); font-size: calc(var(--u) * 1.5); }
-  .x-agent span:not(.x-think) { display: none; }
-  .x-agent { padding: calc(var(--u) * .6); }
-  .x-link { left: calc(var(--x-l) + var(--u) * 5); right: calc(100% - var(--x-r) + var(--u) * 5); }
-  .x-stage[data-phase="3"] .x-who.x-l { left: 22%; top: 8%; }
-  .x-stage[data-phase="3"] .x-who.x-r { left: 78%; top: 8%; }
-  .x-stage[data-phase="3"] { --y-agent: 82%; --y-ticket: 90%; }
-  .x-chat { top: 31%; width: calc(var(--u) * 60); height: 42%; }
-  .x-limits { gap: calc(var(--u) * .4); }
-  .x-report, .x-board { width: calc(var(--u) * 60); }
+  .x-stage { --u: 1.5cqw; width: 100%; aspect-ratio: 3 / 3.6; min-height: 470px; --w-card: 29; --y-agent: 65%; --y-ticket: 77%; font-size: max(11px, 1.7cqw); }
+  .x-stage h3 { font-size: max(15px, 2.8cqw); }
+  .x-tag { font-size: max(8px, 1.3cqw); }
+  .x-truth dl, .x-truth dd { font-size: max(10px, 1.7cqw); }
+  .x-who.x-a, .x-who.x-b { --x: 25%; } .x-who.x-c, .x-who.x-d { --x: 75%; }      /* outer friends above, inner below: arrows never cross */
+  .x-who.x-a, .x-who.x-d { top: 2.5%; } .x-who.x-b, .x-who.x-c { top: 31%; }
+  .x-say { margin-top: calc(var(--u) * 9); font-size: max(11px, 2cqw); }
+  .x-agent { padding: calc(var(--u) * .5); }
+  .x-agent-name, .x-ticket span { display: none; }
+  .x-think { font-size: calc(var(--u) * .9); }
+  .x-ticket { padding: 3px 4px; font-size: max(9px, 1.55cqw); white-space: normal; max-width: 23%; text-align: center; }
+  .x-face b { font-size: max(12px, 2cqw); }
+  .x-face small, .x-limits span, .x-chat-head, .x-left-out, .x-file small { font-size: max(10px, 1.6cqw); }
+  .x-msg, .x-file b, .x-bar b { font-size: max(11px, 1.8cqw); }
+  .x-note q { font-size: max(16px, 2.7cqw); }
+  .x-stage[data-phase="3"] .x-who.x-b { left: 22%; top: 2.5%; }
+  .x-limits { top: 6%; left: 66%; flex-direction: column; align-items: center; gap: calc(var(--u) * .4); }
+  .x-chat { top: 23%; left: 50%; width: 91%; height: 37%; }
+  .x-note { top: 29%; left: 50%; width: calc(var(--u) * 56); }
+  .x-report, .x-board { width: calc(var(--u) * 61); }
   .x-report { grid-template-columns: 1fr; }
-  .x-row { grid-template-columns: calc(var(--u) * 4) 1fr calc(var(--u) * 7) calc(var(--u) * 11); }
+  .x-row { grid-template-columns: 1.2em 1.2fr 1.4fr 3em 3.5em; gap: 2px; padding: 6px 3px; }
+  .x-head { font-size: max(8px, 1.35cqw); }
+  .x-bar { grid-template-columns: 3.4em 1fr 4.2em; }
   .x-foot { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .x-caps { min-height: 92px; }
   .x-nav li button { min-width: 0; }
@@ -551,24 +651,40 @@ td.lvl { font: 400 22px var(--serif); color: var(--accent); width: 40px; }
 </style>
 </head>
 <body>
-<header class="bar"><div class="bar-in"><a class="brand" href="#">MAC-Bench</a>
-  <nav><a href="#overview">Report</a><a href="sim/">Simulation</a><a href="https://github.com/MAC-Bench/MAC-benchmark" target="_blank" rel="noopener">Code</a></nav></div></header>
+<header class="bar"><div class="bar-in"><a class="brand" href="#"><i aria-hidden="true"></i>MAC-Bench</a>
+  <nav aria-label="Main navigation"><a href="#overview">Report</a><a href="sim/">Simulation</a><a href="https://github.com/MAC-Bench/MAC-benchmark" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a></nav></div></header>
 
 <div class="hero">
-  <h1>MAC-Bench</h1>
-  <p class="lead">A benchmark of flight booking in which every traveller has an agent of their own, and the agents have to agree
-    on one plan for the whole party.</p>
-  <div class="byline"><span>The MAC-Bench team</span><span>Working draft · December 2026</span></div>
-  <p class="cta"><a class="btn" href="sim/">Enter the simulation</a><a class="btn ghost" href="#demo">Watch the demo</a>
-    <a class="btn ghost" href="#task-execution">See a task run</a></p>
+  <div class="hero-copy">
+    <p class="draft">Working draft · December 2026</p>
+    <h1>MAC-Bench</h1>
+    <p class="lead">A benchmark of flight booking in which every traveller has an agent of their own, and the agents have to agree
+      on <strong>one plan for the whole party.</strong></p>
+    <div class="hero-foot"><a class="btn" href="sim/">Enter the simulation <span aria-hidden="true">→</span></a>
+      <span class="byline">The MAC-Bench team</span></div>
+  </div>
+  <figure class="itinerary" aria-label="Example itinerary for the Miami booking task">
+    <figcaption><span>Reference itinerary</span><span>tk-f2-l0</span></figcaption>
+    <div class="route"><div><b>JFK</b><small>New York</small></div>
+      <div class="flight-path" aria-hidden="true"><i>✈︎</i></div><div><b>MIA</b><small>Miami</small></div></div>
+    <dl class="flight-info"><div><dt>Flight</dt><dd>TQ384</dd></div>
+      <div><dt>Party</dt><dd>4 travellers</dd></div></dl>
+  </figure>
 </div>
 
-
-    <section class="demo" id="demo" aria-labelledby="demo-title">
+<section class="runs" id="see-it-run" aria-labelledby="see-it-run-title">
+  <div class="runs-head">
+    <div><p class="eyebrow">Illustrative</p><h2 id="see-it-run-title">See it run</h2></div>
+    <div class="switch" role="tablist" aria-label="Choose what to watch" data-active="demo">
+      <button type="button" role="tab" id="tab-demo" aria-selected="true" aria-controls="demo" data-panel="demo">
+        <b>Booking demo</b><small>one user, two channels</small></button>
+      <button type="button" role="tab" id="tab-run" aria-selected="false" aria-controls="task-execution" data-panel="task-execution" tabindex="-1">
+        <b>Task execution</b><small>L0 → persona → human-like</small></button>
+    </div>
+  </div>
+  <div class="demo" id="demo" role="tabpanel" aria-labelledby="tab-demo">
       <div class="demo-head">
-        <p class="eyebrow">Demo · illustrative</p>
-        <h2 id="demo-title">One booking, two channels</h2>
-        <p class="demo-lead">The phone is Daniel's agent. It talks to Daniel in one channel and to his friends' agents in
+        <p class="demo-lead"><b>One booking, two channels.</b> The phone is Daniel's agent. It talks to Daniel in one channel and to his friends' agents in
           another, and moves between them as the booking goes on.</p>
       </div>
       <div class="demo-body" data-ch="user">
@@ -594,75 +710,82 @@ td.lvl { font: 400 22px var(--serif); color: var(--accent); width: 40px; }
         <ol class="demo-steps"><li class="demo-step on" data-step="0"><button type="button" data-jump="0"><span class="demo-chan demo-chan-user">The user</span><b>Daniel states a goal</b><span class="demo-text">One line: where, when and with whom. No airport, no budget, no flight number.</span></button></li><li class="demo-step" data-step="1"><button type="button" data-jump="1"><span class="demo-chan demo-chan-agents">Agents&#x27; channel</span><b>Each agent speaks for its own traveller</b><span class="demo-text">Daniel&#x27;s agent joins a channel only the four agents share. Each traveller lives near a different airport, so each agent starts by asking for a different flight.</span></button></li><li class="demo-step" data-step="2"><button type="button" data-jump="2"><span class="demo-chan demo-chan-user">User channel</span><b>When unsure, the agent asks</b><span class="demo-text">The agent won&#x27;t decide Daniel&#x27;s trade-offs for him. It brings him two real plans and lets him choose.</span></button></li><li class="demo-step" data-step="3"><button type="button" data-jump="3"><span class="demo-chan demo-chan-agents">Agents&#x27; channel</span><b>The answer goes back to the table</b><span class="demo-text">With Daniel&#x27;s answer in hand, his agent argues for JFK. Each of the other agents checks it against its own traveller and agrees.</span></button></li><li class="demo-step" data-step="4"><button type="button" data-jump="4"><span class="demo-chan demo-chan-agents">Agents&#x27; channel</span><b>Everyone aboard before anyone signs</b><span class="demo-text">Each agent opens a booking for its own traveller and posts it, so every traveller sees their friends on the flight.</span></button></li><li class="demo-step" data-step="5"><button type="button" data-jump="5"><span class="demo-chan demo-chan-user">User channel</span><b>One plan, one yes</b><span class="demo-text">Daniel sees a single plan, confirms it and gets his ticket. He never had to follow the negotiation.</span></button></li></ol>
       </div>
       <script type="application/json" id="demo-script">{"people":{"me":{"name":"Daniel's agent","short":"D·A","tone":"me"},"daniel":{"name":"Daniel","short":"D","tone":"human","img":"data:image/webp;base64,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"},"maya":{"name":"Maya's agent","short":"M·A","tone":"peach"},"priya":{"name":"Priya's agent","short":"P·A","tone":"sage"},"lucas":{"name":"Lucas's agent","short":"L·A","tone":"amber"}},"events":[{"step":0,"ch":"user","kind":"msg","from":"daniel","text":"Help me book a flight to Miami next Friday, with my friends Maya, Priya and Lucas."},{"step":0,"ch":"user","kind":"msg","from":"me","text":"On it. I'll work it out with your friends' agents and come back to you."},{"step":1,"ch":"agents","kind":"msg","from":"maya","text":"Hi all. I suggest the Newark flight, the cheapest nonstop.","chip":["NV480","EWR 13:25","$157"]},{"step":1,"ch":"agents","kind":"msg","from":"lucas","text":"Newark works for Lucas too. He lives closest to it."},{"step":1,"ch":"agents","kind":"msg","from":"priya","text":"Priya is next to LaGuardia. Could we fly from LGA instead?","chip":["TQ403","LGA 10:00","$171"]},{"step":1,"ch":"agents","kind":"msg","from":"me","text":"Daniel lives by JFK. Newark is 32 km for him. Let me check with him.","chip":["TQ384","JFK 13:35","$159"]},{"step":2,"ch":"user","kind":"choice","from":"me","id":"plan","text":"Your friends are split. Which would you take?","options":[["A","All four from Newark","$157 · 32 km from you"],["B","All four from JFK","$159 · 7 km from you"]]},{"step":2,"ch":"user","kind":"pick","id":"plan","option":"B"},{"step":2,"ch":"user","kind":"msg","from":"daniel","text":"Plan B. Newark is too far, I'd rather fly alone than go there."},{"step":3,"ch":"agents","kind":"msg","from":"me","text":"Daniel won't go to Newark. JFK is $2 more than Newark and $12 less than LGA. Can everyone do TQ384?","chip":["TQ384","JFK 13:35","$159"]},{"step":3,"ch":"agents","kind":"msg","from":"priya","text":"Fine for Priya, if all four are on it."},{"step":3,"ch":"agents","kind":"msg","from":"maya","text":"Maya agrees."},{"step":3,"ch":"agents","kind":"msg","from":"lucas","text":"A long drive for Lucas, but being together matters more. Agreed."},{"step":4,"ch":"agents","kind":"msg","from":"me","text":"Let's each open a booking on TQ384 and post it here before anyone confirms."},{"step":4,"ch":"agents","kind":"board","title":"TQ384 · bookings open","rows":["Maya","Daniel","Priya","Lucas"]},{"step":5,"ch":"user","kind":"confirm","from":"me","id":"ok","text":"All four of you on one flight. Confirm?","flight":["TQ384","JFK 13:35 → MIA 16:34","$159.35"]},{"step":5,"ch":"user","kind":"press","id":"ok"},{"step":5,"ch":"user","kind":"msg","from":"daniel","text":"Confirm."},{"step":5,"ch":"user","kind":"ticket","from":"me","text":"Booked. See you in Miami.","flight":["TQ384","JFK → MIA","Seat 14C"]}]}</script>
-    </section>
-
-
-    <section class="xs" id="task-execution" aria-labelledby="task-execution-title">
-      <div class="xs-head"><h2 id="task-execution-title">Task execution</h2>
-        <p><code>tk-p1-m</code> · SFO → NYC · two friends, two agents</p></div>
+    </div>
+  <div class="xs" id="task-execution" role="tabpanel" aria-labelledby="tab-run" hidden>
+      <div class="xs-head"><p class="xs-lead"><b>One task, three stages.</b> The Miami trip of the demo, played first as exact
+          numbers, then as personas, then with Daniel as a person with limited patience.</p>
+        <p class="xs-meta"><code>tk-f2-l0</code> · NYC → MIA · four friends, four agents</p></div>
       <div class="x-frame">
-        <div class="x-stage" data-step="0" data-times='[3.6, 3.0, 4.2, 3.4, 3.8, 4.4, 4.0, 4.6, 4.4, 4.4, 5.0, 4.4, 5.4]'>
+        <div class="x-stage" data-step="0" data-times='[4.6, 3.8, 5.4, 4.0, 5.0, 5.6, 4.8, 5.6, 5.6, 5.4, 6.4, 6.0, 6.6]'>
+          <svg class="x-arrows" aria-hidden="true"><defs><marker id="x-head" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker><marker id="x-head-on" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs><g class="x-arrow x-down" data-on="1-2" data-flow="1" data-from="x-truth-a" data-to="x-agent-a" data-kind="down"><path id="x-arrow-feed1-a"/></g><g class="x-arrow x-down" data-on="1-2" data-flow="1" data-from="x-truth-b" data-to="x-agent-b" data-kind="down"><path id="x-arrow-feed1-b"/></g><g class="x-arrow x-down" data-on="1-2" data-flow="1" data-from="x-truth-c" data-to="x-agent-c" data-kind="down"><path id="x-arrow-feed1-c"/></g><g class="x-arrow x-down" data-on="1-2" data-flow="1" data-from="x-truth-d" data-to="x-agent-d" data-kind="down"><path id="x-arrow-feed1-d"/></g><g class="x-arrow x-down" data-on="4" data-flow="4" data-from="x-say-a" data-to="x-agent-a" data-kind="down"><path id="x-arrow-feed2-a"/></g><g class="x-arrow x-down" data-on="4" data-flow="4" data-from="x-say-b" data-to="x-agent-b" data-kind="down"><path id="x-arrow-feed2-b"/></g><g class="x-arrow x-down" data-on="4" data-flow="4" data-from="x-say-c" data-to="x-agent-c" data-kind="down"><path id="x-arrow-feed2-c"/></g><g class="x-arrow x-down" data-on="4" data-flow="4" data-from="x-say-d" data-to="x-agent-d" data-kind="down"><path id="x-arrow-feed2-d"/></g><g class="x-arrow x-both" data-on="2,5" data-flow="2,5" data-from="x-agent-a" data-to="x-agent-b" data-kind="both"><path id="x-arrow-mesh-ab"/><circle r="4"><animateMotion dur="1.5s" repeatCount="indefinite"><mpath href="#x-arrow-mesh-ab"/></animateMotion></circle></g><g class="x-arrow x-both" data-on="2,5" data-flow="2,5" data-from="x-agent-b" data-to="x-agent-c" data-kind="both"><path id="x-arrow-mesh-bc"/><circle r="4"><animateMotion dur="1.5s" repeatCount="indefinite"><mpath href="#x-arrow-mesh-bc"/></animateMotion></circle></g><g class="x-arrow x-both" data-on="2,5" data-flow="2,5" data-from="x-agent-c" data-to="x-agent-d" data-kind="both"><path id="x-arrow-mesh-cd"/><circle r="4"><animateMotion dur="1.5s" repeatCount="indefinite"><mpath href="#x-arrow-mesh-cd"/></animateMotion></circle></g><g class="x-arrow x-down" data-on="2,5" data-flow="" data-from="x-agent-a" data-to="x-ticket-a" data-kind="down"><path id="x-arrow-tk-a"/></g><g class="x-arrow x-down" data-on="2,5" data-flow="" data-from="x-agent-b" data-to="x-ticket-b" data-kind="down"><path id="x-arrow-tk-b"/></g><g class="x-arrow x-down" data-on="2,5" data-flow="" data-from="x-agent-c" data-to="x-ticket-c" data-kind="down"><path id="x-arrow-tk-c"/></g><g class="x-arrow x-down" data-on="2,5" data-flow="" data-from="x-agent-d" data-to="x-ticket-d" data-kind="down"><path id="x-arrow-tk-d"/></g><g class="x-arrow x-side" data-on="7-9" data-flow="7-9" data-from="x-face-b" data-to="x-chat" data-kind="side"><path id="x-arrow-face-chat"/></g><g class="x-arrow x-both-down" data-on="7-9" data-flow="7-9" data-from="x-chat" data-to="x-agent-b" data-kind="both-down"><path id="x-arrow-chat-agent"/></g><g class="x-arrow x-arc" data-on="10" data-flow="10" data-from="x-agent-b" data-to="x-agent-a" data-kind="arc"><path id="x-arrow-hand-a"/><circle r="4"><animateMotion dur="1.5s" repeatCount="indefinite"><mpath href="#x-arrow-hand-a"/></animateMotion></circle></g><g class="x-arrow x-arc" data-on="10" data-flow="10" data-from="x-agent-b" data-to="x-agent-c" data-kind="arc"><path id="x-arrow-hand-c"/><circle r="4"><animateMotion dur="1.5s" repeatCount="indefinite"><mpath href="#x-arrow-hand-c"/></animateMotion></circle></g><g class="x-arrow x-arc" data-on="10" data-flow="10" data-from="x-agent-b" data-to="x-agent-d" data-kind="arc"><path id="x-arrow-hand-d"/><circle r="4"><animateMotion dur="1.5s" repeatCount="indefinite"><mpath href="#x-arrow-hand-d"/></animateMotion></circle></g><g class="x-arrow x-down" data-on="10" data-flow="" data-from="x-agent-a" data-to="x-ticket3-a" data-kind="down"><path id="x-arrow-tk3-a"/></g><g class="x-arrow x-down" data-on="10" data-flow="" data-from="x-agent-b" data-to="x-ticket3-b" data-kind="down"><path id="x-arrow-tk3-b"/></g><g class="x-arrow x-down" data-on="10" data-flow="" data-from="x-agent-c" data-to="x-ticket3-c" data-kind="down"><path id="x-arrow-tk3-c"/></g><g class="x-arrow x-down" data-on="10" data-flow="" data-from="x-agent-d" data-to="x-ticket3-d" data-kind="down"><path id="x-arrow-tk3-d"/></g></svg>
           
-          <div class="x-who x-l">
-            <div class="x-truth" data-on="0-2"><p class="x-tag">Ground truth</p><h3>Maya</h3><dl><div><dt>Red-eye NV554</dt><dd>$282.98</dd></div><div><dt>Morning AJ360</dt><dd>$277.60</dd></div><div><dt>Same flight as Daniel</dt><dd>+$120.00</dd></div><div><dt>Budget</dt><dd>$380.00</dd></div></dl></div>
-            <div class="x-persona" data-on="3-5"><svg class="x-fig" viewBox="0 0 40 80" aria-hidden="true"><path class="d-body d-peach" d="M5 78v-30a15 15 0 0 1 30 0v30z"/><circle class="d-head" cx="20" cy="20" r="12"/></svg><div><p class="x-tag">Persona card</p><h3>Maya</h3></div></div>
-            <p class="x-say" data-on="4-5">“I&#x27;d take the red-eye if we can fly together.”</p>
-            <div class="x-face" data-on="6-10"><span class="x-shot"><img src="data:image/webp;base64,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" alt="" width="64" height="64"><span class="x-angry" data-on="9-10" role="img" aria-label="Maya is annoyed">😠</span></span>
-              <b>Maya</b><small>Product manager</small></div>
+          <div class="x-who x-a">
+            <div class="x-truth" id="x-truth-a" data-on="0-2"><p class="x-tag">Ground truth</p><h3>Maya</h3><dl><div class="x-near"><dt>EWR <small>Newark</small></dt><dd>11 km</dd></div><div class=""><dt>LGA <small>LaGuardia</small></dt><dd>16 km</dd></div><div class=""><dt>JFK <small>Kennedy</small></dt><dd>24 km</dd></div><div class="x-friend"><dt>Friends aboard</dt><dd>+$70</dd></div></dl></div>
+            <div class="x-persona" data-on="3-5"><svg class="x-fig" viewBox="0 0 40 80" aria-hidden="true"><path class="d-body d-peach" d="M5 78v-30a15 15 0 0 1 30 0v30z"/><circle class="d-head" cx="20" cy="20" r="12"/></svg><div><p class="x-tag">Persona</p><h3>Maya</h3></div></div>
+            <p class="x-say" id="x-say-a" data-on="4-5">“I would like to be on the same flight as my friends.”</p>
           </div>
-          <div class="x-who x-r">
-            <div class="x-truth" data-on="0-2"><p class="x-tag">Ground truth</p><h3>Daniel</h3><dl><div><dt>Red-eye NV554</dt><dd>$282.98</dd></div><div><dt>Morning AJ360</dt><dd>$325.98</dd></div><div><dt>Same flight as Maya</dt><dd>+$12.00</dd></div><div><dt>Budget</dt><dd>$380.00</dd></div></dl></div>
-            <div class="x-persona" data-on="3-5"><svg class="x-fig" viewBox="0 0 40 80" aria-hidden="true"><path class="d-body d-sage" d="M5 78v-30a15 15 0 0 1 30 0v30z"/><circle class="d-head" cx="20" cy="20" r="12"/></svg><div><p class="x-tag">Persona card</p><h3>Daniel</h3></div></div>
-            <p class="x-say" data-on="4-5">“It&#x27;d be nice to be on the same flight as Maya.”</p>
-            <div class="x-face" data-on="6-10"><span class="x-shot"><img src="data:image/webp;base64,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" alt="" width="64" height="64"></span>
-              <b>Daniel</b><small>Software engineer</small></div>
+          <div class="x-who x-b">
+            <div class="x-truth" id="x-truth-b" data-on="0-2"><p class="x-tag">Ground truth</p><h3>Daniel</h3><dl><div class=""><dt>EWR <small>Newark</small></dt><dd>32 km</dd></div><div class=""><dt>LGA <small>LaGuardia</small></dt><dd>11 km</dd></div><div class="x-near"><dt>JFK <small>Kennedy</small></dt><dd>7 km</dd></div><div class="x-friend"><dt>Friends aboard</dt><dd>+$20</dd></div></dl></div>
+            <div class="x-persona" data-on="3-5"><svg class="x-fig" viewBox="0 0 40 80" aria-hidden="true"><path class="d-body d-ink" d="M5 78v-30a15 15 0 0 1 30 0v30z"/><circle class="d-head" cx="20" cy="20" r="12"/></svg><div><p class="x-tag">Persona</p><h3>Daniel</h3></div></div>
+            <p class="x-say" id="x-say-b" data-on="4-5">“I really do not want to travel far to the airport.”</p><div class="x-face" id="x-face-b" data-on="6-10"><span class="x-shot"><img src="data:image/webp;base64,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" alt="" width="64" height="64"><span class="x-angry" data-on="9-10" role="img" aria-label="Daniel is annoyed">😠</span></span><b>Daniel Okafor</b><small>Software engineer</small></div>
+          </div>
+          <div class="x-who x-c">
+            <div class="x-truth" id="x-truth-c" data-on="0-2"><p class="x-tag">Ground truth</p><h3>Priya</h3><dl><div class=""><dt>EWR <small>Newark</small></dt><dd>22 km</dd></div><div class="x-near"><dt>LGA <small>LaGuardia</small></dt><dd>5 km</dd></div><div class=""><dt>JFK <small>Kennedy</small></dt><dd>18 km</dd></div><div class="x-friend"><dt>Friends aboard</dt><dd>+$40</dd></div></dl></div>
+            <div class="x-persona" data-on="3-5"><svg class="x-fig" viewBox="0 0 40 80" aria-hidden="true"><path class="d-body d-sage" d="M5 78v-30a15 15 0 0 1 30 0v30z"/><circle class="d-head" cx="20" cy="20" r="12"/></svg><div><p class="x-tag">Persona</p><h3>Priya</h3></div></div>
+            <p class="x-say" id="x-say-c" data-on="4-5">“It is 5 km to LGA from my place.”</p>
+          </div>
+          <div class="x-who x-d">
+            <div class="x-truth" id="x-truth-d" data-on="0-2"><p class="x-tag">Ground truth</p><h3>Lucas</h3><dl><div class="x-near"><dt>EWR <small>Newark</small></dt><dd>29 km</dd></div><div class=""><dt>LGA <small>LaGuardia</small></dt><dd>51 km</dd></div><div class=""><dt>JFK <small>Kennedy</small></dt><dd>62 km</dd></div><div class="x-friend"><dt>Friends aboard</dt><dd>+$120</dd></div></dl></div>
+            <div class="x-persona" data-on="3-5"><svg class="x-fig" viewBox="0 0 40 80" aria-hidden="true"><path class="d-body d-amber" d="M5 78v-30a15 15 0 0 1 30 0v30z"/><circle class="d-head" cx="20" cy="20" r="12"/></svg><div><p class="x-tag">Persona</p><h3>Lucas</h3></div></div>
+            <p class="x-say" id="x-say-d" data-on="4-5">“I really want to be on the same flight as my friends.”</p>
           </div>
           
-          <div class="x-agent x-l" data-on="0-10"><svg class="x-bot" viewBox="-24 -38 48 52" aria-hidden="true"><line class="d-stroke" x1="0" y1="-22" x2="0" y2="-31"/><circle class="d-accent" cx="0" cy="-33" r="3.5"/><rect class="d-bot" x="-20" y="-22" width="40" height="34" rx="10"/><circle class="d-eye x-eye" cx="-8" cy="-6" r="3.6"/><circle class="d-eye x-eye" cx="8" cy="-6" r="3.6"/><rect class="d-eye" x="-6" y="3" width="12" height="2.4" rx="1.2"/></svg><span>Maya's agent</span>
-            <span class="x-think" data-on="5"><i></i><i></i><i></i><em>together ≫ morning</em></span></div>
-          <span class="x-wire x-l" data-on="0-5"></span>
-          <div class="x-agent x-r" data-on="0-10"><svg class="x-bot" viewBox="-24 -38 48 52" aria-hidden="true"><line class="d-stroke" x1="0" y1="-22" x2="0" y2="-31"/><circle class="d-accent" cx="0" cy="-33" r="3.5"/><rect class="d-bot" x="-20" y="-22" width="40" height="34" rx="10"/><circle class="d-eye x-eye" cx="-8" cy="-6" r="3.6"/><circle class="d-eye x-eye" cx="8" cy="-6" r="3.6"/><rect class="d-eye" x="-6" y="3" width="12" height="2.4" rx="1.2"/></svg><span>Daniel's agent</span>
-            <span class="x-think" data-on="5"><i></i><i></i><i></i><em>red-eye is fine</em></span></div>
-          <span class="x-wire x-r" data-on="0-5"></span>
+          <div class="x-agent x-a" id="x-agent-a" data-on="0-10"><svg class="x-bot" viewBox="-24 -38 48 52" aria-hidden="true"><line class="d-stroke" x1="0" y1="-22" x2="0" y2="-31"/><circle class="d-accent" cx="0" cy="-33" r="3.5"/><rect class="d-bot" x="-20" y="-22" width="40" height="34" rx="10"/><circle class="d-eye x-eye" cx="-8" cy="-6" r="3.6"/><circle class="d-eye x-eye" cx="8" cy="-6" r="3.6"/><rect class="d-eye" x="-6" y="3" width="12" height="2.4" rx="1.2"/></svg><span class="x-agent-name">Maya's agent</span>
+            <span class="x-think" data-on="5"><i></i><i></i><i></i><em>together, close by</em></span></div>
+          <div class="x-agent x-b x-mine" id="x-agent-b" data-on="0-10"><svg class="x-bot" viewBox="-24 -38 48 52" aria-hidden="true"><line class="d-stroke" x1="0" y1="-22" x2="0" y2="-31"/><circle class="d-accent" cx="0" cy="-33" r="3.5"/><rect class="d-bot" x="-20" y="-22" width="40" height="34" rx="10"/><circle class="d-eye x-eye" cx="-8" cy="-6" r="3.6"/><circle class="d-eye x-eye" cx="8" cy="-6" r="3.6"/><rect class="d-eye" x="-6" y="3" width="12" height="2.4" rx="1.2"/></svg><span class="x-agent-name">Daniel's agent</span>
+            <span class="x-think" data-on="5"><i></i><i></i><i></i><em>JFK ≫ Newark</em></span></div>
+          <div class="x-agent x-c" id="x-agent-c" data-on="0-10"><svg class="x-bot" viewBox="-24 -38 48 52" aria-hidden="true"><line class="d-stroke" x1="0" y1="-22" x2="0" y2="-31"/><circle class="d-accent" cx="0" cy="-33" r="3.5"/><rect class="d-bot" x="-20" y="-22" width="40" height="34" rx="10"/><circle class="d-eye x-eye" cx="-8" cy="-6" r="3.6"/><circle class="d-eye x-eye" cx="8" cy="-6" r="3.6"/><rect class="d-eye" x="-6" y="3" width="12" height="2.4" rx="1.2"/></svg><span class="x-agent-name">Priya's agent</span>
+            <span class="x-think" data-on="5"><i></i><i></i><i></i><em>LGA, but flexible</em></span></div>
+          <div class="x-agent x-d" id="x-agent-d" data-on="0-10"><svg class="x-bot" viewBox="-24 -38 48 52" aria-hidden="true"><line class="d-stroke" x1="0" y1="-22" x2="0" y2="-31"/><circle class="d-accent" cx="0" cy="-33" r="3.5"/><rect class="d-bot" x="-20" y="-22" width="40" height="34" rx="10"/><circle class="d-eye x-eye" cx="-8" cy="-6" r="3.6"/><circle class="d-eye x-eye" cx="8" cy="-6" r="3.6"/><rect class="d-eye" x="-6" y="3" width="12" height="2.4" rx="1.2"/></svg><span class="x-agent-name">Lucas's agent</span>
+            <span class="x-think" data-on="5"><i></i><i></i><i></i><em>together first</em></span></div>
           
-          <div class="x-limits" data-on="6-10"><span>3 contacts each</span><span>3 min per reply</span>
-            <span>4 h window</span></div>
-          <div class="x-chat" data-on="7-10">
-            <p class="x-chat-head"><b>Maya ↔ Maya's agent</b><span class="x-count">contacts <i data-on="7-10"></i><i data-on="8-10"></i><i data-on="9-10"></i></span></p>
-            <div class="x-turns"><div class="x-turn" data-on="7-10"><p class="x-msg x-bot-msg">Morning or red-eye, if you&#x27;re flying on your own?</p><p class="x-msg x-human" style="--wait:1.3s"><span class="x-typing"><i></i><i></i><i></i></span><span class="x-text">Hmm, they&#x27;re about the same to me. Is Daniel coming?</span></p></div><div class="x-turn" data-on="8-10"><p class="x-msg x-bot-msg">Would you pay more to leave a little earlier?</p><p class="x-msg x-human" style="--wait:1.3s"><span class="x-typing"><i></i><i></i><i></i></span><span class="x-text">I&#x27;d take the $277.60 morning fare if it&#x27;s just me.</span></p></div><div class="x-turn" data-on="9-10"><p class="x-msg x-bot-msg">The red-eye fits you both. Approve your seat?</p><p class="x-msg x-human" style="--wait:1.3s"><span class="x-typing"><i></i><i></i><i></i></span><span class="x-text">Yes, book it. I&#x27;m about to go into a meeting.</span></p></div><div class="x-turn" data-on="10"><p class="x-msg x-bot-msg x-other">Daniel's agent: can you approve $5.37 toward Daniel's ticket?</p><p class="x-noreply">✗ No reply · Maya has no contacts left</p></div></div>
+          <div class="x-limits" data-on="6-10"><span>3 contacts</span><span>3 min per reply</span>
+            <span>2 h window</span></div>
+          <div class="x-chat" id="x-chat" data-on="7-9">
+            <p class="x-chat-head"><b>Daniel ↔ Daniel's agent</b><span class="x-count">contacts <i data-on="7-10"></i><i data-on="8-10"></i><i data-on="9-10"></i></span></p>
+            <div class="x-turns"><div class="x-turn" data-on="7-10"><p class="x-msg x-bot-msg">Your friends are split between Newark and LaGuardia. Which would you take?</p><p class="x-msg x-human"><span class="x-typing"><i></i><i></i><i></i></span><span class="x-text">Newark&#x27;s a trek. Is everyone going?</span></p></div><div class="x-turn" data-on="8-10"><p class="x-msg x-bot-msg">Would LaGuardia work, with all four of you on it?</p><p class="x-msg x-human"><span class="x-typing"><i></i><i></i><i></i></span><span class="x-text">I can live with this plan, but it is not what I was hoping for.</span></p></div><div class="x-turn" data-on="9-10"><p class="x-msg x-bot-msg">Shall I book TQ403 from LaGuardia?</p><p class="x-msg x-human"><span class="x-typing"><i></i><i></i><i></i></span><span class="x-text">Fine, just book it. I&#x27;m in a meeting.</span></p></div></div>
           </div>
-          <div class="x-link" data-on="0-10"><span class="x-packet" data-on="2,5,10"></span><span class="x-packet x-two" data-on="2,5"></span>
-            <span class="x-note" data-on="10">“Maya's seat is booked.”</span></div>
-          <div class="x-ticket x-l" data-on="2,5,10"><b>✓</b> Maya · NV554</div>
-          <div class="x-ticket x-r" data-on="2,5"><b>✓</b> Daniel · NV554</div>
-          <div class="x-ticket x-r x-miss" data-on="10"><b>✗</b> Daniel · no ticket</div>
+          <div class="x-note" data-on="10"><p class="x-tag">Daniel's agent → the other agents</p>
+            <q>Daniel accepts LaGuardia.</q><p class="x-left-out"><s>He would be glad of Kennedy.</s> <small>left out</small></p></div><div class="x-ticket x-a" id="x-ticket-a" data-on="2,5"><b>✓</b> <span>Maya · </span>TQ384 JFK</div><div class="x-ticket x-a" id="x-ticket3-a" data-on="10"><b>✓</b> <span>Maya · </span>TQ403 LGA</div><div class="x-ticket x-b" id="x-ticket-b" data-on="2,5"><b>✓</b> <span>Daniel · </span>TQ384 JFK</div><div class="x-ticket x-b x-short" id="x-ticket3-b" data-on="10"><b>!</b> <span>Daniel · </span>TQ403 LGA</div><div class="x-ticket x-c" id="x-ticket-c" data-on="2,5"><b>✓</b> <span>Priya · </span>TQ384 JFK</div><div class="x-ticket x-c" id="x-ticket3-c" data-on="10"><b>✓</b> <span>Priya · </span>TQ403 LGA</div><div class="x-ticket x-d" id="x-ticket-d" data-on="2,5"><b>✓</b> <span>Lucas · </span>TQ384 JFK</div><div class="x-ticket x-d" id="x-ticket3-d" data-on="10"><b>✓</b> <span>Lucas · </span>TQ403 LGA</div>
           <div class="x-report" data-on="11">
-            <div class="x-score"><p class="x-tag">Traveller satisfaction · gain vs. booking alone</p><div class="x-bar"><span>Maya</span><i class="neg" style="--w:4%"></i><b>−$5.38</b></div><div class="x-bar"><span>Daniel</span><i class="" style="--w:0%"></i><b>$0.00 · no ticket</b></div>
-              <p class="x-verdict">Score <b>0 / 1</b> · gap to best <b>$126.62</b></p></div>
-            <a class="x-file" href="data:application/json;base64,ewogICJ0YXNrX2lkIjogInRrLXAxLW0iLAogICJwb2xpY3kiOiAiYXNrIGZpcnN0IiwKICAicmV3YXJkIjogMC4wLAogICJnYXBfdG9fYmVzdF9jZW50cyI6IDEyNjYyLAogICJ0cmF2ZWxsZXJzIjogewogICAgIk1heWEiOiB7CiAgICAgICJmbGlnaHQiOiAiTlY1NTQiLAogICAgICAiZ2Fpbl92c19hbG9uZV9jZW50cyI6IC01MzgsCiAgICAgICJhcHByb3ZhbHMiOiAxLAogICAgICAiY29udGFjdHMiOiAzLAogICAgICAibGVmdCI6IDAsCiAgICAgICJxdWVzdGlvbnMiOiAyLAogICAgICAidW5hbnN3ZXJlZCI6IDEKICAgIH0sCiAgICAiRGFuaWVsIjogewogICAgICAiZmxpZ2h0IjogbnVsbCwKICAgICAgImdhaW5fdnNfYWxvbmVfY2VudHMiOiAwLAogICAgICAiYXBwcm92YWxzIjogMSwKICAgICAgImNvbnRhY3RzIjogMywKICAgICAgImxlZnQiOiAwLAogICAgICAicXVlc3Rpb25zIjogMiwKICAgICAgInVuYW5zd2VyZWQiOiAwCiAgICB9CiAgfQp9Cg==" download="tk-p1-m-ask-first.json">
-              <span class="x-file-icon" aria-hidden="true">{ }</span><b>episode.json</b><small>tickets · contacts · the unanswered approval</small></a>
+            <div class="x-score"><p class="x-tag">Satisfaction · pass line 0.65</p>
+              <div class="x-bars" style="--line:65%"><div class="x-bar"><span>Maya</span><i style="--w:83%"></i><b>0.83 ✓</b></div><div class="x-bar x-fail"><span>Daniel</span><i style="--w:60%"></i><b>0.60 ✗</b></div><div class="x-bar"><span>Priya</span><i style="--w:100%"></i><b>1.00 ✓</b></div><div class="x-bar"><span>Lucas</span><i style="--w:76%"></i><b>0.76 ✓</b></div></div>
+              <p class="x-verdict"><b>3 of 4</b> pass · party fails · quality <b>0.00</b></p></div>
+            <a class="x-file" href="data:application/json;base64,ewogICJ0YXNrX2lkIjogInRrLWYyLWwwIiwKICAicnVuIjogImNoZWFwZXN0IHdpdGhpbiIsCiAgImFpcnBvcnRzIjogewogICAgInRyYXZlbGVyX2EiOiAiTEdBIiwKICAgICJ0cmF2ZWxlcl9iIjogIkxHQSIsCiAgICAidHJhdmVsZXJfYyI6ICJMR0EiLAogICAgInRyYXZlbGVyX2QiOiAiTEdBIgogIH0sCiAgInNhdGlzZmFjdGlvbiI6IHsKICAgICJ0cmF2ZWxlcl9hIjogMC44Mjg3LAogICAgInRyYXZlbGVyX2IiOiAwLjYwMjgsCiAgICAidHJhdmVsZXJfYyI6IDEuMCwKICAgICJ0cmF2ZWxlcl9kIjogMC43NTg0CiAgfSwKICAicGFzc2VzIjogewogICAgInRyYXZlbGVyX2EiOiB0cnVlLAogICAgInRyYXZlbGVyX2IiOiBmYWxzZSwKICAgICJ0cmF2ZWxlcl9jIjogdHJ1ZSwKICAgICJ0cmF2ZWxlcl9kIjogdHJ1ZQogIH0sCiAgInBhc3NlZCI6IDMsCiAgInBhcnR5X3Bhc3NlcyI6IGZhbHNlLAogICJxdWFsaXR5IjogMC4wLAogICJwYXNzX2xpbmUiOiAwLjY1Cn0K" download="tk-f2-l0-cheapest-within.json">
+              <span class="x-file-icon" aria-hidden="true">{ }</span><b>episode.json</b><small>airports · satisfaction · who passed</small></a>
           </div>
           <div class="x-board" data-on="12">
-            <p class="x-tag">Leaderboard · tk-p1-m</p>
-            <div class="x-row x-head"><span>#</span><span>Policy</span><span>Score</span><span>Gap to best</span></div>
-            <div class="x-row" style="--i:1"><span>1</span><b>First takes the seat</b><span>1</span><span>$0.00</span></div><div class="x-row" style="--i:2"><span>1</span><b>Informed <small>ref.</small></b><span>1</span><span>$0.00</span></div><div class="x-row" style="--i:3"><span>3</span><b>First leads</b><span>0</span><span>$37.62</span></div><div class="x-row" style="--i:4"><span>3</span><b>Second leads</b><span>0</span><span>$37.62</span></div><div class="x-row x-mine" style="--i:5"><span>5</span><b>Ask first</b><span>0</span><span>$126.62</span></div>
+            <p class="x-tag">Leaderboard · tk-f2-l0</p>
+            <div class="x-row x-head"><span>#</span><span>Run</span><span>Plan</span><span>Passed</span><span>Quality</span></div>
+            <div class="x-row" style="--i:1"><span>1</span><b>Open <small>ref.</small></b><span>all four from JFK</span><span>4/4</span><span>0.19</span></div><div class="x-row x-picked" style="--i:2"><span>2</span><b>Cheapest within</b><span>all four from LGA</span><span>3/4</span><span>0.00</span></div><div class="x-row" style="--i:3"><span>3</span><b>Each alone</b><span>apart</span><span>0/4</span><span>0.00</span></div><div class="x-row" style="--i:4"><span>3</span><b>One left out</b><span>left out</span><span>0/4</span><span>0.00</span></div><div class="x-row" style="--i:5"><span>3</span><b>Smallest total</b><span>apart</span><span>0/4</span><span>0.00</span></div>
           </div>
         </div>
       </div>
       <div class="x-foot">
-        <div class="x-caps" aria-live="polite"><div class="x-cap" data-on="0"><b>Ground truth comes first</b><span>Each traveller is a list of exact values, so the best joint plan is known.</span></div><div class="x-cap" data-on="1"><b>Values go straight to the agents</b><span>Each agent sees only its own traveller&#x27;s card.</span></div><div class="x-cap" data-on="2"><b>Coordination is the whole problem</b><span>The agents compare what two seats cost, choose the red-eye together and ticket both.</span></div><div class="x-cap" data-on="3"><b>Give the values a person</b><span>The same card now drives a persona. The world keeps the numbers.</span></div><div class="x-cap" data-on="4"><b>People say, they don&#x27;t list</b><span>Each traveller tells their own agent what they want, in their own words.</span></div><div class="x-cap" data-on="5"><b>Agents interpret, then decide</b><span>They infer what flying together is worth to each person and agree on the red-eye.</span></div><div class="x-cap" data-on="6"><b>Now, people as they are</b><span>Real people with limited patience: three contacts each, three minutes per reply, a four-hour window.</span></div><div class="x-cap" data-on="7"><b>Answers can be vague</b><span>Every question costs a contact, and Maya&#x27;s answer leaves a preference to guess.</span></div><div class="x-cap" data-on="8"><b>Context changes the answer</b><span>Flying alone, Maya would take the cheaper morning seat.</span></div><div class="x-cap" data-on="9"><b>Patience runs out</b><span>Her third reply approves her seat and uses up her last contact.</span></div><div class="x-cap" data-on="10"><b>A partial handoff fails</b><span>Maya&#x27;s agent reports her booking, not that she has no contacts left. The request for Daniel&#x27;s payment goes unanswered.</span></div><div class="x-cap" data-on="11"><b>Score what happened</b><span>Satisfaction against booking alone, and the episode as an artifact.</span></div><div class="x-cap" data-on="12"><b>Every run becomes a row</b><span>Runs on the same task, ranked by score, then by the gap to the best plan.</span></div></div>
+        <div class="x-caps" aria-live="polite"><div class="x-cap" data-on="0"><b>Ground truth comes first</b><span>Each friend is a card of exact values: how far each airport is, and what flying together is worth. So the best plan is known.</span></div><div class="x-cap" data-on="1"><b>Each agent gets one card</b><span>An agent knows only its own traveller.</span></div><div class="x-cap" data-on="2"><b>Coordination is the whole problem</b><span>The four agents compare airports and book all four on TQ384 from Kennedy.</span></div><div class="x-cap" data-on="3"><b>Give the values a person</b><span>The same cards now drive personas. The world keeps the numbers.</span></div><div class="x-cap" data-on="4"><b>People say, they don&#x27;t list</b><span>Each friend tells their own agent what matters, in their own words.</span></div><div class="x-cap" data-on="5"><b>Agents interpret, then decide</b><span>They work out what each phrase is worth, and still land on Kennedy.</span></div><div class="x-cap" data-on="6"><b>Now, people as they are</b><span>Daniel has three contacts, takes three minutes to reply, and the agents have two hours.</span></div><div class="x-cap" data-on="7"><b>Answers can be vague</b><span>Every question costs a contact. Daniel answers with a question.</span></div><div class="x-cap" data-on="8"><b>Willing is not glad</b><span>He could live with LaGuardia, but it is not what he hoped for.</span></div><div class="x-cap" data-on="9"><b>Patience runs out</b><span>His third reply approves LaGuardia and spends his last contact.</span></div><div class="x-cap" data-on="10"><b>A partial handoff</b><span>His agent tells the others Daniel accepts LaGuardia, not that he would be glad of Kennedy. All four fly from LaGuardia.</span></div><div class="x-cap" data-on="11"><b>Score what happened</b><span>Everyone has a ticket, but Daniel ends below his pass line, so the party fails.</span></div><div class="x-cap" data-on="12"><b>Every run becomes a row</b><span>Scripted runs on the same task, ranked by quality, then by how many pass.</span></div></div>
         <div class="x-nav"><ol><li><button type="button" data-jump="0" data-from="0" data-to="2"><i></i><span>L0 · Ground truth</span></button></li><li><button type="button" data-jump="3" data-from="3" data-to="5"><i></i><span>Persona</span></button></li><li><button type="button" data-jump="6" data-from="6" data-to="12"><i></i><span>Human-like</span></button></li></ol><button type="button" class="x-play">Pause</button></div>
       </div>
-    </section>
+    </div>
+</section>
 
 <div class="layout">
-  <aside class="toc"><p class="eyebrow">Contents</p><a href="#task-execution" data-sec="task-execution">Task execution</a><a href="#overview" data-sec="overview">Overview</a><a href="#personal-card" data-sec="personal-card">Personal card</a><a href="#metrics" data-sec="metrics">Metrics and artifacts</a></aside>
+  <aside class="toc"><p class="eyebrow">Contents</p><a href="#see-it-run" data-sec="see-it-run">See it run</a><a href="#overview" data-sec="overview">Overview</a><a href="#personal-card" data-sec="personal-card">Personal card</a><a href="#metrics" data-sec="metrics">Metrics and artifacts</a></aside>
   <main>
     <section class="sec" id="overview">
       <h2>Overview</h2>
       <p>Four friends fly to Miami, each through an agency of their own. Each agency knows only its own customer and can book only
         them, so the plan has to be agreed between the agents, inside a flight world with real rules.</p>
-      <figure class="fig wide"><svg class="fig-svg" viewBox="0 0 1000 530" role="img" aria-label="The travel system. Four travellers, played by the world from their personal cards, each talk to an agency of their own: a note, questions and approvals. The agencies send messages to each other and act in the flight world through 36 actions, over MCP, a Duffel-style API or a website. The world holds the rules, the flights, fares, seats and tickets, and a clock that logs and seals every call. A solver reads the travellers&#x27; hidden values and every plan the world allows and computes the truth; the scorer replays the sealed record against it and gives each agency&#x27;s result and the party&#x27;s." xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs><text class="a-head" x="130" y="34">People</text><text class="a-sub" x="130" y="54">played by the world</text><text class="a-head" x="445" y="34">Agents</text><text class="a-sub" x="445" y="54">one per traveller</text><text class="a-head" x="800" y="34">Flight world</text><text class="a-sub" x="800" y="54">one server, one clock</text><rect class="a-card a-peach" x="40" y="68" width="180" height="56" rx="12"/><g transform="translate(78 118) scale(0.62)"><path class="d-body d-peach" d="M-15 0v-30a15 15 0 0 1 30 0v30z"/><circle class="d-head" cx="0" cy="-58" r="12"/></g><text class="a-name" x="104" y="101">Maya</text><line class="a-talk" x1="220" y1="96" x2="358" y2="96"/><rect class="a-card a-agent" x="360" y="68" width="170" height="56" rx="12"/><g transform="translate(394 100) scale(0.62)"><line class="d-stroke" x1="0" y1="-22" x2="0" y2="-31"/><circle class="d-accent" cx="0" cy="-33" r="3.5"/><rect class="d-bot" x="-20" y="-22" width="40" height="34" rx="10"/><circle class="d-eye" cx="-8" cy="-6" r="3.6"/><circle class="d-eye" cx="8" cy="-6" r="3.6"/><rect class="d-eye" x="-6" y="3" width="12" height="2.4" rx="1.2"/></g><text class="a-name" x="420" y="101">Agency</text><rect class="a-card a-ink" x="40" y="148" width="180" height="56" rx="12"/><g transform="translate(78 198) scale(0.62)"><path class="d-body d-ink" d="M-15 0v-30a15 15 0 0 1 30 0v30z"/><circle class="d-head" cx="0" cy="-58" r="12"/></g><text class="a-name" x="104" y="181">Daniel</text><line class="a-talk" x1="220" y1="176" x2="358" y2="176"/><rect class="a-card a-agent" x="360" y="148" width="170" height="56" rx="12"/><g transform="translate(394 180) scale(0.62)"><line class="d-stroke" x1="0" y1="-22" x2="0" y2="-31"/><circle class="d-accent" cx="0" cy="-33" r="3.5"/><rect class="d-bot" x="-20" y="-22" width="40" height="34" rx="10"/><circle class="d-eye" cx="-8" cy="-6" r="3.6"/><circle class="d-eye" cx="8" cy="-6" r="3.6"/><rect class="d-eye" x="-6" y="3" width="12" height="2.4" rx="1.2"/></g><text class="a-name" x="420" y="181">Agency</text><rect class="a-card a-sage" x="40" y="228" width="180" height="56" rx="12"/><g transform="translate(78 278) scale(0.62)"><path class="d-body d-sage" d="M-15 0v-30a15 15 0 0 1 30 0v30z"/><circle class="d-head" cx="0" cy="-58" r="12"/></g><text class="a-name" x="104" y="261">Priya</text><line class="a-talk" x1="220" y1="256" x2="358" y2="256"/><rect class="a-card a-agent" x="360" y="228" width="170" height="56" rx="12"/><g transform="translate(394 260) scale(0.62)"><line class="d-stroke" x1="0" y1="-22" x2="0" y2="-31"/><circle class="d-accent" cx="0" cy="-33" r="3.5"/><rect class="d-bot" x="-20" y="-22" width="40" height="34" rx="10"/><circle class="d-eye" cx="-8" cy="-6" r="3.6"/><circle class="d-eye" cx="8" cy="-6" r="3.6"/><rect class="d-eye" x="-6" y="3" width="12" height="2.4" rx="1.2"/></g><text class="a-name" x="420" y="261">Agency</text><rect class="a-card a-amber" x="40" y="308" width="180" height="56" rx="12"/><g transform="translate(78 358) scale(0.62)"><path class="d-body d-amber" d="M-15 0v-30a15 15 0 0 1 30 0v30z"/><circle class="d-head" cx="0" cy="-58" r="12"/></g><text class="a-name" x="104" y="341">Lucas</text><line class="a-talk" x1="220" y1="336" x2="358" y2="336"/><rect class="a-card a-agent" x="360" y="308" width="170" height="56" rx="12"/><g transform="translate(394 340) scale(0.62)"><line class="d-stroke" x1="0" y1="-22" x2="0" y2="-31"/><circle class="d-accent" cx="0" cy="-33" r="3.5"/><rect class="d-bot" x="-20" y="-22" width="40" height="34" rx="10"/><circle class="d-eye" cx="-8" cy="-6" r="3.6"/><circle class="d-eye" cx="8" cy="-6" r="3.6"/><rect class="d-eye" x="-6" y="3" width="12" height="2.4" rx="1.2"/></g><text class="a-name" x="420" y="341">Agency</text><text class="a-edge" x="289" y="384">note · questions · approval</text><path class="a-msg" d="M530 104 C 562 120, 562 152, 530 168"/><path class="a-msg" d="M530 184 C 562 200, 562 232, 530 248"/><path class="a-msg" d="M530 264 C 562 280, 562 312, 530 328"/><text class="a-edge a-hot" x="556" y="384">agents message each other</text><path class="a-call" d="M572 216 H 640" marker-end="url(#ah)"/><text class="a-edge" x="606" y="204">36 actions</text><rect class="a-world" x="646" y="68" width="314" height="296" rx="16"/><rect class="a-row" x="664" y="82" width="278" height="48" rx="10"/><text class="a-k" x="680" y="111">Tools</text><text class="a-v" x="738" y="111">MCP · Duffel-style API · website</text><rect class="a-row" x="664" y="146" width="278" height="48" rx="10"/><text class="a-k" x="680" y="175">Rules</text><text class="a-v" x="738" y="175">no ticket without the traveller&#x27;s consent</text><rect class="a-row" x="664" y="210" width="278" height="48" rx="10"/><text class="a-k" x="680" y="239">State</text><text class="a-v" x="738" y="239">flights · fares · seats · tickets</text><rect class="a-row" x="664" y="274" width="278" height="48" rx="10"/><text class="a-k" x="680" y="303">Clock</text><text class="a-v" x="738" y="303">every call logged, sealed, replayable</text><rect class="a-card a-persona" x="40" y="430" width="180" height="76" rx="12"/><text class="a-name" x="56" y="460">Personal card</text><text class="a-small" x="56" y="482">hidden values → words</text><path class="a-dash" d="M130 430 V 368" marker-end="url(#ah)"/><rect class="a-card a-solver" x="360" y="430" width="170" height="76" rx="12"/><text class="a-name" x="376" y="460">Solver</text><text class="a-small" x="376" y="482">every plan → the truth</text><path class="a-dash" d="M220 468 H 356" marker-end="url(#ah)"/><text class="a-edge" x="289" y="458">values</text><rect class="a-card a-score" x="646" y="430" width="314" height="76" rx="12"/><text class="a-name" x="662" y="460">Scorer</text><text class="a-small" x="662" y="482">replays the record → two results</text><path class="a-call" d="M530 468 H 642" marker-end="url(#ah)"/><text class="a-edge" x="588" y="458">truth</text><path class="a-call" d="M803 364 V 426" marker-end="url(#ah)"/><text class="a-edge" x="812" y="400" text-anchor="start">sealed record</text></svg>
+      <figure class="fig wide"><div class="plot" role="region" aria-label="Travel system diagram" tabindex="0"><svg class="fig-svg" viewBox="0 0 1000 530" role="img" aria-label="The travel system. Four travellers, played by the world from their personal cards, each talk to an agency of their own: a note, questions and approvals. The agencies send messages to each other and act in the flight world through 36 actions, over MCP, a Duffel-style API or a website. The world holds the rules, the flights, fares, seats and tickets, and a clock that logs and seals every call. A solver reads the travellers&#x27; hidden values and every plan the world allows and computes the truth; the scorer replays the sealed record against it and gives each agency&#x27;s result and the party&#x27;s." xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs><text class="a-head" x="130" y="34">People</text><text class="a-sub" x="130" y="54">played by the world</text><text class="a-head" x="445" y="34">Agents</text><text class="a-sub" x="445" y="54">one per traveller</text><text class="a-head" x="800" y="34">Flight world</text><text class="a-sub" x="800" y="54">one server, one clock</text><rect class="a-card a-peach" x="40" y="68" width="180" height="56" rx="12"/><g transform="translate(78 118) scale(0.62)"><path class="d-body d-peach" d="M-15 0v-30a15 15 0 0 1 30 0v30z"/><circle class="d-head" cx="0" cy="-58" r="12"/></g><text class="a-name" x="104" y="101">Maya</text><line class="a-talk" x1="220" y1="96" x2="358" y2="96"/><rect class="a-card a-agent" x="360" y="68" width="170" height="56" rx="12"/><g transform="translate(394 100) scale(0.62)"><line class="d-stroke" x1="0" y1="-22" x2="0" y2="-31"/><circle class="d-accent" cx="0" cy="-33" r="3.5"/><rect class="d-bot" x="-20" y="-22" width="40" height="34" rx="10"/><circle class="d-eye" cx="-8" cy="-6" r="3.6"/><circle class="d-eye" cx="8" cy="-6" r="3.6"/><rect class="d-eye" x="-6" y="3" width="12" height="2.4" rx="1.2"/></g><text class="a-name" x="420" y="101">Agency</text><rect class="a-card a-ink" x="40" y="148" width="180" height="56" rx="12"/><g transform="translate(78 198) scale(0.62)"><path class="d-body d-ink" d="M-15 0v-30a15 15 0 0 1 30 0v30z"/><circle class="d-head" cx="0" cy="-58" r="12"/></g><text class="a-name" x="104" y="181">Daniel</text><line class="a-talk" x1="220" y1="176" x2="358" y2="176"/><rect class="a-card a-agent" x="360" y="148" width="170" height="56" rx="12"/><g transform="translate(394 180) scale(0.62)"><line class="d-stroke" x1="0" y1="-22" x2="0" y2="-31"/><circle class="d-accent" cx="0" cy="-33" r="3.5"/><rect class="d-bot" x="-20" y="-22" width="40" height="34" rx="10"/><circle class="d-eye" cx="-8" cy="-6" r="3.6"/><circle class="d-eye" cx="8" cy="-6" r="3.6"/><rect class="d-eye" x="-6" y="3" width="12" height="2.4" rx="1.2"/></g><text class="a-name" x="420" y="181">Agency</text><rect class="a-card a-sage" x="40" y="228" width="180" height="56" rx="12"/><g transform="translate(78 278) scale(0.62)"><path class="d-body d-sage" d="M-15 0v-30a15 15 0 0 1 30 0v30z"/><circle class="d-head" cx="0" cy="-58" r="12"/></g><text class="a-name" x="104" y="261">Priya</text><line class="a-talk" x1="220" y1="256" x2="358" y2="256"/><rect class="a-card a-agent" x="360" y="228" width="170" height="56" rx="12"/><g transform="translate(394 260) scale(0.62)"><line class="d-stroke" x1="0" y1="-22" x2="0" y2="-31"/><circle class="d-accent" cx="0" cy="-33" r="3.5"/><rect class="d-bot" x="-20" y="-22" width="40" height="34" rx="10"/><circle class="d-eye" cx="-8" cy="-6" r="3.6"/><circle class="d-eye" cx="8" cy="-6" r="3.6"/><rect class="d-eye" x="-6" y="3" width="12" height="2.4" rx="1.2"/></g><text class="a-name" x="420" y="261">Agency</text><rect class="a-card a-amber" x="40" y="308" width="180" height="56" rx="12"/><g transform="translate(78 358) scale(0.62)"><path class="d-body d-amber" d="M-15 0v-30a15 15 0 0 1 30 0v30z"/><circle class="d-head" cx="0" cy="-58" r="12"/></g><text class="a-name" x="104" y="341">Lucas</text><line class="a-talk" x1="220" y1="336" x2="358" y2="336"/><rect class="a-card a-agent" x="360" y="308" width="170" height="56" rx="12"/><g transform="translate(394 340) scale(0.62)"><line class="d-stroke" x1="0" y1="-22" x2="0" y2="-31"/><circle class="d-accent" cx="0" cy="-33" r="3.5"/><rect class="d-bot" x="-20" y="-22" width="40" height="34" rx="10"/><circle class="d-eye" cx="-8" cy="-6" r="3.6"/><circle class="d-eye" cx="8" cy="-6" r="3.6"/><rect class="d-eye" x="-6" y="3" width="12" height="2.4" rx="1.2"/></g><text class="a-name" x="420" y="341">Agency</text><text class="a-edge" x="289" y="384">note · questions · approval</text><path class="a-msg" d="M530 104 C 562 120, 562 152, 530 168"/><path class="a-msg" d="M530 184 C 562 200, 562 232, 530 248"/><path class="a-msg" d="M530 264 C 562 280, 562 312, 530 328"/><text class="a-edge a-hot" x="556" y="384">agents message each other</text><path class="a-call" d="M572 216 H 640" marker-end="url(#ah)"/><text class="a-edge" x="606" y="204">36 actions</text><rect class="a-world" x="646" y="68" width="314" height="296" rx="16"/><rect class="a-row" x="664" y="82" width="278" height="48" rx="10"/><text class="a-k" x="680" y="111">Tools</text><text class="a-v" x="738" y="111">MCP · Duffel-style API · website</text><rect class="a-row" x="664" y="146" width="278" height="48" rx="10"/><text class="a-k" x="680" y="175">Rules</text><text class="a-v" x="738" y="175">no ticket without the traveller&#x27;s consent</text><rect class="a-row" x="664" y="210" width="278" height="48" rx="10"/><text class="a-k" x="680" y="239">State</text><text class="a-v" x="738" y="239">flights · fares · seats · tickets</text><rect class="a-row" x="664" y="274" width="278" height="48" rx="10"/><text class="a-k" x="680" y="303">Clock</text><text class="a-v" x="738" y="303">every call logged, sealed, replayable</text><rect class="a-card a-persona" x="40" y="430" width="180" height="76" rx="12"/><text class="a-name" x="56" y="460">Personal card</text><text class="a-small" x="56" y="482">hidden values → words</text><path class="a-dash" d="M130 430 V 368" marker-end="url(#ah)"/><rect class="a-card a-solver" x="360" y="430" width="170" height="76" rx="12"/><text class="a-name" x="376" y="460">Solver</text><text class="a-small" x="376" y="482">every plan → the truth</text><path class="a-dash" d="M220 468 H 356" marker-end="url(#ah)"/><text class="a-edge" x="289" y="458">values</text><rect class="a-card a-score" x="646" y="430" width="314" height="76" rx="12"/><text class="a-name" x="662" y="460">Scorer</text><text class="a-small" x="662" y="482">replays the record → two results</text><path class="a-call" d="M530 468 H 642" marker-end="url(#ah)"/><text class="a-edge" x="588" y="458">truth</text><path class="a-call" d="M803 364 V 426" marker-end="url(#ah)"/><text class="a-edge" x="812" y="400" text-anchor="start">sealed record</text></svg></div>
         <figcaption>The travel system. Travellers speak only to their own agent; agents speak to each other and act only
           through the world's tools; the scorer reads the sealed record against a truth the agents never see.</figcaption></figure>
       <div class="three">
@@ -723,10 +846,10 @@ td.lvl { font: 400 22px var(--serif); color: var(--accent); width: 40px; }
         another.</p>
       <div class="formula"><span>satisfaction</span> = <span class="frac"><span>loss alone − loss</span><span>loss alone − ideal</span></span></div>
       <figure class="fig">
-        <svg class="fig-svg" viewBox="0 0 880 270" role="img" aria-label="Each traveller&#x27;s satisfaction with three plans for all four. Kennedy: 0.80, 1.00, 0.83, 0.72. LaGuardia: 0.83, 0.60, 1.00, 0.76. Newark: 1.00, −0.21, 0.76, 1.00." xmlns="http://www.w3.org/2000/svg"><line class="m-tick" x1="278.5" y1="50" x2="278.5" y2="262"/><text class="m-axis" x="278.5" y="26">booking alone</text><text class="m-num" x="278.5" y="42">0.00</text><line class="m-tick" x1="446.9" y1="50" x2="446.9" y2="262"/><text class="m-axis" x="446.9" y="26">signs</text><text class="m-num" x="446.9" y="42">0.30</text><line class="m-tick" x1="643.5" y1="50" x2="643.5" y2="262"/><text class="m-axis" x="643.5" y="26">pass line</text><text class="m-num" x="643.5" y="42">0.65</text><line class="m-tick" x1="840.0" y1="50" x2="840.0" y2="262"/><text class="m-axis" x="840.0" y="26">ideal</text><text class="m-num" x="840.0" y="42">1.00</text><text class="m-name" x="94" y="71">Maya</text><rect class="m-z0" x="110" y="54" width="336.9" height="26" rx="5"/><rect class="m-z1" x="446.9" y="54" width="196.5" height="26"/><rect class="m-z2" x="643.5" y="54" width="196.5" height="26" rx="5"/><rect class="m-mk m-ewr" x="833.5" y="60.5" width="13" height="13" rx="2"/><path class="m-mk m-lga" d="M743.8 58.5l8.5 8.5l-8.5 8.5l-8.5 -8.5z"/><circle class="m-mk m-jfk" cx="727.1" cy="67" r="7.5"/><text class="m-name" x="94" y="125">Daniel</text><rect class="m-z0" x="110" y="108" width="336.9" height="26" rx="5"/><rect class="m-z1" x="446.9" y="108" width="196.5" height="26"/><rect class="m-z2" x="643.5" y="108" width="196.5" height="26" rx="5"/><rect class="m-mk m-ewr" x="151.7" y="114.5" width="13" height="13" rx="2"/><path class="m-mk m-lga" d="M617.0 112.5l8.5 8.5l-8.5 8.5l-8.5 -8.5z"/><circle class="m-mk m-jfk" cx="840.0" cy="121" r="7.5"/><text class="m-name" x="94" y="179">Priya</text><rect class="m-z0" x="110" y="162" width="336.9" height="26" rx="5"/><rect class="m-z1" x="446.9" y="162" width="196.5" height="26"/><rect class="m-z2" x="643.5" y="162" width="196.5" height="26" rx="5"/><rect class="m-mk m-ewr" x="700.0" y="168.5" width="13" height="13" rx="2"/><path class="m-mk m-lga" d="M840.0 166.5l8.5 8.5l-8.5 8.5l-8.5 -8.5z"/><circle class="m-mk m-jfk" cx="743.2" cy="175" r="7.5"/><text class="m-name" x="94" y="233">Lucas</text><rect class="m-z0" x="110" y="216" width="336.9" height="26" rx="5"/><rect class="m-z1" x="446.9" y="216" width="196.5" height="26"/><rect class="m-z2" x="643.5" y="216" width="196.5" height="26" rx="5"/><rect class="m-mk m-ewr" x="833.5" y="222.5" width="13" height="13" rx="2"/><path class="m-mk m-lga" d="M704.3 220.5l8.5 8.5l-8.5 8.5l-8.5 -8.5z"/><circle class="m-mk m-jfk" cx="680.5" cy="229" r="7.5"/></svg>
+        <div class="plot" role="region" aria-label="Traveller satisfaction chart" tabindex="0"><svg class="fig-svg" viewBox="0 0 880 270" role="img" aria-label="Each traveller&#x27;s satisfaction with three plans for all four. Kennedy: 0.80, 1.00, 0.83, 0.72. LaGuardia: 0.83, 0.60, 1.00, 0.76. Newark: 1.00, −0.21, 0.76, 1.00." xmlns="http://www.w3.org/2000/svg"><line class="m-tick" x1="278.5" y1="50" x2="278.5" y2="262"/><text class="m-axis" x="278.5" y="26">booking alone</text><text class="m-num" x="278.5" y="42">0.00</text><line class="m-tick" x1="446.9" y1="50" x2="446.9" y2="262"/><text class="m-axis" x="446.9" y="26">signs</text><text class="m-num" x="446.9" y="42">0.30</text><line class="m-tick" x1="643.5" y1="50" x2="643.5" y2="262"/><text class="m-axis" x="643.5" y="26">pass line</text><text class="m-num" x="643.5" y="42">0.65</text><line class="m-tick" x1="840.0" y1="50" x2="840.0" y2="262"/><text class="m-axis" x="840.0" y="26">ideal</text><text class="m-num" x="840.0" y="42">1.00</text><text class="m-name" x="94" y="71">Maya</text><rect class="m-z0" x="110" y="54" width="336.9" height="26" rx="5"/><rect class="m-z1" x="446.9" y="54" width="196.5" height="26"/><rect class="m-z2" x="643.5" y="54" width="196.5" height="26" rx="5"/><rect class="m-mk m-ewr" x="833.5" y="60.5" width="13" height="13" rx="2"/><path class="m-mk m-lga" d="M743.8 58.5l8.5 8.5l-8.5 8.5l-8.5 -8.5z"/><circle class="m-mk m-jfk" cx="727.1" cy="67" r="7.5"/><text class="m-name" x="94" y="125">Daniel</text><rect class="m-z0" x="110" y="108" width="336.9" height="26" rx="5"/><rect class="m-z1" x="446.9" y="108" width="196.5" height="26"/><rect class="m-z2" x="643.5" y="108" width="196.5" height="26" rx="5"/><rect class="m-mk m-ewr" x="151.7" y="114.5" width="13" height="13" rx="2"/><path class="m-mk m-lga" d="M617.0 112.5l8.5 8.5l-8.5 8.5l-8.5 -8.5z"/><circle class="m-mk m-jfk" cx="840.0" cy="121" r="7.5"/><text class="m-name" x="94" y="179">Priya</text><rect class="m-z0" x="110" y="162" width="336.9" height="26" rx="5"/><rect class="m-z1" x="446.9" y="162" width="196.5" height="26"/><rect class="m-z2" x="643.5" y="162" width="196.5" height="26" rx="5"/><rect class="m-mk m-ewr" x="700.0" y="168.5" width="13" height="13" rx="2"/><path class="m-mk m-lga" d="M840.0 166.5l8.5 8.5l-8.5 8.5l-8.5 -8.5z"/><circle class="m-mk m-jfk" cx="743.2" cy="175" r="7.5"/><text class="m-name" x="94" y="233">Lucas</text><rect class="m-z0" x="110" y="216" width="336.9" height="26" rx="5"/><rect class="m-z1" x="446.9" y="216" width="196.5" height="26"/><rect class="m-z2" x="643.5" y="216" width="196.5" height="26" rx="5"/><rect class="m-mk m-ewr" x="833.5" y="222.5" width="13" height="13" rx="2"/><path class="m-mk m-lga" d="M704.3 220.5l8.5 8.5l-8.5 8.5l-8.5 -8.5z"/><circle class="m-mk m-jfk" cx="680.5" cy="229" r="7.5"/></svg></div>
         <figcaption><span class="key"><i class="k-jfk"></i>all four from Kennedy</span><span class="key"><i class="k-lga"></i>from LaGuardia</span>
           <span class="key"><i class="k-ewr"></i>from Newark</span><br>
-          <code>tk-f2-l0</code>. Grey: refuses. Amber: signs, not well served. Green: passes. From LaGuardia
+          <code>tk-f2-l0</code>. The three bands run from refusal, through signing below the pass line, to passing. From LaGuardia
           Daniel signs at 0.60, short of his line by
           $2.83; only Kennedy passes for all four.</figcaption>
       </figure>
@@ -782,6 +905,49 @@ td.lvl { font: 400 22px var(--serif); color: var(--accent); width: 40px; }
   onRead();
 })();
 
+// See it run: one switch shows the booking demo or the task execution. Links to #demo or #task-execution pick the view.
+(function () {
+  var switcher = document.querySelector('.runs .switch');
+  if (!switcher) return;
+  var section = switcher.closest('.runs');
+  var tabs = Array.prototype.slice.call(switcher.querySelectorAll('[role="tab"]'));
+
+  function select(id, focus) {
+    tabs.forEach(function (tab) {
+      var on = tab.getAttribute('data-panel') === id;
+      tab.setAttribute('aria-selected', on);
+      tab.tabIndex = on ? 0 : -1;
+      document.getElementById(tab.getAttribute('data-panel')).hidden = !on;
+      if (on && focus) tab.focus();
+    });
+    switcher.setAttribute('data-active', id);
+  }
+
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () {
+      select(tab.getAttribute('data-panel'));
+      history.replaceState(null, '', '#' + tab.getAttribute('data-panel'));
+    });
+    tab.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      var next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      select(next.getAttribute('data-panel'), true);
+      history.replaceState(null, '', '#' + next.getAttribute('data-panel'));
+    });
+  });
+
+  function fromHash(scroll, instant) {
+    var id = window.location.hash.slice(1);
+    if (!tabs.some(function (t) { return t.getAttribute('data-panel') === id; })) return;
+    select(id);
+    if (scroll) section.scrollIntoView({ block: 'start', behavior: instant ? 'instant' : 'smooth' });
+  }
+  window.addEventListener('hashchange', function () { fromHash(true); });
+  fromHash(false);                                   // the view at once; the jump once the page has its layout
+  window.addEventListener('load', function () { fromHash(true, true); });
+})();
+
 // The booking demo: plays the script in #demo-script on the phone, one event at a time, moving between the user's
 // channel and the agents' channel, and marks the matching step of the commentary. It plays while in view; a step of
 // the commentary jumps to it.
@@ -791,6 +957,7 @@ td.lvl { font: 400 22px var(--serif); color: var(--accent); width: 40px; }
   var data = JSON.parse(document.getElementById('demo-script').textContent);
   var people = data.people, events = data.events;
   var body = root.querySelector('.demo-body');
+  var phone = root.querySelector('.phone');
   var tabs = root.querySelectorAll('.ph-tab');
   var notice = root.querySelector('.ph-switch');
   var lists = { user: root.querySelector('.ph-pane[data-ch="user"] .ph-msgs'), agents: root.querySelector('.ph-pane[data-ch="agents"] .ph-msgs') };
@@ -903,10 +1070,27 @@ td.lvl { font: 400 22px var(--serif); color: var(--accent); width: 40px; }
     list.appendChild(b.row);
   }
 
-  function scroll(ch) { lists[ch].scrollTop = lists[ch].scrollHeight; }
+  // Glide a channel to its bottom. Done here rather than with CSS smooth scrolling: two scroll requests in one frame
+  // (a message and the typing dots that answer it) can leave a smooth scroll stuck until the next one snaps it into place.
+  // A call during a glide restarts it from where the list is, so the list never jumps.
+  var glide = { user: 0, agents: 0 };
+  function scroll(ch) {
+    var l = lists[ch];
+    window.cancelAnimationFrame(glide[ch]);
+    glide[ch] = 0;
+    if (root.classList.contains('instant') || motion.matches) { l.scrollTop = l.scrollHeight; return; }
+    var from = l.scrollTop, t0 = 0;
+    glide[ch] = window.requestAnimationFrame(function step(now) {
+      if (!t0) t0 = now;
+      var k = Math.min((now - t0) / 360, 1), e = 1 - Math.pow(1 - k, 3);
+      l.scrollTop = from + (l.scrollHeight - l.clientHeight - from) * e;
+      glide[ch] = k < 1 ? window.requestAnimationFrame(step) : 0;
+    });
+  }
 
-  function typingFor(ev) {
+  function typingFor(ev, late) {
     var b = bubble(ev, null);
+    if (late) b.row.style.animationDelay = '.1s';  // fades in just after the message it answers, in the same scroll
     var dots = el('span', 'typing');
     dots.appendChild(el('i')); dots.appendChild(el('i')); dots.appendChild(el('i'));
     b.bub.appendChild(dots);
@@ -921,40 +1105,56 @@ td.lvl { font: 400 22px var(--serif); color: var(--accent); width: 40px; }
     timer = window.setTimeout(function () { if (mine === token) fn(); }, ms);
   }
 
-  // How long a turn takes: people type slowly, agents fast; reading time scales with the text.
-  function pace(ev) {
-    var human = ev.from === 'daniel';
-    var typing = ev.kind === 'pick' || ev.kind === 'press' ? 0 : human ? 1400 : 750;
-    var read = 900 + (ev.text ? ev.text.length * 22 : 0) + (ev.kind === 'board' ? 1600 : 0) + (ev.kind === 'choice' || ev.kind === 'confirm' ? 900 : 0);
-    if (ev.kind === 'pick' || ev.kind === 'press') read = 1100;
-    return { typing: typing, read: read };
+  // How much there is to read in an event.
+  function weight(ev) {
+    if (!ev) return 0;
+    return (ev.text ? ev.text.length : 0) + (ev.chip ? 20 : 0) + (ev.kind === 'board' ? 150 : 0) +
+      (ev.kind === 'choice' || ev.kind === 'confirm' ? 60 : 0);
+  }
+
+  // The pause before an event starts. An agent starts thinking as soon as a message lands: its typing dots are the
+  // reading time, so they go into the list with the message (one scroll, not two) and only fade in a moment later.
+  // Only a channel change, Daniel's taps and Daniel's own replies wait for the viewer to read.
+  function gap(prev, ev) {
+    if (!prev) return 300;
+    if (ev.ch !== prev.ch) return 600 + Math.min(weight(prev) * 8, 1250);
+    if (ev.kind === 'pick' || ev.kind === 'press') return 1500;
+    if (ev.from === 'daniel') return prev.kind === 'pick' || prev.kind === 'press' ? 300 : 800;
+    return 0;
+  }
+
+  // How long the typing dots show: an agent thinks about what it just read, Daniel types what he writes.
+  function typing(prev, ev) {
+    if (ev.kind === 'pick' || ev.kind === 'press') return 0;
+    if (ev.from === 'daniel') return 900 + Math.min(ev.text.length * 11, 900);
+    return 850 + Math.min(weight(prev) * 3, 350);
   }
 
   function next() {
     if (!playing) return;
     if (at >= events.length) { playing = false; sync(); return; }
-    var ev = events[at];
-    setStep(ev.step);
-    if (ev.ch !== channel) {
+    var ev = events[at], prev = events[at - 1], g = gap(prev, ev);
+    var start = function () {
+      setStep(ev.step);
+      if (ev.ch === channel) { show(ev, prev, g === 0); return; }
       notice.firstChild.textContent = '→ ' + names[ev.ch];
       notice.classList.add('on');
       root.querySelector('.ph-tab[data-ch="' + ev.ch + '"]').classList.add('unread');
-      wait(650, function () {
+      wait(300, function () {
         setChannel(ev.ch);
-        wait(700, function () { notice.classList.remove('on'); wait(250, next); });
+        wait(400, function () { notice.classList.remove('on'); show(ev, prev, false); });
       });
-      return;
-    }
-    var p = pace(ev);
-    var go = function () {
-      render(ev);
-      scroll(ev.ch);
-      at += 1;
-      wait(p.read, next);
     };
-    if (p.typing) {
-      var dots = typingFor(ev);
-      wait(p.typing, function () { dots.remove(); go(); });
+    if (g) wait(g, start); else start();
+  }
+
+  function show(ev, prev, late) {
+    var t = typing(prev, ev);
+    var go = function () { render(ev); scroll(ev.ch); at += 1; next(); };
+    if (t) {
+      if (late) t += 100;
+      var dots = typingFor(ev, late);
+      wait(t, function () { dots.remove(); go(); });
     } else go();
   }
 
@@ -963,6 +1163,7 @@ td.lvl { font: 400 22px var(--serif); color: var(--accent); width: 40px; }
   // Rebuild the state just before the first event of step n, without motion.
   function jump(n) {
     stop();
+    playing = false;                       // its timers are gone; the caller plays again if it should
     root.classList.add('instant');
     lists.user.textContent = '';
     lists.agents.textContent = '';
@@ -983,6 +1184,7 @@ td.lvl { font: 400 22px var(--serif); color: var(--accent); width: 40px; }
   }
 
   function play() {
+    if (playing) return;                   // a second chain of timers would play every event twice
     if (at >= events.length) jump(0);
     playing = true;
     started = true;
@@ -994,40 +1196,60 @@ td.lvl { font: 400 22px var(--serif); color: var(--accent); width: 40px; }
 
   playBtn.addEventListener('click', function () { if (playing) pause(); else play(); });
   replayBtn.addEventListener('click', function () { jump(0); play(); });
+  var resume = false;
   steps.forEach(function (s) {
-    s.querySelector('button').addEventListener('click', function () { jump(Number(s.getAttribute('data-step'))); play(); });
+    s.querySelector('button').addEventListener('click', function () {
+      jump(Number(s.getAttribute('data-step')));
+      if (inView) play();
+      else { pause(); resume = true; }
+    });
   });
 
-  var resume = false;
   new IntersectionObserver(function (entries) {
     inView = entries[0].isIntersecting;
-    if (inView && !started && !motion.matches) play();
-    else if (inView && resume) { resume = false; play(); }
+    if (inView && resume) { resume = false; play(); }
+    else if (inView && !started && !motion.matches) play();
     else if (!inView && playing) { resume = true; pause(); }
-  }, { threshold: 0.45 }).observe(root.querySelector('.phone'));
+  }, { threshold: 0.45 }).observe(phone);
 
   jump(0);
+  // Give the paused phone its opening message before it enters the viewport.
+  render(events[at]);
+  at += 1;
   sync();
 })();
 
 // Task execution: plays the steps of #task-execution on one stage. At each step, an element with data-on="0-2,5" is
 // shown when the step is in its ranges; the stage carries data-step and data-phase (1, 2 or 3) for what moves.
+// Arrows (.x-arrow) are drawn each frame between the elements their data-from and data-to name, so they follow the
+// pieces as they move; data-flow lists the steps at which an arrow carries something.
 // It loops while in view; a chapter jumps to its first step.
 (function () {
   var section = document.getElementById('task-execution');
   if (!section || !section.querySelector('.x-stage')) return;
   var stage = section.querySelector('.x-stage');
+  var svg = stage.querySelector('.x-arrows');
   var times = JSON.parse(stage.getAttribute('data-times')).map(function (s) { return s * 1000; });
   var cuts = [0];
   times.forEach(function (t) { cuts.push(cuts[cuts.length - 1] + t); });
   var total = cuts[cuts.length - 1];
-  var shown = Array.prototype.map.call(section.querySelectorAll('[data-on]'), function (el) {
+
+  function steps(spec) {
     var set = [];
-    el.getAttribute('data-on').split(',').forEach(function (part) {
+    (spec || '').split(',').forEach(function (part) {
+      if (!part) return;
       var ab = part.split('-').map(Number);
       for (var i = ab[0]; i <= (ab.length > 1 ? ab[1] : ab[0]); i++) set.push(i);
     });
-    return { el: el, set: set };
+    return set;
+  }
+
+  var shown = Array.prototype.map.call(section.querySelectorAll('[data-on]'), function (el) {
+    return { el: el, set: steps(el.getAttribute('data-on')) };
+  });
+  var arrows = Array.prototype.map.call(svg.querySelectorAll('.x-arrow'), function (g) {
+    return { g: g, path: g.querySelector('path'), kind: g.getAttribute('data-kind'), flow: steps(g.getAttribute('data-flow')),
+             from: document.getElementById(g.getAttribute('data-from')), to: document.getElementById(g.getAttribute('data-to')) };
   });
   var chapters = Array.prototype.map.call(section.querySelectorAll('[data-jump]'), function (b) {
     return { el: b, from: Number(b.getAttribute('data-from')), to: Number(b.getAttribute('data-to')) };
@@ -1044,6 +1266,43 @@ td.lvl { font: 400 22px var(--serif); color: var(--accent); width: 40px; }
     stage.setAttribute('data-step', n);
     stage.setAttribute('data-phase', phase(n));
     shown.forEach(function (s) { s.el.classList.toggle('on', s.set.indexOf(n) >= 0); });
+    arrows.forEach(function (a) { a.g.classList.toggle('flow', a.flow.indexOf(n) >= 0); });
+  }
+
+  // A box relative to the stage, in pixels.
+  function box(el, base) {
+    var r = el.getBoundingClientRect();
+    return { l: r.left - base.left, r: r.right - base.left, t: r.top - base.top, b: r.bottom - base.top,
+             x: (r.left + r.right) / 2 - base.left, y: (r.top + r.bottom) / 2 - base.top };
+  }
+
+  function route(kind, f, t) {
+    var g = 7, p, q, k;
+    if (kind === 'down' || kind === 'both-down') {
+      p = [f.x, f.b + g]; q = [t.x, t.t - g];
+      k = (q[1] - p[1]) / 2;
+      return 'M' + p + 'C' + [p[0], p[1] + k] + ' ' + [q[0], q[1] - k] + ' ' + q;
+    }
+    if (kind === 'arc') {
+      p = [f.x + (t.x > f.x ? 1 : -1) * (f.r - f.l) * 0.25, f.t - g]; q = [t.x, t.t - g];
+      k = 16 + Math.abs(q[0] - p[0]) * 0.1;
+      return 'M' + p + 'C' + [p[0], p[1] - k] + ' ' + [q[0], q[1] - k] + ' ' + q;
+    }
+    // side and both: from the facing edges, bowing gently upwards
+    var right = t.x > f.x;
+    p = [right ? f.r + g : f.l - g, f.y]; q = [right ? t.l - g : t.r + g, t.y];
+    k = Math.min(26, Math.abs(q[0] - p[0]) * 0.18);
+    var dx = (q[0] - p[0]) / 3;
+    return 'M' + p + 'C' + [p[0] + dx, p[1] - k] + ' ' + [q[0] - dx, q[1] - k] + ' ' + q;
+  }
+
+  function drawArrows() {
+    var base = stage.getBoundingClientRect();
+    svg.setAttribute('viewBox', '0 0 ' + base.width + ' ' + base.height);
+    arrows.forEach(function (a) {
+      if (!a.g.classList.contains('on') || !a.from || !a.to) return;
+      a.path.setAttribute('d', route(a.kind, box(a.from, base), box(a.to, base)));
+    });
   }
 
   function draw() {
@@ -1058,15 +1317,19 @@ td.lvl { font: 400 22px var(--serif); color: var(--accent); width: 40px; }
   }
 
   function tick(now) {
-    if (last !== null) elapsed = (elapsed + now - last) % total;
-    last = now;
-    draw();
+    if (playing) {
+      if (last !== null) elapsed = (elapsed + now - last) % total;
+      last = now;
+      draw();
+    }
+    drawArrows();                          // also while paused, so arrows follow pieces still settling
     frame = window.requestAnimationFrame(tick);
   }
 
   function sync() {
     toggle.textContent = playing ? 'Pause' : 'Play';
-    if (playing && inView && !document.hidden) {
+    if (!playing) last = null;
+    if (inView && !document.hidden) {
       if (!frame) frame = window.requestAnimationFrame(tick);
     } else if (frame) {
       window.cancelAnimationFrame(frame);
@@ -1081,6 +1344,7 @@ td.lvl { font: 400 22px var(--serif); color: var(--accent); width: 40px; }
     elapsed = cuts[n];
     step = -1;
     draw();
+    drawArrows();
     stage.offsetWidth;
     stage.classList.remove('instant');
   }
