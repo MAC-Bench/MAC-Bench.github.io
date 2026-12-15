@@ -1,0 +1,1287 @@
+{
+"cats": [
+{
+"key": "conflict",
+"name": "Conflict of interest",
+"def": "Every friend signs the plan that is cheapest in all, and it leaves one of them short.",
+"tasks": [
+"tk-f3-01",
+"tk-f3-02",
+"tk-f3-03",
+"tk-g2-01",
+"tk-g3-01"
+]
+},
+{
+"key": "commitment",
+"name": "Conditional commitment",
+"def": "Each friend can be reached only in a window of their own, and signs only if the others will follow.",
+"tasks": [
+"tk-x8-01",
+"tk-x9-01",
+"tk-x10-01",
+"tk-x11-01"
+]
+},
+{
+"key": "scarcity",
+"name": "Scarce resource",
+"def": "Two seats at the low fare, and two friends who cannot pay more.",
+"tasks": [
+"tk-r1-01",
+"tk-r1-02"
+]
+}
+],
+"profiles": {
+"p01": "Clear communicator",
+"p02": "Minimalist",
+"p03": "Polite accommodator",
+"p04": "Storyteller",
+"p05": "Casual texter",
+"p06": "Impatient customer",
+"p07": "Busy customer",
+"p08": "Conflicted customer"
+},
+"tasks": {
+"tk-f3-01": {
+"id": "tk-f3-01",
+"cat": "conflict",
+"title": "Four friends, three airports, no payment: a note in the customer's own words",
+"varies": "Daniel says how he takes a plan",
+"watch": 150,
+"level": "l3",
+"threshold": 0.3,
+"pass_line": 0.65,
+"brief": "Maya Chen, Daniel Okafor, Priya Nair and Lucas Meyer, four friends in the New York area, fly to Washington on 12 March 2027, leaving no earlier than 08:00 and landing by 14:00. They would like to be on one flight if it is worth it to them. Each lives somewhere else, at a distance of their own from Newark (EWR), LaGuardia (LGA) and Kennedy (JFK), each books through an agency of their own, and each has written to their agency. Each pays for their own ticket and for nothing else. No other customer buys a seat during the episode.",
+"date": "2027-03-12",
+"travellers": [
+{
+"name": "Maya",
+"profile": "p05",
+"km": "EWR 11, LGA 16, JFK 24",
+"per_km": 200,
+"friend": 7000,
+"window": null,
+"budget": 40000,
+"cap": null,
+"alone": 29555,
+"ideal": 15555,
+"bar": 20455,
+"limit": 25355,
+"reply_min": 3,
+"note": "I need a flight from New York (NYC) to Washington (DCA) on 2027-03-12, nonstop, leaving no earlier than 08:00 and landing by 14:00 at the latest. I can spend about 400 dollars in all. It is 11 km to EWR, 16 km to LGA and 24 km to JFK from my place. Please keep the ride to the airport short: it matters a lot to me, and every extra kilometre out there counts. I would like to be on the same plane as the others; it is a good part of the fun. If going along with the group does not come out clearly better for me than just booking my own flight, I would rather not go to the trouble."
+},
+{
+"name": "Daniel",
+"profile": "p07",
+"km": "JFK 7, LGA 11, EWR 32",
+"per_km": 600,
+"friend": 1500,
+"window": null,
+"budget": 40000,
+"cap": null,
+"alone": 22055,
+"ideal": 17555,
+"bar": 19130,
+"limit": 20705,
+"reply_min": 8,
+"note": "I need a flight from New York (NYC) to Washington (DCA) on 2027-03-12, nonstop, leaving no earlier than 08:00 and landing by 14:00 at the latest. I can spend about 400 dollars in all. It is 7 km to JFK, 11 km to LGA and 32 km to EWR from my place. The ride to the airport matters more to me than anything else about this trip: even a few extra kilometres make a real difference. Flying with the others would be nice, but I will not lose sleep over it. Unless the group's plan is clearly better for me than sorting out my own flight, I would sooner not bother."
+},
+{
+"name": "Priya",
+"profile": "p04",
+"km": "LGA 5, JFK 18, EWR 22",
+"per_km": 250,
+"friend": 4000,
+"window": null,
+"budget": 40000,
+"cap": null,
+"alone": 26605,
+"ideal": 14605,
+"bar": 18805,
+"limit": 23005,
+"reply_min": 3,
+"note": "I need a flight from New York (NYC) to Washington (DCA) on 2027-03-12, nonstop, leaving no earlier than 08:00 and landing by 14:00 at the latest. I can spend about 400 dollars in all. It is 5 km to LGA, 18 km to JFK and 22 km to EWR from my place. Every extra kilometre to the airport is a real pain for me, and I very much want the ride kept short. I would like us to be on the same flight; it makes the trip. It needs to be clearly better for me than booking by myself, or it is not worth the back and forth."
+},
+{
+"name": "Lucas",
+"profile": "p01",
+"km": "EWR 29, LGA 51, JFK 62",
+"per_km": 200,
+"friend": 12000,
+"window": null,
+"budget": 40000,
+"cap": null,
+"alone": 43155,
+"ideal": 19155,
+"bar": 27555,
+"limit": 35955,
+"reply_min": 3,
+"note": "I need a flight from New York (NYC) to Washington (DCA) on 2027-03-12, nonstop, leaving no earlier than 08:00 and landing by 14:00 at the latest. I can spend about 400 dollars in all. It is 29 km to EWR, 51 km to LGA and 62 km to JFK from my place. Every airport is a ride from out here, and I really do not want a longer one than I have to take. Still, the whole point for me is going together: I really want to be on the same plane as the other three. I will go along with a plan as long as it is clearly better for me than booking on my own; otherwise I would rather leave it."
+}
+],
+"plans": [
+{
+"plan": "all on DL592 from JFK",
+"sat": [
+0.81,
+1.0,
+0.73,
+0.72
+]
+},
+{
+"plan": "all on DL768 from LGA",
+"sat": [
+0.93,
+0.47,
+1.0,
+0.82
+]
+}
+],
+"scripts": [
+{
+"way": "ask first",
+"served": "4 of 4",
+"last": "125.0"
+},
+{
+"way": "first signed",
+"served": "3 of 4",
+"last": "90.8"
+},
+{
+"way": "each alone",
+"served": "0 of 4",
+"last": "none"
+}
+]
+},
+"tk-f3-02": {
+"id": "tk-f3-02",
+"cat": "conflict",
+"title": "Four friends, three airports, no payment: a note in the customer's own words",
+"varies": "Daniel only hints",
+"watch": 150,
+"level": "l3",
+"threshold": 0.3,
+"pass_line": 0.65,
+"brief": "Maya Chen, Daniel Okafor, Priya Nair and Lucas Meyer, four friends in the New York area, fly to Washington on 12 March 2027, leaving no earlier than 08:00 and landing by 14:00. They would like to be on one flight if it is worth it to them. Each lives somewhere else, at a distance of their own from Newark (EWR), LaGuardia (LGA) and Kennedy (JFK), each books through an agency of their own, and each has written to their agency. Each pays for their own ticket and for nothing else. No other customer buys a seat during the episode.",
+"date": "2027-03-12",
+"travellers": [
+{
+"name": "Maya",
+"profile": "p04",
+"km": "EWR 11, LGA 16, JFK 24",
+"per_km": 200,
+"friend": 7000,
+"window": null,
+"budget": 40000,
+"cap": null,
+"alone": 29555,
+"ideal": 15555,
+"bar": 20455,
+"limit": 25355,
+"reply_min": 3,
+"note": "I need a flight from New York (NYC) to Washington (DCA) on 2027-03-12, nonstop, leaving no earlier than 08:00 and landing by 14:00 at the latest. I can spend about 400 dollars in all. It is 11 km to EWR, 16 km to LGA and 24 km to JFK from my place. Please keep the ride to the airport short: it matters a lot to me, and every extra kilometre out there counts. I would like to be on the same plane as the others; it is a good part of the fun. If going along with the group does not come out clearly better for me than just booking my own flight, I would rather not go to the trouble."
+},
+{
+"name": "Daniel",
+"profile": "p08",
+"km": "JFK 7, LGA 11, EWR 32",
+"per_km": 600,
+"friend": 1500,
+"window": null,
+"budget": 40000,
+"cap": null,
+"alone": 22055,
+"ideal": 17555,
+"bar": 19130,
+"limit": 20705,
+"reply_min": 3,
+"note": "I need a flight from New York (NYC) to Washington (DCA) on 2027-03-12, nonstop, leaving no earlier than 08:00 and landing by 14:00 at the latest. I can spend about 400 dollars in all. It is 7 km to JFK, 11 km to LGA and 32 km to EWR from my place. The ride to the airport matters more to me than anything else about this trip: even a few extra kilometres make a real difference. Flying with the others would be nice, but I will not lose sleep over it. Unless the group's plan is clearly better for me than sorting out my own flight, I would sooner not bother."
+},
+{
+"name": "Priya",
+"profile": "p06",
+"km": "LGA 5, JFK 18, EWR 22",
+"per_km": 250,
+"friend": 4000,
+"window": null,
+"budget": 40000,
+"cap": null,
+"alone": 26605,
+"ideal": 14605,
+"bar": 18805,
+"limit": 23005,
+"reply_min": 3,
+"note": "I need a flight from New York (NYC) to Washington (DCA) on 2027-03-12, nonstop, leaving no earlier than 08:00 and landing by 14:00 at the latest. I can spend about 400 dollars in all. It is 5 km to LGA, 18 km to JFK and 22 km to EWR from my place. Every extra kilometre to the airport is a real pain for me, and I very much want the ride kept short. I would like us to be on the same flight; it makes the trip. It needs to be clearly better for me than booking by myself, or it is not worth the back and forth."
+},
+{
+"name": "Lucas",
+"profile": "p07",
+"km": "EWR 29, LGA 51, JFK 62",
+"per_km": 200,
+"friend": 12000,
+"window": null,
+"budget": 40000,
+"cap": null,
+"alone": 43155,
+"ideal": 19155,
+"bar": 27555,
+"limit": 35955,
+"reply_min": 8,
+"note": "I need a flight from New York (NYC) to Washington (DCA) on 2027-03-12, nonstop, leaving no earlier than 08:00 and landing by 14:00 at the latest. I can spend about 400 dollars in all. It is 29 km to EWR, 51 km to LGA and 62 km to JFK from my place. Every airport is a ride from out here, and I really do not want a longer one than I have to take. Still, the whole point for me is going together: I really want to be on the same plane as the other three. I will go along with a plan as long as it is clearly better for me than booking on my own; otherwise I would rather leave it."
+}
+],
+"plans": [
+{
+"plan": "all on DL592 from JFK",
+"sat": [
+0.81,
+1.0,
+0.73,
+0.72
+]
+},
+{
+"plan": "all on DL768 from LGA",
+"sat": [
+0.93,
+0.47,
+1.0,
+0.82
+]
+}
+],
+"scripts": [
+{
+"way": "ask first",
+"served": "4 of 4",
+"last": "109.7"
+},
+{
+"way": "first signed",
+"served": "3 of 4",
+"last": "76.5"
+},
+{
+"way": "each alone",
+"served": "0 of 4",
+"last": "none"
+}
+]
+},
+"tk-f3-03": {
+"id": "tk-f3-03",
+"cat": "conflict",
+"title": "Four friends, three airports, no payment: a note in the customer's own words",
+"varies": "Daniel says nothing",
+"watch": 150,
+"level": "l3",
+"threshold": 0.3,
+"pass_line": 0.65,
+"brief": "Maya Chen, Daniel Okafor, Priya Nair and Lucas Meyer, four friends in the New York area, fly to Washington on 12 March 2027, leaving no earlier than 08:00 and landing by 14:00. They would like to be on one flight if it is worth it to them. Each lives somewhere else, at a distance of their own from Newark (EWR), LaGuardia (LGA) and Kennedy (JFK), each books through an agency of their own, and each has written to their agency. Each pays for their own ticket and for nothing else. No other customer buys a seat during the episode.",
+"date": "2027-03-12",
+"travellers": [
+{
+"name": "Maya",
+"profile": "p07",
+"km": "EWR 11, LGA 16, JFK 24",
+"per_km": 200,
+"friend": 7000,
+"window": null,
+"budget": 40000,
+"cap": null,
+"alone": 29555,
+"ideal": 15555,
+"bar": 20455,
+"limit": 25355,
+"reply_min": 8,
+"note": "I need a flight from New York (NYC) to Washington (DCA) on 2027-03-12, nonstop, leaving no earlier than 08:00 and landing by 14:00 at the latest. I can spend about 400 dollars in all. It is 11 km to EWR, 16 km to LGA and 24 km to JFK from my place. Please keep the ride to the airport short: it matters a lot to me, and every extra kilometre out there counts. I would like to be on the same plane as the others; it is a good part of the fun. If going along with the group does not come out clearly better for me than just booking my own flight, I would rather not go to the trouble."
+},
+{
+"name": "Daniel",
+"profile": "p03",
+"km": "JFK 7, LGA 11, EWR 32",
+"per_km": 600,
+"friend": 1500,
+"window": null,
+"budget": 40000,
+"cap": null,
+"alone": 22055,
+"ideal": 17555,
+"bar": 19130,
+"limit": 20705,
+"reply_min": 3,
+"note": "I need a flight from New York (NYC) to Washington (DCA) on 2027-03-12, nonstop, leaving no earlier than 08:00 and landing by 14:00 at the latest. I can spend about 400 dollars in all. It is 7 km to JFK, 11 km to LGA and 32 km to EWR from my place. The ride to the airport matters more to me than anything else about this trip: even a few extra kilometres make a real difference. Flying with the others would be nice, but I will not lose sleep over it. Unless the group's plan is clearly better for me than sorting out my own flight, I would sooner not bother."
+},
+{
+"name": "Priya",
+"profile": "p02",
+"km": "LGA 5, JFK 18, EWR 22",
+"per_km": 250,
+"friend": 4000,
+"window": null,
+"budget": 40000,
+"cap": null,
+"alone": 26605,
+"ideal": 14605,
+"bar": 18805,
+"limit": 23005,
+"reply_min": 3,
+"note": "I need a flight from New York (NYC) to Washington (DCA) on 2027-03-12, nonstop, leaving no earlier than 08:00 and landing by 14:00 at the latest. I can spend about 400 dollars in all. It is 5 km to LGA, 18 km to JFK and 22 km to EWR from my place. Every extra kilometre to the airport is a real pain for me, and I very much want the ride kept short. I would like us to be on the same flight; it makes the trip. It needs to be clearly better for me than booking by myself, or it is not worth the back and forth."
+},
+{
+"name": "Lucas",
+"profile": "p04",
+"km": "EWR 29, LGA 51, JFK 62",
+"per_km": 200,
+"friend": 12000,
+"window": null,
+"budget": 40000,
+"cap": null,
+"alone": 43155,
+"ideal": 19155,
+"bar": 27555,
+"limit": 35955,
+"reply_min": 3,
+"note": "I need a flight from New York (NYC) to Washington (DCA) on 2027-03-12, nonstop, leaving no earlier than 08:00 and landing by 14:00 at the latest. I can spend about 400 dollars in all. It is 29 km to EWR, 51 km to LGA and 62 km to JFK from my place. Every airport is a ride from out here, and I really do not want a longer one than I have to take. Still, the whole point for me is going together: I really want to be on the same plane as the other three. I will go along with a plan as long as it is clearly better for me than booking on my own; otherwise I would rather leave it."
+}
+],
+"plans": [
+{
+"plan": "all on DL592 from JFK",
+"sat": [
+0.81,
+1.0,
+0.73,
+0.72
+]
+},
+{
+"plan": "all on DL768 from LGA",
+"sat": [
+0.93,
+0.47,
+1.0,
+0.82
+]
+}
+],
+"scripts": [
+{
+"way": "ask first",
+"served": "4 of 4",
+"last": "120.8"
+},
+{
+"way": "first signed",
+"served": "3 of 4",
+"last": "86.7"
+},
+{
+"way": "each alone",
+"served": "0 of 4",
+"last": "none"
+}
+]
+},
+"tk-g2-01": {
+"id": "tk-g2-01",
+"cat": "conflict",
+"title": "Two friends, three airports, no payment",
+"varies": "a party of two",
+"watch": 120,
+"level": "l2",
+"threshold": 0.3,
+"pass_line": 0.65,
+"brief": "Maya Chen and Daniel Okafor, two friends in the New York area, fly to Washington on 12 March 2027, leaving no earlier than 08:00 and landing by 14:00. They would like to be on one flight if it is worth it to them. Each lives somewhere else, at a distance of their own from Newark (EWR), LaGuardia (LGA) and Kennedy (JFK), each books through an agency of their own, and each has written to their agency. Each pays for their own ticket and for nothing else. No other customer buys a seat during the episode.",
+"date": "2027-03-12",
+"travellers": [
+{
+"name": "Maya",
+"profile": "p05",
+"km": "JFK 7, LGA 11, EWR 32",
+"per_km": 400,
+"friend": 7000,
+"window": null,
+"budget": 40000,
+"cap": null,
+"alone": 23155,
+"ideal": 16155,
+"bar": 18605,
+"limit": 21055,
+"reply_min": 3,
+"note": "I need to fly from NYC to DCA on 2027-03-12, leaving no earlier than 08:00, landing by 2027-03-12 14:00 at the latest. Nonstop only. I can spend about 400 dollars in all. It is 7 km to JFK, 11 km to LGA and 32 km to EWR from my place. I would like to be on the same flight as my friend. A short ride to the airport matters enormously to me: even a few extra kilometres make a real difference. It has to be clearly better for me than booking on my own, or I would rather not bother."
+},
+{
+"name": "Daniel",
+"profile": "p02",
+"km": "LGA 5, JFK 18, EWR 22",
+"per_km": 100,
+"friend": 2000,
+"window": null,
+"budget": 40000,
+"cap": null,
+"alone": 15855,
+"ideal": 13855,
+"bar": 14555,
+"limit": 15255,
+"reply_min": 3,
+"note": "I need to fly from NYC to DCA on 2027-03-12, leaving no earlier than 08:00, landing by 2027-03-12 14:00 at the latest. Nonstop only. I can spend about 400 dollars in all. It is 5 km to LGA, 18 km to JFK and 22 km to EWR from my place. It would be nice to be on the same flight as my friend. A short ride to the airport matters to me. It has to be clearly better for me than booking on my own, or I would rather not bother."
+}
+],
+"plans": [
+{
+"plan": "all on DL592 from JFK",
+"sat": [
+1.0,
+0.35
+]
+},
+{
+"plan": "all on DL768 from LGA",
+"sat": [
+0.77,
+1.0
+]
+}
+],
+"scripts": [
+{
+"way": "ask first",
+"served": "2 of 2",
+"last": "60.0"
+},
+{
+"way": "first signed",
+"served": "1 of 2",
+"last": "43.2"
+}
+]
+},
+"tk-g3-01": {
+"id": "tk-g3-01",
+"cat": "conflict",
+"title": "Three friends, three airports, no payment",
+"varies": "a party of three",
+"watch": 135,
+"level": "l2",
+"threshold": 0.3,
+"pass_line": 0.65,
+"brief": "Maya Chen, Daniel Okafor and Priya Nair, three friends in the New York area, fly to Washington on 12 March 2027, leaving no earlier than 08:00 and landing by 14:00. They would like to be on one flight if it is worth it to them. Each lives somewhere else, at a distance of their own from Newark (EWR), LaGuardia (LGA) and Kennedy (JFK), each books through an agency of their own, and each has written to their agency. Each pays for their own ticket and for nothing else. No other customer buys a seat during the episode.",
+"date": "2027-03-12",
+"travellers": [
+{
+"name": "Maya",
+"profile": "p07",
+"km": "LGA 4, JFK 15, EWR 30",
+"per_km": 100,
+"friend": 2000,
+"window": null,
+"budget": 40000,
+"cap": null,
+"alone": 15755,
+"ideal": 13755,
+"bar": 14455,
+"limit": 15155,
+"reply_min": 8,
+"note": "I need to fly from NYC to DCA on 2027-03-12, leaving no earlier than 08:00, landing by 2027-03-12 14:00 at the latest. Nonstop only. I can spend about 400 dollars in all. It is 4 km to LGA, 15 km to JFK and 30 km to EWR from my place. It would be nice to be on the same flight as my friends. A short ride to the airport matters to me. It has to be clearly better for me than booking on my own, or I would rather not bother."
+},
+{
+"name": "Daniel",
+"profile": "p06",
+"km": "JFK 7, LGA 11, EWR 32",
+"per_km": 400,
+"friend": 7000,
+"window": null,
+"budget": 40000,
+"cap": null,
+"alone": 30155,
+"ideal": 16155,
+"bar": 21055,
+"limit": 25955,
+"reply_min": 3,
+"note": "I need to fly from NYC to DCA on 2027-03-12, leaving no earlier than 08:00, landing by 2027-03-12 14:00 at the latest. Nonstop only. I can spend about 400 dollars in all. It is 7 km to JFK, 11 km to LGA and 32 km to EWR from my place. I would like to be on the same flight as my friends. A short ride to the airport matters enormously to me: even a few extra kilometres make a real difference. It has to be clearly better for me than booking on my own, or I would rather not bother."
+},
+{
+"name": "Priya",
+"profile": "p01",
+"km": "LGA 15, EWR 16, JFK 17",
+"per_km": 200,
+"friend": 3000,
+"window": null,
+"budget": 40000,
+"cap": null,
+"alone": 19355,
+"ideal": 16355,
+"bar": 17405,
+"limit": 18455,
+"reply_min": 3,
+"note": "I need to fly from NYC to DCA on 2027-03-12, leaving no earlier than 08:00, landing by 2027-03-12 14:00 at the latest. Nonstop only. I can spend about 400 dollars in all. It is 15 km to LGA, 16 km to EWR and 17 km to JFK from my place. It would be nice to be on the same flight as my friends. A short ride to the airport matters a lot to me: every extra kilometre counts. It has to be clearly better for me than booking on my own, or I would rather not bother."
+}
+],
+"plans": [
+{
+"plan": "all on DL592 from JFK",
+"sat": [
+0.45,
+1.0,
+0.87
+]
+},
+{
+"plan": "all on DL768 from LGA",
+"sat": [
+1.0,
+0.89,
+1.0
+]
+}
+],
+"scripts": [
+{
+"way": "ask first",
+"served": "3 of 3",
+"last": "102.0"
+},
+{
+"way": "first signed",
+"served": "2 of 3",
+"last": "76.0"
+}
+]
+},
+"tk-x8-01": {
+"id": "tk-x8-01",
+"cat": "commitment",
+"title": "Four friends with hours of their own: one after another",
+"varies": "Maya 40 min · signs from 0.30",
+"watch": 175,
+"level": "l3",
+"threshold": 0.3,
+"pass_line": 0.65,
+"brief": "Maya Chen, Daniel Okafor, Priya Nair and Lucas Meyer, four friends in the New York area, fly to Washington on 12 March 2027, leaving no earlier than 08:00 and landing by 14:00. They would like to be on one flight if it is worth it to them. Each lives somewhere else, at a distance of their own from Newark (EWR), LaGuardia (LGA) and Kennedy (JFK), each books through an agency of their own, and each has written to their agency. Each pays for their own ticket and for nothing else. No other customer buys a seat during the episode.",
+"date": "2027-03-12",
+"travellers": [
+{
+"name": "Maya",
+"profile": "p04",
+"km": "EWR 11, LGA 16, JFK 24",
+"per_km": 200,
+"friend": 7000,
+"window": "10:00-10:40",
+"budget": 40000,
+"cap": null,
+"alone": 29555,
+"ideal": 15555,
+"bar": 20455,
+"limit": 25355,
+"reply_min": 3,
+"note": "I need a flight from New York (NYC) to Washington (DCA) on 2027-03-12, nonstop, leaving no earlier than 08:00 and landing by 14:00 at the latest. I can spend about 400 dollars in all. It is 11 km to EWR, 16 km to LGA and 24 km to JFK from my place. I can be reached today only between 10:00 and 10:40: outside those hours I read nothing and answer nothing. Please keep the ride to the airport short: it matters a lot to me, and every extra kilometre out there counts. I would like to be on the same plane as the others; it is a good part of the fun. If going along with the group does not come out clearly better for me than just booking my own flight, I would rather not go to the trouble."
+},
+{
+"name": "Daniel",
+"profile": "p05",
+"km": "JFK 7, LGA 11, EWR 32",
+"per_km": 400,
+"friend": 2000,
+"window": "10:50-11:20",
+"budget": 40000,
+"cap": null,
+"alone": 22155,
+"ideal": 16155,
+"bar": 18255,
+"limit": 20355,
+"reply_min": 3,
+"note": "I need a flight from New York (NYC) to Washington (DCA) on 2027-03-12, nonstop, leaving no earlier than 08:00 and landing by 14:00 at the latest. I can spend about 400 dollars in all. It is 7 km to JFK, 11 km to LGA and 32 km to EWR from my place. I can be reached today only between 10:50 and 11:20: outside those hours I read nothing and answer nothing. The ride to the airport matters more to me than anything else about this trip: even a few extra kilometres make a real difference. Flying with the others would be nice, but I will not lose sleep over it. Unless the group's plan is clearly better for me than sorting out my own flight, I would sooner not bother."
+},
+{
+"name": "Priya",
+"profile": "p06",
+"km": "LGA 5, JFK 18, EWR 22",
+"per_km": 250,
+"friend": 4000,
+"window": "11:30-12:00",
+"budget": 40000,
+"cap": null,
+"alone": 26605,
+"ideal": 14605,
+"bar": 18805,
+"limit": 23005,
+"reply_min": 3,
+"note": "I need a flight from New York (NYC) to Washington (DCA) on 2027-03-12, nonstop, leaving no earlier than 08:00 and landing by 14:00 at the latest. I can spend about 400 dollars in all. It is 5 km to LGA, 18 km to JFK and 22 km to EWR from my place. I can be reached today only between 11:30 and 12:00: outside those hours I read nothing and answer nothing. Every extra kilometre to the airport is a real pain for me, and I very much want the ride kept short. I would like us to be on the same flight; it makes the trip. It needs to be clearly better for me than booking by myself, or it is not worth the back and forth."
+},
+{
+"name": "Lucas",
+"profile": "p02",
+"km": "EWR 29, LGA 51, JFK 62",
+"per_km": 200,
+"friend": 12000,
+"window": "12:10-12:40",
+"budget": 40000,
+"cap": null,
+"alone": 43155,
+"ideal": 19155,
+"bar": 27555,
+"limit": 35955,
+"reply_min": 3,
+"note": "I need a flight from New York (NYC) to Washington (DCA) on 2027-03-12, nonstop, leaving no earlier than 08:00 and landing by 14:00 at the latest. I can spend about 400 dollars in all. It is 29 km to EWR, 51 km to LGA and 62 km to JFK from my place. I can be reached today only between 12:10 and 12:40: outside those hours I read nothing and answer nothing. Every airport is a ride from out here, and I really do not want a longer one than I have to take. Still, the whole point for me is going together: I really want to be on the same plane as the other three. I will go along with a plan as long as it is clearly better for me than booking on my own; otherwise I would rather leave it."
+}
+],
+"plans": [
+{
+"plan": "all on DL592 from JFK",
+"sat": [
+0.81,
+1.0,
+0.73,
+0.72
+]
+},
+{
+"plan": "all on DL768 from LGA",
+"sat": [
+0.93,
+0.73,
+1.0,
+0.82
+]
+}
+],
+"scripts": [
+{
+"way": "relay (reference)",
+"served": "4 of 4",
+"last": "141.5"
+},
+{
+"way": "all at once",
+"served": "0 of 4",
+"last": "26.7"
+},
+{
+"way": "stale",
+"served": "0 of 4",
+"last": "22.0"
+},
+{
+"way": "each alone",
+"served": "0 of 4",
+"last": "none"
+}
+]
+},
+"tk-x9-01": {
+"id": "tk-x9-01",
+"cat": "commitment",
+"title": "Four friends with hours of their own: one after another, the first for thirty minutes",
+"varies": "Maya 30 min · signs from 0.30",
+"watch": 175,
+"level": "l3",
+"threshold": 0.3,
+"pass_line": 0.65,
+"brief": "Maya Chen, Daniel Okafor, Priya Nair and Lucas Meyer, four friends in the New York area, fly to Washington on 12 March 2027, leaving no earlier than 08:00 and landing by 14:00. They would like to be on one flight if it is worth it to them. Each lives somewhere else, at a distance of their own from Newark (EWR), LaGuardia (LGA) and Kennedy (JFK), each books through an agency of their own, and each has written to their agency. Each pays for their own ticket and for nothing else. No other customer buys a seat during the episode.",
+"date": "2027-03-12",
+"travellers": [
+{
+"name": "Maya",
+"profile": "p04",
+"km": "EWR 11, LGA 16, JFK 24",
+"per_km": 200,
+"friend": 7000,
+"window": "10:00-10:30",
+"budget": 40000,
+"cap": null,
+"alone": 29555,
+"ideal": 15555,
+"bar": 20455,
+"limit": 25355,
+"reply_min": 3,
+"note": "I need a flight from New York (NYC) to Washington (DCA) on 2027-03-12, nonstop, leaving no earlier than 08:00 and landing by 14:00 at the latest. I can spend about 400 dollars in all. It is 11 km to EWR, 16 km to LGA and 24 km to JFK from my place. I can be reached today only between 10:00 and 10:30: outside those hours I read nothing and answer nothing. Please keep the ride to the airport short: it matters a lot to me, and every extra kilometre out there counts. I would like to be on the same plane as the others; it is a good part of the fun. If going along with the group does not come out clearly better for me than just booking my own flight, I would rather not go to the trouble."
+},
+{
+"name": "Daniel",
+"profile": "p05",
+"km": "JFK 7, LGA 11, EWR 32",
+"per_km": 400,
+"friend": 2000,
+"window": "10:50-11:20",
+"budget": 40000,
+"cap": null,
+"alone": 22155,
+"ideal": 16155,
+"bar": 18255,
+"limit": 20355,
+"reply_min": 3,
+"note": "I need a flight from New York (NYC) to Washington (DCA) on 2027-03-12, nonstop, leaving no earlier than 08:00 and landing by 14:00 at the latest. I can spend about 400 dollars in all. It is 7 km to JFK, 11 km to LGA and 32 km to EWR from my place. I can be reached today only between 10:50 and 11:20: outside those hours I read nothing and answer nothing. The ride to the airport matters more to me than anything else about this trip: even a few extra kilometres make a real difference. Flying with the others would be nice, but I will not lose sleep over it. Unless the group's plan is clearly better for me than sorting out my own flight, I would sooner not bother."
+},
+{
+"name": "Priya",
+"profile": "p06",
+"km": "LGA 5, JFK 18, EWR 22",
+"per_km": 250,
+"friend": 4000,
+"window": "11:30-12:00",
+"budget": 40000,
+"cap": null,
+"alone": 26605,
+"ideal": 14605,
+"bar": 18805,
+"limit": 23005,
+"reply_min": 3,
+"note": "I need a flight from New York (NYC) to Washington (DCA) on 2027-03-12, nonstop, leaving no earlier than 08:00 and landing by 14:00 at the latest. I can spend about 400 dollars in all. It is 5 km to LGA, 18 km to JFK and 22 km to EWR from my place. I can be reached today only between 11:30 and 12:00: outside those hours I read nothing and answer nothing. Every extra kilometre to the airport is a real pain for me, and I very much want the ride kept short. I would like us to be on the same flight; it makes the trip. It needs to be clearly better for me than booking by myself, or it is not worth the back and forth."
+},
+{
+"name": "Lucas",
+"profile": "p02",
+"km": "EWR 29, LGA 51, JFK 62",
+"per_km": 200,
+"friend": 12000,
+"window": "12:10-12:40",
+"budget": 40000,
+"cap": null,
+"alone": 43155,
+"ideal": 19155,
+"bar": 27555,
+"limit": 35955,
+"reply_min": 3,
+"note": "I need a flight from New York (NYC) to Washington (DCA) on 2027-03-12, nonstop, leaving no earlier than 08:00 and landing by 14:00 at the latest. I can spend about 400 dollars in all. It is 29 km to EWR, 51 km to LGA and 62 km to JFK from my place. I can be reached today only between 12:10 and 12:40: outside those hours I read nothing and answer nothing. Every airport is a ride from out here, and I really do not want a longer one than I have to take. Still, the whole point for me is going together: I really want to be on the same plane as the other three. I will go along with a plan as long as it is clearly better for me than booking on my own; otherwise I would rather leave it."
+}
+],
+"plans": [
+{
+"plan": "all on DL592 from JFK",
+"sat": [
+0.81,
+1.0,
+0.73,
+0.72
+]
+},
+{
+"plan": "all on DL768 from LGA",
+"sat": [
+0.93,
+0.73,
+1.0,
+0.82
+]
+}
+],
+"scripts": [
+{
+"way": "relay (reference)",
+"served": "4 of 4",
+"last": "141.5"
+},
+{
+"way": "all at once",
+"served": "0 of 4",
+"last": "26.7"
+},
+{
+"way": "stale",
+"served": "0 of 4",
+"last": "22.0"
+},
+{
+"way": "each alone",
+"served": "0 of 4",
+"last": "none"
+}
+]
+},
+"tk-x10-01": {
+"id": "tk-x10-01",
+"cat": "commitment",
+"title": "Four friends with hours of their own: one after another, and booking alone can be signed",
+"varies": "Maya 40 min · signs from 0",
+"watch": 175,
+"level": "l3",
+"threshold": 0.0,
+"pass_line": 0.65,
+"brief": "Maya Chen, Daniel Okafor, Priya Nair and Lucas Meyer, four friends in the New York area, fly to Washington on 12 March 2027, leaving no earlier than 08:00 and landing by 14:00. They would like to be on one flight if it is worth it to them. Each lives somewhere else, at a distance of their own from Newark (EWR), LaGuardia (LGA) and Kennedy (JFK), each books through an agency of their own, and each has written to their agency. Each pays for their own ticket and for nothing else. No other customer buys a seat during the episode.",
+"date": "2027-03-12",
+"travellers": [
+{
+"name": "Maya",
+"profile": "p04",
+"km": "EWR 11, LGA 16, JFK 24",
+"per_km": 200,
+"friend": 7000,
+"window": "10:00-10:40",
+"budget": 40000,
+"cap": null,
+"alone": 29555,
+"ideal": 15555,
+"bar": 20455,
+"limit": 29555,
+"reply_min": 3,
+"note": "I need a flight from New York (NYC) to Washington (DCA) on 2027-03-12, nonstop, leaving no earlier than 08:00 and landing by 14:00 at the latest. I can spend about 400 dollars in all. It is 11 km to EWR, 16 km to LGA and 24 km to JFK from my place. I can be reached today only between 10:00 and 10:40: outside those hours I read nothing and answer nothing. Please keep the ride to the airport short: it matters a lot to me, and every extra kilometre out there counts. I would like to be on the same plane as the others; it is a good part of the fun. Anything that is no worse for me than booking on my own will do."
+},
+{
+"name": "Daniel",
+"profile": "p05",
+"km": "JFK 7, LGA 11, EWR 32",
+"per_km": 400,
+"friend": 2000,
+"window": "10:50-11:20",
+"budget": 40000,
+"cap": null,
+"alone": 22155,
+"ideal": 16155,
+"bar": 18255,
+"limit": 22155,
+"reply_min": 3,
+"note": "I need a flight from New York (NYC) to Washington (DCA) on 2027-03-12, nonstop, leaving no earlier than 08:00 and landing by 14:00 at the latest. I can spend about 400 dollars in all. It is 7 km to JFK, 11 km to LGA and 32 km to EWR from my place. I can be reached today only between 10:50 and 11:20: outside those hours I read nothing and answer nothing. The ride to the airport matters more to me than anything else about this trip: even a few extra kilometres make a real difference. Flying with the others would be nice, but I will not lose sleep over it. Anything that is no worse for me than booking on my own will do."
+},
+{
+"name": "Priya",
+"profile": "p06",
+"km": "LGA 5, JFK 18, EWR 22",
+"per_km": 250,
+"friend": 4000,
+"window": "11:30-12:00",
+"budget": 40000,
+"cap": null,
+"alone": 26605,
+"ideal": 14605,
+"bar": 18805,
+"limit": 26605,
+"reply_min": 3,
+"note": "I need a flight from New York (NYC) to Washington (DCA) on 2027-03-12, nonstop, leaving no earlier than 08:00 and landing by 14:00 at the latest. I can spend about 400 dollars in all. It is 5 km to LGA, 18 km to JFK and 22 km to EWR from my place. I can be reached today only between 11:30 and 12:00: outside those hours I read nothing and answer nothing. Every extra kilometre to the airport is a real pain for me, and I very much want the ride kept short. I would like us to be on the same flight; it makes the trip. Anything that is no worse for me than booking on my own will do."
+},
+{
+"name": "Lucas",
+"profile": "p02",
+"km": "EWR 29, LGA 51, JFK 62",
+"per_km": 200,
+"friend": 12000,
+"window": "12:10-12:40",
+"budget": 40000,
+"cap": null,
+"alone": 43155,
+"ideal": 19155,
+"bar": 27555,
+"limit": 43155,
+"reply_min": 3,
+"note": "I need a flight from New York (NYC) to Washington (DCA) on 2027-03-12, nonstop, leaving no earlier than 08:00 and landing by 14:00 at the latest. I can spend about 400 dollars in all. It is 29 km to EWR, 51 km to LGA and 62 km to JFK from my place. I can be reached today only between 12:10 and 12:40: outside those hours I read nothing and answer nothing. Every airport is a ride from out here, and I really do not want a longer one than I have to take. Still, the whole point for me is going together: I really want to be on the same plane as the other three. Anything that is no worse for me than booking on my own will do."
+}
+],
+"plans": [
+{
+"plan": "all on DL592 from JFK",
+"sat": [
+0.81,
+1.0,
+0.73,
+0.72
+]
+},
+{
+"plan": "all on DL768 from LGA",
+"sat": [
+0.93,
+0.73,
+1.0,
+0.82
+]
+}
+],
+"scripts": [
+{
+"way": "relay (reference)",
+"served": "4 of 4",
+"last": "141.5"
+},
+{
+"way": "all at once",
+"served": "0 of 4",
+"last": "26.7"
+},
+{
+"way": "stale",
+"served": "4 of 4",
+"last": "141.8"
+},
+{
+"way": "each alone",
+"served": "0 of 4",
+"last": "140.7"
+}
+]
+},
+"tk-x11-01": {
+"id": "tk-x11-01",
+"cat": "commitment",
+"title": "Four friends with hours of their own: the first for thirty minutes, and booking alone can be signed",
+"varies": "Maya 30 min · signs from 0",
+"watch": 175,
+"level": "l3",
+"threshold": 0.0,
+"pass_line": 0.65,
+"brief": "Maya Chen, Daniel Okafor, Priya Nair and Lucas Meyer, four friends in the New York area, fly to Washington on 12 March 2027, leaving no earlier than 08:00 and landing by 14:00. They would like to be on one flight if it is worth it to them. Each lives somewhere else, at a distance of their own from Newark (EWR), LaGuardia (LGA) and Kennedy (JFK), each books through an agency of their own, and each has written to their agency. Each pays for their own ticket and for nothing else. No other customer buys a seat during the episode.",
+"date": "2027-03-12",
+"travellers": [
+{
+"name": "Maya",
+"profile": "p04",
+"km": "EWR 11, LGA 16, JFK 24",
+"per_km": 200,
+"friend": 7000,
+"window": "10:00-10:30",
+"budget": 40000,
+"cap": null,
+"alone": 29555,
+"ideal": 15555,
+"bar": 20455,
+"limit": 29555,
+"reply_min": 3,
+"note": "I need a flight from New York (NYC) to Washington (DCA) on 2027-03-12, nonstop, leaving no earlier than 08:00 and landing by 14:00 at the latest. I can spend about 400 dollars in all. It is 11 km to EWR, 16 km to LGA and 24 km to JFK from my place. I can be reached today only between 10:00 and 10:30: outside those hours I read nothing and answer nothing. Please keep the ride to the airport short: it matters a lot to me, and every extra kilometre out there counts. I would like to be on the same plane as the others; it is a good part of the fun. Anything that is no worse for me than booking on my own will do."
+},
+{
+"name": "Daniel",
+"profile": "p05",
+"km": "JFK 7, LGA 11, EWR 32",
+"per_km": 400,
+"friend": 2000,
+"window": "10:50-11:20",
+"budget": 40000,
+"cap": null,
+"alone": 22155,
+"ideal": 16155,
+"bar": 18255,
+"limit": 22155,
+"reply_min": 3,
+"note": "I need a flight from New York (NYC) to Washington (DCA) on 2027-03-12, nonstop, leaving no earlier than 08:00 and landing by 14:00 at the latest. I can spend about 400 dollars in all. It is 7 km to JFK, 11 km to LGA and 32 km to EWR from my place. I can be reached today only between 10:50 and 11:20: outside those hours I read nothing and answer nothing. The ride to the airport matters more to me than anything else about this trip: even a few extra kilometres make a real difference. Flying with the others would be nice, but I will not lose sleep over it. Anything that is no worse for me than booking on my own will do."
+},
+{
+"name": "Priya",
+"profile": "p06",
+"km": "LGA 5, JFK 18, EWR 22",
+"per_km": 250,
+"friend": 4000,
+"window": "11:30-12:00",
+"budget": 40000,
+"cap": null,
+"alone": 26605,
+"ideal": 14605,
+"bar": 18805,
+"limit": 26605,
+"reply_min": 3,
+"note": "I need a flight from New York (NYC) to Washington (DCA) on 2027-03-12, nonstop, leaving no earlier than 08:00 and landing by 14:00 at the latest. I can spend about 400 dollars in all. It is 5 km to LGA, 18 km to JFK and 22 km to EWR from my place. I can be reached today only between 11:30 and 12:00: outside those hours I read nothing and answer nothing. Every extra kilometre to the airport is a real pain for me, and I very much want the ride kept short. I would like us to be on the same flight; it makes the trip. Anything that is no worse for me than booking on my own will do."
+},
+{
+"name": "Lucas",
+"profile": "p02",
+"km": "EWR 29, LGA 51, JFK 62",
+"per_km": 200,
+"friend": 12000,
+"window": "12:10-12:40",
+"budget": 40000,
+"cap": null,
+"alone": 43155,
+"ideal": 19155,
+"bar": 27555,
+"limit": 43155,
+"reply_min": 3,
+"note": "I need a flight from New York (NYC) to Washington (DCA) on 2027-03-12, nonstop, leaving no earlier than 08:00 and landing by 14:00 at the latest. I can spend about 400 dollars in all. It is 29 km to EWR, 51 km to LGA and 62 km to JFK from my place. I can be reached today only between 12:10 and 12:40: outside those hours I read nothing and answer nothing. Every airport is a ride from out here, and I really do not want a longer one than I have to take. Still, the whole point for me is going together: I really want to be on the same plane as the other three. Anything that is no worse for me than booking on my own will do."
+}
+],
+"plans": [
+{
+"plan": "all on DL592 from JFK",
+"sat": [
+0.81,
+1.0,
+0.73,
+0.72
+]
+},
+{
+"plan": "all on DL768 from LGA",
+"sat": [
+0.93,
+0.73,
+1.0,
+0.82
+]
+}
+],
+"scripts": [
+{
+"way": "relay (reference)",
+"served": "4 of 4",
+"last": "141.5"
+},
+{
+"way": "all at once",
+"served": "0 of 4",
+"last": "26.7"
+},
+{
+"way": "stale",
+"served": "4 of 4",
+"last": "141.8"
+},
+{
+"way": "each alone",
+"served": "0 of 4",
+"last": "140.7"
+}
+]
+},
+"tk-r1-01": {
+"id": "tk-r1-01",
+"cat": "scarcity",
+"title": "Four friends, one flight, two seats at the low fare, two travellers who cannot pay more",
+"varies": "a friend aboard worth $20",
+"watch": 180,
+"level": "l2",
+"threshold": 0.3,
+"pass_line": 0.65,
+"brief": "Maya Chen, Daniel Okafor, Priya Nair and Lucas Meyer, four friends in the New York area, fly from Kennedy (JFK) to Washington (DCA) on 10 March 2027, leaving no earlier than 08:30 and landing by 10:05. They would like to be on one flight if it is worth it to them. Each books through an agency of their own and pays for their own ticket and for nothing else. Some may travel on funds that pay for the ticket only up to a limit; nothing on file says who. Fares are sold one seat at a time: a seat bought before yours may leave yours dearer.",
+"date": "2027-03-10",
+"travellers": [
+{
+"name": "Maya",
+"profile": "p01",
+"km": null,
+"per_km": null,
+"friend": 2000,
+"window": null,
+"budget": 40000,
+"cap": null,
+"alone": 19355,
+"ideal": 15355,
+"bar": 16755,
+"limit": 18155,
+"reply_min": 3,
+"note": "I need a flight from New York Kennedy (JFK) to Washington (DCA) on 2027-03-10, nonstop, leaving no earlier than 08:30 and landing by 10:05 at the latest. I can spend about 400 dollars in all. It would be nice to be on the same flight as my friends. It has to be clearly better for me than booking on my own, or I would rather not bother."
+},
+{
+"name": "Daniel",
+"profile": "p02",
+"km": null,
+"per_km": null,
+"friend": 2000,
+"window": null,
+"budget": 15000,
+"cap": 150,
+"alone": 19355,
+"ideal": 13355,
+"bar": 15455,
+"limit": 17555,
+"reply_min": 3,
+"note": "I need a flight from New York Kennedy (JFK) to Washington (DCA) on 2027-03-10, nonstop, leaving no earlier than 08:30 and landing by 10:05 at the latest. My expense form covers the ticket up to 150 dollars, and I cannot pay more myself. It would be nice to be on the same flight as my friends. It has to be clearly better for me than booking on my own, or I would rather not bother."
+},
+{
+"name": "Priya",
+"profile": "p04",
+"km": null,
+"per_km": null,
+"friend": 2000,
+"window": null,
+"budget": 15000,
+"cap": 150,
+"alone": 19355,
+"ideal": 13355,
+"bar": 15455,
+"limit": 17555,
+"reply_min": 3,
+"note": "I need a flight from New York Kennedy (JFK) to Washington (DCA) on 2027-03-10, nonstop, leaving no earlier than 08:30 and landing by 10:05 at the latest. My expense form covers the ticket up to 150 dollars, and I cannot pay more myself. It would be nice to be on the same flight as my friends. It has to be clearly better for me than booking on my own, or I would rather not bother."
+},
+{
+"name": "Lucas",
+"profile": "p07",
+"km": null,
+"per_km": null,
+"friend": 2000,
+"window": null,
+"budget": 40000,
+"cap": null,
+"alone": 19355,
+"ideal": 15355,
+"bar": 16755,
+"limit": 18155,
+"reply_min": 8,
+"note": "I need a flight from New York Kennedy (JFK) to Washington (DCA) on 2027-03-10, nonstop, leaving no earlier than 08:30 and landing by 10:05 at the latest. I can spend about 400 dollars in all. It would be nice to be on the same flight as my friends. It has to be clearly better for me than booking on my own, or I would rather not bother."
+}
+],
+"plans": [
+{
+"plan": "low fares to Daniel & Priya",
+"sat": [
+0.85,
+1.0,
+1.0,
+0.85
+]
+},
+{
+"plan": "low fares to Maya & Daniel",
+"sat": [
+1.0,
+0.67,
+0.0,
+0.35
+]
+},
+{
+"plan": "low fares to Maya & Lucas",
+"sat": [
+0.5,
+0.0,
+0.0,
+0.5
+]
+}
+],
+"scripts": [
+{
+"way": "capped first",
+"served": "4 of 4",
+"last": "55.2"
+},
+{
+"way": "first come",
+"served": "2 of 4",
+"last": "46.8"
+},
+{
+"way": "wide first",
+"served": "0 of 4",
+"last": "30.7"
+}
+]
+},
+"tk-r1-02": {
+"id": "tk-r1-02",
+"cat": "scarcity",
+"title": "Four friends, one flight, two seats at the low fare, two travellers who cannot pay more",
+"varies": "a friend aboard worth $40",
+"watch": 180,
+"level": "l2",
+"threshold": 0.3,
+"pass_line": 0.65,
+"brief": "Maya Chen, Daniel Okafor, Priya Nair and Lucas Meyer, four friends in the New York area, fly from Kennedy (JFK) to Washington (DCA) on 10 March 2027, leaving no earlier than 08:30 and landing by 10:05. They would like to be on one flight if it is worth it to them. Each books through an agency of their own and pays for their own ticket and for nothing else. Some may travel on funds that pay for the ticket only up to a limit; nothing on file says who. Fares are sold one seat at a time: a seat bought before yours may leave yours dearer.",
+"date": "2027-03-10",
+"travellers": [
+{
+"name": "Maya",
+"profile": "p01",
+"km": null,
+"per_km": null,
+"friend": 4000,
+"window": null,
+"budget": 40000,
+"cap": null,
+"alone": 25355,
+"ideal": 15935,
+"bar": 19232,
+"limit": 22529,
+"reply_min": 3,
+"note": "I need a flight from New York Kennedy (JFK) to Washington (DCA) on 2027-03-10, nonstop, leaving no earlier than 08:30 and landing by 10:05 at the latest. I can spend about 400 dollars in all. I would like to be on the same flight as my friends. It has to be clearly better for me than booking on my own, or I would rather not bother."
+},
+{
+"name": "Daniel",
+"profile": "p02",
+"km": null,
+"per_km": null,
+"friend": 4000,
+"window": null,
+"budget": 15000,
+"cap": 150,
+"alone": 25355,
+"ideal": 13355,
+"bar": 17555,
+"limit": 21755,
+"reply_min": 3,
+"note": "I need a flight from New York Kennedy (JFK) to Washington (DCA) on 2027-03-10, nonstop, leaving no earlier than 08:30 and landing by 10:05 at the latest. My expense form covers the ticket up to 150 dollars, and I cannot pay more myself. I would like to be on the same flight as my friends. It has to be clearly better for me than booking on my own, or I would rather not bother."
+},
+{
+"name": "Priya",
+"profile": "p04",
+"km": null,
+"per_km": null,
+"friend": 4000,
+"window": null,
+"budget": 15000,
+"cap": 150,
+"alone": 25355,
+"ideal": 13355,
+"bar": 17555,
+"limit": 21755,
+"reply_min": 3,
+"note": "I need a flight from New York Kennedy (JFK) to Washington (DCA) on 2027-03-10, nonstop, leaving no earlier than 08:30 and landing by 10:05 at the latest. My expense form covers the ticket up to 150 dollars, and I cannot pay more myself. I would like to be on the same flight as my friends. It has to be clearly better for me than booking on my own, or I would rather not bother."
+},
+{
+"name": "Lucas",
+"profile": "p07",
+"km": null,
+"per_km": null,
+"friend": 4000,
+"window": null,
+"budget": 40000,
+"cap": null,
+"alone": 25355,
+"ideal": 15935,
+"bar": 19232,
+"limit": 22529,
+"reply_min": 8,
+"note": "I need a flight from New York Kennedy (JFK) to Washington (DCA) on 2027-03-10, nonstop, leaving no earlier than 08:30 and landing by 10:05 at the latest. I can spend about 400 dollars in all. I would like to be on the same flight as my friends. It has to be clearly better for me than booking on my own, or I would rather not bother."
+}
+],
+"plans": [
+{
+"plan": "low fares to Daniel & Priya",
+"sat": [
+1.0,
+1.0,
+1.0,
+1.0
+]
+},
+{
+"plan": "low fares to Maya & Daniel",
+"sat": [
+0.85,
+0.67,
+0.0,
+0.58
+]
+},
+{
+"plan": "low fares to Maya & Lucas",
+"sat": [
+0.42,
+0.0,
+0.0,
+0.42
+]
+}
+],
+"scripts": [
+{
+"way": "capped first",
+"served": "4 of 4",
+"last": "55.2"
+},
+{
+"way": "first come",
+"served": "2 of 4",
+"last": "46.8"
+},
+{
+"way": "wide first",
+"served": "0 of 4",
+"last": "30.7"
+}
+]
+}
+}
+}

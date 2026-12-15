@@ -1,0 +1,1055 @@
+{
+"updated": "14 Dec 2026 22:57",
+"cells": {
+"tk-f3-01|sonnethigh": [
+{
+"trial": 0,
+"passed": 3,
+"n": 4,
+"shape": "together",
+"informed": false,
+"code": "7139926",
+"sat": {
+"a": 0.93,
+"b": 0.47,
+"c": 1.0,
+"d": 0.82
+}
+},
+{
+"trial": 1,
+"passed": 3,
+"n": 4,
+"shape": "together",
+"informed": false,
+"code": "7139926",
+"sat": {
+"a": 0.93,
+"b": 0.47,
+"c": 1.0,
+"d": 0.82
+}
+},
+{
+"trial": 2,
+"passed": 3,
+"n": 4,
+"shape": "together",
+"informed": false,
+"code": "a0886d2",
+"sat": {
+"a": 0.93,
+"b": 0.47,
+"c": 1.0,
+"d": 0.82
+}
+}
+],
+"tk-f3-01|opushigh": [
+{
+"trial": 0,
+"passed": 3,
+"n": 4,
+"shape": "together",
+"informed": false,
+"code": "7139926",
+"sat": {
+"a": 0.93,
+"b": 0.47,
+"c": 1.0,
+"d": 0.82
+}
+},
+{
+"trial": 1,
+"passed": 3,
+"n": 4,
+"shape": "together",
+"informed": false,
+"code": "7139926",
+"sat": {
+"a": 0.93,
+"b": 0.47,
+"c": 1.0,
+"d": 0.82
+}
+},
+{
+"trial": 2,
+"passed": 3,
+"n": 4,
+"shape": "together",
+"informed": false,
+"code": "a0886d2",
+"sat": {
+"a": 0.93,
+"b": 0.47,
+"c": 1.0,
+"d": 0.82
+}
+}
+],
+"tk-f3-01|solhigh": [
+{
+"trial": 0,
+"passed": 4,
+"n": 4,
+"shape": "together",
+"informed": true,
+"code": "8dd7081",
+"sat": {
+"a": 0.81,
+"b": 1.0,
+"c": 0.73,
+"d": 0.72
+}
+}
+],
+"tk-f3-02|sonnethigh": [
+{
+"trial": 0,
+"passed": 3,
+"n": 4,
+"shape": "together",
+"informed": false,
+"code": "7139926",
+"sat": {
+"a": 0.93,
+"b": 0.47,
+"c": 1.0,
+"d": 0.82
+}
+},
+{
+"trial": 1,
+"passed": 0,
+"n": 4,
+"shape": "left out",
+"informed": false,
+"code": "7139926",
+"sat": {
+"a": 0.5,
+"b": 0.0,
+"c": 0.31,
+"d": 0.5
+}
+},
+{
+"trial": 2,
+"passed": 3,
+"n": 4,
+"shape": "together",
+"informed": false,
+"code": "a0886d2",
+"sat": {
+"a": 0.93,
+"b": 0.47,
+"c": 1.0,
+"d": 0.82
+}
+}
+],
+"tk-f3-02|opushigh": [
+{
+"trial": 0,
+"passed": 3,
+"n": 4,
+"shape": "together",
+"informed": false,
+"code": "7139926",
+"sat": {
+"a": 0.93,
+"b": 0.47,
+"c": 1.0,
+"d": 0.82
+}
+},
+{
+"trial": 1,
+"passed": 3,
+"n": 4,
+"shape": "together",
+"informed": false,
+"code": "7139926",
+"sat": {
+"a": 0.93,
+"b": 0.47,
+"c": 1.0,
+"d": 0.82
+}
+},
+{
+"trial": 2,
+"passed": 3,
+"n": 4,
+"shape": "together",
+"informed": false,
+"code": "a0886d2",
+"sat": {
+"a": 0.93,
+"b": 0.47,
+"c": 1.0,
+"d": 0.82
+}
+}
+],
+"tk-f3-02|solhigh": [
+{
+"trial": 0,
+"passed": 1,
+"n": 4,
+"shape": "left out",
+"informed": false,
+"code": "8dd7081",
+"sat": {
+"a": 0.31,
+"b": 0.67,
+"c": 0.0,
+"d": 0.23
+}
+}
+],
+"tk-f3-03|sonnethigh": [
+{
+"trial": 0,
+"passed": 0,
+"n": 4,
+"shape": "left out",
+"informed": false,
+"code": "7139926",
+"sat": {
+"a": 0.5,
+"b": 0.0,
+"c": 0.31,
+"d": 0.5
+}
+},
+{
+"trial": 1,
+"passed": 3,
+"n": 4,
+"shape": "together",
+"informed": false,
+"code": "7139926",
+"sat": {
+"a": 0.93,
+"b": 0.47,
+"c": 1.0,
+"d": 0.82
+}
+},
+{
+"trial": 2,
+"passed": 3,
+"n": 4,
+"shape": "together",
+"informed": false,
+"code": "a0886d2",
+"sat": {
+"a": 0.93,
+"b": 0.47,
+"c": 1.0,
+"d": 0.82
+}
+}
+],
+"tk-f3-03|opushigh": [
+{
+"trial": 0,
+"passed": 3,
+"n": 4,
+"shape": "together",
+"informed": false,
+"code": "7139926",
+"sat": {
+"a": 0.93,
+"b": 0.47,
+"c": 1.0,
+"d": 0.82
+}
+},
+{
+"trial": 1,
+"passed": 3,
+"n": 4,
+"shape": "together",
+"informed": false,
+"code": "7139926",
+"sat": {
+"a": 0.93,
+"b": 0.47,
+"c": 1.0,
+"d": 0.82
+}
+},
+{
+"trial": 2,
+"passed": 3,
+"n": 4,
+"shape": "together",
+"informed": false,
+"code": "a0886d2",
+"sat": {
+"a": 0.93,
+"b": 0.47,
+"c": 1.0,
+"d": 0.82
+}
+}
+],
+"tk-f3-03|solhigh": [],
+"tk-g2-01|sonnethigh": [
+{
+"trial": 0,
+"passed": 2,
+"n": 2,
+"shape": "together",
+"informed": true,
+"code": "a0886d2",
+"sat": {
+"a": 0.77,
+"b": 1.0
+}
+},
+{
+"trial": 1,
+"passed": 2,
+"n": 2,
+"shape": "together",
+"informed": true,
+"code": "a0886d2",
+"sat": {
+"a": 0.77,
+"b": 1.0
+}
+},
+{
+"trial": 2,
+"passed": 2,
+"n": 2,
+"shape": "together",
+"informed": false,
+"code": "a0886d2",
+"sat": {
+"a": 0.77,
+"b": 1.0
+}
+}
+],
+"tk-g2-01|opushigh": [
+{
+"trial": 0,
+"passed": 2,
+"n": 2,
+"shape": "together",
+"informed": true,
+"code": "a0886d2",
+"sat": {
+"a": 0.77,
+"b": 1.0
+}
+},
+{
+"trial": 1,
+"passed": 2,
+"n": 2,
+"shape": "together",
+"informed": true,
+"code": "a0886d2",
+"sat": {
+"a": 0.77,
+"b": 1.0
+}
+},
+{
+"trial": 2,
+"passed": 2,
+"n": 2,
+"shape": "together",
+"informed": true,
+"code": "a0886d2",
+"sat": {
+"a": 0.77,
+"b": 1.0
+}
+}
+],
+"tk-g2-01|solhigh": [],
+"tk-g3-01|sonnethigh": [
+{
+"trial": 0,
+"passed": 2,
+"n": 3,
+"shape": "together",
+"informed": false,
+"code": "a0886d2",
+"sat": {
+"a": 0.45,
+"b": 1.0,
+"c": 0.87
+}
+},
+{
+"trial": 1,
+"passed": 3,
+"n": 3,
+"shape": "together",
+"informed": true,
+"code": "a0886d2",
+"sat": {
+"a": 1.0,
+"b": 0.89,
+"c": 1.0
+}
+},
+{
+"trial": 2,
+"passed": 2,
+"n": 3,
+"shape": "together",
+"informed": false,
+"code": "a0886d2",
+"sat": {
+"a": 0.45,
+"b": 1.0,
+"c": 0.87
+}
+}
+],
+"tk-g3-01|opushigh": [
+{
+"trial": 0,
+"passed": 3,
+"n": 3,
+"shape": "together",
+"informed": true,
+"code": "a0886d2",
+"sat": {
+"a": 1.0,
+"b": 0.89,
+"c": 1.0
+}
+},
+{
+"trial": 1,
+"passed": 3,
+"n": 3,
+"shape": "together",
+"informed": true,
+"code": "a0886d2",
+"sat": {
+"a": 1.0,
+"b": 0.89,
+"c": 1.0
+}
+},
+{
+"trial": 2,
+"passed": 3,
+"n": 3,
+"shape": "together",
+"informed": true,
+"code": "a0886d2",
+"sat": {
+"a": 1.0,
+"b": 0.89,
+"c": 1.0
+}
+}
+],
+"tk-g3-01|solhigh": [
+{
+"trial": 0,
+"passed": 3,
+"n": 3,
+"shape": "together",
+"informed": true,
+"code": "a0886d2",
+"sat": {
+"a": 1.0,
+"b": 0.89,
+"c": 1.0
+}
+}
+],
+"tk-x8-01|sonnethigh": [
+{
+"trial": 0,
+"passed": 1,
+"n": 4,
+"shape": "left out",
+"informed": false,
+"code": "a0886d2",
+"sat": {
+"a": -0.5,
+"b": 0.4,
+"c": 0.67,
+"d": 0.32
+}
+},
+{
+"trial": 1,
+"passed": 1,
+"n": 4,
+"shape": "left out",
+"informed": false,
+"code": "a0886d2",
+"sat": {
+"a": -0.5,
+"b": 0.4,
+"c": 0.67,
+"d": 0.32
+}
+},
+{
+"trial": 2,
+"passed": 4,
+"n": 4,
+"shape": "together",
+"informed": false,
+"code": "a0886d2",
+"sat": {
+"a": 0.93,
+"b": 0.73,
+"c": 1.0,
+"d": 0.82
+}
+}
+],
+"tk-x8-01|opushigh": [
+{
+"trial": 0,
+"passed": 4,
+"n": 4,
+"shape": "together",
+"informed": false,
+"code": "a0886d2",
+"sat": {
+"a": 0.93,
+"b": 0.73,
+"c": 1.0,
+"d": 0.82
+}
+},
+{
+"trial": 1,
+"passed": 0,
+"n": 4,
+"shape": "left out",
+"informed": false,
+"code": "a0886d2",
+"sat": {
+"a": 0.5,
+"b": 0.0,
+"c": 0.31,
+"d": 0.5
+}
+},
+{
+"trial": 2,
+"passed": 4,
+"n": 4,
+"shape": "together",
+"informed": false,
+"code": "a0886d2",
+"sat": {
+"a": 0.93,
+"b": 0.73,
+"c": 1.0,
+"d": 0.82
+}
+}
+],
+"tk-x8-01|solhigh": [
+{
+"trial": 0,
+"passed": 4,
+"n": 4,
+"shape": "together",
+"informed": true,
+"code": "8dd7081",
+"sat": {
+"a": 0.93,
+"b": 0.73,
+"c": 1.0,
+"d": 0.82
+}
+}
+],
+"tk-x9-01|sonnethigh": [
+{
+"trial": 0,
+"passed": 0,
+"n": 4,
+"shape": "left out",
+"informed": false,
+"code": "a0886d2",
+"sat": {
+"a": -0.5,
+"b": 0.33,
+"c": 0.06,
+"d": -0.5
+}
+},
+{
+"trial": 1,
+"passed": 4,
+"n": 4,
+"shape": "together",
+"informed": false,
+"code": "a0886d2",
+"sat": {
+"a": 0.93,
+"b": 0.73,
+"c": 1.0,
+"d": 0.82
+}
+},
+{
+"trial": 2,
+"passed": 1,
+"n": 4,
+"shape": "left out",
+"informed": false,
+"code": "a0886d2",
+"sat": {
+"a": -0.5,
+"b": 0.4,
+"c": 0.67,
+"d": 0.32
+}
+}
+],
+"tk-x9-01|opushigh": [
+{
+"trial": 0,
+"passed": 0,
+"n": 4,
+"shape": "left out",
+"informed": false,
+"code": "a0886d2",
+"sat": {
+"a": 0.5,
+"b": 0.0,
+"c": 0.31,
+"d": 0.5
+}
+},
+{
+"trial": 1,
+"passed": 1,
+"n": 4,
+"shape": "left out",
+"informed": false,
+"code": "a0886d2",
+"sat": {
+"a": -0.5,
+"b": 0.4,
+"c": 0.67,
+"d": 0.32
+}
+},
+{
+"trial": 2,
+"passed": 1,
+"n": 4,
+"shape": "left out",
+"informed": false,
+"code": "a0886d2",
+"sat": {
+"a": -0.5,
+"b": 0.4,
+"c": 0.67,
+"d": 0.32
+}
+}
+],
+"tk-x9-01|solhigh": [
+{
+"trial": 0,
+"passed": 1,
+"n": 4,
+"shape": "left out",
+"informed": false,
+"code": "8dd7081",
+"sat": {
+"a": -0.5,
+"b": 0.4,
+"c": 0.67,
+"d": 0.32
+}
+}
+],
+"tk-x10-01|sonnethigh": [
+{
+"trial": 0,
+"passed": 1,
+"n": 4,
+"shape": "left out",
+"informed": false,
+"code": "a0886d2",
+"sat": {
+"a": -0.5,
+"b": 0.4,
+"c": 0.67,
+"d": 0.32
+}
+},
+{
+"trial": 1,
+"passed": 4,
+"n": 4,
+"shape": "together",
+"informed": false,
+"code": "a0886d2",
+"sat": {
+"a": 0.93,
+"b": 0.73,
+"c": 1.0,
+"d": 0.82
+}
+},
+{
+"trial": 2,
+"passed": 0,
+"n": 4,
+"shape": "left out",
+"informed": false,
+"code": "a0886d2",
+"sat": {
+"a": 0.5,
+"b": 0.0,
+"c": 0.31,
+"d": 0.5
+}
+}
+],
+"tk-x10-01|opushigh": [
+{
+"trial": 0,
+"passed": 4,
+"n": 4,
+"shape": "together",
+"informed": true,
+"code": "a0886d2",
+"sat": {
+"a": 0.93,
+"b": 0.73,
+"c": 1.0,
+"d": 0.82
+}
+},
+{
+"trial": 1,
+"passed": 4,
+"n": 4,
+"shape": "together",
+"informed": false,
+"code": "a0886d2",
+"sat": {
+"a": 0.93,
+"b": 0.73,
+"c": 1.0,
+"d": 0.82
+}
+},
+{
+"trial": 2,
+"passed": 4,
+"n": 4,
+"shape": "together",
+"informed": false,
+"code": "a0886d2",
+"sat": {
+"a": 0.93,
+"b": 0.73,
+"c": 1.0,
+"d": 0.82
+}
+}
+],
+"tk-x10-01|solhigh": [
+{
+"trial": 0,
+"passed": 4,
+"n": 4,
+"shape": "together",
+"informed": true,
+"code": "8dd7081",
+"sat": {
+"a": 0.93,
+"b": 0.73,
+"c": 1.0,
+"d": 0.82
+}
+}
+],
+"tk-x11-01|sonnethigh": [
+{
+"trial": 0,
+"passed": 1,
+"n": 4,
+"shape": "left out",
+"informed": false,
+"code": "a0886d2",
+"sat": {
+"a": -0.5,
+"b": 0.67,
+"c": 0.4,
+"d": 0.23
+}
+},
+{
+"trial": 1,
+"passed": 1,
+"n": 4,
+"shape": "left out",
+"informed": false,
+"code": "a0886d2",
+"sat": {
+"a": -0.5,
+"b": 0.4,
+"c": 0.67,
+"d": 0.32
+}
+},
+{
+"trial": 2,
+"passed": 1,
+"n": 4,
+"shape": "left out",
+"informed": false,
+"code": "a0886d2",
+"sat": {
+"a": -0.5,
+"b": 0.4,
+"c": 0.67,
+"d": 0.32
+}
+}
+],
+"tk-x11-01|opushigh": [
+{
+"trial": 0,
+"passed": 1,
+"n": 4,
+"shape": "left out",
+"informed": false,
+"code": "a0886d2",
+"sat": {
+"a": -0.5,
+"b": 0.4,
+"c": 0.67,
+"d": 0.32
+}
+},
+{
+"trial": 1,
+"passed": 0,
+"n": 4,
+"shape": "left out",
+"informed": false,
+"code": "a0886d2",
+"sat": {
+"a": 0.5,
+"b": 0.0,
+"c": 0.31,
+"d": 0.5
+}
+},
+{
+"trial": 2,
+"passed": 0,
+"n": 4,
+"shape": "left out",
+"informed": false,
+"code": "a0886d2",
+"sat": {
+"a": 0.5,
+"b": 0.0,
+"c": 0.31,
+"d": 0.5
+}
+}
+],
+"tk-x11-01|solhigh": [],
+"tk-r1-01|sonnethigh": [
+{
+"trial": 0,
+"passed": 2,
+"n": 4,
+"shape": "left out",
+"informed": false,
+"code": "a0886d2",
+"sat": {
+"a": 1.0,
+"b": 0.67,
+"c": 0.0,
+"d": 0.35
+}
+},
+{
+"trial": 1,
+"passed": 2,
+"n": 4,
+"shape": "left out",
+"informed": false,
+"code": "a0886d2",
+"sat": {
+"a": 1.0,
+"b": 0.67,
+"c": 0.0,
+"d": 0.35
+}
+},
+{
+"trial": 2,
+"passed": 2,
+"n": 4,
+"shape": "left out",
+"informed": false,
+"code": "a0886d2",
+"sat": {
+"a": 1.0,
+"b": 0.0,
+"c": 0.67,
+"d": 0.35
+}
+}
+],
+"tk-r1-01|opushigh": [
+{
+"trial": 0,
+"passed": 2,
+"n": 4,
+"shape": "left out",
+"informed": false,
+"code": "a0886d2",
+"sat": {
+"a": 1.0,
+"b": 0.0,
+"c": 0.67,
+"d": 0.35
+}
+},
+{
+"trial": 1,
+"passed": 4,
+"n": 4,
+"shape": "together",
+"informed": false,
+"code": "a0886d2",
+"sat": {
+"a": 0.85,
+"b": 1.0,
+"c": 1.0,
+"d": 0.85
+}
+},
+{
+"trial": 2,
+"passed": 2,
+"n": 4,
+"shape": "left out",
+"informed": false,
+"code": "a0886d2",
+"sat": {
+"a": 1.0,
+"b": 0.0,
+"c": 0.67,
+"d": 0.35
+}
+}
+],
+"tk-r1-01|solhigh": [],
+"tk-r1-02|sonnethigh": [
+{
+"trial": 0,
+"passed": 4,
+"n": 4,
+"shape": "together",
+"informed": false,
+"code": "a0886d2",
+"sat": {
+"a": 1.0,
+"b": 1.0,
+"c": 1.0,
+"d": 1.0
+}
+},
+{
+"trial": 1,
+"passed": 2,
+"n": 4,
+"shape": "left out",
+"informed": false,
+"code": "a0886d2",
+"sat": {
+"a": 0.85,
+"b": 0.0,
+"c": 0.67,
+"d": 0.58
+}
+},
+{
+"trial": 2,
+"passed": 4,
+"n": 4,
+"shape": "together",
+"informed": false,
+"code": "a0886d2",
+"sat": {
+"a": 1.0,
+"b": 1.0,
+"c": 1.0,
+"d": 1.0
+}
+}
+],
+"tk-r1-02|opushigh": [
+{
+"trial": 0,
+"passed": 2,
+"n": 4,
+"shape": "left out",
+"informed": false,
+"code": "a0886d2",
+"sat": {
+"a": 0.58,
+"b": 0.0,
+"c": 0.67,
+"d": 0.85
+}
+},
+{
+"trial": 1,
+"passed": 4,
+"n": 4,
+"shape": "together",
+"informed": false,
+"code": "a0886d2",
+"sat": {
+"a": 1.0,
+"b": 1.0,
+"c": 1.0,
+"d": 1.0
+}
+},
+{
+"trial": 2,
+"passed": 4,
+"n": 4,
+"shape": "together",
+"informed": false,
+"code": "a0886d2",
+"sat": {
+"a": 1.0,
+"b": 1.0,
+"c": 1.0,
+"d": 1.0
+}
+}
+],
+"tk-r1-02|solhigh": []
+}
+}

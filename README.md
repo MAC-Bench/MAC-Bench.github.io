@@ -7,13 +7,15 @@ python build.py                          # index.html (the one-page site, src/si
 python build.py --sync ../MAC-benchmark  # refresh data/ from the code repository's build/ first
 python tools/export_shopping.py ../MAC-benchmark  # refresh Shopping task data and regenerate the run logs
 python tools/export_travel.py ../MAC-benchmark    # refresh the measure of the travel tasks from the code's main branch
+python tools/export_report.py --code ../MAC-benchmark --runs <runs>  # refresh the report's tasks and results (code at the set's commit)
 ```
 
 | Path | Content |
 |---|---|
-| `src/site/page.py`, `src/site/site.css`, `src/site/site.js` | The one-page site (index.html): See it run, a switch between the booking demo and the task execution (`#demo`, `#task-execution` open either), then Overview with the architecture of the travel system, Personal card, Metrics and artifacts. Reads `data/travel.json` |
+| `src/site/page.py`, `src/site/hero.html`, `src/site/site.css`, `src/site/site.js` | The one-page site (index.html): the title and a reference itinerary, See it run (a switch between the booking demo and the task execution; `#demo`, `#task-execution` open either), then the report |
+| `src/site/report.html`, `src/site/report.css`, `src/site/report.js` | The report: At a glance (trials by kind of task), Framework (who produces what, one episode in order, the agency's actions), Persona card (nine axes, eight representative profiles, how a note is built), Tasks (three kinds: conflict of interest, conditional commitment, scarce resource; each task's setup opens at `#task-<id>`, e.g. `#task-f3-01`), Metrics and artifacts, Results (a table of every task). Reads `data/report_results.json` and `data/report_tasks.json` |
 | `src/site/demo.py`, `src/site/demo.css`, `src/site/demo.js` | The booking demo: a phone that plays Daniel's agent moving between its user channel and the agents' channel, with a commentary beside it |
-| `src/site/execution.py`, `src/site/execution.css`, `src/site/execution.js` | Task execution: the demo's Miami trip (`tk-f2-l0`, four friends, four agents) on one stage in three chapters (L0 ground truth, persona, human-like), ending in the scripted run *cheapest within*, its score and the leaderboard of scripted runs. Arrows are drawn by the script between the pieces they connect. Headshots from `assets/task-execution/` |
+| `src/site/stage.py` | Task execution: one episode of `tk-f3-01` (four friends, four agencies, three airports) on one stage in ten steps and five chapters, from the hidden values to the two results; played by `src/site/report.js` |
 | `src/body.html`, `src/styles.css`, `src/app.js` | Markup, styles, behaviour |
 | `src/scenarios.py`, `src/scenarios.css` | Scenario introductions, workflow diagrams, and the types of task with the task that stands for each: its steps, right outcome and the careless agent it fails. The build checks that every family has a type and every representative belongs to its type |
 | `src/report.py`, `src/report.css` | The report (home page), the Tasks page and the head of each task's page: the illustration, the diagrams of who takes part, the worked tasks from `data/ma2.json` |
@@ -34,3 +36,4 @@ python tools/export_travel.py ../MAC-benchmark    # refresh the measure of the t
 | `data/insurance.json` | The claims scenario: seats, actions, rules, modules, checks, and every task with its scripted runs. Written by `tools/export_claims.py` |
 | `data/travel.json` | The measure of the travel tasks as the code's main branch has it: the travellers' ranges of `tk-f2-l0`, five plans with every traveller's satisfaction and margin, and the ends of the five scripts. Written by `tools/export_travel.py`, which checks the solver against the evidence the task was written with |
 | `data/ma2.json` | The negotiation set ma2: every task's seats and values, its truth and its counterfactuals. Written by `tools/export_ma2.py` |
+| `data/report_tasks.json`, `data/report_results.json` | The report's data: the setup of every task of the set of eleven (travellers, profiles, values, the plans that matter, how the scripts end), read from the code's task files and task docs; and every trial of every task and model, with the code each ran on. Written by `tools/export_report.py` |
