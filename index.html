@@ -644,7 +644,7 @@ table.pm th { letter-spacing: .04em; font-size: 10.5px; }
 .seg button { font: 500 13px var(--sans); color: var(--ink); background: var(--paper); border: 1px solid var(--line);
   border-radius: 999px; padding: 5px 11px; cursor: pointer; }
 .seg button:hover { border-color: var(--accent); color: var(--accent); }
-.seg button[aria-checked="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.seg button[aria-checked="true"] { background: var(--ink); border-color: var(--ink); color: var(--on-ink, #fff); }
 .nb-kinds { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12.5px; color: var(--muted); }
 .nb-kinds span { display: inline-flex; align-items: center; gap: 7px; }
 .nb-kinds i { width: 18px; height: 4px; display: inline-block; }
@@ -685,7 +685,7 @@ mark.p-und { text-decoration: underline 2px var(--accent); text-underline-offset
 mark.p-drawn { outline: 1.5px dashed var(--accent); outline-offset: 1px; }
 mark.p-focus { outline-style: solid; }
 mark.p-new { outline: 1.5px solid var(--tone-c); outline-offset: 1px; }
-mark.p-typo { background: #fff3c4; text-decoration: underline wavy var(--ink) 1px; text-underline-offset: 3px; }
+mark.p-typo { background: var(--typo, #fff3c4); text-decoration: underline wavy var(--ink) 1px; text-underline-offset: 3px; }
 /* the bank */
 .nb-bank { border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; display: grid; gap: 12px; background: var(--surface); min-width: 0; }
 .nb-grids { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
@@ -699,7 +699,7 @@ mark.p-typo { background: #fff3c4; text-decoration: underline wavy var(--ink) 1p
 .nb-grids td { text-align: center; padding: 3px 0; background: var(--paper); border: 1px solid var(--line); color: var(--muted); cursor: pointer; }
 .nb-grids td.col { background: var(--grey-t); }
 .nb-grids td.was { border: 1.5px dashed var(--accent); color: var(--accent); }
-.nb-grids td.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.nb-grids td.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent, #fff); }
 .nb-grids td.foc { box-shadow: 0 0 0 2px var(--ink); }
 .nb-cell { font-size: 13px; }
 .nb-cell .hint { color: var(--muted); line-height: 1.5; }
@@ -1204,7 +1204,9 @@ mark.p-typo { background: #fff3c4; text-decoration: underline wavy var(--ink) 1p
 
     <section class="sec" id="results">
       <h2>Results</h2>
-      <p>The model under test in every agency seat, high effort, three trials a task; each trial draws its wordings by its number.</p>
+      <p>The model under test in every agency seat, high effort, three trials a task; each trial draws its wordings by its number.
+        These trials were played on the set as it stood before its notes were rebuilt from the bank of wishes (Figure 4); the
+        tasks above are shown as they were played.</p>
       <figure class="fig">
         <div class="tbl rt-wrap"><table class="rt" id="rt"></table></div>
         <figcaption><b class="fn">Table 4.</b> Success: trials in which every traveller is well served. Served: travellers well served.
