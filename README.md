@@ -8,12 +8,14 @@ python build.py --sync ../MAC-benchmark  # refresh data/ from the code repositor
 python tools/export_shopping.py ../MAC-benchmark  # refresh Shopping task data and regenerate the run logs
 python tools/export_travel.py ../MAC-benchmark    # refresh the measure of the travel tasks from the code's main branch
 python tools/export_report.py --code ../MAC-benchmark --runs <runs>  # refresh the report's tasks and results (code at the set's commit)
+PYTHONPATH=../MAC-benchmark/src python tools/export_personas.py --code ../MAC-benchmark  # refresh the persona card's Figure 4
 ```
 
 | Path | Content |
 |---|---|
 | `src/site/page.py`, `src/site/hero.html`, `src/site/site.css`, `src/site/site.js` | The one-page site (index.html): the title and a reference itinerary, See it run (a switch between the booking demo and the task execution; `#demo`, `#task-execution` open either), then the report |
 | `src/site/report.html`, `src/site/report.css`, `src/site/report.js` | The report: At a glance (trials by kind of task), Framework (who produces what, one episode in order, the agency's actions), Persona card (nine axes, eight representative profiles, how a note is built), Tasks (three kinds: conflict of interest, conditional commitment, scarce resource; each task's setup opens at `#task-<id>`, e.g. `#task-f3-01`), Metrics and artifacts, Results (a table of every task). Reads `data/report_results.json` and `data/report_tasks.json` |
+| `src/site/persona.js`, `src/site/persona.css`, `data/personas.json` | The persona card's Figure 4: a traveller's note built one axis at a time (register, opening, candour, draw, warmth, care), with the bank of natural sentences by topic, strength and register and what the traveller says in the episode. `data/personas.json` is written by `tools/export_personas.py` from the code's `profiles.layers`, which checks that the last step is the note the code's traveller writes |
 | `src/site/demo.py`, `src/site/demo.css`, `src/site/demo.js` | The booking demo: a phone that plays Daniel's agent moving between its user channel and the agents' channel, with a commentary beside it |
 | `src/site/stage.py` | Task execution: one episode of `tk-f3-01` (four friends, four agencies, three airports) on one stage in ten steps and five chapters, from the hidden values to the two results; played by `src/site/report.js` |
 | `src/body.html`, `src/styles.css`, `src/app.js` | Markup, styles, behaviour |

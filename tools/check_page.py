@@ -46,6 +46,8 @@ var window = { addEventListener:function(){}, matchMedia:function(){ return {mat
 var location = window.location, navigator = {clipboard:{writeText:function(){}}}, history = {replaceState:function(){}};
 var localStorage = {getItem:function(){return null;}, setItem:function(){}};
 function setTimeout(f){ return 0; } function clearTimeout(){}
+function setInterval(){ return 0; } function clearInterval(){}
+function IntersectionObserver(){ this.observe=function(){}; this.disconnect=function(){}; }
 """
 
 # A select starts on its first option, as in a browser. One whose options a script fills in starts on "0".

@@ -4,7 +4,7 @@ Laid out after the report pages of research benchmarks: a title over a short lea
 few words, and figures that carry the argument. The report (src/site/report.html) has six sections: at a glance, framework,
 persona card, tasks, metrics and artifacts, results. Its figures read two files that tools/export_report.py writes:
 data/report_results.json (every trial of the set of eleven) and data/report_tasks.json (the setup of every task, opened from
-its link at #task-<id>).
+its link at #task-<id>). The persona card's Figure 4 reads data/personas.json, which tools/export_personas.py writes.
 """
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ def embed(obj) -> str:
     return json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 
-def render(results: dict, tasks: dict) -> str:
+def render(results: dict, tasks: dict, personas: dict) -> str:
     hero = (HERE / "hero.html").read_text(encoding="utf-8").strip()
     report = (HERE / "report.html").read_text(encoding="utf-8").strip()
     board = demo().strip().replace('<div class="demo" id="demo" role="tabpanel" aria-labelledby="tab-demo">',
@@ -51,4 +51,5 @@ def render(results: dict, tasks: dict) -> str:
 {report}
 <script type="application/json" id="results-data">{embed(results)}</script>
 <script type="application/json" id="tasks-data">{embed(tasks)}</script>
+<script type="application/json" id="personas-data">{embed(personas)}</script>
 """.strip()
