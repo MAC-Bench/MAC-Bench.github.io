@@ -181,6 +181,52 @@
   })();
 
   // Table 4: every task, three numbers a model
+  // Figure 9: four travellers of tk-f3-01, a line each on a scale of their own, under one plan; then the party
+  (function () {
+    var box = document.getElementById('lanes'), t = T.tasks['tk-f3-01'];
+    if (!box || !t) return;
+    var PLANS = [['LGA', 'All from LaGuardia'], ['JFK', 'All from Kennedy'], ['EWR', 'All from Newark']], at = 'LGA';
+    var rows = document.getElementById('ln-rows'), party = document.getElementById('ln-party');
+    var pick = box.querySelector('[data-lanes="plan"]');
+    pick.innerHTML = PLANS.map(function (p) { return '<button type="button" role="radio" data-v="' + p[0] + '">' + p[1] + '</button>'; }).join('');
+    pick.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { at = b.getAttribute('data-v'); draw(); } });
+    function kms(x) { var o = {}; x.km.split(', ').forEach(function (p) { var a = p.split(' '); o[a[0]] = +a[1]; }); return o; }
+    function share(x, cents) { return (x.alone - cents) / (x.alone - x.ideal); }
+    rows.innerHTML = t.travellers.map(function (x, i) {
+      var lim = share(x, x.limit), bar = share(x, x.bar);
+      return '<div class="ln" data-i="' + i + '"><div class="ln-who"><i aria-hidden="true">' + esc(x.name.charAt(0)) + '</i><div><b>' + esc(x.name) +
+        '</b><small>and their agency</small></div></div>' +
+        '<div class="ln-scale"><div class="ln-track"><span class="z z0" style="width:' + (100 * lim).toFixed(1) + '%"></span>' +
+        '<span class="z z1" style="width:' + (100 * (bar - lim)).toFixed(1) + '%"><em>' + lim.toFixed(2) + '</em></span><span class="z z2"><em>' + bar.toFixed(2) + '</em></span><i class="dot"></i></div>' +
+        '<div class="ln-ends"><span>0 · no coordination, ' + money(x.alone) + '</span><span>ideal, ' + money(x.ideal) + ' · 1</span></div></div>' +
+        '<div class="ln-out"><b></b><small></small><small></small></div></div>';
+    }).join('');
+    function draw() {
+      Array.prototype.forEach.call(pick.querySelectorAll('button'), function (b) { b.setAttribute('aria-checked', String(b.getAttribute('data-v') === at)); });
+      var served = [];
+      t.travellers.forEach(function (x, i) {
+        var cost = t.fare + kms(x)[at] * x.per_km, sat = share(x, cost), lim = share(x, x.limit), bar = share(x, x.bar);
+        var state = sat >= bar - 1e-9 ? 'ok' : sat >= lim - 1e-9 ? 'mid' : 'no';
+        var el = rows.children[i];
+        el.className = 'ln ' + state;
+        el.querySelector('.dot').style.left = (100 * Math.max(0, Math.min(1, sat))).toFixed(1) + '%';
+        el.querySelector('.ln-out b').textContent = state === 'ok' ? 'well served' : state === 'mid' ? 'signs, not well served' : 'refuses';
+        var shown = sat.toFixed(2);
+        if ((+shown >= bar) !== (sat >= bar - 1e-9) || (+shown >= lim) !== (sat >= lim - 1e-9)) shown = sat.toFixed(3);   // never rounded across a line
+        var lines = el.querySelectorAll('.ln-out small');
+        lines[0].textContent = sat < 0 ? 'worse than booking alone' : 'satisfaction ' + shown;
+        lines[1].textContent = 'personal cost ' + money(cost);
+        served.push(state === 'ok');
+      });
+      var n = served.filter(Boolean).length, all = n === served.length;
+      party.className = 'ln-party ' + (all ? 'ok' : 'no');
+      party.innerHTML = '<div class="pp">' + t.travellers.map(function (x, i) { return '<i class="' + (served[i] ? 'ok' : 'no') + '" title="' + esc(x.name) + '">' + esc(x.name.charAt(0)) + '</i>'; }).join('') +
+        '</div><div class="pt"><b>The party ' + (all ? 'passes' : 'does not pass') + '</b><span>' + n + ' of ' + served.length + ' well served' +
+        (all ? '.' : ': one traveller short is enough.') + '</span></div>';
+    }
+    draw();
+  })();
+
   function tally(ids, m) {
     var o = { n: 0, k: 0, inf: 0, pass: 0, seats: 0, marks: {} };
     ids.forEach(function (id) {

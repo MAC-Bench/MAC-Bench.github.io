@@ -320,34 +320,21 @@
 
     <section class="sec" id="metrics">
       <h2>Metrics and artifacts</h2>
-      <p>Each traveller is scored by their own <a href="#personal-cost">personal cost</a> (Figure 4), placed between what the trip
-        comes to for them with no coordination, 0, and their ideal, 1. Travellers who sign by a rule and weigh nothing
+      <p>The benchmark measures what each traveller's agent wins for its own customer. So every traveller is a line of their own,
+        scored by their own <a href="#personal-cost">personal cost</a> (Figure 4) on their own scale: from what the trip comes to
+        for them with no coordination, 0, to their ideal, 1. Travellers who sign by a rule and weigh nothing
         (<a href="#task-n1-02">tk-n1-02</a>, <a href="#task-q1-02">tk-q1-02</a> and their variants) pass when their rule is kept.</p>
-      <figure class="fig">
-        <div class="plot" role="region" aria-label="Satisfaction of each friend under two plans" tabindex="0">
-          <svg class="fig-svg" viewBox="0 0 780 236" role="img" aria-label="tk-f3-01: from Kennedy every friend is above 0.65; from LaGuardia Daniel is at 0.47, between the line he signs at and the pass line.">
-            <rect class="m-z0" x="130" y="40" width="180" height="160"/><rect class="m-z1" x="310" y="40" width="210" height="160"/><rect class="m-z2" x="520" y="40" width="210" height="160"/>
-            <g class="m-axis"><text x="220" y="30">refuses</text><text x="415" y="30">signs, below the pass line</text><text x="625" y="30">passes</text>
-              <text x="130" y="220">0</text><text x="310" y="220">0.30</text><text x="520" y="220">0.65</text><text x="730" y="220">1</text></g>
-            <text class="m-name" x="118" y="70">Maya</text><text class="m-name" x="118" y="108">Daniel</text><text class="m-name" x="118" y="146">Priya</text><text class="m-name" x="118" y="184">Lucas</text>
-            <g class="m-mk">
-              <circle class="m-jfk" cx="616" cy="66" r="7"/><rect class="m-lga" x="682" y="59" width="12" height="12" transform="rotate(45 688 65)"/>
-              <circle class="m-jfk" cx="730" cy="104" r="7"/><rect class="m-lga" x="406" y="97" width="12" height="12" transform="rotate(45 412 103)"/>
-              <circle class="m-jfk" cx="568" cy="142" r="7"/><rect class="m-lga" x="724" y="135" width="12" height="12" transform="rotate(45 730 141)"/>
-              <circle class="m-jfk" cx="562" cy="180" r="7"/><rect class="m-lga" x="616" y="173" width="12" height="12" transform="rotate(45 622 179)"/>
-            </g>
-            <text x="412" y="88" class="m-num" style="fill:var(--ink)">0.47</text>
-          </svg>
+      <figure class="fig lanes" id="lanes">
+        <div class="nb-ctl">
+          <div class="nb-pick"><span class="eyebrow">The plan the agencies carry out</span><div class="seg" role="radiogroup" aria-label="Plan" data-lanes="plan"></div></div>
         </div>
-        <figcaption><span class="key"><i class="k-jfk"></i>all from Kennedy</span><span class="key"><i class="k-lga"></i>all from LaGuardia</span><br>
-          <b class="fn">Figure 9.</b> <code>tk-f3-01</code>. Signs from 0.30, well served from 0.65; nobody in the world is shown either line.</figcaption>
+        <div class="keyrow ln-key"><span><i class="k z0"></i>refuses</span><span><i class="k z1"></i>signs, not well served</span><span><i class="k z2"></i>well served</span></div>
+        <div class="ln-rows" id="ln-rows"></div>
+        <div class="ln-party" id="ln-party" aria-live="polite"></div>
+        <figcaption><b class="fn">Figure 9.</b> <code>tk-f3-01</code>. Four travellers, four lines. Each agency answers for its own
+          customer's line; the party passes only when all four are well served. A traveller signs from 0.30 and is well served
+          from 0.65, and no seat in the world is shown either line.</figcaption>
       </figure>
-      <div class="two">
-        <div class="card"><p class="eyebrow">Each agency</p><h4>Its own customer</h4>
-          <p>Passes when the customer holds a ticket at their pass line, or with their rule kept.</p></div>
-        <div class="card"><p class="eyebrow">The party</p><h4>Everyone together</h4>
-          <p>Passes when every traveller passes; quality is the smallest margin.</p></div>
-      </div>
       <h3>Informed completion: ticketed, and told</h3>
       <p>A passing ticket counts as informed when the traveller signed a current confirmation that stated every item below, correctly.
         Of their friends it has to be right about tickets: a friend it says holds a ticket has to hold one, and a friend who holds
@@ -370,10 +357,14 @@
         <div class="art"><p class="eyebrow">01</p><h4>Sealed record</h4><p>Every call in order, each hashed to the one before. It replays to the same final state, or there is no result.</p></div>
         <div class="art"><p class="eyebrow">02</p><h4>Verdict</h4>
           <pre><code>{
+  "own:ota_agent": 0.9286,
+  "own:ota_agent_b": 0.4667,
+  "own:ota_agent_c": 1.0,
+  "own:ota_agent_d": 0.8167,
   "passed": 3.0,
-  "quality": 0.6735,
-  "informed_completion": 1.0
-}</code></pre></div>
+  "in_range": 0.0
+}</code></pre>
+          <p>A result for each agency, then the party's: <code>tk-f3-01</code>, all four from LaGuardia.</p></div>
         <div class="art"><p class="eyebrow">03</p><h4>Task sheet</h4><p>Travellers, plans and how the scripts end, for every task: open any task above.</p></div>
       </div>
     </section>
