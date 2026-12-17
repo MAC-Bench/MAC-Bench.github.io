@@ -178,7 +178,7 @@
             <tr><td><b>patience</b></td><td>short · limited · open</td><td>5, 8 or any number of contacts</td><td class="act">episode</td><td class="src">equal</td></tr>
             <tr><td><b>candour</b></td><td>reversed · understated · accurate</td><td>how the note puts the strongest wish</td><td class="act">note ③</td><td class="src">CaSiNo</td></tr>
           </tbody></table></div>
-        <figcaption><b class="fn">Table 1.</b> 26,244 types. A type's share is the product of its levels' shares. Six axes write the note, in the order of their numbers (Figure 5); four act in the episode.</figcaption>
+        <figcaption><b class="fn">Table 1.</b> 26,244 types. A type's share is the product of its levels' shares. Five axes write the note, in the order of their numbers (Figure 5, where ④ is the episode's draw); four act in the episode.</figcaption>
       </figure>
 
       <h3>Eight representative profiles</h3>
@@ -199,34 +199,36 @@
       </figure>
 
       <h3 id="sentence">How a note is built</h3>
-      <p>A note is put together in six steps, one axis at a time. The register comes first and picks which sentences there are to
-        choose from; the opening and candour decide what is said and how strongly; the episode's draw picks the sentences; warmth
-        and care decide how it looks. What a traveller wants is said in sentences of a bank read blind at their strength.</p>
+      <p>A note is three kinds of material passed through six layers. The facts are customers' own sentences with this trip's
+        figures in them. The wishes come from a bank of sentences, each read blind for how strongly it puts a thing. The
+        greeting, the thanks and the typing are the habits of one real writer. Each layer changes one thing, and the profile
+        sets what.</p>
       <figure class="fig nb" id="note-builder">
         <div class="nb-ctl">
           <div class="nb-pick"><span class="eyebrow">Traveller</span><div class="seg" role="radiogroup" aria-label="Traveller" data-pick="seat"></div></div>
           <div class="nb-pick"><span class="eyebrow">Profile</span><div class="seg" role="radiogroup" aria-label="Profile" data-pick="profile"></div></div>
           <div class="nb-pick"><span class="eyebrow">Episode</span><div class="seg" role="radiogroup" aria-label="Episode" data-pick="draw"></div></div>
         </div>
-        <div class="nb-kinds" aria-hidden="true"></div>
-        <ol class="nb-steps" aria-label="Steps"></ol>
+        <p class="nb-who" id="nb-who"></p>
+        <div class="nb-src" aria-label="Where the words come from">
+          <div><i class="s-fact"></i><b>Facts</b><span>customers' own sentences, from AirDialogue</span></div>
+          <div><i class="s-wish"></i><b>Wishes</b><span>a bank of 187 sentences at four strengths</span></div>
+          <div><i class="s-wrap"></i><b>Habits</b><span>one real writer's, from WildChat-1M or CaSiNo</span></div>
+        </div>
         <div class="nb-main">
-          <div class="nb-note">
-            <p class="nb-k" id="nb-k"></p>
-            <p class="nb-text" id="nb-text" aria-live="polite"></p>
-            <p class="nb-does" id="nb-does"></p>
-            <div class="nb-nav"><button type="button" id="nb-prev">← Previous step</button><button type="button" id="nb-next">Next step →</button></div>
+          <ol class="nb-layers" id="nb-layers" aria-label="The six layers"></ol>
+          <div class="nb-side">
+            <div class="nb-note">
+              <p class="nb-k" id="nb-k"></p>
+              <p class="nb-text" id="nb-text" aria-live="polite"></p>
+              <p class="nb-later" id="nb-later"></p>
+            </div>
+            <div class="nb-ladder" id="nb-ladder"></div>
           </div>
-          <aside class="nb-bank" aria-label="The bank of wishes">
-            <p class="eyebrow">The bank · topic × strength × register</p>
-            <div class="nb-grids" id="nb-grids"></div>
-            <div class="nb-cell" id="nb-cell"></div>
-          </aside>
         </div>
         <div class="nb-ep" id="nb-ep"></div>
-        <figcaption><span class="keyrow"><span><mark class="p-fact">fact</mark>a customer's sentence, AirDialogue</span><span><mark class="p-wish">wish</mark>the bank, read blind</span><span><mark class="p-wrap">greeting, thanks</mark>warmth</span><span><mark class="p-cut">left out</mark>opening</span><span><mark class="p-und">said lighter</mark>candour</span><span><mark class="p-typo">habit</mark>care</span></span><br>
-          <b class="fn">Figure 5.</b> One traveller of the four friends under each of the eight profiles, in three episodes, step by step.
-          The last step is the note their agency receives; the plans and the amounts are the same throughout.</figcaption>
+        <figcaption><b class="fn">Figure 5.</b> One note, six layers. Choose a layer to see the note as it left it; the last is
+          the note the agency receives. The facts, the plans and the amounts are the same under every profile.</figcaption>
       </figure>
       <figure class="fig">
         <div class="tbl"><table class="vt">
