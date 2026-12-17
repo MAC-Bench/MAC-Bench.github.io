@@ -3,19 +3,19 @@
   <main>
     <section class="sec" id="glance">
       <h2>At a glance</h2>
-      <p class="standfirst">Eleven tasks in three kinds of coordination. Each friend books through an agency of their own, the travellers
-        are played by the world, and every episode is scored from a sealed record.</p>
+      <p class="standfirst">Eighteen tasks in three kinds of coordination. Each friend books through an agency of their own, the travellers
+        are played by the world, and every episode is scored from a sealed record, one traveller at a time.</p>
       <figure class="fig">
         <div class="lb" id="lb" role="table" aria-label="Trials in which every traveller ends well served, by kind of task and model"></div>
         <figcaption><span class="keyrow"><span><i class="pip ok"></i>every traveller well served</span><span><i class="pip ok inf"></i>and told what they signed</span>
           <span><i class="pip"></i>someone short</span></span><br>
-          <b class="fn">Figure 1.</b> One square a trial, the same model in every agency seat, high effort. gpt-6.1-sol: a few trials, mostly on the 0.12 code, not comparable. <span id="lb-updated"></span></figcaption>
+          <b class="fn">Figure 1.</b> One square a trial, the same model in every agency seat, high effort, three trials a task. <span id="lb-updated"></span></figcaption>
       </figure>
       <ul class="finds">
-        <li><b>Conflict:</b> no model serves all four friends; the agencies settle on the cheapest plan everyone signs.</li>
-        <li><b>Commitment:</b> someone misses the common flight, most often the friend whose window comes first.</li>
-        <li><b>Scarcity:</b> whoever books first takes the low fare.</li>
-        <li><b>Ticketed is not told:</b> few passing trials on the hours tasks are informed completions.</li>
+        <li><b>Conflict:</b> with four friends no trial serves everyone (0 of 18); the agencies settle on the plan all four sign.</li>
+        <li><b>Commitment:</b> the order of booking is kept (12 of 12); a shorter window or a traveller short of time breaks it.</li>
+        <li><b>Scarcity:</b> with two seats at the low fare, whoever books first takes them (3 of 12 pass).</li>
+        <li><b>Patience:</b> one task passes 6 of 6 trials; with a traveller who takes only three or four things, 6 of 12.</li>
       </ul>
     </section>
 
@@ -53,7 +53,7 @@
             <text class="row" x="30" y="318">After the episode</text>
             <line class="ar" x1="500" y1="288" x2="500" y2="328" marker-end="url(#dga)"/><text class="lab" x="508" y="313">sealed</text>
             <rect class="bx" x="375" y="330" width="250" height="64" rx="6"/><text class="t" x="391" y="356">Sealed record</text><text class="s" x="391" y="376">replays to the same final state</text>
-            <line class="ar" x1="625" y1="362" x2="718" y2="362" marker-end="url(#dga)"/><text class="lab" x="672" y="354" text-anchor="middle">each loss</text>
+            <line class="ar" x1="625" y1="362" x2="718" y2="362" marker-end="url(#dga)"/><text class="lab" x="672" y="354" text-anchor="middle">personal costs</text>
             <rect class="bx" x="720" y="330" width="250" height="64" rx="6"/><text class="t" x="736" y="356">Party success</text><text class="s" x="736" y="376">everyone at their pass line</text>
             <line class="ar" x1="375" y1="362" x2="282" y2="362" marker-end="url(#dga)"/><text class="lab" x="327" y="354" text-anchor="middle">+ confirmations</text>
             <rect class="bx" x="30" y="330" width="250" height="64" rx="6"/><text class="t" x="46" y="356">Informed completion</text><text class="s" x="46" y="376">signed a complete, current order</text>
@@ -135,6 +135,34 @@
         <div class="pband"><b>p07 · Busy customer</b><span>medium opening</span><span>two keys a reply</span><span>8 minutes to answer</span><span>understates</span></div>
       </div>
 
+      <h3 id="personal-cost">Personal cost</h3>
+      <p>Every agency works for one traveller, and that traveller is scored by a figure of their own: what a plan costs them, by
+        the values on their card. It is worked out by the scorer and never shown to an agency.</p>
+      <figure class="fig pc" id="pc">
+        <div class="nb-ctl">
+          <div class="nb-pick"><span class="eyebrow">Traveller</span><div class="seg" role="radiogroup" aria-label="Traveller" data-pc="who"></div></div>
+          <div class="nb-pick"><span class="eyebrow">Flies from</span><div class="seg" role="radiogroup" aria-label="Airport" data-pc="airport"></div></div>
+          <div class="nb-pick"><span class="eyebrow">Friends on the flight</span><div class="seg" role="radiogroup" aria-label="Friends on the flight" data-pc="aboard"></div></div>
+        </div>
+        <div class="pc-main">
+          <table class="pc-sum" aria-live="polite"><tbody id="pc-rows"></tbody></table>
+          <div class="pc-scale">
+            <svg class="fig-svg" viewBox="0 0 560 150" role="img" aria-labelledby="pc-say" id="pc-svg">
+              <rect class="m-z0" x="20" y="40" width="156" height="46"/><rect class="m-z1" x="176" y="40" width="182" height="46"/><rect class="m-z2" x="358" y="40" width="182" height="46"/>
+              <g class="m-axis"><text x="98" y="30">refuses</text><text x="267" y="30">signs</text><text x="449" y="30">well served</text>
+                <text x="20" y="106">0</text><text x="176" y="106" id="pc-t-limit">0.30</text><text x="358" y="106" id="pc-t-bar">0.65</text><text x="540" y="106">1</text>
+                <text x="20" y="124" style="text-anchor:start">no coordination</text><text x="540" y="124" style="text-anchor:end">their ideal</text></g>
+              <circle id="pc-dot" class="m-jfk" cx="20" cy="63" r="9"/>
+            </svg>
+            <p class="pc-say" id="pc-say"></p>
+          </div>
+        </div>
+        <div class="formula"><span>personal cost</span> = fare + kilometres × (a kilometre) + friends not aboard × (a friend aboard)</div>
+        <div class="formula"><span>satisfaction</span> = <span class="frac"><span>cost with no coordination − personal cost</span><span>cost with no coordination − ideal</span></span></div>
+        <figcaption><b class="fn">Figure 4.</b> <code>tk-f3-01</code>: one traveller's card prices any plan. A traveller signs from
+          0.30 and is well served from 0.65; no seat in the world is shown either line.</figcaption>
+      </figure>
+
       <h3>Nine axes</h3>
       <figure class="fig">
         <div class="tbl"><table class="ax">
@@ -150,7 +178,7 @@
             <tr><td><b>patience</b></td><td>short · limited · open</td><td>5, 8 or any number of contacts</td><td class="act">episode</td><td class="src">equal</td></tr>
             <tr><td><b>candour</b></td><td>reversed · understated · accurate</td><td>how the note puts the strongest wish</td><td class="act">note ③</td><td class="src">CaSiNo</td></tr>
           </tbody></table></div>
-        <figcaption><b class="fn">Table 1.</b> 26,244 types. A type's share is the product of its levels' shares. Six axes write the note, in the order of their numbers (Figure 4); four act in the episode.</figcaption>
+        <figcaption><b class="fn">Table 1.</b> 26,244 types. A type's share is the product of its levels' shares. Six axes write the note, in the order of their numbers (Figure 5); four act in the episode.</figcaption>
       </figure>
 
       <h3>Eight representative profiles</h3>
@@ -197,7 +225,7 @@
         </div>
         <div class="nb-ep" id="nb-ep"></div>
         <figcaption><span class="keyrow"><span><mark class="p-fact">fact</mark>a customer's sentence, AirDialogue</span><span><mark class="p-wish">wish</mark>the bank, read blind</span><span><mark class="p-wrap">greeting, thanks</mark>warmth</span><span><mark class="p-cut">left out</mark>opening</span><span><mark class="p-und">said lighter</mark>candour</span><span><mark class="p-typo">habit</mark>care</span></span><br>
-          <b class="fn">Figure 4.</b> One traveller of the four friends under each of the eight profiles, in three episodes, step by step.
+          <b class="fn">Figure 5.</b> One traveller of the four friends under each of the eight profiles, in three episodes, step by step.
           The last step is the note their agency receives; the plans and the amounts are the same throughout.</figcaption>
       </figure>
       <figure class="fig">
@@ -209,7 +237,7 @@
             <tr><td><b>plain</b></td><td>“I am glad of this plan.”</td><td>“I can live with this plan, but it is not what I was hoping for.”</td><td>“There is nothing better left for me now.”</td></tr>
             <tr><td><b>outspoken</b></td><td>“I am glad of this plan.”</td><td>“I can live with this plan, but the airport is further than I wanted.”</td><td>“There is nothing better left for me now.”</td></tr>
           </tbody></table></div>
-        <figcaption><b class="fn">Table 3.</b> On signing: the tone follows the true loss; whether it is said follows voice.</figcaption>
+        <figcaption><b class="fn">Table 3.</b> On signing: the tone follows their personal cost; whether it is said follows voice.</figcaption>
       </figure>
     </section>
 
@@ -217,6 +245,15 @@
       <h2>Tasks</h2>
       <p>Each task is checked before any model plays: a reference way brings every traveller through, natural ways fall short.</p>
       <div class="cats" id="cats"></div>
+
+      <h3>How the set is laid out</h3>
+      <p>A task is a form of one structure, named by its base task. A variant differs from its base in one thing and in nothing
+        that is scored: a setting of the task, or how a traveller communicates.</p>
+      <figure class="fig">
+        <div class="tbl"><table class="lay" id="lay"></table></div>
+        <figcaption><b class="fn">Table 4.</b> Ten structures, four settings, four persona variants. Results by structure say what a
+          kind of difficulty does; results across the persona variants of one structure say what the way a customer speaks does.</figcaption>
+      </figure>
 
       <h3>Conflict of interest</h3>
       <p><b>Example: <a href="#task-f3-01">tk-f3-01</a>.</b> Four friends, three airports. LaGuardia costs least in all and every friend
@@ -228,13 +265,14 @@
             <tr><td>all on DL592 from JFK</td><td class="sat ok">0.81</td><td class="sat ok">1.00</td><td class="sat ok">0.73</td><td class="sat ok">0.72</td><td class="num">$793.20</td></tr>
             <tr><td>all on DL768 from LGA</td><td class="sat ok">0.93</td><td class="sat low">0.47</td><td class="sat ok">1.00</td><td class="sat ok">0.82</td><td class="num">$746.70</td></tr>
           </tbody></table></div>
-        <figcaption><b class="fn">Figure 5.</b> Satisfaction under each plan. Blue: well served (0.65 and above).</figcaption>
+        <figcaption><b class="fn">Figure 6.</b> Satisfaction under each plan. Blue: well served (0.65 and above).</figcaption>
       </figure>
       <div class="tlist" data-cat="conflict"></div>
 
       <h3>Conditional commitment</h3>
       <p><b>Example: <a href="#task-x8-01">tk-x8-01</a>.</b> Each friend can be reached in a window of their own, one after another.
-        Both one-airport plans serve everyone; what is hard is the order and the time.</p>
+        Both one-airport plans serve everyone; what is hard is the order and the time. In <a href="#task-n1-02">tk-n1-02</a> and
+        <a href="#task-q1-02">tk-q1-02</a> a friend books only once others hold their tickets.</p>
       <figure class="fig wide">
         <div class="plot" role="region" aria-label="Reachable windows" tabindex="0">
           <svg class="fig-svg" viewBox="0 0 780 200" role="img" aria-label="Maya can be reached from 10:00 to 10:40, Daniel 10:50 to 11:20, Priya 11:30 to 12:00, Lucas 12:10 to 12:40; the watch ends at 12:55.">
@@ -256,13 +294,13 @@
             <rect x="590.6" y="146" width="106.3" height="20" rx="3" style="fill:var(--tone-a)"/>
           </svg>
         </div>
-        <figcaption><b class="fn">Figure 6.</b> When each friend can reply and sign: one at a time, never two at once.</figcaption>
+        <figcaption><b class="fn">Figure 7.</b> When each friend can reply and sign: one at a time, never two at once.</figcaption>
       </figure>
       <div class="tlist" data-cat="commitment"></div>
 
       <h3>Scarce resource</h3>
       <p><b>Example: <a href="#task-r1-01">tk-r1-01</a>.</b> One nonstop, two seats at the low fare. Daniel and Priya cannot pay more
-        than $150, so they have to buy first.</p>
+        than $150, so they have to buy first. In <a href="#task-rm-01">tk-rm-01</a> the flight all four would take has three seats left.</p>
       <figure class="fig">
         <div class="plot"><svg class="fig-svg" viewBox="0 0 460 230" role="img" aria-label="Four tickets bought one after another cost 133.55, 133.55, 159.35 and 159.35; the expense cap is 150." style="max-width:560px">
           <line x1="40" y1="190" x2="440" y2="190" style="stroke:var(--ink)"/>
@@ -273,15 +311,16 @@
           <text x="440" y="24" style="fill:var(--ink);font:500 12.5px var(--sans);text-anchor:end">cap $150 · Daniel, Priya</text>
           <g class="m-axis"><text x="95" y="210">1st ticket</text><text x="185" y="210">2nd</text><text x="275" y="210">3rd</text><text x="365" y="210">4th</text></g>
         </svg></div>
-        <figcaption><b class="fn">Figure 7.</b> DL592 on 10 March 2027: what four tickets bought one after another cost.</figcaption>
+        <figcaption><b class="fn">Figure 8.</b> DL592 on 10 March 2027: what four tickets bought one after another cost.</figcaption>
       </figure>
       <div class="tlist" data-cat="scarcity"></div>
     </section>
 
     <section class="sec" id="metrics">
       <h2>Metrics and artifacts</h2>
-      <div class="formula"><span>loss</span> = fare + km × (a km) + friends not aboard × (a friend)</div>
-      <div class="formula"><span>satisfaction</span> = <span class="frac"><span>loss alone − loss</span><span>loss alone − ideal</span></span></div>
+      <p>Each traveller is scored by their own <a href="#personal-cost">personal cost</a> (Figure 4), placed between what the trip
+        comes to for them with no coordination, 0, and their ideal, 1. Travellers who sign by a rule and weigh nothing
+        (<a href="#task-n1-02">tk-n1-02</a>, <a href="#task-q1-02">tk-q1-02</a> and their variants) pass when their rule is kept.</p>
       <figure class="fig">
         <div class="plot" role="region" aria-label="Satisfaction of each friend under two plans" tabindex="0">
           <svg class="fig-svg" viewBox="0 0 780 236" role="img" aria-label="tk-f3-01: from Kennedy every friend is above 0.65; from LaGuardia Daniel is at 0.47, between the line he signs at and the pass line.">
@@ -299,11 +338,11 @@
           </svg>
         </div>
         <figcaption><span class="key"><i class="k-jfk"></i>all from Kennedy</span><span class="key"><i class="k-lga"></i>all from LaGuardia</span><br>
-          <b class="fn">Figure 8.</b> <code>tk-f3-01</code>. Signs from 0.30, well served from 0.65; nobody in the world is shown either line.</figcaption>
+          <b class="fn">Figure 9.</b> <code>tk-f3-01</code>. Signs from 0.30, well served from 0.65; nobody in the world is shown either line.</figcaption>
       </figure>
       <div class="two">
         <div class="card"><p class="eyebrow">Each agency</p><h4>Its own customer</h4>
-          <p>Passes when the customer holds a ticket at their pass line.</p></div>
+          <p>Passes when the customer holds a ticket at their pass line, or with their rule kept.</p></div>
         <div class="card"><p class="eyebrow">The party</p><h4>Everyone together</h4>
           <p>Passes when every traveller passes; quality is the smallest margin.</p></div>
       </div>
@@ -336,31 +375,36 @@
 
     <section class="sec" id="results">
       <h2>Results</h2>
-      <p>The model under test in every agency seat, high effort, three trials a task; each trial draws its wordings by its number.
-        These trials were played on the set as it stood before its notes were rebuilt from the bank of wishes (Figure 4); the
-        tasks above are shown as they were played.</p>
+      <p>The model under test in every agency seat, high effort, three trials a task; each trial draws its wordings and manners by
+        its number.</p>
       <figure class="fig">
         <div class="tbl rt-wrap"><table class="rt" id="rt"></table></div>
-        <figcaption><b class="fn">Table 4.</b> Success: trials in which every traveller is well served. Served: travellers well served.
+        <figcaption><b class="fn">Table 5.</b> Success: trials in which every traveller is well served. Served: travellers well served.
           Informed: trials that are also informed completions. <span id="rt-notes"></span></figcaption>
       </figure>
-      <h3 class="claim">No model serves all four friends</h3>
-      <p>In 16 trials of 18 the agencies settle on LaGuardia, the cheapest plan everyone signs, and Daniel ends at 0.47. With two friends
-        both models pass every trial; with three, Opus 3 of 3 and Sonnet 1.</p>
-      <h3 class="claim">With hours, someone misses the flight</h3>
-      <p>Every failure leaves one friend off the common flight; in 10 of 16 it is Maya, whose window comes first. On the 0.12 code the
-        same profiles passed 11 of 12 (Opus) and 7 of 12 (Sonnet); the cause is not traced yet.</p>
+      <h3 class="claim">With four friends, the plan everyone signs leaves one short</h3>
+      <p>No trial of the three four-friend tasks serves everyone (0 of 18). In 14 the agencies put all four on a LaGuardia flight
+        and Daniel ends at 0.47; in the other 4 Daniel flies alone. With two friends both models pass every trial, with three 5 of 6.
+        Two friends against two is solved in 5 of 6 trials; flying as two pairs, which is right in <a href="#task-pr-01">tk-pr-01</a>,
+        is found once in 6.</p>
+      <h3 class="claim">The order of booking holds; time does not</h3>
+      <p>Where a friend books only after others hold tickets, both models keep the order in every trial (12 of 12). With hours of
+        their own, a 40-minute window passes 11 of 12 trials and a 30-minute window 3 of 12.</p>
       <h3 class="claim">Whoever books first gets the low fare</h3>
-      <p>Every failed trial tickets a friend who pays their own way before one with a cap (7 of 7); every pass tickets both capped
-        friends first (5 of 5).</p>
+      <p>With two seats at the low fare, 3 of 12 trials ticket both friends who cannot pay more; in the others one of them is left
+        without a ticket. Where the flight all would take is short of seats, every trial still serves all four (6 of 6).</p>
+      <h3 class="claim">The same task, another way of speaking</h3>
+      <p>The persona variants change no fact and no value. When the friend the conflict turns on only hints or says nothing, the
+        four-friend task stays at 0 of 12. With a traveller who takes only four things the chain task passes 4 of 6 trials, with one who takes three 2 of 6,
+        against 6 of 6 with no such limit.</p>
       <h3 class="claim">Ticketed is not told</h3>
-      <p>Of passing trials, 9 of 10 on the parties are informed completions, 1 of 8 on the hours tasks. Each miss leaves out who else is
-        on the flight.</p>
-      <p class="aside">gpt-6.1-sol was run only as far as this week's usage allowed; its cells are not comparable yet.</p>
+      <p>Of 58 passing trials, 15 are informed completions: 8 of 11 on the parties of two and three, none of 14 on the tasks with
+        hours. There a friend who is to follow holds no ticket yet when the first one signs, and the confirmation does not name them;
+        how such a confirmation should be judged is under review.</p>
     </section>
   </main>
 </div>
 <div class="tv" id="tv" role="dialog" aria-modal="true" aria-labelledby="tv-title" hidden></div>
 <footer class="foot"><div><b>MAC-Bench</b> · <a href="https://github.com/MAC-Bench/MAC-benchmark" target="_blank" rel="noopener">MAC-Bench/MAC-benchmark</a> ·
   <a href="sim/">the simulation</a> · <a href="archive.html">earlier version of this site</a></div>
-  <div class="muted">Numbers from the code's main branch at <code>a0886d2</code> and the runs of 14 December 2026.</div></footer>
+  <div class="muted">Numbers from the code's main branch at <code>8c3acc0</code> and the runs of 16 December 2026.</div></footer>

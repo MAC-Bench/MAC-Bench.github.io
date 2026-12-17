@@ -1,4 +1,4 @@
-// Persona card, Figure 4: how a traveller's note is built, one axis at a time. Reads data/personas.json (embedded as
+// Persona card, Figure 5: how a traveller's note is built, one axis at a time. Reads data/personas.json (embedded as
 // #personas-data), written by tools/export_personas.py from the code's profiles.layers: for each traveller, profile and
 // episode, the note after each of six steps, the cells of the bank its wishes come from, and what it says in the episode.
 (function () {

@@ -3,8 +3,8 @@
 Laid out after the report pages of research benchmarks: a title over a short lead, a contents column that follows the reader,
 few words, and figures that carry the argument. The report (src/site/report.html) has six sections: at a glance, framework,
 persona card, tasks, metrics and artifacts, results. Its figures read two files that tools/export_report.py writes:
-data/report_results.json (every trial of the set of eleven) and data/report_tasks.json (the setup of every task, opened from
-its link at #task-<id>). The persona card's Figure 4 reads data/personas.json, which tools/export_personas.py writes.
+data/report_results.json (every trial of the set of eighteen) and data/report_tasks.json (the setup of every task, opened from
+its link at #task-<id>). The persona card's Figure 5 reads data/personas.json, which tools/export_personas.py writes.
 """
 from __future__ import annotations
 
