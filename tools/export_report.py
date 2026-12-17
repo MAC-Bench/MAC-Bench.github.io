@@ -9,7 +9,9 @@ task docs (docs/tasks/ma3/): travellers, profiles, values or rules, the plans th
 
 data/report_results.json: every trial of every task and model, from the scores of the runs. A cell is read from the first of
 the run folders that holds it, and each trial says whether it was played on the task file of the set (same digest) or on the
-file the task had before it joined the set (the same notes and cards).
+file the task had before it joined the set (the same notes and cards). Informed completion is read from `informed.json`
+beside a trial's score where the code's `tools/rescore_informed.py` has written one: the same record under the rule the
+code has now (a friend counts by a ticket).
 """
 import argparse
 import datetime
@@ -184,6 +186,9 @@ def trials(runs, folder, tag, task, sha):
             continue
         g = json.load(open(s))["negotiation"]
         informed = g.get("informed") or {}
+        again = p.replace("attempt.json", "informed.json")           # scored again by the code's present rule (tools/rescore_informed.py)
+        if os.path.exists(again):
+            informed = json.load(open(again))
         if "deadline" in g:                                               # by rule: a traveller passes when their rule is kept
             r = g["deadline"]
             row = {"passed": r["passed"], "n": len(r["travellers"]), "ok": bool(r["all_pass"]), "sat": {}}

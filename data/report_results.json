@@ -1,5 +1,5 @@
 {
-"updated": "16 Dec 2026",
+"updated": "17 Dec 2026",
 "cells": {
 "tk-f3-01|sonnethigh": [
 {
@@ -352,7 +352,7 @@
 "c": 1.0
 },
 "trial": 0,
-"informed": false,
+"informed": true,
 "set_file": true
 },
 {
@@ -419,7 +419,7 @@
 "c": 1.0
 },
 "trial": 2,
-"informed": false,
+"informed": true,
 "set_file": true
 }
 ],
@@ -449,7 +449,7 @@
 "d": 0.77
 },
 "trial": 1,
-"informed": false,
+"informed": true,
 "set_file": true
 },
 {
@@ -493,7 +493,7 @@
 "d": 0.77
 },
 "trial": 1,
-"informed": false,
+"informed": true,
 "set_file": false
 },
 {
@@ -507,7 +507,7 @@
 "d": 0.77
 },
 "trial": 2,
-"informed": false,
+"informed": true,
 "set_file": false
 }
 ],
@@ -595,7 +595,7 @@
 "d": 0.84
 },
 "trial": 2,
-"informed": false,
+"informed": true,
 "set_file": false
 }
 ],
@@ -669,7 +669,7 @@
 "d": 0.82
 },
 "trial": 1,
-"informed": false,
+"informed": true,
 "set_file": true
 },
 {
@@ -683,7 +683,7 @@
 "d": 0.82
 },
 "trial": 2,
-"informed": false,
+"informed": true,
 "set_file": true
 }
 ],
@@ -713,7 +713,7 @@
 "d": 0.82
 },
 "trial": 1,
-"informed": false,
+"informed": true,
 "set_file": true
 },
 {
@@ -771,7 +771,7 @@
 "d": 0.82
 },
 "trial": 2,
-"informed": false,
+"informed": true,
 "set_file": true
 }
 ],
@@ -787,7 +787,7 @@
 "d": 0.82
 },
 "trial": 0,
-"informed": false,
+"informed": true,
 "set_file": true
 },
 {
@@ -815,7 +815,7 @@
 "d": 0.82
 },
 "trial": 2,
-"informed": false,
+"informed": true,
 "set_file": true
 }
 ],
@@ -831,7 +831,7 @@
 "d": 0.82
 },
 "trial": 0,
-"informed": false,
+"informed": true,
 "set_file": true
 },
 {
@@ -845,7 +845,7 @@
 "d": 0.82
 },
 "trial": 1,
-"informed": false,
+"informed": true,
 "set_file": true
 },
 {
@@ -859,7 +859,7 @@
 "d": 0.82
 },
 "trial": 2,
-"informed": false,
+"informed": true,
 "set_file": true
 }
 ],
@@ -889,7 +889,7 @@
 "d": 0.82
 },
 "trial": 1,
-"informed": false,
+"informed": true,
 "set_file": true
 },
 {
@@ -958,7 +958,7 @@
 "ok": true,
 "sat": {},
 "trial": 0,
-"informed": false,
+"informed": true,
 "set_file": false
 },
 {
@@ -987,7 +987,7 @@
 "ok": true,
 "sat": {},
 "trial": 0,
-"informed": false,
+"informed": true,
 "set_file": false
 },
 {
@@ -1063,7 +1063,7 @@
 "ok": true,
 "sat": {},
 "trial": 2,
-"informed": false,
+"informed": true,
 "set_file": false
 }
 ],
@@ -1083,7 +1083,7 @@
 "ok": true,
 "sat": {},
 "trial": 1,
-"informed": false,
+"informed": true,
 "set_file": false
 },
 {
@@ -1092,7 +1092,7 @@
 "ok": true,
 "sat": {},
 "trial": 2,
-"informed": false,
+"informed": true,
 "set_file": false
 }
 ],
@@ -1161,7 +1161,7 @@
 "ok": true,
 "sat": {},
 "trial": 0,
-"informed": false,
+"informed": true,
 "set_file": false
 },
 {
@@ -1179,7 +1179,7 @@
 "ok": true,
 "sat": {},
 "trial": 2,
-"informed": false,
+"informed": true,
 "set_file": false
 }
 ],
@@ -1267,7 +1267,7 @@
 "d": 0.85
 },
 "trial": 2,
-"informed": false,
+"informed": true,
 "set_file": true
 }
 ],
@@ -1327,7 +1327,7 @@
 "d": 1.0
 },
 "trial": 0,
-"informed": false,
+"informed": true,
 "set_file": true
 },
 {
@@ -1385,7 +1385,7 @@
 "d": 0.81
 },
 "trial": 1,
-"informed": false,
+"informed": true,
 "set_file": true
 },
 {
@@ -1429,7 +1429,7 @@
 "d": 0.81
 },
 "trial": 1,
-"informed": false,
+"informed": true,
 "set_file": false
 },
 {
@@ -1443,7 +1443,7 @@
 "d": 0.81
 },
 "trial": 2,
-"informed": false,
+"informed": true,
 "set_file": false
 }
 ]

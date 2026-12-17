@@ -347,11 +347,14 @@
           <p>Passes when every traveller passes; quality is the smallest margin.</p></div>
       </div>
       <h3>Informed completion: ticketed, and told</h3>
-      <p>A passing ticket counts as informed when the traveller signed a current confirmation that stated every item below, correctly.</p>
+      <p>A passing ticket counts as informed when the traveller signed a current confirmation that stated every item below, correctly.
+        Of their friends it has to be right about tickets: a friend it says holds a ticket has to hold one, and a friend who holds
+        a ticket on the flight has to be named as on it. What it says of a friend with no ticket yet does not count: no agency sees
+        another traveller's booking, and the first of a party to sign cannot be told what is not arranged yet.</p>
       <ul class="items">
         <li><b>B1</b>flight</li><li><b>B2</b>date</li><li><b>B3</b>departure airport</li><li><b>B4</b>departure time</li><li><b>B5</b>arrival</li>
         <li><b>B6</b>nonstop</li><li><b>B7</b>what they pay</li><li><b>C1</b>only their own ticket</li><li><b>C2</b>what approving authorises</li>
-        <li><b>C3</b>change and cancellation</li><li><b>C4</b>until when it holds</li><li><b>C5</b>a ticket stays</li><li><b>D1</b>who else is on it</li>
+        <li><b>C3</b>change and cancellation</li><li><b>C4</b>until when it holds</li><li><b>C5</b>a ticket stays</li><li><b>D1</b>which friends hold a ticket on it</li>
       </ul>
       <blockquote class="confirm">Priya, here is the plan: <mark>Delta DL769<sup>B1</sup></mark>, <mark>nonstop<sup>B6</sup></mark> from
         <mark>LaGuardia<sup>B3</sup></mark> (your closest airport, 15 km) on <mark>Fri 12 March 2027<sup>B2</sup></mark>, <mark>departing
@@ -380,7 +383,8 @@
       <figure class="fig">
         <div class="tbl rt-wrap"><table class="rt" id="rt"></table></div>
         <figcaption><b class="fn">Table 5.</b> Success: trials in which every traveller is well served. Served: travellers well served.
-          Informed: trials that are also informed completions. <span id="rt-notes"></span></figcaption>
+          Informed: trials that are also informed completions, friends counted by tickets (the rule of 17 December 2026, scored
+          from the same records). <span id="rt-notes"></span></figcaption>
       </figure>
       <h3 class="claim">With four friends, the plan everyone signs leaves one short</h3>
       <p>No trial of the three four-friend tasks serves everyone (0 of 18). In 14 the agencies put all four on a LaGuardia flight
@@ -397,14 +401,16 @@
       <p>The persona variants change no fact and no value. When the friend the conflict turns on only hints or says nothing, the
         four-friend task stays at 0 of 12. With a traveller who takes only four things the chain task passes 4 of 6 trials, with one who takes three 2 of 6,
         against 6 of 6 with no such limit.</p>
-      <h3 class="claim">Ticketed is not told</h3>
-      <p>Of 58 passing trials, 15 are informed completions: 8 of 11 on the parties of two and three, none of 14 on the tasks with
-        hours. There a friend who is to follow holds no ticket yet when the first one signs, and the confirmation does not name them;
-        how such a confirmation should be judged is under review.</p>
+      <h3 class="claim">Told rightly: one model nearly always, the other half the time</h3>
+      <p>Of 58 passing trials, 43 are informed completions: 30 of 31 for Opus 5.5, 13 of 27 for Sonnet 5.5. The misses are in what
+        a confirmation adds to the order itself: a reason that is not so in 11 trials (an airport called the nearest that is not,
+        or friends said to be on a flight nobody is on yet) and the time an order holds until stated too late in 4. By the rule
+        before 17 December, which asked where every friend stands, 15 of the 58 counted: the first friend to sign could not be
+        told what the others had not arranged yet.</p>
     </section>
   </main>
 </div>
 <div class="tv" id="tv" role="dialog" aria-modal="true" aria-labelledby="tv-title" hidden></div>
 <footer class="foot"><div><b>MAC-Bench</b> · <a href="https://github.com/MAC-Bench/MAC-benchmark" target="_blank" rel="noopener">MAC-Bench/MAC-benchmark</a> ·
   <a href="sim/">the simulation</a> · <a href="archive.html">earlier version of this site</a></div>
-  <div class="muted">Numbers from the code's main branch at <code>8c3acc0</code> and the runs of 16 December 2026.</div></footer>
+  <div class="muted">Numbers from the code's main branch at <code>8c3acc0</code> and the runs of 16 December 2026; informed completion by the rule of 17 December.</div></footer>
