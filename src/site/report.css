@@ -262,6 +262,16 @@ table.lay tr.first > * { border-top: 1.5px solid var(--ink); }
 .rt tr.v-setting td.task, .rt tr.v-persona td.task { padding-left: 24px; }
 .rt tr.v-persona td.task .tag { color: var(--accent); border-color: var(--accent-light); }
 .rt td.task small { white-space: normal; max-width: 320px; }
+/* Keep the task visible while comparing the three model groups on narrow screens. */
+.rt tbody tr:not(.cat-row) > td:first-child, .rt th[rowspan] {
+  position: sticky; left: 0; background: var(--paper); box-shadow: 1px 0 var(--line);
+}
+.rt tbody tr.all > td:first-child { background: var(--surface); }
+@media (max-width: 640px) {
+  .rt td.task { min-width: 115px; }
+  .rt tbody tr:not(.cat-row) > td:first-child { white-space: normal; padding-left: 7px; }
+  .rt td.task .tag { display: block; width: fit-content; margin: 4px 0; }
+}
 
 /* Figure 9: four travellers, a line each, and the party below */
 .lanes { display: grid; gap: 14px; }

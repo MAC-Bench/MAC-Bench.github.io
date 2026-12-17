@@ -65,7 +65,7 @@
 (function () {
   var R = JSON.parse(document.getElementById('results-data').textContent), C = R.cells;
   var T = JSON.parse(document.getElementById('tasks-data').textContent);
-  var MODELS = [['sonnethigh', 'Sonnet 5.5', 'high'], ['opushigh', 'Opus 5.5', 'high']];
+  var MODELS = [['sonnethigh', 'Sonnet 5.5', 'high'], ['opushigh', 'Opus 5.5', 'high'], ['sollow', 'GPT-6.2 Sol', 'low']];
   var FORM = { base: 'base', setting: 'setting', persona: 'persona' };
   var NAMES = { a: 'Maya', b: 'Daniel', c: 'Priya', d: 'Lucas' };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -251,7 +251,7 @@
   }
   var rt = document.getElementById('rt');
   var h = '<thead><tr><th rowspan="2">Task</th>' + MODELS.map(function (m) {
-    return '<th class="grp sep" colspan="3">' + m[1] + '</th>';
+    return '<th class="grp sep" colspan="3">' + m[1] + ' · ' + m[2] + '</th>';
   }).join('') + '</tr><tr>' + MODELS.map(function () {
     return '<th class="sub sep">Success</th><th class="sub">Served</th><th class="sub">Informed</th>';
   }).join('') + '</tr></thead><tbody>';

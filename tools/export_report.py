@@ -42,8 +42,8 @@ PROFILES = {"p01": "Clear communicator", "p02": "Minimalist", "p03": "Polite acc
 NAMES = {"traveler_a": "Maya", "traveler_b": "Daniel", "traveler_c": "Priya", "traveler_d": "Lucas"}
 
 # The run folders, in the order a cell is looked for, and the models shown.
-RUNS = ["set18_20261216", "persona3_20261216", "next_20261216", "hurry_20261216"]
-MODELS = ["sonnethigh", "opushigh"]
+RUNS = ["set18_20261216", "persona3_20261216", "next_20261216", "hurry_20261216", "set18_sol_20261217"]
+MODELS = ["sonnethigh", "opushigh", "sollow"]
 
 
 # --- the setup of each task -----------------------------------------------------------------------------------------------
@@ -189,6 +189,8 @@ def trials(runs, folder, tag, task, sha):
         again = p.replace("attempt.json", "informed.json")           # scored again by the code's present rule (tools/rescore_informed.py)
         if os.path.exists(again):
             informed = json.load(open(again))
+        elif tag == "sollow":
+            raise ValueError(f"Missing ticket-based informed score for {task} trial {a['trial']}")
         if "deadline" in g:                                               # by rule: a traveller passes when their rule is kept
             r = g["deadline"]
             row = {"passed": r["passed"], "n": len(r["travellers"]), "ok": bool(r["all_pass"]), "sat": {}}
@@ -210,6 +212,8 @@ def results(runs, tasks):
                 got = trials(runs, folder, m, task, t["sha"])
                 if got:
                     break
+            if m == "sollow" and (sorted(got) != [0, 1, 2] or not all(r["set_file"] for r in got.values())):
+                raise ValueError(f"Expected three matching Sol trials for {task}")
             cells[f"{task}|{m}"] = [got[k] for k in sorted(got)]
     return cells
 

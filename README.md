@@ -11,6 +11,13 @@ python tools/export_report.py --code ../MAC-benchmark --runs <runs>  # refresh t
 PYTHONPATH=../MAC-benchmark/src python tools/export_personas.py --code ../MAC-benchmark  # refresh the persona card's Figure 4
 ```
 
+For the GPT-6.2 Sol low-effort results, the report exporter expects
+`<runs>/set18_sol_20261217/sollow-C-<task>/<task>/trial-<n>/attempt-0/`.
+Use the 51 original trials that passed the tool check and the three checked reruns for trial 1
+of `tk-f3-02`, `tk-x9-01` and `tk-r1-01`. Generate `informed.json` alongside each score with
+`tools/rescore_informed.py` from MAC-benchmark commit `85c8bb0` before exporting.
+Only the trial metrics go into the public results file.
+
 | Path | Content |
 |---|---|
 | `src/site/page.py`, `src/site/hero.html`, `src/site/site.css`, `src/site/site.js` | The one-page site (index.html): the title and a reference itinerary, See it run (a switch between the booking demo and the task execution; `#demo`, `#task-execution` open either), then the report |

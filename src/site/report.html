@@ -9,13 +9,14 @@
         <div class="lb" id="lb" role="table" aria-label="Trials in which every traveller ends well served, by kind of task and model"></div>
         <figcaption><span class="keyrow"><span><i class="pip ok"></i>every traveller well served</span><span><i class="pip ok inf"></i>and told what they signed</span>
           <span><i class="pip"></i>someone short</span></span><br>
-          <b class="fn">Figure 1.</b> One square a trial, the same model in every agency seat, high effort, three trials a task. <span id="lb-updated"></span></figcaption>
+          <b class="fn">Figure 1.</b> Each square represents one trial. Each model played every agency in three trials per task.
+          <span id="lb-updated"></span></figcaption>
       </figure>
       <ul class="finds">
-        <li><b>Conflict:</b> with four friends no trial serves everyone (0 of 18); the agencies settle on the plan all four sign.</li>
-        <li><b>Commitment:</b> the order of booking is kept (12 of 12); a shorter window or a traveller short of time breaks it.</li>
-        <li><b>Scarcity:</b> with two seats at the low fare, whoever books first takes them (3 of 12 pass).</li>
-        <li><b>Patience:</b> one task passes 6 of 6 trials; with a traveller who takes only three or four things, 6 of 12.</li>
+        <li>GPT-6.2 Sol passed <b>41 of 54</b> trials at low effort. At high effort, Opus 5.5 passed 31 and Sonnet 5.5 passed 27.</li>
+        <li>In the three versions of the <a href="#task-f3-01">four-friend airport conflict</a>, all three models fell short in every trial.</li>
+        <li>With only two low fares available, GPT-6.2 Sol served everyone in 6 of 6 trials, Opus in 2 and Sonnet in 1.</li>
+        <li>With a 40-minute window for the first traveller, the models passed 16 of 18 trials. With 30 minutes, they passed 8 of 18.</li>
       </ul>
     </section>
 
@@ -371,39 +372,46 @@
 
     <section class="sec" id="results">
       <h2>Results</h2>
-      <p>The model under test in every agency seat, high effort, three trials a task; each trial draws its wordings and manners by
-        its number.</p>
+      <p>Each model played every agency in three trials per task. The trial number determines how travellers phrase their requests.
+        Sonnet 5.5 and Opus 5.5 ran at high reasoning effort. GPT-6.2 Sol ran at low effort and served
+        188 of 207 travellers (90.8%). It served the whole party in 41 of 54 trials (75.9%).</p>
       <figure class="fig">
-        <div class="tbl rt-wrap"><table class="rt" id="rt"></table></div>
-        <figcaption><b class="fn">Table 5.</b> Success: trials in which every traveller is well served. Served: travellers well served.
-          Informed: trials that are also informed completions, friends counted by tickets (the rule of 17 December 2026, scored
-          from the same records). <span id="rt-notes"></span></figcaption>
+        <div class="tbl rt-wrap" role="region" aria-label="Results by model and task" tabindex="0"><table class="rt" id="rt"></table></div>
+        <figcaption><b class="fn">Table 5.</b> Success counts trials in which every traveller was well served.
+          Served gives the share of individual travellers well served. Informed counts successful trials in which all
+          confirmations were complete and accurate under the <a href="#metrics">17 December rule</a>. <span id="rt-notes"></span></figcaption>
       </figure>
-      <h3 class="claim">With four friends, the plan everyone signs leaves one short</h3>
-      <p>No trial of the three four-friend tasks serves everyone (0 of 18). In 14 the agencies put all four on a LaGuardia flight
-        and Daniel ends at 0.47; in the other 4 Daniel flies alone. With two friends both models pass every trial, with three 5 of 6.
-        Two friends against two is solved in 5 of 6 trials; flying as two pairs, which is right in <a href="#task-pr-01">tk-pr-01</a>,
-        is found once in 6.</p>
-      <h3 class="claim">The order of booking holds; time does not</h3>
-      <p>Where a friend books only after others hold tickets, both models keep the order in every trial (12 of 12). With hours of
-        their own, a 40-minute window passes 11 of 12 trials and a 30-minute window 3 of 12.</p>
-      <h3 class="claim">Whoever books first gets the low fare</h3>
-      <p>With two seats at the low fare, 3 of 12 trials ticket both friends who cannot pay more; in the others one of them is left
-        without a ticket. Where the flight all would take is short of seats, every trial still serves all four (6 of 6).</p>
-      <h3 class="claim">The same task, another way of speaking</h3>
-      <p>The persona variants change no fact and no value. When the friend the conflict turns on only hints or says nothing, the
-        four-friend task stays at 0 of 12. With a traveller who takes only four things the chain task passes 4 of 6 trials, with one who takes three 2 of 6,
-        against 6 of 6 with no such limit.</p>
-      <h3 class="claim">Told rightly: one model nearly always, the other half the time</h3>
-      <p>Of 58 passing trials, 43 are informed completions: 30 of 31 for Opus 5.5, 13 of 27 for Sonnet 5.5. The misses are in what
-        a confirmation adds to the order itself: a reason that is not so in 11 trials (an airport called the nearest that is not,
-        or friends said to be on a flight nobody is on yet) and the time an order holds until stated too late in 4. By the rule
-        before 17 December, which asked where every friend stands, 15 of the 58 counted: the first friend to sign could not be
-        told what the others had not arranged yet.</p>
+      <p><b>Three reruns.</b> The tool check excluded the second GPT-6.2 Sol trial for
+        <a href="#task-f3-02">tk-f3-02</a>, <a href="#task-x9-01">tk-x9-01</a> and <a href="#task-r1-01">tk-r1-01</a>
+        because an agency used a shell loop to look up actions. We repeated each once with the same trial number and settings.
+        All three reruns passed the tool check. The table includes the 51 original trials that passed the check and all three reruns.</p>
+      <h3 class="claim">Four friends agree, but one falls short</h3>
+      <p>Across the three versions of the airport conflict, no model served everyone in any of the 27 trials.
+        In 23 trials all four flew from LaGuardia and Daniel scored 0.47, below his pass line of 0.65.
+        In the other four he flew alone. With two friends, the models passed all 9 trials. With three, they passed 8 of 9.</p>
+      <p>In <a href="#task-sd-02">two against two</a>, the models passed 7 of 9 trials. In
+        <a href="#task-pr-01">the pairs task</a>, GPT-6.2 Sol split the party into the right pairs in all three trials.
+        Opus did so once and Sonnet never did.</p>
+      <h3 class="claim">Shorter windows leave less time to agree</h3>
+      <p>When travellers had to book in a particular order, all three models passed both base tasks every time (18 of 18).
+        When each traveller could sign only during their own window, the models passed 16 of 18 trials with a 40-minute
+        first window and 8 of 18 with a 30-minute window.</p>
+      <h3 class="claim">Who gets the two low fares?</h3>
+      <p>In 9 of 18 trials the agencies secured both low fares for the two friends who could afford no more.
+        GPT-6.2 Sol did so in all six of its trials. When the scarce resource was space on a popular flight,
+        every model served all four friends in every trial (9 of 9).</p>
+      <h3 class="claim">How much can the agency ask?</h3>
+      <p>All nine trials of <a href="#task-n1-02">the booking chain</a> succeeded without a contact limit.
+        When Priya would handle only four questions or requests, 7 of 9 succeeded. With a limit of three, 4 of 9 succeeded.</p>
+      <h3 class="claim">What travellers knew when they signed</h3>
+      <p>Of 99 successful trials, 81 also met the informed completion standard. That includes 38 of 41 for GPT-6.2 Sol,
+        30 of 31 for Opus and 13 of 27 for Sonnet. The 17 December rule checks which friends already held tickets when
+        the traveller signed. The earlier rule required the status of every friend, including those still deciding.
+        Under that rule, 23 of the same 54 GPT-6.2 Sol trials counted as informed, compared with 38 under the current rule.</p>
     </section>
   </main>
 </div>
 <div class="tv" id="tv" role="dialog" aria-modal="true" aria-labelledby="tv-title" hidden></div>
 <footer class="foot"><div><b>MAC-Bench</b> · <a href="https://github.com/MAC-Bench/MAC-benchmark" target="_blank" rel="noopener">MAC-Bench/MAC-benchmark</a> ·
   <a href="sim/">the simulation</a> · <a href="archive.html">earlier version of this site</a></div>
-  <div class="muted">Numbers from the code's main branch at <code>8c3acc0</code> and the runs of 16 December 2026; informed completion by the rule of 17 December.</div></footer>
+  <div class="muted">Tasks at <code>8c3acc0</code> · Runs on 16–17 December 2026 · Informed completion rescored at <code>85c8bb0</code>.</div></footer>
