@@ -111,8 +111,8 @@ td.sat.ok { color: var(--accent); }
 .items li { display: flex; gap: 8px; align-items: baseline; }
 .items li b { font: 600 11.5px var(--mono); color: var(--accent); min-width: 22px; }
 @media (max-width: 860px) {
-  .grid2, .cats, .quotes { grid-template-columns: 1fr; }
-  .steps, .acts { grid-template-columns: 1fr; }
+  .grid2, .cats, .quotes { grid-template-columns: minmax(0, 1fr); }
+  .steps, .acts { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* framework diagrams: boxes, labelled arrows, lifelines */
@@ -247,7 +247,8 @@ table.pm th { letter-spacing: .04em; font-size: 10.5px; }
 .pc .formula { font-size: 17px; flex-wrap: wrap; padding: 10px 16px; }
 .pc .formula > span:first-child { font-weight: 600; }
 .pc .frac { font-size: 15px; }
-@media (max-width: 820px) { .pc-main { grid-template-columns: 1fr; } }
+@media (max-width: 820px) { .pc-main { grid-template-columns: minmax(0, 1fr); } .pc > *, .pc-main > * { min-width: 0; } }
+@media (max-width: 520px) { .pc-main { padding: 12px; } .pc-sum td:first-child, .pc-sum td.num { white-space: normal; } }
 @media (prefers-reduced-motion: reduce) { .pc-dot { transition: none; } }
 
 /* Table 4: the layout of the set, and the forms of a task in Table 5 */
@@ -331,3 +332,6 @@ table.lay tr.first > * { border-top: 1.5px solid var(--ink); }
   .ln-out { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .ln-track .dot { transition: none; } }
+
+/* the three kinds of task stand in one column on a narrow screen (their rule comes after the narrow one above, and would win) */
+@media (max-width: 860px) { .cats, .quotes { grid-template-columns: minmax(0, 1fr); } }

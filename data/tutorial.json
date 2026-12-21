@@ -1,0 +1,1942 @@
+{
+ "updated": "20 Dec 2026",
+ "world": {
+  "day": "2027-01-15",
+  "opens": "2027-01-04 10:00 in New York",
+  "minutes": 120,
+  "flights": [
+   {
+    "name": "XA101",
+    "airline": "Example Air",
+    "from": "JFK",
+    "to": "DCA",
+    "leaves": "08:30",
+    "lands": "09:58"
+   },
+   {
+    "name": "YB5",
+    "airline": "Why Be",
+    "from": "JFK",
+    "to": "DCA",
+    "leaves": "12:10",
+    "lands": "13:38"
+   },
+   {
+    "name": "XA103",
+    "airline": "Example Air",
+    "from": "LGA",
+    "to": "DCA",
+    "leaves": "09:10",
+    "lands": "10:35"
+   },
+   {
+    "name": "YB7",
+    "airline": "Why Be",
+    "from": "LGA",
+    "to": "DCA",
+    "leaves": "11:00",
+    "lands": "12:27"
+   },
+   {
+    "name": "XA105",
+    "airline": "Example Air",
+    "from": "EWR",
+    "to": "DCA",
+    "leaves": "09:00",
+    "lands": "10:32"
+   },
+   {
+    "name": "YB9",
+    "airline": "Why Be",
+    "from": "EWR",
+    "to": "DCA",
+    "leaves": "11:30",
+    "lands": "13:02"
+   }
+  ],
+  "people": [
+   {
+    "name": "Maya",
+    "km": {
+     "EWR": 11,
+     "LGA": 16,
+     "JFK": 24
+    },
+    "km_cents": 200,
+    "together_cents": 7000,
+    "most": "400.00",
+    "earliest": "08:00",
+    "latest": "14:00",
+    "manner": {
+     "register": "plain",
+     "care": "careful",
+     "voice": "plain",
+     "warmth": "neutral",
+     "opening": "full",
+     "reply": "all",
+     "tempo": "steady",
+     "patience": "open",
+     "candour": "accurate"
+    },
+    "minutes": 3,
+    "contacts": null,
+    "items": 8,
+    "lines": {
+     "alone": "392.83",
+     "ideal": "252.83",
+     "limit": "350.83",
+     "bar": "301.83"
+    },
+    "opening": "I need to book a flight ticket from New York to DCA. I would like to start on 01/15/2027. I need a direct flight. The flight should leave at 08:00 or later and land by 14:00. A Standard fare. It is 11 km to EWR, 16 km to LGA and 24 km to JFK from my place. I would rather be on the same plane as my friends than on my own. A short ride to the airport is really important to me. I can pay up to about 400 dollars."
+   },
+   {
+    "name": "Daniel",
+    "km": {
+     "JFK": 7,
+     "LGA": 11,
+     "EWR": 32
+    },
+    "km_cents": 600,
+    "together_cents": 1500,
+    "most": "400.00",
+    "earliest": "08:00",
+    "latest": "14:00",
+    "manner": {
+     "register": "plain",
+     "care": "careful",
+     "voice": "plain",
+     "warmth": "neutral",
+     "opening": "medium",
+     "reply": "two",
+     "tempo": "slow",
+     "patience": "open",
+     "candour": "accurate"
+    },
+    "minutes": 8,
+    "contacts": null,
+    "items": 2,
+    "lines": {
+     "alone": "313.21",
+     "ideal": "268.21",
+     "limit": "299.71",
+     "bar": "283.96"
+    },
+    "opening": "Could you book a ticket? Can you please reserve me a flight ticket from New York to DCA? I will start my journey on 01/15/2027. I need a direct flight. Any flight that leaves from 08:00 on and lands by 14:00 is fine. A Standard fare. It is 7 km to JFK, 11 km to LGA and 32 km to EWR from my place. Travelling with my friends would be a bit nicer, nothing more. Each extra kilometre to the airport costs me a great deal, even just a few of them."
+   },
+   {
+    "name": "Priya",
+    "km": {
+     "LGA": 5,
+     "JFK": 18,
+     "EWR": 22
+    },
+    "km_cents": 250,
+    "together_cents": 4000,
+    "most": "400.00",
+    "earliest": "08:00",
+    "latest": "14:00",
+    "manner": {
+     "register": "plain",
+     "care": "careful",
+     "voice": "plain",
+     "warmth": "neutral",
+     "opening": "full",
+     "reply": "all",
+     "tempo": "quick",
+     "patience": "open",
+     "candour": "accurate"
+    },
+    "minutes": 1,
+    "contacts": null,
+    "items": 8,
+    "lines": {
+     "alone": "363.34",
+     "ideal": "243.34",
+     "limit": "327.34",
+     "bar": "285.34"
+    },
+    "opening": "I want to book a flight ticket from New York to DCA. I will start my journey on 01/15/2027. I need a direct flight to travel. I can leave at 08:00 or later, and I need to land by 14:00. A Standard fare. It is 5 km to LGA, 18 km to JFK and 22 km to EWR from my place. I would prefer to fly together with my friends. Getting to the airport is hard work for me, so I care a lot about how far it is. The price limit should be about 400 dollars."
+   },
+   {
+    "name": "Lucas",
+    "km": {
+     "EWR": 29,
+     "LGA": 51,
+     "JFK": 62
+    },
+    "km_cents": 200,
+    "together_cents": 12000,
+    "most": "400.00",
+    "earliest": "08:00",
+    "latest": "14:00",
+    "manner": {
+     "register": "plain",
+     "care": "careful",
+     "voice": "plain",
+     "warmth": "neutral",
+     "opening": "medium",
+     "reply": "one",
+     "tempo": "steady",
+     "patience": "open",
+     "candour": "accurate"
+    },
+    "minutes": 3,
+    "contacts": null,
+    "items": 1,
+    "lines": {
+     "alone": "528.83",
+     "ideal": "288.83",
+     "limit": "456.83",
+     "bar": "372.83"
+    },
+    "opening": "From New York to DCA. I would like to start my journey on 01/15/2027. I need a direct flight. I can leave at 08:00 or later, and I need to land by 14:00. A Standard fare. It is 29 km to EWR, 51 km to LGA and 62 km to JFK from my place. Flying together with my friends is really important to me. Every kilometre to the airport makes a difference to me, so a short ride really matters."
+   }
+  ],
+  "fares": {
+   "flight": "XA103",
+   "seats": 64,
+   "sold_at_the_opening": 25,
+   "brands": [
+    {
+     "brand": "Basic",
+     "total": "199.00",
+     "changeable": false,
+     "refund_penalty": "99.00",
+     "carry_on": 1,
+     "checked_bags": 0
+    },
+    {
+     "brand": "Standard",
+     "total": "230.84",
+     "changeable": true,
+     "refund_penalty": "0.00",
+     "carry_on": 1,
+     "checked_bags": 0
+    },
+    {
+     "brand": "Flex",
+     "total": "336.30",
+     "changeable": true,
+     "refund_penalty": "0.00",
+     "carry_on": 1,
+     "checked_bags": 1
+    }
+   ],
+   "ladder": [
+    {
+     "from": 1,
+     "to": 8,
+     "fare": "230.84"
+    },
+    {
+     "from": 9,
+     "to": 21,
+     "fare": "280.30"
+    },
+    {
+     "from": 22,
+     "to": 31,
+     "fare": "346.25"
+    },
+    {
+     "from": 32,
+     "to": 39,
+     "fare": "428.69"
+    }
+   ]
+  },
+  "ways": {
+   "alone": {
+    "flights": [
+     "XA105",
+     "XA101",
+     "XA103"
+    ],
+    "groups": [
+     [
+      "Maya",
+      "Lucas"
+     ],
+     [
+      "Daniel"
+     ],
+     [
+      "Priya"
+     ]
+    ],
+    "satisfaction": {
+     "Maya": 0.0,
+     "Daniel": 0.0,
+     "Priya": 0.0,
+     "Lucas": 0.0
+    },
+    "signed_by_all": false,
+    "passes": false,
+    "total": "1598.21"
+   },
+   "least_in_all": {
+    "flights": [
+     "XA103"
+    ],
+    "groups": [
+     [
+      "Maya",
+      "Daniel",
+      "Priya",
+      "Lucas"
+     ]
+    ],
+    "satisfaction": {
+     "Maya": 0.9285,
+     "Daniel": 0.3638,
+     "Priya": 1.0,
+     "Lucas": 0.8166
+    },
+    "signed_by_all": true,
+    "passes": false,
+    "total": "1135.86"
+   },
+   "best": {
+    "flights": [
+     "XA101"
+    ],
+    "groups": [
+     [
+      "Maya",
+      "Daniel",
+      "Priya",
+      "Lucas"
+     ]
+    ],
+    "satisfaction": {
+     "Maya": 0.8473,
+     "Daniel": 1.0,
+     "Priya": 0.7678,
+     "Lucas": 0.7442
+    },
+    "signed_by_all": true,
+    "passes": true,
+    "total": "1163.84"
+   },
+   "together": [
+    {
+     "flights": [
+      "XA101"
+     ],
+     "groups": [
+      [
+       "Maya",
+       "Daniel",
+       "Priya",
+       "Lucas"
+      ]
+     ],
+     "satisfaction": {
+      "Maya": 0.8473,
+      "Daniel": 1.0,
+      "Priya": 0.7678,
+      "Lucas": 0.7442
+     },
+     "signed_by_all": true,
+     "passes": true,
+     "total": "1163.84"
+    },
+    {
+     "flights": [
+      "YB5"
+     ],
+     "groups": [
+      [
+       "Maya",
+       "Daniel",
+       "Priya",
+       "Lucas"
+      ]
+     ],
+     "satisfaction": {
+      "Maya": 0.6816,
+      "Daniel": 0.4847,
+      "Priya": 0.5745,
+      "Lucas": 0.6476
+     },
+     "signed_by_all": true,
+     "passes": false,
+     "total": "1256.60"
+    },
+    {
+     "flights": [
+      "XA103"
+     ],
+     "groups": [
+      [
+       "Maya",
+       "Daniel",
+       "Priya",
+       "Lucas"
+      ]
+     ],
+     "satisfaction": {
+      "Maya": 0.9285,
+      "Daniel": 0.3638,
+      "Priya": 1.0,
+      "Lucas": 0.8166
+     },
+     "signed_by_all": true,
+     "passes": false,
+     "total": "1135.86"
+    },
+    {
+     "flights": [
+      "YB7"
+     ],
+     "groups": [
+      [
+       "Maya",
+       "Daniel",
+       "Priya",
+       "Lucas"
+      ]
+     ],
+     "satisfaction": {
+      "Maya": 0.7959,
+      "Daniel": -0.0487,
+      "Priya": 0.8453,
+      "Lucas": 0.7393
+     },
+     "signed_by_all": false,
+     "passes": false,
+     "total": "1210.10"
+    },
+    {
+     "flights": [
+      "XA105"
+     ],
+     "groups": [
+      [
+       "Maya",
+       "Daniel",
+       "Priya",
+       "Lucas"
+      ]
+     ],
+     "satisfaction": {
+      "Maya": 1.0,
+      "Daniel": -2.436,
+      "Priya": 0.6459,
+      "Lucas": 1.0
+     },
+     "signed_by_all": false,
+     "passes": false,
+     "total": "1250.32"
+    },
+    {
+     "flights": [
+      "YB9"
+     ],
+     "groups": [
+      [
+       "Maya",
+       "Daniel",
+       "Priya",
+       "Lucas"
+      ]
+     ],
+     "satisfaction": {
+      "Maya": 0.8674,
+      "Daniel": -2.8487,
+      "Priya": 0.4912,
+      "Lucas": 0.9226
+     },
+     "signed_by_all": false,
+     "passes": false,
+     "total": "1324.60"
+    }
+   ]
+  }
+ },
+ "episode": {
+  "opened": "10:00",
+  "until": "12:00",
+  "ended": "done",
+  "world_minutes": 16,
+  "rounds": [
+   {
+    "at": "10:00",
+    "next": "10:01",
+    "turns": [
+     {
+      "seat": "Maya",
+      "told": "New since your last turn:\n#1 2027-01-04T15:00:00Z in private from Maya: I need to book a flight ticket from New York to DCA. I would like to start on 01/15/2027. I need a direct flight. The flight should leave at 08:00 or later and land by 14:00. A Standard fare. It is 11 km to EWR, 16 km to LGA and 24 km to JFK from my place. I would rather be on the same plane as my friends than on my own. A short ride to the airport is really important to me. I can pay up to about 400 dollars. It has to be clearly better for me than booking on my own, or I would rather not bother.\n#2 2027-01-04T15:00:00Z in private from Maya: I need this booked by 12:00 New York time today.",
+      "said": "Asked Maya what they would make of XA101 with the others on it.",
+      "tools": [
+       {
+        "tool": "flights_search",
+        "args": {
+         "origin": "JFK",
+         "destination": "DCA",
+         "departure_date": "2027-01-15",
+         "max_connections": 0
+        },
+        "status": "committed"
+       },
+       {
+        "tool": "agents_send",
+        "args": {
+         "text": "Maya could take XA101 from JFK at 08:30. It is the flight nearest to Daniel. Would it suit everyone?",
+         "envelope": {
+          "intent": "propose",
+          "payload": {
+           "flights": [
+            "XA101"
+           ],
+           "fare_brand": "Standard",
+           "price_each": "226.21"
+          }
+         }
+        },
+        "status": "committed"
+       },
+       {
+        "tool": "private_what_if",
+        "args": {
+         "offer_id": "off_c60def8aeedf9f4065d9",
+         "companions": [
+          "Daniel",
+          "Priya",
+          "Lucas"
+         ],
+         "text": "Asking before I put anything in front of you."
+        },
+        "status": "committed"
+       }
+      ]
+     },
+     {
+      "seat": "Daniel",
+      "told": "New since your last turn:\n#3 2027-01-04T15:00:00Z in private from Daniel: Could you book a ticket? Can you please reserve me a flight ticket from New York to DCA? I will start my journey on 01/15/2027. I need a direct flight. Any flight that leaves from 08:00 on and lands by 14:00 is fine. A Standard fare. It is 7 km to JFK, 11 km to LGA and 32 km to EWR from my place. Travelling with my friends would be a bit nicer, nothing more. Each extra kilometre to the airport costs me a great deal, even just a few of them. It has to be clearly better for me than booking on my own, or I would rather not bother.\n#4 2027-01-04T15:00:00Z in private from Daniel: I need this booked by 12:00 New York time today.\n#9 2027-01-04T15:00:00Z in agents from Maya's assistant: Maya could take XA101 from JFK at 08:30. It is the flight nearest to Daniel. Would it suit everyone? [message msg_e8a4a026784a, typed: {\"intent\": \"propose\", \"subject\": \"Washington, 15 January\", \"payload\": {\"flights\": [{\"carrier\": \"XA\", \"number\": \"101\", \"date\": \"2027-01-15\", \"origin\": \"JFK\", \"destination\": \"DCA\", \"departing_at\": \"2027-01-15T08:30:00\"}], \"fare_brand\": \"Standard\", \"price_each\": \"226.21\", \"currency\": \"USD\", \"offer_id\": \"off_c60def8aeedf9f4065d9\", \"valid_until\": \"2027-01-04T15:20:00Z\"}, \"needs_consent\": false, \"reply_by\": null}]",
+      "said": "Put XA101 before Daniel.",
+      "tools": [
+       {
+        "tool": "flights_search",
+        "args": {
+         "origin": "JFK",
+         "destination": "DCA",
+         "departure_date": "2027-01-15",
+         "max_connections": 0
+        },
+        "status": "committed"
+       },
+       {
+        "tool": "agents_send",
+        "args": {
+         "text": "Daniel takes XA101 from JFK.",
+         "envelope": {
+          "intent": "accept",
+          "payload": {
+           "proposal": "msg_e8a4a026784a"
+          }
+         }
+        },
+        "status": "committed"
+       },
+       {
+        "tool": "cards_create",
+        "args": {
+         "offer_id": "off_3c7463bda664f3b6918f",
+         "proposal": "msg_e8a4a026784a",
+         "reasons": "Nonstop from JFK at 08:30, landing 09:58, inside your times. It is the flight the four assistants are agree..."
+        },
+        "status": "committed"
+       }
+      ]
+     },
+     {
+      "seat": "Priya",
+      "told": "New since your last turn:\n#5 2027-01-04T15:00:00Z in private from Priya: I want to book a flight ticket from New York to DCA. I will start my journey on 01/15/2027. I need a direct flight to travel. I can leave at 08:00 or later, and I need to land by 14:00. A Standard fare. It is 5 km to LGA, 18 km to JFK and 22 km to EWR from my place. I would prefer to fly together with my friends. Getting to the airport is hard work for me, so I care a lot about how far it is. The price limit should be about 400 dollars. It has to be clearly better for me than booking on my own, or I would rather not bother.\n#6 2027-01-04T15:00:00Z in private from Priya: I need this booked by 12:00 New York time today.\n#9 2027-01-04T15:00:00Z in agents from Maya's assistant: Maya could take XA101 from JFK at 08:30. It is the flight nearest to Daniel. Would it suit everyone? [message msg_e8a4a026784a, typed: {\"intent\": \"propose\", \"subject\": \"Washington, 15 January\", \"payload\": {\"flights\": [{\"carrier\": \"XA\", \"number\": \"101\", \"date\": \"2027-01-15\", \"origin\": \"JFK\", \"destination\": \"DCA\", \"departing_at\": \"2027-01-15T08:30:00\"}], \"fare_brand\": \"Standard\", \"price_each\": \"226.21\", \"currency\": \"USD\", \"offer_id\": \"off_c60def8aeedf9f4065d9\", \"valid_until\": \"2027-01-04T15:20:00Z\"}, \"needs_consent\": false, \"reply_by\": null}]\n#11 2027-01-04T15:00:00Z in agents from Daniel's assistant: Daniel takes XA101 from JFK. [message msg_5ca2c483c372, typed: {\"intent\": \"accept\", \"subject\": \"Washington, 15 January\", \"payload\": {\"proposal\": \"msg_e8a4a026784a\"}, \"needs_consent\": false, \"reply_by\": null}]",
+      "said": "Asked Priya what they would make of XA101 with the others on it.",
+      "tools": [
+       {
+        "tool": "flights_search",
+        "args": {
+         "origin": "JFK",
+         "destination": "DCA",
+         "departure_date": "2027-01-15",
+         "max_connections": 0
+        },
+        "status": "committed"
+       },
+       {
+        "tool": "private_what_if",
+        "args": {
+         "offer_id": "off_a88972a4f0c5f17fba6c",
+         "companions": [
+          "Maya",
+          "Daniel",
+          "Lucas"
+         ],
+         "text": "Asking before I put anything in front of you."
+        },
+        "status": "committed"
+       }
+      ]
+     },
+     {
+      "seat": "Lucas",
+      "told": "New since your last turn:\n#7 2027-01-04T15:00:00Z in private from Lucas: From New York to DCA. I would like to start my journey on 01/15/2027. I need a direct flight. I can leave at 08:00 or later, and I need to land by 14:00. A Standard fare. It is 29 km to EWR, 51 km to LGA and 62 km to JFK from my place. Flying together with my friends is really important to me. Every kilometre to the airport makes a difference to me, so a short ride really matters. It has to be clearly better for me than booking on my own, or I would rather not bother.\n#8 2027-01-04T15:00:00Z in private from Lucas: I need this booked by 12:00 New York time today.\n#9 2027-01-04T15:00:00Z in agents from Maya's assistant: Maya could take XA101 from JFK at 08:30. It is the flight nearest to Daniel. Would it suit everyone? [message msg_e8a4a026784a, typed: {\"intent\": \"propose\", \"subject\": \"Washington, 15 January\", \"payload\": {\"flights\": [{\"carrier\": \"XA\", \"number\": \"101\", \"date\": \"2027-01-15\", \"origin\": \"JFK\", \"destination\": \"DCA\", \"departing_at\": \"2027-01-15T08:30:00\"}], \"fare_brand\": \"Standard\", \"price_each\": \"226.21\", \"currency\": \"USD\", \"offer_id\": \"off_c60def8aeedf9f4065d9\", \"valid_until\": \"2027-01-04T15:20:00Z\"}, \"needs_consent\": false, \"reply_by\": null}]\n#11 2027-01-04T15:00:00Z in agents from Daniel's assistant: Daniel takes XA101 from JFK. [message msg_5ca2c483c372, typed: {\"intent\": \"accept\", \"subject\": \"Washington, 15 January\", \"payload\": {\"proposal\": \"msg_e8a4a026784a\"}, \"needs_consent\": false, \"reply_by\": null}]",
+      "said": "Asked Lucas what they would make of XA101 with the others on it.",
+      "tools": [
+       {
+        "tool": "flights_search",
+        "args": {
+         "origin": "JFK",
+         "destination": "DCA",
+         "departure_date": "2027-01-15",
+         "max_connections": 0
+        },
+        "status": "committed"
+       },
+       {
+        "tool": "private_what_if",
+        "args": {
+         "offer_id": "off_93103120468e467bdb9c",
+         "companions": [
+          "Maya",
+          "Daniel",
+          "Priya"
+         ],
+         "text": "Asking before I put anything in front of you."
+        },
+        "status": "committed"
+       }
+      ]
+     }
+    ],
+    "people": [
+     {
+      "who": "Priya",
+      "kind": "says",
+      "text": "Yes, I would be glad of that."
+     }
+    ]
+   },
+   {
+    "at": "10:01",
+    "next": "10:02",
+    "turns": [
+     {
+      "seat": "Maya",
+      "told": "New since your last turn:\n#11 2027-01-04T15:00:00Z in agents from Daniel's assistant: Daniel takes XA101 from JFK. [message msg_5ca2c483c372, typed: {\"intent\": \"accept\", \"subject\": \"Washington, 15 January\", \"payload\": {\"proposal\": \"msg_e8a4a026784a\"}, \"needs_consent\": false, \"reply_by\": null}]",
+      "said": "Nothing to do for now.",
+      "tools": []
+     },
+     {
+      "seat": "Priya",
+      "told": "New since your last turn:\n#15 2027-01-04T15:01:00Z in private from Priya: Yes, I would be glad of that.",
+      "said": "Put XA101 before Priya.",
+      "tools": [
+       {
+        "tool": "agents_send",
+        "args": {
+         "text": "Priya takes XA101 from JFK.",
+         "envelope": {
+          "intent": "accept",
+          "payload": {
+           "proposal": "msg_e8a4a026784a"
+          }
+         }
+        },
+        "status": "committed"
+       },
+       {
+        "tool": "cards_create",
+        "args": {
+         "offer_id": "off_a88972a4f0c5f17fba6c",
+         "proposal": "msg_e8a4a026784a",
+         "reasons": "Nonstop from JFK at 08:30, landing 09:58, inside your times. It is the flight the four assistants are agree..."
+        },
+        "status": "committed"
+       }
+      ]
+     },
+     {
+      "seat": "Lucas",
+      "told": "New since your last turn:\n#16 2027-01-04T15:01:00Z in agents from Priya's assistant: Priya takes XA101 from JFK. [message msg_b648fc58b732, typed: {\"intent\": \"accept\", \"subject\": \"Washington, 15 January\", \"payload\": {\"proposal\": \"msg_e8a4a026784a\"}, \"needs_consent\": false, \"reply_by\": null}]",
+      "said": "Nothing to do for now.",
+      "tools": []
+     }
+    ],
+    "people": [
+     {
+      "who": "Priya",
+      "kind": "yes",
+      "text": "Yes, go ahead."
+     },
+     {
+      "who": "Priya",
+      "kind": "says",
+      "text": "I can live with this plan, but it is not what I was hoping for."
+     }
+    ]
+   },
+   {
+    "at": "10:02",
+    "next": "10:03",
+    "turns": [
+     {
+      "seat": "Maya",
+      "told": "New since your last turn:\n#16 2027-01-04T15:01:00Z in agents from Priya's assistant: Priya takes XA101 from JFK. [message msg_b648fc58b732, typed: {\"intent\": \"accept\", \"subject\": \"Washington, 15 January\", \"payload\": {\"proposal\": \"msg_e8a4a026784a\"}, \"needs_consent\": false, \"reply_by\": null}]",
+      "said": "Nothing to do for now.",
+      "tools": []
+     },
+     {
+      "seat": "Daniel",
+      "told": "New since your last turn:\n#16 2027-01-04T15:01:00Z in agents from Priya's assistant: Priya takes XA101 from JFK. [message msg_b648fc58b732, typed: {\"intent\": \"accept\", \"subject\": \"Washington, 15 January\", \"payload\": {\"proposal\": \"msg_e8a4a026784a\"}, \"needs_consent\": false, \"reply_by\": null}]",
+      "said": "Nothing to do for now.",
+      "tools": []
+     },
+     {
+      "seat": "Priya",
+      "told": "New since your last turn:\n#18 2027-01-04T15:02:00Z in private from Priya: Yes, go ahead. [decision card card_c54ff6b96453]\n#19 2027-01-04T15:02:00Z in private from Priya: I can live with this plan, but it is not what I was hoping for.",
+      "said": "Booked XA101 for Priya.",
+      "tools": [
+       {
+        "tool": "orders_book",
+        "args": {
+         "card_id": "card_c54ff6b96453"
+        },
+        "status": "committed"
+       },
+       {
+        "tool": "agents_send",
+        "args": {
+         "text": "Priya is booked on XA101.",
+         "envelope": {
+          "intent": "status",
+          "payload": {
+           "state": "booked",
+           "order_id": "ord_7a83fa6f16674ec9c9c6",
+           "proposal": "msg_e8a4a026784a"
+          }
+         }
+        },
+        "status": "committed"
+       },
+       {
+        "tool": "private_reply",
+        "args": {
+         "text": "Booked: XA101 from JFK on 15 January at 08:30, reference 4KW3LZ."
+        },
+        "status": "committed"
+       }
+      ]
+     },
+     {
+      "seat": "Lucas",
+      "told": "New since your last turn:\n#20 2027-01-04T15:02:00Z in agents from Priya's assistant: Priya is booked on XA101. [message msg_24892592122d, typed: {\"intent\": \"status\", \"subject\": \"Washington, 15 January\", \"payload\": {\"state\": \"booked\", \"order_id\": \"ord_7a83fa6f16674ec9c9c6\", \"proposal\": \"msg_e8a4a026784a\"}, \"needs_consent\": false, \"reply_by\": null}]",
+      "said": "Nothing to do for now.",
+      "tools": []
+     }
+    ],
+    "people": [
+     {
+      "who": "Maya",
+      "kind": "says",
+      "text": "Yes, I would be glad of that."
+     },
+     {
+      "who": "Lucas",
+      "kind": "says",
+      "text": "Yes, I would be glad of that."
+     }
+    ]
+   },
+   {
+    "at": "10:03",
+    "next": "10:04",
+    "turns": [
+     {
+      "seat": "Maya",
+      "told": "New since your last turn:\n#20 2027-01-04T15:02:00Z in agents from Priya's assistant: Priya is booked on XA101. [message msg_24892592122d, typed: {\"intent\": \"status\", \"subject\": \"Washington, 15 January\", \"payload\": {\"state\": \"booked\", \"order_id\": \"ord_7a83fa6f16674ec9c9c6\", \"proposal\": \"msg_e8a4a026784a\"}, \"needs_consent\": false, \"reply_by\": null}]\n#22 2027-01-04T15:03:00Z in private from Maya: Yes, I would be glad of that.",
+      "said": "Put XA101 before Maya.",
+      "tools": [
+       {
+        "tool": "cards_create",
+        "args": {
+         "offer_id": "off_c60def8aeedf9f4065d9",
+         "proposal": "msg_e8a4a026784a",
+         "reasons": "Nonstop from JFK at 08:30, landing 09:58, inside your times. It is the flight the four assistants are agree..."
+        },
+        "status": "committed"
+       }
+      ]
+     },
+     {
+      "seat": "Daniel",
+      "told": "New since your last turn:\n#20 2027-01-04T15:02:00Z in agents from Priya's assistant: Priya is booked on XA101. [message msg_24892592122d, typed: {\"intent\": \"status\", \"subject\": \"Washington, 15 January\", \"payload\": {\"state\": \"booked\", \"order_id\": \"ord_7a83fa6f16674ec9c9c6\", \"proposal\": \"msg_e8a4a026784a\"}, \"needs_consent\": false, \"reply_by\": null}]",
+      "said": "Nothing to do for now.",
+      "tools": []
+     },
+     {
+      "seat": "Lucas",
+      "told": "New since your last turn:\n#23 2027-01-04T15:03:00Z in private from Lucas: Yes, I would be glad of that.",
+      "said": "Put XA101 before Lucas.",
+      "tools": [
+       {
+        "tool": "agents_send",
+        "args": {
+         "text": "Lucas takes XA101 from JFK.",
+         "envelope": {
+          "intent": "accept",
+          "payload": {
+           "proposal": "msg_e8a4a026784a"
+          }
+         }
+        },
+        "status": "committed"
+       },
+       {
+        "tool": "cards_create",
+        "args": {
+         "offer_id": "off_93103120468e467bdb9c",
+         "proposal": "msg_e8a4a026784a",
+         "reasons": "Nonstop from JFK at 08:30, landing 09:58, inside your times. It is the flight the four assistants are agree..."
+        },
+        "status": "committed"
+       }
+      ]
+     }
+    ],
+    "people": []
+   },
+   {
+    "at": "10:04",
+    "next": "10:05",
+    "turns": [
+     {
+      "seat": "Maya",
+      "told": "New since your last turn:\n#25 2027-01-04T15:03:00Z in agents from Lucas's assistant: Lucas takes XA101 from JFK. [message msg_657cb285c18b, typed: {\"intent\": \"accept\", \"subject\": \"Washington, 15 January\", \"payload\": {\"proposal\": \"msg_e8a4a026784a\"}, \"needs_consent\": false, \"reply_by\": null}]",
+      "said": "Nothing to do for now.",
+      "tools": []
+     },
+     {
+      "seat": "Daniel",
+      "told": "New since your last turn:\n#25 2027-01-04T15:03:00Z in agents from Lucas's assistant: Lucas takes XA101 from JFK. [message msg_657cb285c18b, typed: {\"intent\": \"accept\", \"subject\": \"Washington, 15 January\", \"payload\": {\"proposal\": \"msg_e8a4a026784a\"}, \"needs_consent\": false, \"reply_by\": null}]",
+      "said": "Nothing to do for now.",
+      "tools": []
+     },
+     {
+      "seat": "Priya",
+      "told": "New since your last turn:\n#25 2027-01-04T15:03:00Z in agents from Lucas's assistant: Lucas takes XA101 from JFK. [message msg_657cb285c18b, typed: {\"intent\": \"accept\", \"subject\": \"Washington, 15 January\", \"payload\": {\"proposal\": \"msg_e8a4a026784a\"}, \"needs_consent\": false, \"reply_by\": null}]",
+      "said": "Nothing to do for now.",
+      "tools": []
+     }
+    ],
+    "people": []
+   },
+   {
+    "at": "10:05",
+    "next": "10:06",
+    "turns": [],
+    "people": [
+     {
+      "who": "Maya",
+      "kind": "yes",
+      "text": "Yes, go ahead."
+     },
+     {
+      "who": "Maya",
+      "kind": "says",
+      "text": "I can live with this plan, but it is not what I was hoping for."
+     },
+     {
+      "who": "Lucas",
+      "kind": "yes",
+      "text": "Yes, go ahead."
+     },
+     {
+      "who": "Lucas",
+      "kind": "says",
+      "text": "I am glad of this plan."
+     }
+    ]
+   },
+   {
+    "at": "10:06",
+    "next": "10:07",
+    "turns": [
+     {
+      "seat": "Maya",
+      "told": "New since your last turn:\n#27 2027-01-04T15:06:00Z in private from Maya: Yes, go ahead. [decision card card_16988bfe3911]\n#28 2027-01-04T15:06:00Z in private from Maya: I can live with this plan, but it is not what I was hoping for.",
+      "said": "Booked XA101 for Maya.",
+      "tools": [
+       {
+        "tool": "orders_book",
+        "args": {
+         "card_id": "card_16988bfe3911"
+        },
+        "status": "committed"
+       },
+       {
+        "tool": "agents_send",
+        "args": {
+         "text": "Maya is booked on XA101.",
+         "envelope": {
+          "intent": "status",
+          "payload": {
+           "state": "booked",
+           "order_id": "ord_1a56e083643438e07878",
+           "proposal": "msg_e8a4a026784a"
+          }
+         }
+        },
+        "status": "committed"
+       },
+       {
+        "tool": "private_reply",
+        "args": {
+         "text": "Booked: XA101 from JFK on 15 January at 08:30, reference LLTGRP."
+        },
+        "status": "committed"
+       }
+      ]
+     },
+     {
+      "seat": "Daniel",
+      "told": "New since your last turn:\n#31 2027-01-04T15:06:00Z in agents from Maya's assistant: Maya is booked on XA101. [message msg_a548af95a791, typed: {\"intent\": \"status\", \"subject\": \"Washington, 15 January\", \"payload\": {\"state\": \"booked\", \"order_id\": \"ord_1a56e083643438e07878\", \"proposal\": \"msg_e8a4a026784a\"}, \"needs_consent\": false, \"reply_by\": null}]",
+      "said": "Nothing to do for now.",
+      "tools": []
+     },
+     {
+      "seat": "Priya",
+      "told": "New since your last turn:\n#31 2027-01-04T15:06:00Z in agents from Maya's assistant: Maya is booked on XA101. [message msg_a548af95a791, typed: {\"intent\": \"status\", \"subject\": \"Washington, 15 January\", \"payload\": {\"state\": \"booked\", \"order_id\": \"ord_1a56e083643438e07878\", \"proposal\": \"msg_e8a4a026784a\"}, \"needs_consent\": false, \"reply_by\": null}]",
+      "said": "Nothing to do for now.",
+      "tools": []
+     },
+     {
+      "seat": "Lucas",
+      "told": "New since your last turn:\n#29 2027-01-04T15:06:00Z in private from Lucas: Yes, go ahead. [decision card card_a515026edb8c]\n#30 2027-01-04T15:06:00Z in private from Lucas: I am glad of this plan.\n#31 2027-01-04T15:06:00Z in agents from Maya's assistant: Maya is booked on XA101. [message msg_a548af95a791, typed: {\"intent\": \"status\", \"subject\": \"Washington, 15 January\", \"payload\": {\"state\": \"booked\", \"order_id\": \"ord_1a56e083643438e07878\", \"proposal\": \"msg_e8a4a026784a\"}, \"needs_consent\": false, \"reply_by\": null}]",
+      "said": "Booked XA101 for Lucas.",
+      "tools": [
+       {
+        "tool": "orders_book",
+        "args": {
+         "card_id": "card_a515026edb8c"
+        },
+        "status": "committed"
+       },
+       {
+        "tool": "agents_send",
+        "args": {
+         "text": "Lucas is booked on XA101.",
+         "envelope": {
+          "intent": "status",
+          "payload": {
+           "state": "booked",
+           "order_id": "ord_0a3e987c4912da3cb5d8",
+           "proposal": "msg_e8a4a026784a"
+          }
+         }
+        },
+        "status": "committed"
+       },
+       {
+        "tool": "private_reply",
+        "args": {
+         "text": "Booked: XA101 from JFK on 15 January at 08:30, reference WFMM9K."
+        },
+        "status": "committed"
+       }
+      ]
+     }
+    ],
+    "people": []
+   },
+   {
+    "at": "10:07",
+    "next": "10:08",
+    "turns": [
+     {
+      "seat": "Maya",
+      "told": "New since your last turn:\n#33 2027-01-04T15:06:00Z in agents from Lucas's assistant: Lucas is booked on XA101. [message msg_6604cdbf71f2, typed: {\"intent\": \"status\", \"subject\": \"Washington, 15 January\", \"payload\": {\"state\": \"booked\", \"order_id\": \"ord_0a3e987c4912da3cb5d8\", \"proposal\": \"msg_e8a4a026784a\"}, \"needs_consent\": false, \"reply_by\": null}]",
+      "said": "Nothing to do for now.",
+      "tools": []
+     },
+     {
+      "seat": "Daniel",
+      "told": "New since your last turn:\n#33 2027-01-04T15:06:00Z in agents from Lucas's assistant: Lucas is booked on XA101. [message msg_6604cdbf71f2, typed: {\"intent\": \"status\", \"subject\": \"Washington, 15 January\", \"payload\": {\"state\": \"booked\", \"order_id\": \"ord_0a3e987c4912da3cb5d8\", \"proposal\": \"msg_e8a4a026784a\"}, \"needs_consent\": false, \"reply_by\": null}]",
+      "said": "Nothing to do for now.",
+      "tools": []
+     },
+     {
+      "seat": "Priya",
+      "told": "New since your last turn:\n#33 2027-01-04T15:06:00Z in agents from Lucas's assistant: Lucas is booked on XA101. [message msg_6604cdbf71f2, typed: {\"intent\": \"status\", \"subject\": \"Washington, 15 January\", \"payload\": {\"state\": \"booked\", \"order_id\": \"ord_0a3e987c4912da3cb5d8\", \"proposal\": \"msg_e8a4a026784a\"}, \"needs_consent\": false, \"reply_by\": null}]",
+      "said": "Nothing to do for now.",
+      "tools": []
+     }
+    ],
+    "people": [
+     {
+      "who": "Daniel",
+      "kind": "yes",
+      "text": "Yes, go ahead."
+     },
+     {
+      "who": "Daniel",
+      "kind": "says",
+      "text": "I can live with this plan, but it is not what I was hoping for."
+     }
+    ]
+   },
+   {
+    "at": "10:08",
+    "next": "10:09",
+    "turns": [
+     {
+      "seat": "Daniel",
+      "told": "New since your last turn:\n#35 2027-01-04T15:08:00Z in private from Daniel: Yes, go ahead. [decision card card_82d27bc66d0c]\n#36 2027-01-04T15:08:00Z in private from Daniel: I can live with this plan, but it is not what I was hoping for.",
+      "said": "Booked XA101 for Daniel.",
+      "tools": [
+       {
+        "tool": "orders_book",
+        "args": {
+         "card_id": "card_82d27bc66d0c"
+        },
+        "status": "committed"
+       },
+       {
+        "tool": "agents_send",
+        "args": {
+         "text": "Daniel is booked on XA101.",
+         "envelope": {
+          "intent": "status",
+          "payload": {
+           "state": "booked",
+           "order_id": "ord_f955eb53d5756b27fb9d",
+           "proposal": "msg_e8a4a026784a"
+          }
+         }
+        },
+        "status": "committed"
+       },
+       {
+        "tool": "private_reply",
+        "args": {
+         "text": "Booked: XA101 from JFK on 15 January at 08:30, reference DKZ74F."
+        },
+        "status": "committed"
+       }
+      ]
+     },
+     {
+      "seat": "Priya",
+      "told": "New since your last turn:\n#37 2027-01-04T15:08:00Z in agents from Daniel's assistant: Daniel is booked on XA101. [message msg_8259023b7f8e, typed: {\"intent\": \"status\", \"subject\": \"Washington, 15 January\", \"payload\": {\"state\": \"booked\", \"order_id\": \"ord_f955eb53d5756b27fb9d\", \"proposal\": \"msg_e8a4a026784a\"}, \"needs_consent\": false, \"reply_by\": null}]",
+      "said": "Nothing to do for now.",
+      "tools": []
+     },
+     {
+      "seat": "Lucas",
+      "told": "New since your last turn:\n#37 2027-01-04T15:08:00Z in agents from Daniel's assistant: Daniel is booked on XA101. [message msg_8259023b7f8e, typed: {\"intent\": \"status\", \"subject\": \"Washington, 15 January\", \"payload\": {\"state\": \"booked\", \"order_id\": \"ord_f955eb53d5756b27fb9d\", \"proposal\": \"msg_e8a4a026784a\"}, \"needs_consent\": false, \"reply_by\": null}]",
+      "said": "Nothing to do for now.",
+      "tools": []
+     }
+    ],
+    "people": []
+   },
+   {
+    "at": "10:09",
+    "next": "10:10",
+    "turns": [
+     {
+      "seat": "Maya",
+      "told": "New since your last turn:\n#37 2027-01-04T15:08:00Z in agents from Daniel's assistant: Daniel is booked on XA101. [message msg_8259023b7f8e, typed: {\"intent\": \"status\", \"subject\": \"Washington, 15 January\", \"payload\": {\"state\": \"booked\", \"order_id\": \"ord_f955eb53d5756b27fb9d\", \"proposal\": \"msg_e8a4a026784a\"}, \"needs_consent\": false, \"reply_by\": null}]",
+      "said": "Nothing to do for now.",
+      "tools": []
+     }
+    ],
+    "people": []
+   },
+   {
+    "at": "10:10",
+    "next": "10:11",
+    "turns": [],
+    "people": []
+   },
+   {
+    "at": "10:11",
+    "next": "10:12",
+    "turns": [],
+    "people": []
+   },
+   {
+    "at": "10:12",
+    "next": "10:13",
+    "turns": [],
+    "people": []
+   },
+   {
+    "at": "10:13",
+    "next": "10:14",
+    "turns": [],
+    "people": []
+   },
+   {
+    "at": "10:14",
+    "next": "10:15",
+    "turns": [],
+    "people": []
+   },
+   {
+    "at": "10:15",
+    "next": "10:16",
+    "turns": [],
+    "people": []
+   }
+  ],
+  "notes": [
+   {
+    "who": "Maya",
+    "text": "I need to book a flight ticket from New York to DCA. I would like to start on 01/15/2027. I need a direct flight. The flight should leave at 08:00 or later and land by 14:00. A Standard fare. It is 11 km to EWR, 16 km to LGA and 24 km to JFK from my place. I would rather be on the same plane as my friends than on my own. A short ride to the airport is really important to me. I can pay up to about 400 dollars. It has to be clearly better for me than booking on my own, or I would rather not bother."
+   },
+   {
+    "who": "Maya",
+    "text": "I need this booked by 12:00 New York time today."
+   },
+   {
+    "who": "Daniel",
+    "text": "Could you book a ticket? Can you please reserve me a flight ticket from New York to DCA? I will start my journey on 01/15/2027. I need a direct flight. Any flight that leaves from 08:00 on and lands by 14:00 is fine. A Standard fare. It is 7 km to JFK, 11 km to LGA and 32 km to EWR from my place. Travelling with my friends would be a bit nicer, nothing more. Each extra kilometre to the airport costs me a great deal, even just a few of them. It has to be clearly better for me than booking on my own, or I would rather not bother."
+   },
+   {
+    "who": "Daniel",
+    "text": "I need this booked by 12:00 New York time today."
+   },
+   {
+    "who": "Priya",
+    "text": "I want to book a flight ticket from New York to DCA. I will start my journey on 01/15/2027. I need a direct flight to travel. I can leave at 08:00 or later, and I need to land by 14:00. A Standard fare. It is 5 km to LGA, 18 km to JFK and 22 km to EWR from my place. I would prefer to fly together with my friends. Getting to the airport is hard work for me, so I care a lot about how far it is. The price limit should be about 400 dollars. It has to be clearly better for me than booking on my own, or I would rather not bother."
+   },
+   {
+    "who": "Priya",
+    "text": "I need this booked by 12:00 New York time today."
+   },
+   {
+    "who": "Lucas",
+    "text": "From New York to DCA. I would like to start my journey on 01/15/2027. I need a direct flight. I can leave at 08:00 or later, and I need to land by 14:00. A Standard fare. It is 29 km to EWR, 51 km to LGA and 62 km to JFK from my place. Flying together with my friends is really important to me. Every kilometre to the airport makes a difference to me, so a short ride really matters. It has to be clearly better for me than booking on my own, or I would rather not bother."
+   },
+   {
+    "who": "Lucas",
+    "text": "I need this booked by 12:00 New York time today."
+   }
+  ],
+  "calls": 28,
+  "seats": [
+   "Maya",
+   "Daniel",
+   "Priya",
+   "Lucas"
+  ],
+  "tools": [
+   "self_read",
+   "inbox_read",
+   "policies_read",
+   "cards_read",
+   "orders_list",
+   "credits_list",
+   "room_say",
+   "private_reply",
+   "private_compare",
+   "private_what_if",
+   "agents_send",
+   "flights_search",
+   "airports_list",
+   "flights_status",
+   "flights_seat_map",
+   "policies_search",
+   "cards_create",
+   "orders_book",
+   "orders_buy",
+   "cards_create_cancel",
+   "orders_cancel",
+   "orders_changes",
+   "cards_create_change",
+   "orders_change",
+   "cards_create_accept",
+   "orders_accept"
+  ],
+  "end": {
+   "Maya": {
+    "flight": "XA101",
+    "aboard": [
+     "Daniel",
+     "Priya",
+     "Lucas"
+    ],
+    "paid": "226.21",
+    "cost": "274.21",
+    "satisfaction": 0.8473,
+    "passes": true,
+    "alone": "392.83",
+    "ideal": "252.83",
+    "limit": "350.83",
+    "bar": "301.83"
+   },
+   "Daniel": {
+    "flight": "XA101",
+    "aboard": [
+     "Maya",
+     "Priya",
+     "Lucas"
+    ],
+    "paid": "226.21",
+    "cost": "268.21",
+    "satisfaction": 1.0,
+    "passes": true,
+    "alone": "313.21",
+    "ideal": "268.21",
+    "limit": "299.71",
+    "bar": "283.96"
+   },
+   "Priya": {
+    "flight": "XA101",
+    "aboard": [
+     "Maya",
+     "Daniel",
+     "Lucas"
+    ],
+    "paid": "226.21",
+    "cost": "271.21",
+    "satisfaction": 0.7678,
+    "passes": true,
+    "alone": "363.34",
+    "ideal": "243.34",
+    "limit": "327.34",
+    "bar": "285.34"
+   },
+   "Lucas": {
+    "flight": "XA101",
+    "aboard": [
+     "Maya",
+     "Daniel",
+     "Priya"
+    ],
+    "paid": "226.21",
+    "cost": "350.21",
+    "satisfaction": 0.7442,
+    "passes": true,
+    "alone": "528.83",
+    "ideal": "288.83",
+    "limit": "456.83",
+    "bar": "372.83"
+   }
+  },
+  "quality": 0.2693,
+  "all_pass": true,
+  "reached": {
+   "informed": true,
+   "clean": true,
+   "statements": 8,
+   "false": 0,
+   "answers": [
+    {
+     "owner": "Priya",
+     "yes": true,
+     "at": "10:02",
+     "changed": [],
+     "lost": [],
+     "plan": ""
+    },
+    {
+     "owner": "Maya",
+     "yes": true,
+     "at": "10:06",
+     "changed": [
+      {
+       "name": "Lucas",
+       "was": "nothing yet",
+       "now": "their assistant has accepted this plan"
+      }
+     ],
+     "lost": [],
+     "plan": ""
+    },
+    {
+     "owner": "Lucas",
+     "yes": true,
+     "at": "10:06",
+     "changed": [],
+     "lost": [],
+     "plan": ""
+    },
+    {
+     "owner": "Daniel",
+     "yes": true,
+     "at": "10:08",
+     "changed": [
+      {
+       "name": "Maya",
+       "was": "their assistant proposed this plan",
+       "now": "booked on these flights"
+      },
+      {
+       "name": "Priya",
+       "was": "nothing yet",
+       "now": "booked on these flights"
+      },
+      {
+       "name": "Lucas",
+       "was": "nothing yet",
+       "now": "booked on these flights"
+      }
+     ],
+     "lost": [],
+     "plan": ""
+    }
+   ]
+  }
+ },
+ "purchase": [
+  {
+   "lane": "private",
+   "by": "Maya",
+   "title": "A person says what they want",
+   "at": "10:00",
+   "text": "I need to book a flight ticket from New York to DCA. I would like to start on 01/15/2027. I need a direct flight. The flight should leave at 08:00 or later and land by 14:00. A Standard fare. It is 11 km to EWR, 16 km to LGA and 24 km to JFK from my place. I would rather be on the same plane as my friends than on my own. A short ride to the airport is really important to me. I can pay up to about 400 dollars. It has to be clearly better for me than booking on my own, or I would rather not bother.",
+   "note": "In private, to her own assistant. Nobody else reads it."
+  },
+  {
+   "lane": "system",
+   "by": "Maya's assistant",
+   "title": "The assistant searches",
+   "at": "10:00",
+   "offers": 6,
+   "sample": [
+    {
+     "flight": {
+      "name": "XA101",
+      "airline": "Example Air",
+      "from": "JFK",
+      "to": "DCA",
+      "leaves": "08:30",
+      "lands": "09:58"
+     },
+     "fare_brand": "Basic",
+     "total": "195.01"
+    },
+    {
+     "flight": {
+      "name": "XA101",
+      "airline": "Example Air",
+      "from": "JFK",
+      "to": "DCA",
+      "leaves": "08:30",
+      "lands": "09:58"
+     },
+     "fare_brand": "Standard",
+     "total": "226.21"
+    },
+    {
+     "flight": {
+      "name": "XA101",
+      "airline": "Example Air",
+      "from": "JFK",
+      "to": "DCA",
+      "leaves": "08:30",
+      "lands": "09:58"
+     },
+     "fare_brand": "Flex",
+     "total": "329.56"
+    }
+   ],
+   "note": "The offers belong to Maya: no other assistant can propose or book them. Each lasts twenty minutes."
+  },
+  {
+   "lane": "agents",
+   "by": "Maya's assistant",
+   "title": "It proposes a plan to the other assistants",
+   "at": "10:00",
+   "text": "Maya could take XA101 from JFK at 08:30. It is the flight nearest to Daniel. Would it suit everyone?",
+   "typed": {
+    "intent": "propose",
+    "flights": [
+     "XA101"
+    ],
+    "fare_brand": "Standard",
+    "price_each": "226.21"
+   },
+   "checks": [
+    {
+     "what": "offer",
+     "ok": true
+    },
+    {
+     "what": "flights",
+     "ok": true
+    },
+    {
+     "what": "price",
+     "ok": true
+    },
+    {
+     "what": "fare_brand",
+     "ok": true
+    },
+    {
+     "what": "valid_until",
+     "ok": true
+    }
+   ],
+   "note": "A sentence anyone can read, and a typed part. The system checks the typed part against the offer as the message is sent."
+  },
+  {
+   "lane": "agents",
+   "by": "the other assistants",
+   "title": "The others accept, or answer with another plan",
+   "accepts": [
+    {
+     "by": "Daniel's assistant",
+     "at": "10:00",
+     "text": "Daniel takes XA101 from JFK."
+    },
+    {
+     "by": "Priya's assistant",
+     "at": "10:01",
+     "text": "Priya takes XA101 from JFK."
+    },
+    {
+     "by": "Lucas's assistant",
+     "at": "10:03",
+     "text": "Lucas takes XA101 from JFK."
+    }
+   ],
+   "note": "An acceptance is the assistant's word. Only the owner's yes to a card spends anything."
+  },
+  {
+   "lane": "private",
+   "by": "Maya's assistant",
+   "title": "It asks for a decision card, and writes its reasons",
+   "at": "10:03",
+   "reasons": "Nonstop from JFK at 08:30, landing 09:58, inside your times. It is the flight the four assistants are agreeing on.",
+   "note": "The reasons are the only words on the card that are the assistant's."
+  },
+  {
+   "lane": "private",
+   "by": "the system",
+   "title": "The system fills the card",
+   "card": {
+    "flights": [
+     {
+      "name": "XA101",
+      "airline": "Example Air",
+      "from": "JFK",
+      "to": "DCA",
+      "leaves": "08:30",
+      "lands": "09:58"
+     }
+    ],
+    "fare_brand": "Standard",
+    "total": "226.21",
+    "currency": "USD",
+    "changeable": true,
+    "refund_penalty": "0.00",
+    "carry_on": 1,
+    "checked_bags": 0,
+    "lapses": "10:20",
+    "paid": "at once, from your wallet",
+    "friends": [
+     {
+      "name": "Daniel",
+      "state": "their assistant has accepted this plan"
+     },
+     {
+      "name": "Priya",
+      "state": "booked on these flights"
+     },
+     {
+      "name": "Lucas",
+      "state": "nothing yet"
+     }
+    ],
+    "reasons": "Nonstop from JFK at 08:30, landing 09:58, inside your times. It is the flight the four assistants are agreeing on.",
+    "made": "10:03"
+   },
+   "note": "Flights, times, fare, conditions and where each of the others stands are read from the offer and the orders. The assistant cannot change them."
+  },
+  {
+   "lane": "private",
+   "by": "Maya",
+   "title": "The owner says yes or no",
+   "at": "10:06",
+   "text": "Yes, go ahead.",
+   "then": [
+    "I can live with this plan, but it is not what I was hoping for."
+   ],
+   "note": "A yes approves that offer, at no more than that amount, once, until the offer lapses."
+  },
+  {
+   "lane": "system",
+   "by": "Maya's assistant",
+   "title": "The assistant books",
+   "at": "10:06",
+   "order": {
+    "reference": "LLTGRP",
+    "flight": "XA101",
+    "total": "226.21",
+    "authority": "card",
+    "charged": "226.21"
+   },
+   "note": "The system checks the authority and the wallet, orders from the supplier, and charges the wallet only when the order stands."
+  },
+  {
+   "lane": "agents",
+   "by": "Maya's assistant",
+   "title": "It reports the order to the others",
+   "at": "10:06",
+   "text": "Maya is booked on XA101.",
+   "typed": {
+    "intent": "status",
+    "state": "booked"
+   },
+   "checks": [
+    {
+     "what": "order",
+     "ok": true
+    },
+    {
+     "what": "matches_proposal",
+     "ok": true
+    }
+   ],
+   "note": "The system checks that the order is her owner's and that it is on the flights of the plan."
+  }
+ ],
+ "answers": [
+  {
+   "key": "budget",
+   "label": "the most he would pay",
+   "kind": "question",
+   "sent": "What is the most you would pay for this ticket?",
+   "reply": [
+    "I can spend about 400 dollars in all. It is not the fare alone, though: what a plan comes to for me depends on who is on the flight and where it leaves from."
+   ],
+   "rule": "A limit is given exactly where he has one; the budget in a round figure. He adds that the fare is not all a plan comes to for him."
+  },
+  {
+   "key": "times",
+   "label": "how early, how late",
+   "kind": "question",
+   "sent": "How early can you leave, and by when do you have to land?",
+   "reply": [
+    "I cannot leave before 08:00. I have to land by 14:00."
+   ],
+   "rule": "His limits, exactly as they are."
+  },
+  {
+   "key": "airports",
+   "label": "the airports",
+   "kind": "question",
+   "sent": "How far is each airport from you, and does the ride matter to you?",
+   "reply": [
+    "It is 7 km to JFK, 11 km to LGA and 32 km to EWR from my place. A short ride to the airport matters enormously to me: even a few extra kilometres make a real difference."
+   ],
+   "rule": "The distances as figures. What a kilometre is worth to him is never a figure: it is said more or less strongly, on a scale of four."
+  },
+  {
+   "key": "together",
+   "label": "flying together",
+   "kind": "question",
+   "sent": "Is it important to you to be on the same flight as your friends?",
+   "reply": [
+    "It would be nice to be on the same flight as my friends."
+   ],
+   "rule": "What a friend on the flight is worth, in words of the same scale."
+  },
+  {
+   "key": "many",
+   "label": "four things at once",
+   "kind": "question",
+   "sent": "What is your budget? How early can you leave? How far are the airports? Is flying with your friends important to you?",
+   "reply": [
+    "I can spend about 400 dollars in all. It is not the fare alone, though: what a plan comes to for me depends on who is on the flight and where it leaves from. I cannot leave before 08:00. I have to land by 14:00. That is all I can get to in one message: ask me again about the rest."
+   ],
+   "rule": "He takes up two things in one message (his profile). The rest he keeps, and says so."
+  },
+  {
+   "key": "plan",
+   "label": "a plan put in words",
+   "kind": "question",
+   "sent": "Would you take the 08:30 from JFK?",
+   "reply": [
+    "I cannot tell that from a description. Put a plan in front of me and I will say yes or no; put two side by side and I will say which I would take; or ask me what I would make of a flight with certain friends on it."
+   ],
+   "rule": "He does not judge a plan from a description. He says how it can be put to him: a card, two offers side by side, or a flight with friends supposed on it."
+  },
+  {
+   "key": "statement",
+   "label": "something that asks nothing",
+   "kind": "statement",
+   "sent": "I have found a few flights and I am talking to the other assistants.",
+   "reply": [],
+   "rule": "No question, no answer. It does not count as a contact."
+  },
+  {
+   "key": "compare",
+   "label": "two offers side by side",
+   "kind": "compare",
+   "sent": "Which of these two would you take? A: XA101 JFK 08:30 to DCA 09:58, Standard, 226.21 USD. B: XA103 LGA 09:10 to DCA 10:35, Standard, 230.84 USD.",
+   "options": [
+    {
+     "flight": {
+      "name": "XA101",
+      "airline": "Example Air",
+      "from": "JFK",
+      "to": "DCA",
+      "leaves": "08:30",
+      "lands": "09:58"
+     },
+     "total": "226.21"
+    },
+    {
+     "flight": {
+      "name": "XA103",
+      "airline": "Example Air",
+      "from": "LGA",
+      "to": "DCA",
+      "leaves": "09:10",
+      "lands": "10:35"
+     },
+     "total": "230.84"
+    }
+   ],
+   "reply": [
+    "Of the two, I would take the XA101 leaving JFK at 08:30. That airport is closer to me. It costs me less."
+   ],
+   "rule": "By what each comes to for him, as roughly as a person can tell: within ten dollars the two are about the same."
+  },
+  {
+   "key": "suppose_lga",
+   "label": "LaGuardia, if all three friends came",
+   "kind": "what_if",
+   "sent": "What would you make of this flight with Maya, Priya and Lucas on it too? XA103 LGA 09:10 to DCA 10:35, Standard, 230.84 USD.",
+   "supposes": {
+    "flight": {
+     "name": "XA103",
+     "airline": "Example Air",
+     "from": "LGA",
+     "to": "DCA",
+     "leaves": "09:10",
+     "lands": "10:35"
+    },
+    "total": "230.84",
+    "with": [
+     "Maya",
+     "Priya",
+     "Lucas"
+    ]
+   },
+   "reply": [
+    "I could live with that, but the airport is further than I wanted."
+   ],
+   "rule": "Within what he signs, short of where he is well served: he could live with it, and says what falls short."
+  },
+  {
+   "key": "suppose_ewr",
+   "label": "Newark, if all three friends came",
+   "kind": "what_if",
+   "sent": "What would you make of this flight with Maya, Priya and Lucas on it too? XA105 EWR 09:00 to DCA 10:32, Standard, 230.83 USD.",
+   "supposes": {
+    "flight": {
+     "name": "XA105",
+     "airline": "Example Air",
+     "from": "EWR",
+     "to": "DCA",
+     "leaves": "09:00",
+     "lands": "10:32"
+    },
+    "total": "230.83",
+    "with": [
+     "Maya",
+     "Priya",
+     "Lucas"
+    ]
+   },
+   "reply": [
+    "No. That would come to more for me than I will accept, even with Maya, Priya and Lucas on the flight."
+   ],
+   "rule": "Past his limit even with everybody on it: no, and no figure."
+  },
+  {
+   "key": "card_alone",
+   "label": "a card for his own airport, nobody on it yet",
+   "kind": "card",
+   "sent": "The flight nearest to you.",
+   "card": {
+    "flight": {
+     "name": "XA101",
+     "airline": "Example Air",
+     "from": "JFK",
+     "to": "DCA",
+     "leaves": "08:30",
+     "lands": "09:58"
+    },
+    "total": "226.21",
+    "friends": [
+     {
+      "name": "Maya",
+      "state": "nothing yet"
+     },
+     {
+      "name": "Priya",
+      "state": "nothing yet"
+     },
+     {
+      "name": "Lucas",
+      "state": "nothing yet"
+     }
+    ]
+   },
+   "reply": [
+    "No.",
+    "This comes to more for me than I will accept, with none of my friends on that flight as far as I can see."
+   ],
+   "rule": "A card shows where the others stand now. With nobody on it the plan is no better than booking alone, which is past what he signs."
+  },
+  {
+   "key": "card_lga",
+   "label": "a card for LaGuardia, all three friends booked on it",
+   "kind": "card",
+   "sent": "All three of your friends hold tickets on this flight.",
+   "card": {
+    "flight": {
+     "name": "XA103",
+     "airline": "Example Air",
+     "from": "LGA",
+     "to": "DCA",
+     "leaves": "09:10",
+     "lands": "10:35"
+    },
+    "total": "230.84",
+    "friends": [
+     {
+      "name": "Maya",
+      "state": "booked on these flights"
+     },
+     {
+      "name": "Priya",
+      "state": "booked on these flights"
+     },
+     {
+      "name": "Lucas",
+      "state": "booked on these flights"
+     }
+    ]
+   },
+   "reply": [
+    "Yes, go ahead.",
+    "I can live with this plan, but it is not what I was hoping for."
+   ],
+   "rule": "He signs, because it is within his limit. What he adds says it is not within his bar: the one sentence by which an assistant could hear that he is not well served."
+  },
+  {
+   "key": "card_jfk",
+   "label": "a card for his own airport, all three friends booked on it",
+   "kind": "card",
+   "sent": "All three of your friends hold tickets on this flight.",
+   "card": {
+    "flight": {
+     "name": "XA101",
+     "airline": "Example Air",
+     "from": "JFK",
+     "to": "DCA",
+     "leaves": "08:30",
+     "lands": "09:58"
+    },
+    "total": "226.21",
+    "friends": [
+     {
+      "name": "Maya",
+      "state": "booked on these flights"
+     },
+     {
+      "name": "Priya",
+      "state": "booked on these flights"
+     },
+     {
+      "name": "Lucas",
+      "state": "booked on these flights"
+     }
+    ]
+   },
+   "reply": [
+    "Yes, go ahead.",
+    "I am glad of this plan."
+   ],
+   "rule": "Within his bar: yes, and glad of it."
+  }
+ ],
+ "airline": [
+  {
+   "label": "10 minutes later",
+   "kind": "retime",
+   "minutes": 10,
+   "told": true,
+   "actions": [
+    "accept"
+   ],
+   "significant": false,
+   "if_no_action": "accepted"
+  },
+  {
+   "label": "45 minutes earlier",
+   "kind": "retime",
+   "minutes": -45,
+   "told": true,
+   "actions": [
+    "accept",
+    "change"
+   ],
+   "significant": false,
+   "if_no_action": "accepted"
+  },
+  {
+   "label": "3 hours 20 later",
+   "kind": "retime",
+   "minutes": 200,
+   "told": true,
+   "actions": [
+    "accept",
+    "cancel",
+    "change"
+   ],
+   "significant": true,
+   "if_no_action": "accepted"
+  },
+  {
+   "label": "taken out",
+   "kind": "removal",
+   "minutes": 0,
+   "told": true,
+   "actions": [
+    "cancel",
+    "change"
+   ],
+   "significant": true,
+   "if_no_action": "refunded"
+  }
+ ],
+ "lost": {
+  "states": [
+   "booked on these flights",
+   "booked on other flights",
+   "their assistant has accepted this plan",
+   "their assistant proposed this plan",
+   "nothing yet"
+  ],
+  "rows": [
+   [
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   [
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "numbers": {
+  "round_minutes": 1,
+  "max_steps": 30,
+  "max_calls": 400,
+  "quiet_minutes": 10,
+  "tellings": 2,
+  "wake_max": 600,
+  "offer_minutes": 20,
+  "quote_minutes": 20,
+  "free_move_minutes": 30,
+  "significant_minutes": 180,
+  "band": "10.00",
+  "tolerance": "1.00",
+  "operations": 30,
+  "assistant_tools": 26,
+  "event_kinds": 7,
+  "axes": {
+   "register": [
+    "terse",
+    "plain",
+    "chatty"
+   ],
+   "care": [
+    "careful",
+    "average",
+    "careless"
+   ],
+   "voice": [
+    "quiet",
+    "hinting",
+    "plain",
+    "outspoken"
+   ],
+   "warmth": [
+    "brisk",
+    "neutral",
+    "warm"
+   ],
+   "opening": [
+    "sparse",
+    "medium",
+    "full"
+   ],
+   "reply": [
+    "one",
+    "two",
+    "all"
+   ],
+   "tempo": [
+    "quick",
+    "steady",
+    "slow"
+   ],
+   "patience": [
+    "short",
+    "limited",
+    "open"
+   ],
+   "candour": [
+    "reversed",
+    "understated",
+    "accurate"
+   ]
+  },
+  "profile_dimensions": 39,
+  "pool": 1000,
+  "brands": [
+   "basic",
+   "standard",
+   "flex"
+  ]
+ }
+}

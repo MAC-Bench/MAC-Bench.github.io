@@ -1,4 +1,4 @@
-/* Persona card, Figure 5: one note, six layers (persona.js). Three kinds of material by colour: facts plain, wishes on the
+/* The person, Figure 9: one note, six layers (persona.js). Three kinds of material by colour: facts plain, wishes on the
    accent tint, a writer's habits on grey. The layers stand in a column beside the note; a layer, chosen, marks what it changed. */
 .nb { display: grid; gap: 16px; }
 .nb-ctl { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: end; }

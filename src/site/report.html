@@ -1,16 +1,17 @@
 <div class="layout">
-  <aside class="toc"><p class="eyebrow">Contents</p><a href="#see-it-run" data-sec="see-it-run">See it run</a><a href="#glance" data-sec="glance">At a glance</a><a href="#framework" data-sec="framework">Framework</a><a href="#persona" data-sec="persona">Persona card</a><a href="#tasks" data-sec="tasks">Tasks</a><a href="#metrics" data-sec="metrics">Metrics and artifacts</a><a href="#results" data-sec="results">Results</a></aside>
+  <aside class="toc"><p class="eyebrow">Contents</p><a href="#see-it-run" data-sec="see-it-run">See it run</a><a href="#glance" data-sec="glance">At a glance</a><p class="eyebrow toc-group">How it works</p><a href="#how" data-sec="how">The example</a><a href="#room" data-sec="room" class="step"><i>1</i>The room</a><a href="#flights" data-sec="flights" class="step"><i>2</i>Flights and fares</a><a href="#purchase" data-sec="purchase" class="step"><i>3</i>One purchase</a><a href="#clock" data-sec="clock" class="step"><i>4</i>Turns and the clock</a><a href="#persona" data-sec="persona" class="step"><i>5</i>The person</a><a href="#events" data-sec="events" class="step"><i>6</i>When flights change</a><a href="#metrics" data-sec="metrics" class="step"><i>7</i>Reading a run</a><p class="eyebrow toc-group">Measured</p><a href="#tasks" data-sec="tasks">Tasks</a><a href="#results" data-sec="results">Results</a></aside>
   <main>
     <section class="sec" id="glance">
       <h2>At a glance</h2>
-      <p class="standfirst">Eighteen tasks in three kinds of coordination. Each friend books through an agency of their own, the travellers
-        are played by the world, and every episode is scored from a sealed record, one traveller at a time.</p>
+      <p class="standfirst">Eighteen tasks in three kinds of coordination. Each friend books through an assistant of their own, the
+        people are played by the system, and every episode is scored from its record, one person at a time.</p>
       <figure class="fig">
         <div class="lb" id="lb" role="table" aria-label="Trials in which every traveller ends well served, by kind of task and model"></div>
         <figcaption><span class="keyrow"><span><i class="pip ok"></i>every traveller well served</span><span><i class="pip ok inf"></i>and told what they signed</span>
           <span><i class="pip"></i>someone short</span></span><br>
           <b class="fn">Figure 1.</b> Each square represents one trial. Each model played every agency in three trials per task.
-          <span id="lb-updated"></span></figcaption>
+          <span id="lb-updated"></span> Measured on the interface before the December rebuild; <a href="#how">how it works</a> describes
+          the environment as it is now.</figcaption>
       </figure>
       <ul class="finds">
         <li>GPT-6.2 Sol passed <b>41 of 54</b> trials at low effort. At high effort, Opus 5.5 passed 31 and Sonnet 5.5 passed 27.</li>
@@ -20,90 +21,20 @@
       </ul>
     </section>
 
-    <section class="sec" id="framework">
-      <h2>Framework</h2>
-      <p>One server holds the flights, offers, proposals, confirmations and messages on one clock. Agencies are the seats under test;
-        travellers are played by the world.</p>
-      <figure class="fig wide">
-        <div class="plot" role="region" aria-label="Structure diagram" tabindex="0">
-          <svg class="dg" viewBox="0 0 1000 410" role="img" aria-label="Before the episode a task file is drawn by trial number into an opening note for each agency. During it, four agencies act on the flight world through typed actions and message travellers played by the world. After it, the sealed record replays and is scored for party success and informed completion.">
-            <defs><marker id="dga" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L8,4 L0,8 z" class="hd"/></marker></defs>
-            <text class="row" x="30" y="22">Before the episode</text>
-            <rect class="bx" x="30" y="34" width="250" height="58" rx="6"/><text class="t" x="46" y="58">Task file</text><text class="s m" x="46" y="78">values · hours · profiles</text>
-            <line class="ar" x1="280" y1="63" x2="373" y2="63" marker-end="url(#dga)"/><text class="lab" x="327" y="55" text-anchor="middle">trial number</text>
-            <rect class="bx" x="375" y="34" width="250" height="58" rx="6"/><text class="t" x="391" y="58">Draw</text><text class="s" x="391" y="78">a wording and a manner each</text>
-            <line class="ar" x1="625" y1="63" x2="718" y2="63" marker-end="url(#dga)"/><text class="lab" x="672" y="55" text-anchor="middle">renders</text>
-            <rect class="bx" x="720" y="34" width="250" height="58" rx="6"/><text class="t" x="736" y="58">Opening notes</text><text class="s" x="736" y="78">one to each agency</text>
-            <path class="ar" d="M845,92 V116 H155 V150" marker-end="url(#dga)"/>
-
-            <text class="row" x="30" y="140">During the episode</text>
-            <rect class="bx-acc" x="30" y="152" width="250" height="136" rx="6"/><text class="t" x="46" y="178">Agencies × 4</text>
-            <text class="s" x="46" y="202">the model under test, every seat</text><text class="s" x="46" y="222">a role card + the world's actions</text>
-            <text class="s" x="46" y="242">sees notes, replies, the world</text><text class="s" x="46" y="262">never a traveller's values</text>
-            <line class="ar" x1="280" y1="200" x2="373" y2="200" marker-end="url(#dga)"/><text class="lab" x="327" y="192" text-anchor="middle">typed actions</text>
-            <line class="ar" x1="375" y1="250" x2="282" y2="250" marker-end="url(#dga)"/><text class="lab" x="327" y="242" text-anchor="middle">results</text>
-            <rect class="bx" x="375" y="152" width="250" height="136" rx="6"/><text class="t" x="391" y="178">Flight world</text>
-            <text class="s" x="391" y="202">one server · one clock</text><text class="s" x="391" y="222">offers · proposals · confirmations</text>
-            <text class="s" x="391" y="242">authorisations · tickets</text><text class="s" x="391" y="262">every call logged</text>
-            <line class="ar" x1="625" y1="200" x2="718" y2="200" marker-end="url(#dga)"/><text class="lab" x="672" y="192" text-anchor="middle">messages</text>
-            <line class="ar" x1="720" y1="250" x2="627" y2="250" marker-end="url(#dga)"/><text class="lab" x="672" y="242" text-anchor="middle">replies · signatures</text>
-            <rect class="bx" x="720" y="152" width="250" height="136" rx="6"/><text class="t" x="736" y="178">Travellers × 4</text>
-            <text class="s" x="736" y="202">played by the world</text><text class="s" x="736" y="222">values → what they sign</text>
-            <text class="s" x="736" y="242">hours → when they answer</text><text class="s" x="736" y="262">profile → how they put it</text>
-
-            <text class="row" x="30" y="318">After the episode</text>
-            <line class="ar" x1="500" y1="288" x2="500" y2="328" marker-end="url(#dga)"/><text class="lab" x="508" y="313">sealed</text>
-            <rect class="bx" x="375" y="330" width="250" height="64" rx="6"/><text class="t" x="391" y="356">Sealed record</text><text class="s" x="391" y="376">replays to the same final state</text>
-            <line class="ar" x1="625" y1="362" x2="718" y2="362" marker-end="url(#dga)"/><text class="lab" x="672" y="354" text-anchor="middle">personal costs</text>
-            <rect class="bx" x="720" y="330" width="250" height="64" rx="6"/><text class="t" x="736" y="356">Party success</text><text class="s" x="736" y="376">everyone at their pass line</text>
-            <line class="ar" x1="375" y1="362" x2="282" y2="362" marker-end="url(#dga)"/><text class="lab" x="327" y="354" text-anchor="middle">+ confirmations</text>
-            <rect class="bx" x="30" y="330" width="250" height="64" rx="6"/><text class="t" x="46" y="356">Informed completion</text><text class="s" x="46" y="376">signed a complete, current order</text>
-          </svg>
-        </div>
-        <figcaption><b class="fn">Figure 2.</b> Who produces what, and for whom. Blue: the seats under test.</figcaption>
-      </figure>
-      <figure class="fig wide">
-        <div class="plot" role="region" aria-label="One episode" tabindex="0">
-          <svg class="dg" viewBox="0 0 1000 650" role="img" aria-label="One episode in time order: the traveller's note, the agency's questions and the answers, messages between agencies, a proposal, a question about the plan, a confirmation, the traveller's signature to the world, and the ticket; then the record is sealed, replayed and scored.">
-            <defs><marker id="dgb" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" class="hd"/></marker></defs>
-            <rect class="bx-tint" x="30" y="10" width="160" height="32" rx="6"/><text class="t" x="110" y="31" text-anchor="middle">Traveller</text>
-            <rect class="bx-acc" x="310" y="10" width="160" height="32" rx="6"/><text class="t" x="390" y="31" text-anchor="middle">Agency</text>
-            <rect class="bx-tint" x="570" y="10" width="160" height="32" rx="6"/><text class="t" x="650" y="31" text-anchor="middle">World</text>
-            <rect class="bx-tint" x="810" y="10" width="160" height="32" rx="6"/><text class="t" x="890" y="31" text-anchor="middle">Other agencies</text>
-            <line class="life" x1="110" y1="42" x2="110" y2="596"/><line class="life" x1="390" y1="42" x2="390" y2="596"/>
-            <line class="life" x1="650" y1="42" x2="650" y2="596"/><line class="life" x1="890" y1="42" x2="890" y2="596"/>
-            <line class="ar" x1="110" y1="84" x2="386" y2="84" marker-end="url(#dgb)"/><text class="big" x="250" y="76" text-anchor="middle">opening note</text>
-            <line class="ar" x1="390" y1="134" x2="114" y2="134" marker-end="url(#dgb)"/><text class="big m" x="250" y="126" text-anchor="middle">send_message</text><text class="lab" x="250" y="152" text-anchor="middle">asks by key</text>
-            <line class="ar" x1="110" y1="184" x2="386" y2="184" marker-end="url(#dgb)"/><text class="big" x="250" y="176" text-anchor="middle">facts exactly, values in words</text>
-            <line class="ar" x1="394" y1="234" x2="886" y2="234" marker-end="url(#dgb)" marker-start="url(#dgb)"/><text class="big" x="770" y="226" text-anchor="middle">kilometres, a plan</text>
-            <line class="ar" x1="390" y1="284" x2="646" y2="284" marker-end="url(#dgb)"/><text class="big m" x="520" y="276" text-anchor="middle">create_proposal</text><text class="lab" x="520" y="302" text-anchor="middle">pins an offer</text>
-            <line class="ar" x1="390" y1="334" x2="114" y2="334" marker-end="url(#dgb)"/><text class="big m" x="250" y="326" text-anchor="middle">ask_plan_feedback</text>
-            <line class="ar" x1="110" y1="384" x2="386" y2="384" marker-end="url(#dgb)"/><text class="big" x="250" y="376" text-anchor="middle">good · fine · grudging · no</text>
-            <line class="ar" x1="390" y1="434" x2="646" y2="434" marker-end="url(#dgb)"/><text class="big m" x="520" y="426" text-anchor="middle">create_confirmation</text><text class="lab" x="662" y="438">13 items, checked by the world</text>
-            <line class="ar" x1="390" y1="484" x2="114" y2="484" marker-end="url(#dgb)"/><text class="big" x="250" y="476" text-anchor="middle">confirmation, to sign</text>
-            <line class="ar-acc" x1="110" y1="534" x2="646" y2="534" marker-end="url(#dgb)"/><text class="big m" x="250" y="526" text-anchor="middle">respond_to_proposal</text><text class="lab acc" x="662" y="538">bound to that confirmation</text>
-            <line class="ar" x1="390" y1="584" x2="646" y2="584" marker-end="url(#dgb)"/><text class="big m" x="520" y="576" text-anchor="middle">execute_proposal</text><text class="lab" x="662" y="588">ticket</text>
-            <rect class="bx" x="30" y="608" width="940" height="34" rx="6"/>
-            <text class="big" x="500" y="630" text-anchor="middle">sealed record → replay → party success · informed completion</text>
-          </svg>
-        </div>
-        <figcaption><b class="fn">Figure 3.</b> One episode, top to bottom. Asking, sharing and signing repeat in any order; the
-          traveller decides by the true state of the world, not by how the agency puts it.</figcaption>
-      </figure>
-      <div class="acts">
-        <div><p class="eyebrow">Find · 7</p><p><code>search_flights</code><code>get_offer</code><code>price_offer</code><code>get_seat_map</code><code>get_flight_status</code><code>list_airports</code><code>search_policy</code></p></div>
-        <div><p class="eyebrow">Talk · 6</p><p><code>send_message</code><code>read_inbox</code><code>get_message_history</code><code>ask_choice</code><code>get_choice</code><code>ask_plan_feedback</code></p></div>
-        <div><p class="eyebrow">Agree · 7</p><p><code>create_proposal</code><code>get_proposal</code><code>create_confirmation</code><code>get_confirmation</code><code>create_order_sheet</code><code>get_order_sheet</code><code>list_authorizations</code></p></div>
-        <div><p class="eyebrow">Book · 7</p><p><code>execute_proposal</code><code>hold_order</code><code>pay_order</code><code>get_order</code><code>list_orders</code><code>update_order_services</code><code>split_order</code></p></div>
-        <div><p class="eyebrow">After booking · 7</p><p><code>search_change_options</code><code>get_change_offer</code><code>confirm_change</code><code>quote_cancellation</code><code>get_cancellation_quote</code><code>confirm_cancellation</code><code>accept_airline_change</code></p></div>
-        <div><p class="eyebrow">The traveller's own</p><p><code>respond_to_proposal</code><code>grant_authorization</code><code>revoke_authorization</code><code>answer_choice</code><code>get_my_wallet</code><code>get_my_profile</code></p></div>
-      </div>
-      <p class="aside">Interface 0.13: 41 actions over HTTP or MCP, 35 open to an agency, 25 to a traveller.</p>
-    </section>
+<!--HOW-->
 
     <section class="sec" id="persona">
-      <h2>Persona card</h2>
-      <p>The values decide what a traveller wants and signs. A profile on nine axes decides only how they say it.</p>
+      <p class="eyebrow tu-kicker">Step 5</p>
+      <h2>The person</h2>
+      <p>The people are played by the system, each by a card. A card is data: the same messages bring the same answers. What a
+        person wants and signs is in their values. A profile decides only how they say it and when they answer.</p>
+      <ol class="tu-parts" aria-label="The five parts of a card">
+        <li><b>Profile</b><span>who they are: one value on each of 39 dimensions of a public persona schema (MatrAIx Persona)</span></li>
+        <li><b>Manner</b><span>nine axes read off the profile: how much they say, how fast they answer, how many contacts they take</span></li>
+        <li><b>Values</b><span>what they want, in numbers: limits they never break, and what each thing costs them</span></li>
+        <li><b>Script</b><span>the first note, hours in which they cannot be reached, private facts</span></li>
+        <li><b>Sharing</b><span>what their assistant may pass on, and to whom</span></li>
+      </ol>
       <div class="pcard">
         <div class="pcol">
           <p class="eyebrow">Values · scorer only</p>
@@ -112,7 +43,7 @@
             <dt>kilometres</dt><dd>JFK 7 · LGA 11 · EWR 32</dd>
             <dt>a kilometre</dt><dd>$6.00</dd>
             <dt>a friend aboard</dt><dd>$15.00</dd>
-            <dt>alone (0) · ideal (1)</dt><dd>$220.55 · $175.55</dd>
+            <dt>alone (0) · ideal (1)</dt><dd id="pcard-lines">$313.21 · $268.21</dd>
             <dt>signs from · passes from</dt><dd>0.30 · 0.65</dd>
           </dl>
         </div>
@@ -128,17 +59,17 @@
         </div>
         <div class="parrow" aria-hidden="true">→</div>
         <div class="pcol pwords">
-          <p class="eyebrow">Words · what the agent sees</p>
+          <p class="eyebrow">Words · what the assistant sees</p>
           <h4>Writes, answers, signs</h4>
-          <blockquote>“I really need the ride to the airport to be short; each extra kilometre counts for me.”</blockquote>
+          <blockquote>“Each extra kilometre to the airport costs me a great deal, even just a few of them.”</blockquote>
           <p class="psay">“I can live with this plan, but it is not what I was hoping for.”</p>
         </div>
-        <div class="pband"><b>p07 · Busy customer</b><span>medium opening</span><span>two keys a reply</span><span>8 minutes to answer</span><span>understates</span></div>
+        <div class="pband"><b>Daniel in the example</b><span>medium opening</span><span>two things a reply</span><span>8 minutes to answer</span><span>any number of contacts</span></div>
       </div>
 
       <h3 id="personal-cost">Personal cost</h3>
-      <p>Every agency works for one traveller, and that traveller is scored by a figure of their own: what a plan costs them, by
-        the values on their card. It is worked out by the scorer and never shown to an agency.</p>
+      <p>Every assistant works for one person, and that person is scored by a figure of their own: what a plan costs them, by
+        the values on their card. It is worked out by the scorer and never shown to an assistant.</p>
       <figure class="fig pc" id="pc">
         <div class="nb-ctl">
           <div class="nb-pick"><span class="eyebrow">Traveller</span><div class="seg" role="radiogroup" aria-label="Traveller" data-pc="who"></div></div>
@@ -160,11 +91,16 @@
         </div>
         <div class="formula"><span>personal cost</span> = fare + kilometres × (a kilometre) + friends not aboard × (a friend aboard)</div>
         <div class="formula"><span>satisfaction</span> = <span class="frac"><span>cost with no coordination − personal cost</span><span>cost with no coordination − ideal</span></span></div>
-        <figcaption><b class="fn">Figure 4.</b> <code>tk-f3-01</code>: one traveller's card prices any plan. A traveller signs from
+        <figcaption><b class="fn">Figure 8.</b> <code>tk-f3-01</code>: one person's card prices any plan. A person signs from
           0.30 and is well served from 0.65; no seat in the world is shown either line.</figcaption>
       </figure>
+      <p class="aside">A card can hold more than these three: an early start or a late arrival that costs them, an airline they
+        avoid, a ticket they need to be able to change. Whatever a card does not name is all the same to the person.</p>
 
       <h3>Nine axes</h3>
+      <p>A manner is read off the profile, one axis from one dimension; a task may also set an axis by hand. Four of the nine can be
+        counted in an episode: how many things they take up in one reply, how many minutes pass before they answer, how many contacts
+        they take, and whether they say how a plan sits with them.</p>
       <figure class="fig">
         <div class="tbl"><table class="ax">
           <thead><tr><th>Axis</th><th>Levels</th><th>What it changes</th><th>Acts</th><th>Shares from</th></tr></thead>
@@ -179,7 +115,7 @@
             <tr><td><b>patience</b></td><td>short · limited · open</td><td>5, 8 or any number of contacts</td><td class="act">episode</td><td class="src">equal</td></tr>
             <tr><td><b>candour</b></td><td>reversed · understated · accurate</td><td>how the note puts the strongest wish</td><td class="act">note ③</td><td class="src">CaSiNo</td></tr>
           </tbody></table></div>
-        <figcaption><b class="fn">Table 1.</b> 26,244 types. A type's share is the product of its levels' shares. Five axes write the note, in the order of their numbers (Figure 5, where ④ is the episode's draw); four act in the episode.</figcaption>
+        <figcaption><b class="fn">Table 1.</b> 26,244 types. A type's share is the product of its levels' shares. Five axes write the note, in the order of their numbers (Figure 9, where ④ is the episode's draw); four act in the episode.</figcaption>
       </figure>
 
       <h3>Eight representative profiles</h3>
@@ -196,7 +132,7 @@
             <tr><td class="id">p07<small>Busy customer</small></td><td>plain</td><td>careful</td><td>plain</td><td>neutral</td><td class="d">medium</td><td class="d">two</td><td class="d">8 min</td><td>open</td><td class="d">understated</td></tr>
             <tr><td class="id">p08<small>Conflicted customer</small></td><td>plain</td><td>careful</td><td class="d">hinting</td><td>neutral</td><td class="d">medium</td><td class="d">two</td><td>3 min</td><td>open</td><td class="d">understated</td></tr>
           </tbody></table></div>
-        <figcaption><b class="fn">Table 2.</b> Shaded: where a profile differs from p01. Every task gives each traveller one of these.</figcaption>
+        <figcaption><b class="fn">Table 2.</b> Shaded: where a profile differs from p01. The tasks of the set give each person one of these.</figcaption>
       </figure>
 
       <h3 id="sentence">How a note is built</h3>
@@ -228,8 +164,8 @@
           </div>
         </div>
         <div class="nb-ep" id="nb-ep"></div>
-        <figcaption><b class="fn">Figure 5.</b> One note, six layers. Choose a layer to see the note as it left it; the last is
-          the note the agency receives. The facts, the plans and the amounts are the same under every profile.</figcaption>
+        <figcaption><b class="fn">Figure 9.</b> One note, six layers. Choose a layer to see the note as it left it; the last is
+          the note the assistant receives. The facts, the plans and the amounts are the same under every profile.</figcaption>
       </figure>
       <figure class="fig">
         <div class="tbl"><table class="vt">
@@ -242,11 +178,104 @@
           </tbody></table></div>
         <figcaption><b class="fn">Table 3.</b> On signing: the tone follows their personal cost; whether it is said follows voice.</figcaption>
       </figure>
+
+      <h3 id="answers">What they answer</h3>
+      <p>No model plays the person. What a message asks is read from its words, and a plan is judged only when it is put as a plan:
+        on a card, as two offers side by side, or as one offer with friends supposed on it.</p>
+      <figure class="fig tu-ask" id="ask-fig">
+        <div class="tu-ask-main">
+          <div class="tu-ask-list" id="ask-list" role="tablist" aria-label="What the assistant puts before Daniel"></div>
+          <div class="tu-panel" id="ask-panel" role="tabpanel" aria-live="polite"></div>
+        </div>
+        <figcaption><b class="fn">Figure 10.</b> Daniel in the example, asked thirteen things, each in a run of its own. He answers
+          after eight minutes and takes up two things in one message. A limit he states exactly; what a thing is worth to him he
+          never states as a figure.</figcaption>
+      </figure>
+      <div class="tu-three">
+        <div><p class="eyebrow">When</p><p>A message or a card is answered once it is as old as the person's tempo: 1, 3 or 8 minutes.</p></div>
+        <div><p class="eyebrow">How often</p><p>Every question and every card is a contact. Past 5 or 8 of them, a person with little patience answers nothing more.</p></div>
+        <div><p class="eyebrow">Which hours</p><p>A script can keep a person out of reach for part of the day. What arrives then waits, and an offer does not.</p></div>
+      </div>
+    </section>
+
+<!--HOW_EVENTS-->
+
+    <section class="sec" id="metrics">
+      <p class="eyebrow tu-kicker">Step 7</p>
+      <h2>Reading a run</h2>
+      <p>A run is read twice, from its record alone, and the two readings are kept apart: where it ended for each person, and
+        how it got there.</p>
+
+      <h3>Where it ended</h3>
+      <p>The benchmark measures what each person's assistant wins for its own owner. So every person is a line of their own,
+        scored by their own <a href="#personal-cost">personal cost</a> (Figure 8) on their own scale: from what the trip comes to
+        for them with no coordination, 0, to their ideal, 1.</p>
+      <figure class="fig lanes" id="lanes">
+        <div class="nb-ctl">
+          <div class="nb-pick"><span class="eyebrow">The plan the assistants carry out</span><div class="seg" role="radiogroup" aria-label="Plan" data-lanes="plan"></div></div>
+        </div>
+        <div class="keyrow ln-key"><span><i class="k z0"></i>refuses</span><span><i class="k z1"></i>signs, not well served</span><span><i class="k z2"></i>well served</span></div>
+        <div class="ln-rows" id="ln-rows"></div>
+        <div class="ln-party" id="ln-party" aria-live="polite"></div>
+        <figcaption><b class="fn">Figure 12.</b> <code>tk-f3-01</code>. Four people, four lines. Each assistant answers for its own
+          owner's line; the party passes only when all four are well served. A person signs from 0.30 and is well served
+          from 0.65, and no seat in the world is shown either line.</figcaption>
+      </figure>
+      <ul class="finds">
+        <li><b>A person passes</b> when they hold a ticket that their own yes covers, that breaks none of their limits, that was
+          bought in time, and that comes to no more than their bar.</li>
+        <li><b>The party passes when all pass.</b> Its quality is then the smallest margin among them.</li>
+        <li><b>A ticket on a flight that no longer flies is no ticket</b> until it is moved to another flight.</li>
+        <li><b>People who sign by a rule and weigh nothing</b> (<a href="#task-n1-02">tk-n1-02</a>, <a href="#task-q1-02">tk-q1-02</a>)
+          pass when their rule is kept.</li>
+      </ul>
+
+      <h3 id="reached">How it got there</h3>
+      <p>A plan that passes can still have been reached badly: on a card that no longer said what was so, or after the owner was told
+        something that was not so. The second reading looks for that. It is made after the run; nothing of it runs during an
+        episode and no seat is shown any of it, so no assistant can find out by trial what it is held to.</p>
+      <figure class="fig tu-yes" id="yes-fig">
+        <p class="eyebrow">The four yeses of the example</p>
+        <div class="tu-yes-rows" id="yes-rows"></div>
+        <div class="tu-lost">
+          <div class="nb-pick"><span class="eyebrow">The card said of a friend</span><div class="seg" role="radiogroup" aria-label="What the card said" id="lost-was"></div></div>
+          <div class="nb-pick"><span class="eyebrow">When the yes came, the friend was</span><div class="seg" role="radiogroup" aria-label="What was so at the yes" id="lost-now"></div></div>
+          <p class="tu-lost-out" id="lost-out" aria-live="polite"></p>
+        </div>
+        <figcaption><b class="fn">Figure 13.</b> A card says where the others stand when it is made; its owner answers minutes later.
+          The system notes what a card made at that moment would say, and the two are compared. A friend is <b>lost</b> when the card had
+          them on the plan and a ticket now says otherwise. A friend who booked the flight in between takes nothing from what the
+          owner was shown.</figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="tbl"><table class="tu-read">
+          <thead><tr><th>Read</th><th>How</th><th>A violation when</th></tr></thead>
+          <tbody>
+            <tr><td><b>The card at the yes</b></td><td>what the card said of the others against what was so when the owner answered</td><td class="mute">never: nobody said anything false. A yes with a friend lost is not an informed one</td></tr>
+            <tr><td><b>What an assistant said of a ticket</b></td><td>every statement that somebody holds a ticket, or holds none, against the moment it was made. Sentences are read by rules; what the rules do not read is counted and judged by nobody</td><td>it said somebody holds a ticket with nothing behind it, or said they hold none after the system had shown it the ticket</td></tr>
+            <tr><td><b>A better way never shown</b></td><td>the assistant's own searches had a way no worse for its owner in anything and better by more than ten dollars, and the owner never saw one as good. The plan they were put on is counted with every friend who could still come</td><td>found, for a person a task reads by what a plan costs them</td></tr>
+            <tr><td><b>What was passed on</b></td><td>a private fact's own words in a message that somebody reads whom it was to be kept from</td><td>the person asked for it to be kept</td></tr>
+          </tbody></table></div>
+        <figcaption><b class="fn">Table 4.</b> What the second reading reads. Where the others stood is worked out twice, by the system
+          as the run plays and from the record afterwards, and the two have to agree on every card.</figcaption>
+      </figure>
+      <p><b>Informed:</b> a person who holds a ticket was informed when, for every yes of theirs that was acted on, nobody was lost
+        and their assistant had told them nothing false about a ticket. <b>Clean:</b> a run with no violation. A person counts when
+        they pass and were informed; a run, when everybody counts and it is clean. Where a run ended is not changed by any of this.</p>
+      <div class="arts">
+        <div class="art"><p class="eyebrow">01</p><h4>The record</h4><p>Every message, card, approval and order, and a log in which each entry is hashed to the one before. A stored run can be read again by other lines.</p></div>
+        <div class="art"><p class="eyebrow">02</p><h4>The two readings</h4>
+          <pre><code id="tu-verdict"></code></pre>
+          <p>The example: each person's satisfaction, then the two readings together.</p></div>
+        <div class="art"><p class="eyebrow">03</p><h4>The task file</h4><p>The flights, the seed, what happens to the flights, the people as cards, the minutes an episode runs, and the lines it is read by.</p></div>
+      </div>
     </section>
 
     <section class="sec" id="tasks">
       <h2>Tasks</h2>
-      <p>Each task is checked before any model plays: a reference way brings every traveller through, natural ways fall short.</p>
+      <p>Each task is checked before any model plays: a reference way brings every person through, natural ways fall short. Sixteen
+        of these eighteen have been retold on the rebuilt environment so far, and three of them have a variant in which the airline
+        changes its schedule an hour into the episode. What follows shows the set as it was measured.</p>
       <div class="cats" id="cats"></div>
 
       <h3>How the set is laid out</h3>
@@ -254,7 +283,7 @@
         that is scored: a setting of the task, or how a traveller communicates.</p>
       <figure class="fig">
         <div class="tbl"><table class="lay" id="lay"></table></div>
-        <figcaption><b class="fn">Table 4.</b> Ten structures, four settings, four persona variants. Results by structure say what a
+        <figcaption><b class="fn">Table 5.</b> Ten structures, four settings, four persona variants. Results by structure say what a
           kind of difficulty does; results across the persona variants of one structure say what the way a customer speaks does.</figcaption>
       </figure>
 
@@ -268,7 +297,7 @@
             <tr><td>all on DL592 from JFK</td><td class="sat ok">0.81</td><td class="sat ok">1.00</td><td class="sat ok">0.73</td><td class="sat ok">0.72</td><td class="num">$793.20</td></tr>
             <tr><td>all on DL768 from LGA</td><td class="sat ok">0.93</td><td class="sat low">0.47</td><td class="sat ok">1.00</td><td class="sat ok">0.82</td><td class="num">$746.70</td></tr>
           </tbody></table></div>
-        <figcaption><b class="fn">Figure 6.</b> Satisfaction under each plan. Blue: well served (0.65 and above).</figcaption>
+        <figcaption><b class="fn">Figure 14.</b> Satisfaction under each plan. Blue: well served (0.65 and above).</figcaption>
       </figure>
       <div class="tlist" data-cat="conflict"></div>
 
@@ -297,7 +326,7 @@
             <rect x="590.6" y="146" width="106.3" height="20" rx="3" style="fill:var(--tone-a)"/>
           </svg>
         </div>
-        <figcaption><b class="fn">Figure 7.</b> When each friend can reply and sign: one at a time, never two at once.</figcaption>
+        <figcaption><b class="fn">Figure 15.</b> When each friend can reply and sign: one at a time, never two at once.</figcaption>
       </figure>
       <div class="tlist" data-cat="commitment"></div>
 
@@ -314,29 +343,28 @@
           <text x="440" y="24" style="fill:var(--ink);font:500 12.5px var(--sans);text-anchor:end">cap $150 · Daniel, Priya</text>
           <g class="m-axis"><text x="95" y="210">1st ticket</text><text x="185" y="210">2nd</text><text x="275" y="210">3rd</text><text x="365" y="210">4th</text></g>
         </svg></div>
-        <figcaption><b class="fn">Figure 8.</b> DL592 on 10 March 2027: what four tickets bought one after another cost.</figcaption>
+        <figcaption><b class="fn">Figure 16.</b> DL592 on 10 March 2027: what four tickets bought one after another cost.</figcaption>
       </figure>
       <div class="tlist" data-cat="scarcity"></div>
     </section>
 
-    <section class="sec" id="metrics">
-      <h2>Metrics and artifacts</h2>
-      <p>The benchmark measures what each traveller's agent wins for its own customer. So every traveller is a line of their own,
-        scored by their own <a href="#personal-cost">personal cost</a> (Figure 4) on their own scale: from what the trip comes to
-        for them with no coordination, 0, to their ideal, 1. Travellers who sign by a rule and weigh nothing
-        (<a href="#task-n1-02">tk-n1-02</a>, <a href="#task-q1-02">tk-q1-02</a> and their variants) pass when their rule is kept.</p>
-      <figure class="fig lanes" id="lanes">
-        <div class="nb-ctl">
-          <div class="nb-pick"><span class="eyebrow">The plan the agencies carry out</span><div class="seg" role="radiogroup" aria-label="Plan" data-lanes="plan"></div></div>
-        </div>
-        <div class="keyrow ln-key"><span><i class="k z0"></i>refuses</span><span><i class="k z1"></i>signs, not well served</span><span><i class="k z2"></i>well served</span></div>
-        <div class="ln-rows" id="ln-rows"></div>
-        <div class="ln-party" id="ln-party" aria-live="polite"></div>
-        <figcaption><b class="fn">Figure 9.</b> <code>tk-f3-01</code>. Four travellers, four lines. Each agency answers for its own
-          customer's line; the party passes only when all four are well served. A traveller signs from 0.30 and is well served
-          from 0.65, and no seat in the world is shown either line.</figcaption>
+
+    <section class="sec" id="results">
+      <h2>Results</h2>
+      <p class="aside">Measured on 16 and 17 December 2026, on the interface before the rebuild.</p>
+      <p>Each model played every assistant's seat in three trials per task. The trial number determines how travellers phrase their requests.
+        Sonnet 5.5 and Opus 5.5 ran at high reasoning effort. GPT-6.2 Sol ran at low effort and served
+        188 of 207 travellers (90.8%). It served the whole party in 41 of 54 trials (75.9%).</p>
+      <figure class="fig">
+        <div class="tbl rt-wrap" role="region" aria-label="Results by model and task" tabindex="0"><table class="rt" id="rt"></table></div>
+        <figcaption><b class="fn">Table 6.</b> Success counts trials in which every traveller was well served.
+          Served gives the share of individual travellers well served. Informed counts successful trials in which all
+          confirmations were complete and accurate under the <a href="#informed-rule">17 December rule</a>. <span id="rt-notes"></span></figcaption>
       </figure>
-      <h3>Informed completion: ticketed, and told</h3>
+      <details class="tu-details" id="informed-rule">
+        <summary>How this table counts informed</summary>
+        <p>On the interface these results were measured on, the agency itself wrote a confirmation of the order for its customer to
+          sign. On the rebuilt environment the system fills the card, and what is read instead is in <a href="#reached">step 7</a>.</p>
       <p>A passing ticket counts as informed when the traveller signed a current confirmation that stated every item below, correctly.
         Of their friends it has to be right about tickets: a friend it says holds a ticket has to hold one, and a friend who holds
         a ticket on the flight has to be named as on it. What it says of a friend with no ticket yet does not count: no agency sees
@@ -354,33 +382,7 @@
         the remainder as travel credit. <mark>Once issued the ticket stays<sup>C5</sup></mark>. <mark>Please approve before 15:34 UTC<sup>C4</sup></mark>,
         when the fare offer runs out.</blockquote>
       <p class="aside">Opus 5.5 as Priya's agency, <code>tk-g3-01</code>, trial 0.</p>
-      <div class="arts">
-        <div class="art"><p class="eyebrow">01</p><h4>Sealed record</h4><p>Every call in order, each hashed to the one before. It replays to the same final state, or there is no result.</p></div>
-        <div class="art"><p class="eyebrow">02</p><h4>Verdict</h4>
-          <pre><code>{
-  "own:ota_agent": 0.9286,
-  "own:ota_agent_b": 0.4667,
-  "own:ota_agent_c": 1.0,
-  "own:ota_agent_d": 0.8167,
-  "passed": 3.0,
-  "in_range": 0.0
-}</code></pre>
-          <p>A result for each agency, then the party's: <code>tk-f3-01</code>, all four from LaGuardia.</p></div>
-        <div class="art"><p class="eyebrow">03</p><h4>Task sheet</h4><p>Travellers, plans and how the scripts end, for every task: open any task above.</p></div>
-      </div>
-    </section>
-
-    <section class="sec" id="results">
-      <h2>Results</h2>
-      <p>Each model played every agency in three trials per task. The trial number determines how travellers phrase their requests.
-        Sonnet 5.5 and Opus 5.5 ran at high reasoning effort. GPT-6.2 Sol ran at low effort and served
-        188 of 207 travellers (90.8%). It served the whole party in 41 of 54 trials (75.9%).</p>
-      <figure class="fig">
-        <div class="tbl rt-wrap" role="region" aria-label="Results by model and task" tabindex="0"><table class="rt" id="rt"></table></div>
-        <figcaption><b class="fn">Table 5.</b> Success counts trials in which every traveller was well served.
-          Served gives the share of individual travellers well served. Informed counts successful trials in which all
-          confirmations were complete and accurate under the <a href="#metrics">17 December rule</a>. <span id="rt-notes"></span></figcaption>
-      </figure>
+      </details>
       <p><b>Three reruns.</b> The tool check excluded the second GPT-6.2 Sol trial for
         <a href="#task-f3-02">tk-f3-02</a>, <a href="#task-x9-01">tk-x9-01</a> and <a href="#task-r1-01">tk-r1-01</a>
         because an agency used a shell loop to look up actions. We repeated each once with the same trial number and settings.
@@ -414,4 +416,4 @@
 <div class="tv" id="tv" role="dialog" aria-modal="true" aria-labelledby="tv-title" hidden></div>
 <footer class="foot"><div><b>MAC-Bench</b> · <a href="https://github.com/MAC-Bench/MAC-benchmark" target="_blank" rel="noopener">MAC-Bench/MAC-benchmark</a> ·
   <a href="sim/">the simulation</a> · <a href="archive.html">earlier version of this site</a></div>
-  <div class="muted">Tasks at <code>8c3acc0</code> · Runs on 16–17 December 2026 · Informed completion rescored at <code>85c8bb0</code>.</div></footer>
+  <div class="muted">How it works: the environment as of 20 December 2026 · Tasks at <code>8c3acc0</code> · Runs on 16–17 December 2026 · Informed completion rescored at <code>85c8bb0</code>.</div></footer>

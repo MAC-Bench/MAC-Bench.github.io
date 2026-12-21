@@ -60,8 +60,8 @@
   } else play();
 })();
 
-// The report: Figure 1 by kind of task, the personal cost on the persona card (Figure 4), the layout of the set (Table 4), the
-// task lists, Table 5, and the setup of each task opened by its link (#task-f3-01).
+// The report: Figure 1 by kind of task, the personal cost on the person's card (Figure 8), the layout of the set (Table 5), the
+// task lists, Table 6, and the setup of each task opened by its link (#task-f3-01).
 (function () {
   var R = JSON.parse(document.getElementById('results-data').textContent), C = R.cells;
   var T = JSON.parse(document.getElementById('tasks-data').textContent);
@@ -139,7 +139,7 @@
       }).join('') + '</tbody></table></div>';
   });
 
-  // Figure 4: what a plan costs one traveller of tk-f3-01, by the values on their card
+  // Figure 8: what a plan costs one traveller of tk-f3-01, by the values on their card
   (function () {
     var box = document.getElementById('pc'), t = T.tasks['tk-f3-01'];
     if (!box || !t) return;
@@ -180,8 +180,8 @@
     draw();
   })();
 
-  // Table 4: every task, three numbers a model
-  // Figure 9: four travellers of tk-f3-01, a line each on a scale of their own, under one plan; then the party
+  // Table 6: every task, three numbers a model
+  // Figure 12: four travellers of tk-f3-01, a line each on a scale of their own, under one plan; then the party
   (function () {
     var box = document.getElementById('lanes'), t = T.tasks['tk-f3-01'];
     if (!box || !t) return;
@@ -195,7 +195,7 @@
     rows.innerHTML = t.travellers.map(function (x, i) {
       var lim = share(x, x.limit), bar = share(x, x.bar);
       return '<div class="ln" data-i="' + i + '"><div class="ln-who"><i aria-hidden="true">' + esc(x.name.charAt(0)) + '</i><div><b>' + esc(x.name) +
-        '</b><small>and their agency</small></div></div>' +
+        '</b><small>and their assistant</small></div></div>' +
         '<div class="ln-scale"><div class="ln-track"><span class="z z0" style="width:' + (100 * lim).toFixed(1) + '%"></span>' +
         '<span class="z z1" style="width:' + (100 * (bar - lim)).toFixed(1) + '%"><em>' + lim.toFixed(2) + '</em></span><span class="z z2"><em>' + bar.toFixed(2) + '</em></span><i class="dot"></i></div>' +
         '<div class="ln-ends"><span>0 · no coordination, ' + money(x.alone) + '</span><span>ideal, ' + money(x.ideal) + ' · 1</span></div></div>' +
@@ -222,7 +222,7 @@
       party.className = 'ln-party ' + (all ? 'ok' : 'no');
       party.innerHTML = '<div class="pp">' + t.travellers.map(function (x, i) { return '<i class="' + (served[i] ? 'ok' : 'no') + '" title="' + esc(x.name) + '">' + esc(x.name.charAt(0)) + '</i>'; }).join('') +
         '</div><div class="pt"><b>The party ' + (all ? 'passes' : 'does not pass') + '</b><span>' + n + ' of ' + served.length + ' well served' +
-        (all ? '.' : ': one traveller short is enough.') + '</span></div>';
+        (all ? '.' : ': one person short is enough.') + '</span></div>';
     }
     draw();
   })();

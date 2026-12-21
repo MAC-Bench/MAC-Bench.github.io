@@ -1,0 +1,236 @@
+/* How it works: seven steps through the environment. tutorial.js draws the figures from data/tutorial.json, which the
+   environment's own code wrote by playing one small invented world. Grey is what the system writes, blue what an assistant does. */
+.tu-kicker { color: var(--accent); margin-bottom: -12px; }
+.toc .toc-group { margin: 14px 0 4px; }
+.toc a.step { display: flex; gap: 8px; align-items: baseline; }
+.toc a.step i { flex: none; width: 10px; font: 600 11px var(--mono); font-style: normal; color: var(--tone-c); }
+.toc a.step.on i, .toc a.step:hover i { color: var(--accent); }
+.tu-code { font-size: 14px; color: var(--muted); }
+.tu-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.tu-three > div { border-top: 2px solid var(--ink); padding-top: 10px; display: grid; gap: 6px; align-content: start; }
+.tu-three p:last-child { font-size: 14.5px; color: var(--muted); line-height: 1.55; }
+.tu-details { border: 1px solid var(--line); border-radius: 6px; padding: 12px 16px; display: grid; gap: 14px; }
+.tu-details summary { cursor: pointer; font-weight: 600; font-size: 15px; }
+.tu-details[open] summary { margin-bottom: 4px; }
+
+/* the seven steps, as a row of doors */
+.tu-steps { list-style: none; margin: 0; padding: 0; counter-reset: tu; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.tu-steps li { counter-increment: tu; display: grid; }
+.tu-steps a { display: grid; gap: 2px; align-content: start; padding: 11px 13px 13px; border: 1px solid var(--line); border-top: 3px solid var(--accent);
+  border-radius: 6px; text-decoration: none; color: var(--ink); background: var(--paper); }
+.tu-steps a::before { content: counter(tu); font: 600 12.5px var(--mono); color: var(--accent); }
+.tu-steps a:hover, .tu-steps a:focus-visible { background: var(--accent-soft); }
+.tu-steps b { font: 600 15px/1.3 var(--sans); }
+.tu-steps span { font-size: 13px; color: var(--muted); line-height: 1.4; }
+
+/* the example: six flights, four friends, three ways */
+.tu-world { display: grid; gap: 18px; }
+.tu-world-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 16px 28px; }
+.tu-world-grid > div { display: grid; gap: 8px; align-content: start; min-width: 0; }
+.tu-flights { display: grid; gap: 4px; }
+.tu-flight { display: grid; grid-template-columns: 58px 44px minmax(0, 1fr); gap: 8px; align-items: baseline; padding: 6px 10px; border: 1px solid var(--line);
+  border-radius: 4px; font-size: 13.5px; }
+.tu-flight b { font: 600 13px var(--mono); }
+.tu-flight i { font: 600 12px var(--mono); font-style: normal; color: var(--accent); }
+.tu-flight span { color: var(--muted); font-variant-numeric: tabular-nums; }
+.tu-people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.tu-person { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 2px 10px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 6px; }
+.tu-person i { grid-row: 1 / span 3; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--surface);
+  border: 1.5px solid var(--tone-c); font: 600 15px var(--sans); font-style: normal; }
+.tu-person b { font: 600 15px var(--sans); }
+.tu-person span { font: 500 12px/1.45 var(--mono); color: var(--muted); }
+.tu-ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.tu-way { display: grid; gap: 7px; align-content: start; padding: 12px 14px; border: 1px solid var(--line); border-left: 5px solid var(--tone-c); border-radius: 6px; }
+.tu-way.ok { border-left-color: var(--accent); background: var(--accent-soft); }
+.tu-way.mid { border-left-color: var(--ink); }
+.tu-way b { font: 600 15px/1.3 var(--sans); }
+.tu-way p { font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+.tu-sats { display: flex; flex-wrap: wrap; gap: 5px; }
+.tu-sat { font: 500 12px var(--mono); padding: 2px 8px; border-radius: 999px; border: 1.3px solid var(--tone-c); color: var(--muted); background: var(--paper); white-space: nowrap; }
+.tu-sat.ok { border-color: var(--accent); background: var(--accent); color: #fff; }
+.tu-sat.mid { border-color: var(--ink); color: var(--ink); }
+
+/* a panel that shows one thing at a time */
+.tu-panel { border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px; background: var(--paper); display: grid; gap: 12px; align-content: start; min-width: 0; }
+.tu-panel h4 { font: 600 17px/1.3 var(--sans); }
+.tu-buy-main > .tu-panel, .tu-round-main > .tu-panel, .tu-ask-main > .tu-panel { position: sticky; top: 76px; }
+.tu-panel .tu-note { font-size: 14px; line-height: 1.55; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 10px; }
+.tu-msg { display: grid; gap: 4px; padding: 10px 13px; border-radius: 10px 10px 10px 2px; background: var(--surface); border: 1px solid var(--line); max-width: 100%; }
+.tu-msg.mine { border-radius: 10px 10px 2px 10px; background: var(--accent-soft); border-color: var(--accent-light); }
+.tu-msg small { font: 600 11px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.tu-msg.mine small { color: var(--accent); }
+.tu-msg p { font-size: 14.5px; line-height: 1.5; overflow-wrap: anywhere; }
+.tu-none { font-size: 14px; color: var(--muted); font-style: italic; }
+.tu-typed { display: grid; gap: 8px; padding: 10px 13px; border: 1px dashed var(--accent-light); border-radius: 6px; }
+.tu-typed code { background: none; padding: 0; font-size: 12.5px; overflow-wrap: anywhere; }
+.tu-checks { display: flex; flex-wrap: wrap; gap: 5px; }
+.tu-checks span { font: 500 12px var(--mono); padding: 1px 8px; border-radius: 999px; border: 1px solid var(--accent); color: var(--accent); background: var(--paper); }
+.tu-checks span.no { border-color: var(--ink); color: var(--ink); }
+.tu-kv { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; font-size: 14px; }
+.tu-kv dt { color: var(--muted); }
+.tu-kv dd { margin: 0; font: 500 13.5px var(--mono); overflow-wrap: anywhere; }
+.tu-nav { display: flex; gap: 8px; justify-content: flex-end; }
+.tu-nav button, .tu-strip button, .tu-turn, .tu-ask-list button { font: 500 13px var(--sans); color: var(--ink); background: var(--paper); border: 1px solid var(--line);
+  border-radius: 999px; padding: 6px 13px; cursor: pointer; }
+.tu-nav button:hover, .tu-strip button:hover, .tu-turn:hover, .tu-ask-list button:hover { border-color: var(--accent); color: var(--accent); }
+.tu-nav button:disabled { color: var(--tone-c); border-color: var(--line); cursor: default; }
+
+/* Figure 4: three fares of one flight, and one fare as the flight fills */
+.tu-fare-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 18px 28px; }
+.tu-fare-grid > div { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.tu-brands { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.tu-brand { display: grid; gap: 4px; align-content: start; padding: 11px 12px; border: 1px solid var(--line); border-top: 3px solid var(--tone-c); border-radius: 6px; }
+.tu-brand.on { border-top-color: var(--accent); }
+.tu-brand b { font: 600 14px var(--sans); }
+.tu-brand strong { font: 600 19px var(--sans); letter-spacing: -.02em; }
+.tu-brand span { font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+.tu-ladder { position: relative; display: flex; align-items: flex-end; gap: 3px; height: 150px; padding-bottom: 24px; }
+.tu-rung { position: relative; display: grid; align-content: start; justify-items: center; background: var(--grey-t); border-radius: 4px 4px 0 0; min-width: 0; }
+.tu-rung.now { background: var(--accent); color: #fff; }
+.tu-rung b { font: 600 12.5px var(--mono); padding-top: 6px; white-space: nowrap; }
+.tu-rung small { position: absolute; bottom: -21px; left: 0; right: 0; text-align: center; font: 400 11.5px var(--mono); color: var(--muted); white-space: nowrap; }
+.tu-mark { position: absolute; top: 0; bottom: 24px; width: 0; border-left: 2px dashed var(--ink); transition: left .25s ease; }
+.tu-mark::after { content: "the next seat"; position: absolute; top: -2px; left: 6px; font: 600 11px var(--sans); white-space: nowrap; color: var(--ink); }
+.tu-sold { display: grid; gap: 6px; }
+.tu-sold label { font-size: 13.5px; color: var(--muted); }
+.tu-sold input { width: 100%; accent-color: var(--accent); }
+.tu-sold output { font-size: 14.5px; line-height: 1.5; min-height: 3em; }
+.tu-sold output b { font-weight: 600; }
+.tu-sold output.no b { color: var(--ink); } .tu-sold output.ok b { color: var(--accent); }
+
+/* Figure 5: one purchase, nine steps */
+.tu-buy { display: grid; gap: 14px; }
+.tu-lanes { display: flex; flex-wrap: wrap; gap: 6px; }
+.tu-lanes span { font: 600 11px var(--sans); letter-spacing: .07em; text-transform: uppercase; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line);
+  color: var(--tone-c); transition: all .2s; }
+.tu-lanes span.on { color: #fff; background: var(--accent); border-color: var(--accent); }
+.tu-buy-main { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.25fr); gap: 16px; align-items: start; }
+.tu-buy-steps button { grid-template-columns: 22px minmax(0, 1fr); padding: 7px 11px; }
+.tu-buy-steps .n { font-size: 15px; }
+.tu-buy-steps b { font-size: 14px; }
+.tu-card { border: 1.5px solid var(--ink); border-radius: 8px; overflow: hidden; display: grid; }
+.tu-card header { display: flex; justify-content: space-between; gap: 10px; padding: 8px 14px; background: var(--ink); color: #fff; font: 600 12px var(--sans); letter-spacing: .06em;
+  text-transform: uppercase; }
+.tu-card .sys { display: grid; gap: 8px; padding: 12px 14px; background: var(--surface); }
+.tu-card .sys strong { font: 600 17px var(--sans); letter-spacing: -.01em; }
+.tu-card .sys p { font-size: 13.5px; line-height: 1.5; color: var(--ink); }
+.tu-card .sys ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 3px; font-size: 13.5px; }
+.tu-card .sys li { display: flex; gap: 8px; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 3px; }
+.tu-card .sys li span { color: var(--muted); text-align: right; }
+.tu-card .sys li span.on { color: var(--accent); font-weight: 600; }
+.tu-card .own { display: grid; gap: 4px; padding: 12px 14px; background: var(--accent-soft); border-top: 1px solid var(--accent-light); }
+.tu-card .own p { font-size: 14px; line-height: 1.5; }
+.tu-card small { font: 600 10.5px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.tu-card .own small { color: var(--accent); }
+.tu-card footer { display: flex; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--line); }
+.tu-card footer span { font: 600 13px var(--sans); padding: 5px 16px; border-radius: 999px; border: 1.5px solid var(--ink); }
+.tu-card footer span:first-child { background: var(--ink); color: #fff; }
+
+/* Figure 7: the episode, round by round */
+.tu-round { display: grid; gap: 14px; }
+.tu-strip { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 4px; }
+.tu-strip button { flex: none; display: grid; gap: 5px; justify-items: center; border-radius: 6px; padding: 7px 9px 8px; min-width: 58px; }
+.tu-strip button b { font: 600 12.5px var(--mono); }
+.tu-strip button[aria-selected="true"] { background: var(--accent-soft); border-color: var(--accent); }
+.tu-strip button.quiet { border-style: dashed; color: var(--muted); }
+.tu-dots { display: flex; gap: 3px; height: 9px; }
+.tu-dots i { width: 9px; height: 9px; border-radius: 2px; border: 1.3px solid var(--line); }
+.tu-dots i.told { border-color: var(--accent-light); }
+.tu-dots i.did { background: var(--accent); border-color: var(--accent); }
+.tu-dots.p i { border-radius: 50%; }
+.tu-dots.p i.did { background: var(--ink); border-color: var(--ink); }
+.tu-round-main { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr); gap: 16px; align-items: start; }
+.tu-round-list { display: grid; gap: 12px; min-width: 0; }
+.tu-part { display: grid; gap: 6px; }
+.tu-part > p { font: 600 11px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.tu-part > p b { color: var(--accent); font: 600 12px var(--mono); margin-right: 6px; }
+.tu-turn { width: 100%; text-align: left; border-radius: 6px; display: grid; gap: 4px; padding: 8px 11px; }
+.tu-turn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); }
+.tu-turn b { font: 600 14px var(--sans); }
+.tu-turn span { font-size: 12.5px; color: var(--muted); }
+.tu-tools { display: flex; flex-wrap: wrap; gap: 4px; }
+.tu-tools code { font-size: 11.5px; background: var(--paper); border: 1px solid var(--line); }
+.tu-turn[aria-pressed="true"] .tu-tools code { border-color: var(--accent-light); color: var(--accent); }
+.tu-clock { display: flex; align-items: center; gap: 10px; font: 500 13.5px var(--sans); color: var(--ink); padding: 7px 11px; border-radius: 6px; background: var(--surface); }
+.tu-clock b { font: 600 13px var(--mono); }
+.tu-did { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 8px; align-items: baseline; font-size: 14px; padding: 5px 11px; border-left: 3px solid var(--ink); }
+.tu-did b { font-weight: 600; }
+.tu-did span { line-height: 1.45; }
+.tu-did.yes { border-left-color: var(--accent); }
+.tu-told pre { margin: 0; max-height: 300px; overflow: auto; padding: 11px 13px; background: var(--deep); color: #f2f2f2; border-radius: 4px; font: 400 12px/1.6 var(--mono);
+  white-space: pre-wrap; overflow-wrap: anywhere; }
+.tu-calls { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; }
+.tu-calls li { display: grid; gap: 1px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 4px; }
+.tu-calls b { font: 600 12.5px var(--mono); color: var(--accent); }
+.tu-calls span { font: 400 11.5px/1.45 var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+
+/* Figure 10: what a person answers */
+.tu-ask-main { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.3fr); gap: 16px; align-items: start; }
+.tu-ask-list { display: grid; gap: 4px; }
+.tu-ask-list p { font: 600 11px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
+.tu-ask-list p:first-child { margin-top: 0; }
+.tu-ask-list button { width: 100%; text-align: left; border-radius: 6px; padding: 7px 11px; font-size: 13.5px; line-height: 1.35; }
+.tu-ask-list button[aria-selected="true"] { background: var(--accent-soft); border-color: var(--accent); }
+.tu-mini { display: grid; gap: 4px; padding: 9px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; font-size: 13.5px; }
+.tu-mini small { font: 600 10.5px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.tu-mini b { font: 600 13px var(--mono); }
+.tu-rule { font-size: 14px; line-height: 1.55; color: var(--ink); border-left: 3px solid var(--accent); padding: 2px 0 2px 12px; }
+
+/* Figure 11: what an order may do when the airline moves its flight */
+.tu-air { display: grid; gap: 14px; }
+.tu-air-main { display: grid; gap: 10px; }
+.tu-rights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.tu-right { display: grid; gap: 4px; align-content: start; padding: 12px 14px; border: 1px dashed var(--line); border-radius: 6px; color: var(--tone-c); }
+.tu-right b { font: 600 15px var(--sans); }
+.tu-right span { font-size: 13px; line-height: 1.45; }
+.tu-right.on { border: 1.5px solid var(--accent); background: var(--accent-soft); color: var(--ink); }
+.tu-right.on b { color: var(--accent); }
+.tu-silence { font-size: 14.5px; padding: 10px 14px; background: var(--surface); border-radius: 6px; }
+.tu-silence b { font-weight: 600; }
+
+/* the five parts of a card */
+.tu-parts { list-style: none; margin: 0; padding: 0; counter-reset: pt; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.tu-parts li { counter-increment: pt; display: grid; gap: 4px; align-content: start; padding: 11px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); }
+.tu-parts li:nth-child(1), .tu-parts li:nth-child(2) { border-top: 3px solid var(--tone-c); }
+.tu-parts li:nth-child(3) { border-top: 3px solid var(--accent); }
+.tu-parts li:nth-child(4), .tu-parts li:nth-child(5) { border-top: 3px solid var(--ink); }
+.tu-parts b { font: 600 15px var(--sans); }
+.tu-parts span { font-size: 13px; line-height: 1.45; color: var(--muted); }
+
+/* Figure 13: the card when it was made, and when the yes came */
+.tu-yes { display: grid; gap: 14px; }
+.tu-yes-rows { display: grid; gap: 8px; }
+.tu-yrow { display: grid; grid-template-columns: 132px minmax(0, 1fr) 132px; gap: 12px; align-items: center; padding: 10px 14px; border: 1px solid var(--line);
+  border-left: 5px solid var(--accent); border-radius: 6px; }
+.tu-yrow > b { font: 600 15px var(--sans); }
+.tu-yrow > b small { display: block; font: 400 12px var(--mono); color: var(--muted); }
+.tu-yrow > span { justify-self: end; font: 600 12.5px var(--sans); padding: 3px 11px; border-radius: 999px; background: var(--accent); color: #fff; white-space: nowrap; }
+.tu-fr { display: flex; flex-wrap: wrap; gap: 6px; }
+.tu-fr span { font-size: 12.5px; line-height: 1.35; padding: 4px 9px; border-radius: 6px; border: 1px solid var(--line); color: var(--muted); }
+.tu-fr span b { color: var(--ink); font-weight: 600; }
+.tu-fr span.ch { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
+.tu-fr span.ch em { font-style: normal; color: var(--accent); font-weight: 600; }
+.tu-lost { display: grid; gap: 10px; padding: 14px 16px; border: 1px dashed var(--line); border-radius: 6px; }
+.tu-lost-out { font-size: 15px; line-height: 1.5; padding: 9px 13px; border-radius: 6px; background: var(--surface); }
+.tu-lost-out.lost { background: var(--ink); color: #fff; }
+.tu-lost-out b { font-weight: 600; }
+table.tu-read td { font-size: 14px; line-height: 1.5; }
+table.tu-read td:first-child { white-space: nowrap; }
+
+@media (max-width: 980px) {
+  .tu-three, .tu-ways, .tu-rights, .tu-world-grid, .tu-fare-grid, .tu-buy-main, .tu-round-main, .tu-ask-main { grid-template-columns: minmax(0, 1fr); }
+  .tu-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tu-buy-main > .tu-panel, .tu-round-main > .tu-panel, .tu-ask-main > .tu-panel { position: static; }
+  .tu-parts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tu-yrow { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .tu-yrow > span { justify-self: start; }
+  table.tu-read td:first-child { white-space: normal; }
+}
+@media (max-width: 520px) {
+  .tu-people, .tu-brands, .tu-parts { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .tu-mark, .tu-lanes span { transition: none; } }
+
+/* the bar keeps to one line on a phone */
+.bar nav a { white-space: nowrap; }
+@media (max-width: 520px) { .bar nav a[href="#results"] { display: none; } .bar nav { gap: 14px; } }

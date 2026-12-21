@@ -151,14 +151,15 @@ def site() -> None:
     tasks = json.loads((HERE / "data" / "report_tasks.json").read_text(encoding="utf-8"))
     assert set(tasks["tasks"]) == {key.split("|")[0] for key in results["cells"]}, "the results and the tasks are of one set"
     personas = json.loads((HERE / "data" / "personas.json").read_text(encoding="utf-8"))
-    body = render(results, tasks, personas)
+    tutorial = json.loads((HERE / "data" / "tutorial.json").read_text(encoding="utf-8"))
+    body = render(results, tasks, personas, tutorial)
     check = Balance()
     check.feed(body)
     assert not check.errors and not check.stack, (check.errors[:3], check.stack)
     ids = re.findall(r'\sid="([^"{}+]+)"', body)
     assert len(ids) == len(set(ids)), [x for x in ids if ids.count(x) > 1]
-    css = "\n".join((SRC / "site" / name).read_text(encoding="utf-8") for name in ("site.css", "demo.css", "report.css", "persona.css"))
-    js = "\n".join((SRC / "site" / name).read_text(encoding="utf-8") for name in ("site.js", "demo.js", "report.js", "persona.js"))
+    css = "\n".join((SRC / "site" / name).read_text(encoding="utf-8") for name in ("site.css", "demo.css", "report.css", "persona.css", "tutorial.css"))
+    js = "\n".join((SRC / "site" / name).read_text(encoding="utf-8") for name in ("site.js", "demo.js", "report.js", "persona.js", "tutorial.js"))
     description = ("A benchmark of flight booking in which every traveller has an agent of their own, and the agents have to "
                    "agree on one plan for the whole party.")
     page = ("<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"

@@ -1,4 +1,4 @@
-// Persona card, Figure 5: one note, six layers. Reads data/personas.json (embedded as #personas-data), written by
+// The person, Figure 9: one note, six layers. Reads data/personas.json (embedded as #personas-data), written by
 // tools/export_personas.py from the code's profiles.layers: for each traveller, profile and episode, the note after each of
 // six layers, the cells of the bank its wishes come from, and what the traveller says in the episode. The figure opens on
 // the note the agency receives; a layer, chosen, shows the note as that layer left it and what it changed.
