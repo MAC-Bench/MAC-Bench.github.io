@@ -768,7 +768,6 @@
      "minutes": 14.5
     }
    ],
-   "cost_note": "39 of its 54 episodes ran without prompt caching, which raises what they cost",
    "played_here": {
     "model": "claude-opus-5-5",
     "client": "claude-code-cli-2.1.318",
