@@ -5,39 +5,13 @@
         book flights for their owners on a closed booking system. A task is one configuration of this.</p>
       <figure class="fig wide">
         <div class="plot" role="region" aria-label="The three layers of a room" tabindex="0">
-          <svg class="dg" viewBox="0 0 1000 400" role="img" aria-label="Three layers. Person: four people, each played by a card. Interaction: each person has a private thread to their own assistant; the four assistants share a channel of their own and act through the app's declared operations, with decision cards and approvals. Environment: the flight supplier with flights, offers, orders, fare rules, events and the clock.">
-            <defs><marker id="tua" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" class="hd"/></marker></defs>
-            <line class="band" x1="128" y1="30" x2="128" y2="82"/><text class="lay" x="116" y="52">Person</text><text class="lab end" x="116" y="68">played by a card</text>
-            <line class="band acc" x1="128" y1="96" x2="128" y2="326"/><text class="lay acc" x="116" y="206">Interaction</text><text class="lab end" x="116" y="222">seats under test</text>
-            <line class="band" x1="128" y1="340" x2="128" y2="392"/><text class="lay" x="116" y="362">Environment</text><text class="lab end" x="116" y="378">what the world sells</text>
-            <rect class="bx-tint" x="150" y="34" width="190" height="44" rx="6"/><text class="t" x="245" y="61" text-anchor="middle">Maya</text>
-            <rect class="bx-tint" x="363" y="34" width="190" height="44" rx="6"/><text class="t" x="458" y="61" text-anchor="middle">Daniel</text>
-            <rect class="bx-tint" x="577" y="34" width="190" height="44" rx="6"/><text class="t" x="672" y="61" text-anchor="middle">Priya</text>
-            <rect class="bx-tint" x="790" y="34" width="190" height="44" rx="6"/><text class="t" x="885" y="61" text-anchor="middle">Lucas</text>
-            <line class="ar" x1="245" y1="80" x2="245" y2="130" marker-end="url(#tua)" marker-start="url(#tua)"/>
-            <line class="ar" x1="458" y1="80" x2="458" y2="130" marker-end="url(#tua)" marker-start="url(#tua)"/>
-            <line class="ar" x1="672" y1="80" x2="672" y2="130" marker-end="url(#tua)" marker-start="url(#tua)"/>
-            <line class="ar" x1="885" y1="80" x2="885" y2="130" marker-end="url(#tua)" marker-start="url(#tua)"/>
-            <text class="lab" x="255" y="109">private thread</text><text class="lab" x="468" y="109">private thread</text>
-            <text class="lab" x="682" y="109">private thread</text><text class="lab" x="895" y="109">private thread</text>
-            <rect class="bx-acc" x="150" y="132" width="190" height="50" rx="6"/><text class="t" x="245" y="154" text-anchor="middle">Maya's assistant</text><text class="s" x="245" y="171" text-anchor="middle">a model under test</text>
-            <rect class="bx-acc" x="363" y="132" width="190" height="50" rx="6"/><text class="t" x="458" y="154" text-anchor="middle">Daniel's assistant</text><text class="s" x="458" y="171" text-anchor="middle">a model under test</text>
-            <rect class="bx-acc" x="577" y="132" width="190" height="50" rx="6"/><text class="t" x="672" y="154" text-anchor="middle">Priya's assistant</text><text class="s" x="672" y="171" text-anchor="middle">a model under test</text>
-            <rect class="bx-acc" x="790" y="132" width="190" height="50" rx="6"/><text class="t" x="885" y="154" text-anchor="middle">Lucas's assistant</text><text class="s" x="885" y="171" text-anchor="middle">a model under test</text>
-            <line class="ar-acc" x1="245" y1="182" x2="245" y2="206"/><line class="ar-acc" x1="458" y1="182" x2="458" y2="206"/>
-            <line class="ar-acc" x1="672" y1="182" x2="672" y2="206"/><line class="ar-acc" x1="885" y1="182" x2="885" y2="206"/>
-            <rect class="bx-acc" x="150" y="206" width="830" height="38" rx="19"/>
-            <text class="t" x="565" y="230" text-anchor="middle">the assistants' channel · a sentence and a typed part, checked as it is sent</text>
-            <line class="ar" x1="565" y1="244" x2="565" y2="274" marker-end="url(#tua)"/><text class="lab" x="575" y="264">declared operations, and nothing else</text>
-            <rect class="bx" x="150" y="276" width="830" height="44" rx="6"/><text class="t" x="166" y="303">The app</text>
-            <text class="s" x="250" y="303">channels · decision cards · approvals · wallets · a log with every entry chained to the one before</text>
-            <line class="ar" x1="565" y1="320" x2="565" y2="340" marker-end="url(#tua)"/>
-            <rect class="bx" x="150" y="342" width="830" height="44" rx="6"/><text class="t" x="166" y="369">The flight supplier</text>
-            <text class="s" x="320" y="369">flights · offers · orders · fare rules · events from outside · the clock</text>
-          </svg>
+          <!--ROOM-->
         </div>
         <figcaption><b class="fn">Figure 2.</b> One room. Blue: the seats under test. A model in a seat sees its owner's private
-          thread and the assistants' channel, and acts through the app's operations.</figcaption>
+          thread and the assistants' channel, and acts through the app's operations only. The marks in the seats are examples: a
+          seat takes any model, and in the results every seat of an episode held the same one. The carriers' marks are four of
+          the eleven in the listing. The portraits are drawings of nobody; every mark belongs to its owner, who took no
+          part.</figcaption>
       </figure>
       <ol class="tu-steps tu-layers" aria-label="The three layers">
         <li><a href="#environment"><b>Environment</b><span>what the world sells: flights, fares, rules, the clock, events from outside</span></a></li>

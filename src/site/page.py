@@ -16,6 +16,7 @@ import json
 from pathlib import Path
 
 from .demo import demo
+from .room import room
 from .stage import exec_panel
 
 CODE = "https://github.com/MAC-Bench/MAC-benchmark"
@@ -32,6 +33,8 @@ def render(tasks: dict, tutorial: dict, leaderboard: dict) -> str:
     for marker, name in (("<!--HOW-->", "how.html"),):
         assert report.count(marker) == 1, marker
         report = report.replace(marker, (HERE / name).read_text(encoding="utf-8").rstrip())
+    assert report.count("<!--ROOM-->") == 1
+    report = report.replace("<!--ROOM-->", room({row["vendor"]: row["color"] for row in leaderboard["rows"]}))
     board = demo().strip().replace('<div class="demo" id="demo" role="tabpanel" aria-labelledby="tab-demo">',
                                    '<div class="demo" id="demo" role="tabpanel" aria-labelledby="tab-demo" hidden>', 1)
     assert " hidden>" in board

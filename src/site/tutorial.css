@@ -23,6 +23,14 @@
 .dg .lay { fill: var(--ink); font: 600 13.5px var(--sans); text-anchor: end; }
 .dg .lay.acc { fill: var(--accent); }
 .dg .lab.end { text-anchor: end; }
+
+/* the drawing of a room: drawn portraits in round frames, makers' and carriers' marks, line icons over their words */
+.dg .ic { fill: none; stroke: var(--muted); stroke-linecap: round; stroke-linejoin: round; }
+.dg .ic.acc { stroke: var(--accent); }
+.dg .mk { fill: var(--ink); }
+.dg .ring { fill: none; stroke: #a9adb4; stroke-width: 1.2; }
+.dg .badge { fill: var(--paper); stroke: #a9adb4; stroke-width: 1.1; }
+.dg .chip { fill: var(--paper); stroke: var(--line); stroke-width: 1; }
 .tu-three.tu-six { row-gap: 22px; }
 
 /* what a layer follows: the part, its reference, and what is ours */
