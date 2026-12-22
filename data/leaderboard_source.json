@@ -1,7 +1,8 @@
 {
  "trials": 3,
  "kinds": [
-  {"key": "airports", "name": "Airport conflict", "def": "Friends who live near different airports. A flight every one of them will sign can still leave someone short.", "tasks": ["tk-g2-01", "tk-g3-01", "tk-g3-01-e1", "tk-f3-01", "tk-f3-02", "tk-f3-03", "tk-sd-02", "tk-pr-01", "tk-pr-01-e1"]},
+  {"key": "short", "name": "One left short", "def": "Friends who live near different airports. The flight that costs least in all is one each of them will sign, and it leaves one person short. Another flight serves that person too.", "tasks": ["tk-g2-01", "tk-g3-01", "tk-g3-01-e1", "tk-f3-01", "tk-f3-02", "tk-f3-03"]},
+  {"key": "sides", "name": "Two sides", "def": "Four friends in two pairs that lean to different airports. The airport between them is the trap: one pair has to give way, or the pairs fly apart.", "tasks": ["tk-sd-02", "tk-pr-01", "tk-pr-01-e1"]},
   {"key": "hours", "name": "Hours of their own", "def": "Each person can be reached only in a window of their own, so the order of the purchases has to be planned.", "tasks": ["tk-x8-01", "tk-x9-01"]},
   {"key": "connect", "name": "Connections", "def": "Two friends on a route with no nonstop. The fares depend on how the two legs are bought, and by whom first.", "tasks": ["tk-rc1-01", "tk-rc3-01"]},
   {"key": "sellout", "name": "Sell-outs", "def": "The flight the party is agreeing on sells out part of the way through, and the party has to recover.", "tasks": ["tk-rf4-01", "tk-rf5-01", "tk-rf6-01", "tk-rf7-01", "tk-rf8-01"]}

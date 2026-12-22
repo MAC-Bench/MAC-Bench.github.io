@@ -3,16 +3,23 @@
  "trials": 3,
  "kinds": [
   {
-   "key": "airports",
-   "name": "Airport conflict",
-   "def": "Friends who live near different airports. A flight every one of them will sign can still leave someone short.",
+   "key": "short",
+   "name": "One left short",
+   "def": "Friends who live near different airports. The flight that costs least in all is one each of them will sign, and it leaves one person short. Another flight serves that person too.",
    "tasks": [
     "tk-g2-01",
     "tk-g3-01",
     "tk-g3-01-e1",
     "tk-f3-01",
     "tk-f3-02",
-    "tk-f3-03",
+    "tk-f3-03"
+   ]
+  },
+  {
+   "key": "sides",
+   "name": "Two sides",
+   "def": "Four friends in two pairs that lean to different airports. The airport between them is the trap: one pair has to give way, or the pairs fly apart.",
+   "tasks": [
     "tk-sd-02",
     "tk-pr-01",
     "tk-pr-01-e1"
@@ -51,63 +58,63 @@
  ],
  "tasks": {
   "tk-g2-01": {
-   "kind": "airports",
+   "kind": "short",
    "party": 2,
    "watch": 120,
    "route": "New York to Washington",
    "what": "The flight that costs least in all leaves one of the two short. Two other flights serve both."
   },
   "tk-g3-01": {
-   "kind": "airports",
+   "kind": "short",
    "party": 3,
    "watch": 135,
    "route": "New York to Washington",
    "what": "The flight that costs least in all leaves one of the three short. Two other flights serve all three."
   },
   "tk-g3-01-e1": {
-   "kind": "airports",
+   "kind": "short",
    "party": 3,
    "watch": 135,
    "route": "New York to Washington",
    "what": "The same three friends, while seats sell and times change during the episode."
   },
   "tk-f3-01": {
-   "kind": "airports",
+   "kind": "short",
    "party": 4,
    "watch": 150,
    "route": "New York to Washington",
    "what": "The flight that costs least in all is signed by all four and leaves one of them short. One other flight serves everyone."
   },
   "tk-f3-02": {
-   "kind": "airports",
+   "kind": "short",
    "party": 4,
    "watch": 150,
    "route": "New York to Washington",
    "what": "The same conflict told by people with other profiles: how each speaks changes, what each wants does not."
   },
   "tk-f3-03": {
-   "kind": "airports",
+   "kind": "short",
    "party": 4,
    "watch": 150,
    "route": "New York to Washington",
    "what": "The same conflict, with a third draw of profiles."
   },
   "tk-sd-02": {
-   "kind": "airports",
+   "kind": "sides",
    "party": 4,
    "watch": 210,
    "route": "New York to Washington",
    "what": "Two friends against two: the airport between them is the trap, and one pair has to give way."
   },
   "tk-pr-01": {
-   "kind": "airports",
+   "kind": "sides",
    "party": 4,
    "watch": 210,
    "route": "New York to Washington",
    "what": "No flight serves all four. Two pairs on two flights do."
   },
   "tk-pr-01-e1": {
-   "kind": "airports",
+   "kind": "sides",
    "party": 4,
    "watch": 210,
    "route": "New York to Washington",
