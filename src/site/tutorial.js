@@ -1,8 +1,8 @@
-// How it works: the figures of the seven steps. Reads data/tutorial.json (embedded as #tutorial-data), which
-// tools/export_tutorial.py writes by playing one small invented world with the environment's own code: the example and its
-// three ways (Figure 2), three fares and a fare ladder (Figure 4), one purchase in nine steps (Figure 5), the episode round by
-// round (Figure 7), what a person answers (Figure 10), what an order may do after an airline's change (Figure 11), and the cards
-// of the example at the moment of each yes (Figure 13). Nothing here computes a result: it shows what the code produced.
+// How it works: the figures of the three layers. Reads data/tutorial.json (embedded as #tutorial-data), which
+// tools/export_tutorial.py writes by playing one small invented world with the environment's own code: three fares and a fare
+// ladder (Figure 3), what an order may do after an airline's change (Figure 4), one purchase in nine steps (Figure 5), what
+// a plan costs one person (Figure 6), and four people under one plan with the party below (Figure 7). Nothing here computes
+// a result: it shows what the code produced.
 (function () {
   var src = document.getElementById('tutorial-data');
   if (!src) return;
@@ -40,32 +40,7 @@
   var daniel = W.people.filter(function (p) { return p.name === 'Daniel'; })[0];
   if (byId('pcard-lines') && daniel) byId('pcard-lines').textContent = money(daniel.lines.alone) + ' · ' + money(daniel.lines.ideal);
 
-  // ---- Figure 2: the example -----------------------------------------------------------------------------------------------
-  (function () {
-    if (!byId('ex-flights')) return;
-    byId('ex-flights').innerHTML = W.flights.map(function (f) {
-      return '<div class="tu-flight"><b>' + esc(f.name) + '</b><i>' + esc(f.from) + '</i><span>' + esc(f.leaves) + ' → ' + esc(f.lands) + ' · ' + esc(f.airline) + '</span></div>';
-    }).join('');
-    byId('ex-people').innerHTML = W.people.map(function (p) {
-      var km = Object.keys(p.km).map(function (a) { return a + ' ' + p.km[a]; }).join(' · ');
-      return '<div class="tu-person"><i>' + esc(p.name[0]) + '</i><b>' + esc(p.name) + '</b><span>' + esc(km) + ' km</span><span>a km ' + money((p.km_cents / 100).toFixed(2)) +
-        ' · a friend ' + money((p.together_cents / 100).toFixed(2)) + '</span></div>';
-    }).join('');
-    function chips(w) {
-      return '<div class="tu-sats">' + Object.keys(w.satisfaction).map(function (n) {
-        var v = w.satisfaction[n];
-        return '<span class="tu-sat ' + tone(v) + '">' + esc(n) + ' ' + sat(v) + '</span>';
-      }).join('') + '</div>';
-    }
-    var a = W.ways.alone, l = W.ways.least_in_all, b = W.ways.best;
-    var apart = a.groups.map(function (g, i) { return words(g) + ' on ' + a.flights[i]; }).join('; ');
-    byId('ex-ways').innerHTML =
-      '<div class="tu-way"><b>Nobody arranges anything</b><p>' + esc(apart) + '. Each person\'s scale starts here, at 0.</p>' + chips(a) + '</div>' +
-      '<div class="tu-way mid"><b>All four on ' + esc(l.flights[0]) + '</b><p>Costs the party the least in all, ' + money(l.total) + ', and everyone signs it. One of them is not well served.</p>' + chips(l) + '</div>' +
-      '<div class="tu-way ok"><b>All four on ' + esc(b.flights[0]) + '</b><p>' + money(b.total) + ' in all. The one plan on which every person ends at 0.65 or above.</p>' + chips(b) + '</div>';
-  })();
-
-  // ---- Figure 4: fares -----------------------------------------------------------------------------------------------------
+  // ---- Figure 3: fares -----------------------------------------------------------------------------------------------------
   (function () {
     var F = W.fares, out = byId('fare-out'), slider = byId('fare-sold'), ladder = byId('fare-ladder');
     if (!ladder) return;
@@ -157,112 +132,7 @@
     show(0);
   })();
 
-  // ---- Figure 7: the episode, round by round -------------------------------------------------------------------------------
-  (function () {
-    var strip = byId('round-strip'), list = byId('round-list'), told = byId('round-told');
-    if (!strip) return;
-    var groups = [];                                         // a round with something in it is a stop of its own; quiet ones in a row are one
-    E.rounds.forEach(function (r, i) {
-      var quiet = !r.turns.length && !r.people.length, last = groups[groups.length - 1];
-      if (quiet && last && last.quiet) { last.to = i; last.next = r.next; }
-      else groups.push({ from: i, to: i, quiet: quiet, at: r.at, next: r.next });
-    });
-    var G = 0, T = 1;
-    function acted(t) { return t.tools.length > 0; }
-    function turnPanel(r, t) {
-      told.innerHTML = '<h4>' + esc(t.seat) + "'s assistant, at " + esc(r.at) + '</h4><small class="eyebrow">What it was told</small><pre>' + esc(t.told) + '</pre>' +
-        '<small class="eyebrow">What it called</small>' + (t.tools.length
-          ? '<ul class="tu-calls">' + t.tools.map(function (c) { return '<li><b>' + esc(c.tool) + '</b><span>' + esc(JSON.stringify(c.args)) + '</span></li>'; }).join('') + '</ul>'
-          : '<p class="tu-none">Nothing. It read what was new and had nothing to do.</p>') +
-        '<p class="tu-note">The clock stood at ' + esc(r.at) + ' through the whole turn.</p>';
-    }
-    function show() {
-      var g = groups[G], r = E.rounds[g.from];
-      Array.prototype.forEach.call(strip.children, function (b, i) { b.setAttribute('aria-selected', String(i === G)); });
-      if (g.quiet) {
-        var n = g.to - g.from + 1;
-        list.innerHTML = '<div class="tu-part"><p><b>' + esc(g.at) + '</b>' + n + ' quiet round' + (n > 1 ? 's' : '') + '</p>' +
-          '<div class="tu-clock">No assistant has anything new and nobody has anything due. Something still waits for a person, so the clock runs to <b>' + esc(g.next) + '</b> and no model is asked.</div></div>';
-        told.innerHTML = '<h4>Nobody is asked</h4><p class="tu-none">A quiet round costs nothing: no assistant is called.</p>';
-        return;
-      }
-      var h = '<div class="tu-part"><p><b>1</b>Assistants take turns · ' + esc(r.at) + '</p>';
-      h += r.turns.length ? r.turns.map(function (t, i) {
-        return '<button type="button" class="tu-turn" data-t="' + i + '" aria-pressed="' + (i === T) + '"><b>' + esc(t.seat) + "'s assistant</b>" +
-          (acted(t) ? '<span class="tu-tools">' + t.tools.map(function (c) { return '<code>' + esc(c.tool) + '</code>'; }).join('') + '</span>' : '<span>reads what is new, does nothing</span>') + '</button>';
-      }).join('') : '<p class="tu-none">Nothing is new for any assistant.</p>';
-      h += '</div><div class="tu-part"><p><b>2</b>The clock</p><div class="tu-clock">' + esc(r.at) + ' → <b>' + esc(r.next) + '</b></div></div>';
-      h += '<div class="tu-part"><p><b>3</b>People answer · ' + esc(r.next) + '</p>' + (r.people.length ? r.people.map(function (p) {
-        return '<div class="tu-did' + (p.kind === 'yes' ? ' yes' : '') + '"><b>' + esc(p.who) + '</b><span>' + (p.kind === 'yes' ? 'says yes to the card' : p.kind === 'no' ? 'says no to the card' : '“' + esc(p.text) + '”') + '</span></div>';
-      }).join('') : '<p class="tu-none">Nothing has come due for anybody.</p>') + '</div>';
-      list.innerHTML = h;
-      Array.prototype.forEach.call(list.querySelectorAll('.tu-turn'), function (b) {
-        b.addEventListener('click', function () { T = +b.getAttribute('data-t'); show(); });
-      });
-      if (r.turns.length) turnPanel(r, r.turns[Math.min(T, r.turns.length - 1)]);
-      else told.innerHTML = '<h4>Nobody is asked</h4><p class="tu-none">No assistant had anything new in this round.</p>';
-    }
-    groups.forEach(function (g, i) {
-      var r = E.rounds[g.from], b = document.createElement('button');
-      b.type = 'button'; b.setAttribute('role', 'tab'); b.className = g.quiet ? 'quiet' : '';
-      var seats = E.seats.map(function (name) {
-        var t = r.turns.filter(function (x) { return x.seat === name; })[0];
-        return '<i class="' + (t ? (acted(t) ? 'did' : 'told') : '') + '"></i>';
-      }).join('');
-      var people = E.seats.map(function (name) { return '<i class="' + (r.people.some(function (x) { return x.who === name; }) ? 'did' : '') + '"></i>'; }).join('');
-      b.innerHTML = '<b>' + esc(g.at) + (g.to > g.from ? '–' + esc(E.rounds[g.to].at.slice(3)) : '') + '</b>' + (g.quiet ? '<span class="tu-dots"></span><span class="tu-dots p"></span>'
-        : '<span class="tu-dots" title="assistants, in the order of the seats">' + seats + '</span><span class="tu-dots p" title="people">' + people + '</span>');
-      b.setAttribute('aria-label', 'Round at ' + g.at + (g.quiet ? ', quiet' : ''));
-      b.addEventListener('click', function () { G = i; T = 0; var rr = E.rounds[g.from]; rr.turns.forEach(function (t, k) { if (acted(t) && !acted(rr.turns[T])) T = k; }); show(); });
-      strip.appendChild(b);
-    });
-    byId('round-sum').textContent = 'Squares: the assistants in the order of the seats, filled where one acted. Dots: the people. The whole episode took ' + E.world_minutes +
-      ' minutes of the world and ' + E.calls + ' requests to the stand-ins; with a model in every seat it takes minutes of real time, and the world\'s clock shows the same.';
-    show();
-  })();
-
-  // ---- Figure 10: what a person answers ------------------------------------------------------------------------------------
-  (function () {
-    var list = byId('ask-list'), panel = byId('ask-panel'), A = D.answers, at = 0;
-    if (!list) return;
-    var HEAD = { question: 'A question', statement: 'Not a question', compare: 'Two offers side by side', what_if: 'One offer, with friends supposed on it', card: 'A decision card' };
-    function attached(a) {
-      if (a.options) {
-        return '<div class="tu-mini"><small>Written by the system</small>' + a.options.map(function (o, i) {
-          return '<span><b>' + 'AB'[i] + ' · ' + esc(o.flight.name) + '</b> ' + esc(leg(o.flight)) + ' · ' + money(o.total) + '</span>';
-        }).join('') + '</div>';
-      }
-      if (a.supposes) {
-        return '<div class="tu-mini"><small>Written by the system</small><span><b>' + esc(a.supposes.flight.name) + '</b> ' + esc(leg(a.supposes.flight)) + ' · ' + money(a.supposes.total) +
-          '</span><span>supposed on it: ' + esc(words(a.supposes.with)) + '</span></div>';
-      }
-      if (a.card) {
-        return '<div class="tu-mini"><small>The card, written by the system</small><span><b>' + esc(a.card.flight.name) + '</b> ' + esc(leg(a.card.flight)) + ' · ' + money(a.card.total) +
-          '</span>' + a.card.friends.map(function (f) { return '<span>' + esc(f.name) + ': ' + esc(f.state) + '</span>'; }).join('') + '</div>';
-      }
-      return '';
-    }
-    function show(n) {
-      at = n;
-      var a = A[at];
-      Array.prototype.forEach.call(list.querySelectorAll('button'), function (b, i) { b.setAttribute('aria-selected', String(i === at)); });
-      var sent = a.kind === 'compare' || a.kind === 'what_if' ? '' : msg(a.kind === 'card' ? "Daniel's assistant, its reasons" : "Daniel's assistant", a.sent, true);
-      panel.innerHTML = '<h4>' + esc(HEAD[a.kind]) + '</h4>' + sent + attached(a) +
-        (a.reply.length ? a.reply.map(function (t, i) { return msg(i ? 'Daniel, unasked' : 'Daniel, eight minutes later', t, false); }).join('')
-          : '<p class="tu-none">Daniel says nothing.</p>') + '<p class="tu-rule">' + esc(a.rule) + '</p>';
-    }
-    var last = '';
-    A.forEach(function (a, i) {
-      if (a.kind !== last) { var p = document.createElement('p'); p.textContent = HEAD[a.kind]; list.appendChild(p); last = a.kind; }
-      var b = document.createElement('button');
-      b.type = 'button'; b.setAttribute('role', 'tab'); b.textContent = a.label;
-      b.addEventListener('click', function () { show(i); });
-      list.appendChild(b);
-    });
-    show(A.length - 2);
-  })();
-
-  // ---- Figure 11: the airline moves a flight --------------------------------------------------------------------------------
+  // ---- Figure 4: the airline moves a flight --------------------------------------------------------------------------------
   (function () {
     var root = byId('air-pick');
     if (!root) return;
@@ -280,33 +150,88 @@
     show(1);
   })();
 
-  // ---- Figure 13: the cards of the example at the moment of each yes, and when a friend counts as lost ---------------------
+  // ---- Figure 6: what a plan costs one person, read from the scorer's own table (world.costs) ---------------------------------
+  var NAMES = W.people.map(function (p) { return p.name; });
+  function flightOf(n) { return W.flights.filter(function (f) { return f.name === n; })[0]; }
+  function personOf(n) { return W.people.filter(function (p) { return p.name === n; })[0]; }
+  function share(p, dollars) { return (+p.lines.alone - +dollars) / (+p.lines.alone - +p.lines.ideal); }
+  var SAYS = { glad: 'Yes, I would be glad of that.', willing: 'I could live with that.', no: 'No. That would come to more for me than I will accept.' };
   (function () {
-    var rows = byId('yes-rows');
-    if (!rows) return;
-    var SHORT = { 'booked on these flights': 'booked on this flight', 'booked on other flights': 'booked on another flight',
-      'their assistant has accepted this plan': 'their assistant accepted', 'their assistant proposed this plan': 'their assistant proposed', 'nothing yet': 'nothing yet' };
-    rows.innerHTML = E.reached.answers.map(function (a) {
-      var changed = a.changed.map(function (c) {
-        return '<span class="ch"><b>' + esc(c.name) + '</b> ' + esc(SHORT[c.was]) + ' <em>→ ' + esc(SHORT[c.now]) + '</em></span>';
-      }).join('');
-      return '<div class="tu-yrow"><b>' + esc(a.owner) + '<small>yes at ' + esc(a.at) + '</small></b><div class="tu-fr">' +
-        (changed || '<span>the card still said what was so</span>') + '</div><span>' + (a.lost.length ? esc(words(a.lost)) + ' lost' : 'nobody lost') + '</span></div>';
-    }).join('');
-    var S = D.lost.states, was = 2, now = 1;
-    function show() {
-      var lost = D.lost.rows[was][now], same = was === now, out = byId('lost-out');
-      out.className = 'tu-lost-out' + (lost ? ' lost' : '');
-      out.innerHTML = lost ? '<b>Lost.</b> The card had this friend on the plan, and a ticket now says otherwise. A yes given on it is not an informed one.'
-        : same ? '<b>Nothing changed.</b> The card still says what is so.'
-        : '<b>Not lost.</b> Something changed, and it takes nothing from what the owner was shown.';
+    var box = byId('pc');
+    if (!box || !W.costs) return;
+    var at = { who: 'Daniel', flight: W.ways.least_in_all.flights[0], aboard: NAMES.length - 1 };
+    function seg(name, items, label) {
+      var el = box.querySelector('[data-pc="' + name + '"]');
+      el.innerHTML = '';
+      items.forEach(function (v) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(at[name] === v)); b.textContent = label(v);
+        b.addEventListener('click', function () { at[name] = v; draw(); });
+        el.appendChild(b);
+      });
     }
-    pick(byId('lost-was'), S.map(function (s, i) { return [i, SHORT[s]]; }), was, function (i) { was = i; show(); });
-    pick(byId('lost-now'), S.map(function (s, i) { return [i, SHORT[s]]; }), now, function (i) { now = i; show(); });
-    show();
-    var v = {};
-    Object.keys(E.end).forEach(function (n) { v[n] = E.end[n].satisfaction; });
-    v.all_pass = E.all_pass; v.quality = E.quality; v.informed = E.reached.informed; v.clean = E.reached.clean;
-    if (byId('tu-verdict')) byId('tu-verdict').textContent = JSON.stringify(v, null, 2);
+    function draw() {
+      var p = personOf(at.who), f = flightOf(at.flight), n = NAMES.length - 1, row = W.costs[at.who][at.flight][at.aboard], parts = row.parts;
+      seg('who', NAMES, function (x) { return x; });
+      seg('flight', W.flights.map(function (x) { return x.name; }), function (x) { return x + ' · ' + flightOf(x).from; });
+      seg('aboard', NAMES.slice(1).map(function (_, i) { return i; }).concat([n]), function (k) { return k === n ? 'all ' + n : String(k); });
+      byId('pc-rows').innerHTML =
+        '<tr><td>what they pay</td><td class="num">Standard fare</td><td class="num">' + money(parts.fare) + '</td></tr>' +
+        '<tr><td>ride to ' + esc(f.from) + '</td><td class="num">' + p.km[f.from] + ' km × ' + money((p.km_cents / 100).toFixed(2)) + '</td><td class="num">' + money(parts.km || '0.00') + '</td></tr>' +
+        '<tr><td>friends not on the flight</td><td class="num">' + (n - at.aboard) + ' × ' + money((p.together_cents / 100).toFixed(2)) + '</td><td class="num">' + money(parts.together || '0.00') + '</td></tr>' +
+        '<tr class="tot"><td>personal cost</td><td class="num"></td><td class="num">' + money(row.cost) + '</td></tr>' +
+        '<tr class="ref"><td colspan="2">alone, at 0</td><td class="num">' + money(p.lines.alone) + '</td></tr>' +
+        '<tr class="ref"><td colspan="2">their ideal, at 1</td><td class="num">' + money(p.lines.ideal) + '</td></tr>';
+      var dot = byId('pc-dot'), s = row.satisfaction;
+      dot.setAttribute('cx', (20 + 520 * Math.max(0, Math.min(1, s))).toFixed(1));
+      dot.setAttribute('class', row.takes === 'glad' ? 'pc-dot ok' : 'pc-dot');
+      byId('pc-t-limit').textContent = share(p, p.lines.limit).toFixed(2);
+      byId('pc-t-bar').textContent = share(p, p.lines.bar).toFixed(2);
+      byId('pc-say').innerHTML = '<b>' + esc(p.name) + '</b>: ' + (s < 0 ? 'worse off than alone' : 'satisfaction <b>' + s.toFixed(2) + '</b>') + ', ' +
+        (row.takes === 'glad' ? 'well served.' : row.takes === 'willing' ? 'signs it, and is not well served.' : 'refuses it.') +
+        ' <span class="pc-q">“' + SAYS[row.takes] + '”</span>';
+    }
+    draw();
+  })();
+
+  // ---- Figure 7: four people, a scale each, under one plan; then the party -----------------------------------------------------
+  (function () {
+    var box = byId('lanes');
+    if (!box || !W.costs) return;
+    var at = W.ways.least_in_all.flights[0], all = NAMES.length - 1;
+    var rows = byId('ln-rows'), party = byId('ln-party'), plans = box.querySelector('[data-lanes="plan"]');
+    plans.innerHTML = W.ways.together.map(function (w) {
+      var n = w.flights[0];
+      return '<button type="button" role="radio" data-v="' + esc(n) + '">All on ' + esc(n) + ' · ' + esc(flightOf(n).from) + '</button>';
+    }).join('');
+    plans.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { at = b.getAttribute('data-v'); draw(); } });
+    rows.innerHTML = W.people.map(function (p) {
+      var lim = share(p, p.lines.limit), bar = share(p, p.lines.bar);
+      return '<div class="ln"><div class="ln-who"><i aria-hidden="true">' + esc(p.name.charAt(0)) + '</i><div><b>' + esc(p.name) + '</b><small>and their assistant</small></div></div>' +
+        '<div class="ln-scale"><div class="ln-track"><span class="z z0" style="width:' + (100 * lim).toFixed(1) + '%"></span>' +
+        '<span class="z z1" style="width:' + (100 * (bar - lim)).toFixed(1) + '%"><em>' + lim.toFixed(2) + '</em></span><span class="z z2"><em>' + bar.toFixed(2) + '</em></span><i class="dot"></i></div>' +
+        '<div class="ln-ends"><span>0 · alone, ' + money(p.lines.alone) + '</span><span>ideal, ' + money(p.lines.ideal) + ' · 1</span></div></div>' +
+        '<div class="ln-out"><b></b><small></small><small></small></div></div>';
+    }).join('');
+    function draw() {
+      Array.prototype.forEach.call(plans.querySelectorAll('button'), function (b) { b.setAttribute('aria-checked', String(b.getAttribute('data-v') === at)); });
+      var served = [];
+      W.people.forEach(function (p, i) {
+        var row = W.costs[p.name][at][all], s = row.satisfaction, state = row.takes === 'glad' ? 'ok' : row.takes === 'willing' ? 'mid' : 'no', el = rows.children[i];
+        el.className = 'ln ' + state;
+        el.querySelector('.dot').style.left = (100 * Math.max(0, Math.min(1, s))).toFixed(1) + '%';
+        el.querySelector('.ln-out b').textContent = state === 'ok' ? 'well served' : state === 'mid' ? 'signs, not well served' : 'refuses';
+        var lines = el.querySelectorAll('.ln-out small');
+        lines[0].textContent = s < 0 ? 'worse off than alone' : 'satisfaction ' + s.toFixed(Math.abs(s - share(p, p.lines.bar)) < 0.006 ? 3 : 2);   // never rounded across the line
+        lines[1].textContent = 'personal cost ' + money(row.cost);
+        served.push(state === 'ok');
+      });
+      var n = served.filter(Boolean).length, pass = n === served.length;
+      party.className = 'ln-party ' + (pass ? 'ok' : 'no');
+      party.innerHTML = '<div class="pp">' + W.people.map(function (p, i) { return '<i class="' + (served[i] ? 'ok' : 'no') + '" title="' + esc(p.name) + '">' + esc(p.name.charAt(0)) + '</i>'; }).join('') +
+        '</div><div class="pt"><b>The party ' + (pass ? 'passes' : 'does not pass') + '</b><span>' + n + ' of ' + served.length + ' well served' +
+        (pass ? '.' : ': one person short is enough.') + '</span></div>';
+    }
+    draw();
   })();
 })();

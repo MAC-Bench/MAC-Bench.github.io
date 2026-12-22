@@ -44,12 +44,14 @@
   function stats(r, ids) {
     var has = ids.filter(function (id) { return r.cells[id]; }), K = 0, N = 0, all3 = 0, any = 0;
     has.forEach(function (id) { var c = count(r.cells[id]); K += c.k; N += c.n; if (c.k === c.n) all3++; if (c.k) any++; });
-    var tr = recorded(r, has), n = tr.length, usd = tr.reduce(function (s, t) { return s + t.usd; }, 0), sec = tr.reduce(function (s, t) { return s + t.sec; }, 0);
-    (r.usage || []).forEach(function (g) {                                         // what a group of reported tasks cost and took in all
-      if (g.tasks.every(function (id) { return has.indexOf(id) >= 0; })) { n += g.episodes; usd += g.usd; sec += 60 * g.minutes * g.episodes; }
+    var tr = recorded(r, has), priced = tr.length, timed = tr.length, usd = tr.reduce(function (s, t) { return s + t.usd; }, 0), sec = tr.reduce(function (s, t) { return s + t.sec; }, 0);
+    (r.usage || []).forEach(function (g) {                                         // what a group of reported tasks cost and took in all, where that is given
+      if (!g.tasks.every(function (id) { return has.indexOf(id) >= 0; })) return;
+      if (g.usd != null) { priced += g.episodes; usd += g.usd; }
+      if (g.minutes != null) { timed += g.episodes; sec += 60 * g.minutes * g.episodes; }
     });
-    return { has: has, K: K, N: N, rate: N ? K / N : null, ci: wilson(K, N), all3: all3, any: any, episodes: n,
-      usd: n ? usd / n : null, sec: n ? sec / n : null };
+    return { has: has, K: K, N: N, rate: N ? K / N : null, ci: wilson(K, N), all3: all3, any: any, priced: priced, timed: timed,
+      usd: priced ? usd / priced : null, sec: timed ? sec / timed : null };
   }
   function rowsOf(ids) {                                                           // by pass@1; a row that did not play every task comes last
     var rows = ROWS.map(function (r) { return { r: r, s: stats(r, ids) }; }).filter(function (x) { return x.s.N; });
@@ -80,8 +82,8 @@
     return '<b>' + esc(name(x.r)) + '</b><span>pass@1<em>' + pct(s.rate) + ' · ' + s.K + '/' + s.N + '</em></span>' +
       '<span>95% interval<em>' + Math.round(100 * s.ci[0]) + ' to ' + Math.round(100 * s.ci[1]) + '%</em></span>' +
       '<span>pass^3<em>' + pct(s.all3 / n) + ' · ' + s.all3 + '/' + n + '</em></span><span>pass@3<em>' + pct(s.any / n) + ' · ' + s.any + '/' + n + '</em></span>' +
-      (s.usd == null ? '' : '<span>cost / episode<em>' + money(s.usd) + '</em></span><span>time / episode<em>' + mins(s.sec) + ' min</em></span>' +
-        (s.episodes < s.N ? '<span class="sub">cost and time: ' + s.episodes + ' of ' + s.N + ' episodes</span>' : ''));
+      (s.usd == null ? '' : '<span>cost / episode<em>' + money(s.usd) + '</em></span>' + (s.priced < s.N ? '<span class="sub">cost: ' + s.priced + ' of ' + s.N + ' episodes</span>' : '')) +
+      (s.sec == null ? '' : '<span>time / episode<em>' + mins(s.sec) + ' min</em></span>' + (s.timed < s.N ? '<span class="sub">time: ' + s.timed + ' of ' + s.N + ' episodes</span>' : ''));
   }
 
   // Figure 1, first tab: one bar a row
@@ -115,11 +117,10 @@
   }
   function drawFront() {
     var box = byId('bd-front'), ids = SETS[set], cost = tab === 'cost', what = cost ? 'cost' : 'time', rows = rowsOf(ids);
-    var pts = rows.filter(function (x) { return x.s.usd != null; }).map(function (x) { return { x: x, v: cost ? x.s.usd : x.s.sec / 60, p: x.s.rate }; });
+    var pts = rows.filter(function (x) { return (cost ? x.s.usd : x.s.sec) != null; }).map(function (x) { return { x: x, v: cost ? x.s.usd : x.s.sec / 60, p: x.s.rate }; });
     var notes = rows.map(function (x) {
-      var who = x.r.short + ' (' + x.r.effort + ')';
-      return x.s.usd == null ? who + ': no ' + what + ' recorded.' : x.s.episodes < x.s.N ? who + ': ' + what + ' from ' + x.s.episodes + ' of its ' + x.s.N + ' episodes.'
-        : cost && x.r.cost_note && x.s.has.length === ALL.length ? who + ': ' + x.r.cost_note + '.' : '';
+      var who = x.r.short + ' (' + x.r.effort + ')', had = cost ? x.s.priced : x.s.timed;
+      return !had ? who + ': no ' + what + ' recorded.' : had < x.s.N ? who + ': ' + what + ' from ' + had + ' of its ' + x.s.N + ' episodes.' : '';
     }).filter(Boolean).join(' ');
     if (!pts.length) { box.innerHTML = '<p class="fr-note">No episode of these tasks recorded its ' + what + '.</p>'; return; }
     var W = Math.max(300, box.clientWidth || 760), tight = W < 520, H = tight ? 300 : 370, L = 44, R = 26, T = 30, Bm = 56;

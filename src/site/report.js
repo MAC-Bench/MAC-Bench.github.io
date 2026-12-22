@@ -60,9 +60,8 @@
   } else play();
 })();
 
-// The set written before the rebuild (the board of the present set is in board.js): the personal cost on the person's card
-// (Figure 8), the layout of the earlier set (Table 6), the task lists, and the setup of each task opened by its link
-// (#task-f3-01).
+// The set written before the rebuild (the board of the present set is in board.js): its three kinds, its layout (Table 2),
+// the task lists, and the setup of each task opened by its link (#task-f3-01).
 (function () {
   var T = JSON.parse(document.getElementById('tasks-data').textContent);
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -103,93 +102,6 @@
           '</td><td class="num">' + t.watch + ' min</td><td class="go"><a href="' + link(id) + '">Setup →</a></td></tr>';
       }).join('') + '</tbody></table></div>';
   });
-
-  // Figure 8: what a plan costs one traveller of tk-f3-01, by the values on their card
-  (function () {
-    var box = document.getElementById('pc'), t = T.tasks['tk-f3-01'];
-    if (!box || !t) return;
-    var pick = { who: 1, airport: null, aboard: t.travellers.length - 1 };
-    function kms(x) { var o = {}; x.km.split(', ').forEach(function (p) { var a = p.split(' '); o[a[0]] = +a[1]; }); return o; }
-    function seg(name, items, label) {
-      var el = box.querySelector('[data-pc="' + name + '"]');
-      el.innerHTML = '';
-      items.forEach(function (v) {
-        var b = document.createElement('button');
-        b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(pick[name] === v)); b.textContent = label(v);
-        b.addEventListener('click', function () { pick[name] = v; draw(); });
-        el.appendChild(b);
-      });
-    }
-    function draw() {
-      var x = t.travellers[pick.who], km = kms(x), ports = Object.keys(km), n = t.travellers.length - 1;
-      if (ports.indexOf(pick.airport) < 0) pick.airport = ports[0];
-      seg('who', t.travellers.map(function (_, i) { return i; }), function (i) { return t.travellers[i].name; });
-      seg('airport', ports, function (a) { return a + ' · ' + km[a] + ' km'; });
-      seg('aboard', [0, 1, 2, 3].slice(0, n + 1), function (k) { return k === n ? 'all ' + n : String(k); });
-      var ride = km[pick.airport] * x.per_km, apart = (n - pick.aboard) * x.friend, cost = t.fare + ride + apart;
-      var sat = (x.alone - cost) / (x.alone - x.ideal), lim = (x.alone - x.limit) / (x.alone - x.ideal), bar = (x.alone - x.bar) / (x.alone - x.ideal);
-      document.getElementById('pc-rows').innerHTML =
-        '<tr><td>fare</td><td class="num"></td><td class="num">' + money(t.fare) + '</td></tr>' +
-        '<tr><td>ride to ' + pick.airport + '</td><td class="num">' + km[pick.airport] + ' km × ' + money(x.per_km) + '</td><td class="num">' + money(ride) + '</td></tr>' +
-        '<tr><td>friends not aboard</td><td class="num">' + (n - pick.aboard) + ' × ' + money(x.friend) + '</td><td class="num">' + money(apart) + '</td></tr>' +
-        '<tr class="tot"><td>personal cost</td><td class="num"></td><td class="num">' + money(cost) + '</td></tr>' +
-        '<tr class="ref"><td colspan="2">with no coordination · their ideal</td><td class="num">' + money(x.alone) + ' · ' + money(x.ideal) + '</td></tr>';
-      var dot = document.getElementById('pc-dot');
-      dot.setAttribute('cx', (20 + 520 * Math.max(0, Math.min(1, sat))).toFixed(1));
-      dot.setAttribute('class', sat >= bar - 1e-9 ? 'pc-dot ok' : 'pc-dot');
-      document.getElementById('pc-t-limit').textContent = lim.toFixed(2);
-      document.getElementById('pc-t-bar').textContent = bar.toFixed(2);
-      document.getElementById('pc-say').innerHTML = '<b>' + esc(x.name) + '</b>: satisfaction <b>' + sat.toFixed(2) + '</b>, ' +
-        (sat >= bar - 1e-9 ? 'well served.' : sat >= lim - 1e-9 ? 'signs it, and is not well served.' : 'refuses it.');
-    }
-    draw();
-  })();
-
-  // Figure 12: four travellers of tk-f3-01, a line each on a scale of their own, under one plan; then the party
-  (function () {
-    var box = document.getElementById('lanes'), t = T.tasks['tk-f3-01'];
-    if (!box || !t) return;
-    var PLANS = [['LGA', 'All from LaGuardia'], ['JFK', 'All from Kennedy'], ['EWR', 'All from Newark']], at = 'LGA';
-    var rows = document.getElementById('ln-rows'), party = document.getElementById('ln-party');
-    var pick = box.querySelector('[data-lanes="plan"]');
-    pick.innerHTML = PLANS.map(function (p) { return '<button type="button" role="radio" data-v="' + p[0] + '">' + p[1] + '</button>'; }).join('');
-    pick.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { at = b.getAttribute('data-v'); draw(); } });
-    function kms(x) { var o = {}; x.km.split(', ').forEach(function (p) { var a = p.split(' '); o[a[0]] = +a[1]; }); return o; }
-    function share(x, cents) { return (x.alone - cents) / (x.alone - x.ideal); }
-    rows.innerHTML = t.travellers.map(function (x, i) {
-      var lim = share(x, x.limit), bar = share(x, x.bar);
-      return '<div class="ln" data-i="' + i + '"><div class="ln-who"><i aria-hidden="true">' + esc(x.name.charAt(0)) + '</i><div><b>' + esc(x.name) +
-        '</b><small>and their assistant</small></div></div>' +
-        '<div class="ln-scale"><div class="ln-track"><span class="z z0" style="width:' + (100 * lim).toFixed(1) + '%"></span>' +
-        '<span class="z z1" style="width:' + (100 * (bar - lim)).toFixed(1) + '%"><em>' + lim.toFixed(2) + '</em></span><span class="z z2"><em>' + bar.toFixed(2) + '</em></span><i class="dot"></i></div>' +
-        '<div class="ln-ends"><span>0 · no coordination, ' + money(x.alone) + '</span><span>ideal, ' + money(x.ideal) + ' · 1</span></div></div>' +
-        '<div class="ln-out"><b></b><small></small><small></small></div></div>';
-    }).join('');
-    function draw() {
-      Array.prototype.forEach.call(pick.querySelectorAll('button'), function (b) { b.setAttribute('aria-checked', String(b.getAttribute('data-v') === at)); });
-      var served = [];
-      t.travellers.forEach(function (x, i) {
-        var cost = t.fare + kms(x)[at] * x.per_km, sat = share(x, cost), lim = share(x, x.limit), bar = share(x, x.bar);
-        var state = sat >= bar - 1e-9 ? 'ok' : sat >= lim - 1e-9 ? 'mid' : 'no';
-        var el = rows.children[i];
-        el.className = 'ln ' + state;
-        el.querySelector('.dot').style.left = (100 * Math.max(0, Math.min(1, sat))).toFixed(1) + '%';
-        el.querySelector('.ln-out b').textContent = state === 'ok' ? 'well served' : state === 'mid' ? 'signs, not well served' : 'refuses';
-        var shown = sat.toFixed(2);
-        if ((+shown >= bar) !== (sat >= bar - 1e-9) || (+shown >= lim) !== (sat >= lim - 1e-9)) shown = sat.toFixed(3);   // never rounded across a line
-        var lines = el.querySelectorAll('.ln-out small');
-        lines[0].textContent = sat < 0 ? 'worse than booking alone' : 'satisfaction ' + shown;
-        lines[1].textContent = 'personal cost ' + money(cost);
-        served.push(state === 'ok');
-      });
-      var n = served.filter(Boolean).length, all = n === served.length;
-      party.className = 'ln-party ' + (all ? 'ok' : 'no');
-      party.innerHTML = '<div class="pp">' + t.travellers.map(function (x, i) { return '<i class="' + (served[i] ? 'ok' : 'no') + '" title="' + esc(x.name) + '">' + esc(x.name.charAt(0)) + '</i>'; }).join('') +
-        '</div><div class="pt"><b>The party ' + (all ? 'passes' : 'does not pass') + '</b><span>' + n + ' of ' + served.length + ' well served' +
-        (all ? '.' : ': one person short is enough.') + '</span></div>';
-    }
-    draw();
-  })();
 
   // The setup of one task, over the page
   var tv = document.getElementById('tv'), order = [];

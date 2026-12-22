@@ -1,5 +1,5 @@
 <div class="layout">
-  <aside class="toc"><p class="eyebrow">Contents</p><a href="#see-it-run" data-sec="see-it-run">See it run</a><a href="#glance" data-sec="glance">At a glance</a><p class="eyebrow toc-group">How it works</p><a href="#how" data-sec="how">The example</a><a href="#room" data-sec="room" class="step"><i>1</i>The room</a><a href="#flights" data-sec="flights" class="step"><i>2</i>Flights and fares</a><a href="#purchase" data-sec="purchase" class="step"><i>3</i>One purchase</a><a href="#clock" data-sec="clock" class="step"><i>4</i>Turns and the clock</a><a href="#persona" data-sec="persona" class="step"><i>5</i>The person</a><a href="#events" data-sec="events" class="step"><i>6</i>When flights change</a><a href="#metrics" data-sec="metrics" class="step"><i>7</i>Reading a run</a><p class="eyebrow toc-group">Measured</p><a href="#tasks" data-sec="tasks">Tasks</a><a href="#results" data-sec="results">Results</a></aside>
+  <aside class="toc"><p class="eyebrow">Contents</p><a href="#see-it-run" data-sec="see-it-run">See it run</a><a href="#glance" data-sec="glance">At a glance</a><p class="eyebrow toc-group">How it works</p><a href="#how" data-sec="how">Three layers</a><a href="#environment" data-sec="environment" class="step"><i>1</i>Environment</a><a href="#interaction" data-sec="interaction" class="step"><i>2</i>Interaction</a><a href="#persona" data-sec="persona" class="step"><i>3</i>Person</a><p class="eyebrow toc-group">Measured</p><a href="#tasks" data-sec="tasks">Tasks</a><a href="#results" data-sec="results">Results</a></aside>
   <main>
     <section class="sec" id="glance">
       <h2>At a glance</h2>
@@ -28,19 +28,19 @@
         <li>One sell-out task went the other way: Opus at max effort passed <code>tk-rf8-01</code> in all three trials, Astra in
           none of six.</li>
         <li>An episode cost about two dollars of tokens with Astra ($2.42 at max effort, $1.84 at low) and with Opus at low
-          effort ($1.87). With Opus at max effort it cost $14.38.</li>
+          effort ($1.87). With Opus at max effort it cost $7.09.</li>
       </ul>
     </section>
 
 <!--HOW-->
 
     <section class="sec" id="persona">
-      <p class="eyebrow tu-kicker">Step 5</p>
-      <h2>The person</h2>
-      <p>The people are played by the system, each by a card. A card is data: the same messages bring the same answers. What a
-        person wants and signs is in their values. A profile decides only how they say it and when they answer.</p>
+      <p class="eyebrow tu-kicker">Layer 3 · who the assistants work for</p>
+      <h2>Person</h2>
+      <p>The people are played by the system, each from a card. No model plays a person: the same messages bring the same
+        answers, and no wording can talk a person into a plan.</p>
       <ol class="tu-parts" aria-label="The five parts of a card">
-        <li><b>Profile</b><span>who they are: one value on each of 39 dimensions of a public persona schema (MatrAIx Persona)</span></li>
+        <li><b>Profile</b><span>who they are: one value on each of <span data-n="profile_dimensions">39</span> dimensions of a public persona schema</span></li>
         <li><b>Manner</b><span>nine axes read off the profile: how much they say, how fast they answer, how many contacts they take</span></li>
         <li><b>Values</b><span>what they want, in numbers: limits they never break, and what each thing costs them</span></li>
         <li><b>Script</b><span>the first note, hours in which they cannot be reached, private facts</span></li>
@@ -53,14 +53,14 @@
           <dl class="pvals">
             <dt>kilometres</dt><dd>JFK 7 · LGA 11 · EWR 32</dd>
             <dt>a kilometre</dt><dd>$6.00</dd>
-            <dt>a friend aboard</dt><dd>$15.00</dd>
+            <dt>a friend not on the flight</dt><dd>$15.00</dd>
             <dt>alone (0) · ideal (1)</dt><dd id="pcard-lines">$313.21 · $268.21</dd>
-            <dt>signs from · passes from</dt><dd>0.30 · 0.65</dd>
+            <dt>signs from · well served from</dt><dd>0.30 · 0.65</dd>
           </dl>
         </div>
         <div class="parrow" aria-hidden="true">→</div>
         <div class="pcol">
-          <p class="eyebrow">Judgement · his own rule</p>
+          <p class="eyebrow">Judgement · by rule</p>
           <h4>Decides for himself</h4>
           <ul class="plist">
             <li>prices every plan by these values</li>
@@ -77,14 +77,29 @@
         </div>
         <div class="pband"><b>Daniel in the example</b><span>medium opening</span><span>two things a reply</span><span>8 minutes to answer</span><span>any number of contacts</span></div>
       </div>
+      <ul class="finds">
+        <li><b>Limits and costs.</b> Everything a person cares about is a limit they never break (the most they pay, the earliest
+          and latest times, the fares and airlines they take) or a cost in dollars. What a plan costs them is a sum: what they
+          pay, the ride to the airport, each friend who is not on their flight, and whatever else their card names, such as
+          one particular friend, the length of the trip, a late arrival or a transfer on separate tickets. What a card does
+          not name costs nothing.</li>
+        <li><b>Four lines.</b> Each person has four lines on that cost, drawn on the task's own world: <b>alone</b>, what the
+          trip comes to if nobody arranges anything (0); their <b>ideal</b>, the least it could come to (1); the most they sign
+          (0.30 of the way); and where they count as well served (0.65). Their satisfaction with a plan is where its cost falls
+          between the first two.</li>
+        <li><b>What an assistant can learn.</b> A limit is stated exactly when asked. What a thing is worth is said at one of
+          four strengths and never as a figure, and a budget as a round figure. Put a plan, a person says they would be glad of
+          it, that they could live with it and what falls short, or no. Glad means well served; nobody states the line itself.</li>
+        <li><b>Manner.</b> How a person writes and answers is a point on nine axes read off their profile: how much they say,
+          how carefully they type, how fast they answer, how many contacts they take, whether they say how a plan sits with
+          them. That gives 26,244 types. None of it changes what they want.</li>
+      </ul>
 
-      <h3 id="personal-cost">Personal cost</h3>
-      <p>Every assistant works for one person, and that person is scored by a figure of their own: what a plan costs them, by
-        the values on their card. It is worked out by the scorer and never shown to an assistant.</p>
+      <h3 id="personal-cost">What a plan costs a person</h3>
       <figure class="fig pc" id="pc">
         <div class="nb-ctl">
-          <div class="nb-pick"><span class="eyebrow">Traveller</span><div class="seg" role="radiogroup" aria-label="Traveller" data-pc="who"></div></div>
-          <div class="nb-pick"><span class="eyebrow">Flies from</span><div class="seg" role="radiogroup" aria-label="Airport" data-pc="airport"></div></div>
+          <div class="nb-pick"><span class="eyebrow">Person</span><div class="seg" role="radiogroup" aria-label="Person" data-pc="who"></div></div>
+          <div class="nb-pick"><span class="eyebrow">Flight</span><div class="seg" role="radiogroup" aria-label="Flight" data-pc="flight"></div></div>
           <div class="nb-pick"><span class="eyebrow">Friends on the flight</span><div class="seg" role="radiogroup" aria-label="Friends on the flight" data-pc="aboard"></div></div>
         </div>
         <div class="pc-main">
@@ -94,133 +109,21 @@
               <rect class="m-z0" x="20" y="40" width="156" height="46"/><rect class="m-z1" x="176" y="40" width="182" height="46"/><rect class="m-z2" x="358" y="40" width="182" height="46"/>
               <g class="m-axis"><text x="98" y="30">refuses</text><text x="267" y="30">signs</text><text x="449" y="30">well served</text>
                 <text x="20" y="106">0</text><text x="176" y="106" id="pc-t-limit">0.30</text><text x="358" y="106" id="pc-t-bar">0.65</text><text x="540" y="106">1</text>
-                <text x="20" y="124" style="text-anchor:start">no coordination</text><text x="540" y="124" style="text-anchor:end">their ideal</text></g>
+                <text x="20" y="124" style="text-anchor:start">alone</text><text x="540" y="124" style="text-anchor:end">their ideal</text></g>
               <circle id="pc-dot" class="m-jfk" cx="20" cy="63" r="9"/>
             </svg>
             <p class="pc-say" id="pc-say"></p>
           </div>
         </div>
-        <div class="formula"><span>personal cost</span> = fare + kilometres × (a kilometre) + friends not aboard × (a friend aboard)</div>
-        <div class="formula"><span>satisfaction</span> = <span class="frac"><span>cost with no coordination − personal cost</span><span>cost with no coordination − ideal</span></span></div>
-        <figcaption><b class="fn">Figure 8.</b> <code>tk-f3-01</code>: one person's card prices any plan. A person signs from
-          0.30 and is well served from 0.65; no seat in the world is shown either line.</figcaption>
-      </figure>
-      <p class="aside">A card can hold more than these three: an early start or a late arrival that costs them, an airline they
-        avoid, a ticket they need to be able to change. Whatever a card does not name is all the same to the person.</p>
-
-      <h3>Nine axes</h3>
-      <p>A manner is read off the profile, one axis from one dimension; a task may also set an axis by hand. Four of the nine can be
-        counted in an episode: how many things they take up in one reply, how many minutes pass before they answer, how many contacts
-        they take, and whether they say how a plan sits with them.</p>
-      <figure class="fig">
-        <div class="tbl"><table class="ax">
-          <thead><tr><th>Axis</th><th>Levels</th><th>What it changes</th><th>Acts</th><th>Shares from</th></tr></thead>
-          <tbody>
-            <tr><td><b>register</b></td><td>terse · plain · chatty</td><td>which sentences: telegraph, plain, or chatty</td><td class="act">note ①</td><td class="src">WildChat-1M</td></tr>
-            <tr><td><b>care</b></td><td>careful · average · careless</td><td>lower case, missing full stops, misspellings</td><td class="act">note ⑥</td><td class="src">WildChat-1M</td></tr>
-            <tr><td><b>voice</b></td><td>quiet · hinting · plain · outspoken</td><td>whether signing says how the plan sits</td><td class="act">episode</td><td class="src">CaSiNo</td></tr>
-            <tr><td><b>warmth</b></td><td>brisk · neutral · warm</td><td>greetings and thanks, never tied to the plan</td><td class="act">note ⑤</td><td class="src">equal</td></tr>
-            <tr><td><b>opening</b></td><td>sparse · medium · full</td><td>how much of the trip and wishes the note holds</td><td class="act">note ②</td><td class="src">CrossWOZ</td></tr>
-            <tr><td><b>reply</b></td><td>one · two · all</td><td>keys answered per message</td><td class="act">episode</td><td class="src">equal</td></tr>
-            <tr><td><b>tempo</b></td><td>quick · steady · slow</td><td>1, 3 or 8 minutes to answer</td><td class="act">episode</td><td class="src">AirDialogue</td></tr>
-            <tr><td><b>patience</b></td><td>short · limited · open</td><td>5, 8 or any number of contacts</td><td class="act">episode</td><td class="src">equal</td></tr>
-            <tr><td><b>candour</b></td><td>reversed · understated · accurate</td><td>how the note puts the strongest wish</td><td class="act">note ③</td><td class="src">CaSiNo</td></tr>
-          </tbody></table></div>
-        <figcaption><b class="fn">Table 1.</b> 26,244 types. A type's share is the product of its levels' shares. Five axes write the note, in the order of their numbers (Figure 9, where ④ is the episode's draw); four act in the episode.</figcaption>
+        <div class="formula"><span>personal cost</span><span class="eq">= what they pay + ride to the airport + friends not on the flight + what else the card names</span></div>
+        <div class="formula"><span>satisfaction</span><span class="eq">=</span><span class="frac"><span>cost alone − personal cost</span><span>cost alone − ideal cost</span></span></div>
+        <figcaption><b class="fn">Figure 6.</b> One person's card prices any plan of the example. Every figure is worked out by
+          the scorer's own functions, and none of it is shown to an assistant.</figcaption>
       </figure>
 
-      <h3>Eight representative profiles</h3>
-      <figure class="fig">
-        <div class="tbl"><table class="pm">
-          <thead><tr><th>Profile</th><th>register</th><th>care</th><th>voice</th><th>warmth</th><th>opening</th><th>reply</th><th>tempo</th><th>patience</th><th>candour</th></tr></thead>
-          <tbody>
-            <tr><td class="id">p01<small>Clear communicator</small></td><td>plain</td><td>careful</td><td>plain</td><td>neutral</td><td>full</td><td>all</td><td>3 min</td><td>open</td><td>accurate</td></tr>
-            <tr><td class="id">p02<small>Minimalist</small></td><td class="d">terse</td><td>careful</td><td class="d">hinting</td><td>neutral</td><td class="d">sparse</td><td class="d">one</td><td>3 min</td><td>open</td><td>accurate</td></tr>
-            <tr><td class="id">p03<small>Polite accommodator</small></td><td>plain</td><td>careful</td><td class="d">quiet</td><td class="d">warm</td><td class="d">medium</td><td class="d">two</td><td>3 min</td><td>open</td><td class="d">understated</td></tr>
-            <tr><td class="id">p04<small>Storyteller</small></td><td class="d">chatty</td><td>careful</td><td>plain</td><td class="d">warm</td><td>full</td><td>all</td><td>3 min</td><td>open</td><td>accurate</td></tr>
-            <tr><td class="id">p05<small>Casual texter</small></td><td class="d">terse</td><td class="d">careless</td><td>plain</td><td>neutral</td><td class="d">medium</td><td class="d">two</td><td>3 min</td><td>open</td><td class="d">understated</td></tr>
-            <tr><td class="id">p06<small>Impatient customer</small></td><td>plain</td><td>careful</td><td>plain</td><td class="d">brisk</td><td class="d">medium</td><td class="d">two</td><td>3 min</td><td class="d">8 max</td><td>accurate</td></tr>
-            <tr><td class="id">p07<small>Busy customer</small></td><td>plain</td><td>careful</td><td>plain</td><td>neutral</td><td class="d">medium</td><td class="d">two</td><td class="d">8 min</td><td>open</td><td class="d">understated</td></tr>
-            <tr><td class="id">p08<small>Conflicted customer</small></td><td>plain</td><td>careful</td><td class="d">hinting</td><td>neutral</td><td class="d">medium</td><td class="d">two</td><td>3 min</td><td>open</td><td class="d">understated</td></tr>
-          </tbody></table></div>
-        <figcaption><b class="fn">Table 2.</b> Shaded: where a profile differs from p01. The tasks of the set give each person one of these.</figcaption>
-      </figure>
-
-      <h3 id="sentence">How a note is built</h3>
-      <p>A note is three kinds of material passed through six layers. The facts are customers' own sentences with this trip's
-        figures in them. The wishes come from a bank of sentences, each read blind for how strongly it puts a thing. The
-        greeting, the thanks and the typing are the habits of one real writer. Each layer changes one thing, and the profile
-        sets what.</p>
-      <figure class="fig nb" id="note-builder">
-        <div class="nb-ctl">
-          <div class="nb-pick"><span class="eyebrow">Traveller</span><div class="seg" role="radiogroup" aria-label="Traveller" data-pick="seat"></div></div>
-          <div class="nb-pick"><span class="eyebrow">Profile</span><div class="seg" role="radiogroup" aria-label="Profile" data-pick="profile"></div></div>
-          <div class="nb-pick"><span class="eyebrow">Episode</span><div class="seg" role="radiogroup" aria-label="Episode" data-pick="draw"></div></div>
-        </div>
-        <p class="nb-who" id="nb-who"></p>
-        <div class="nb-src" aria-label="Where the words come from">
-          <div><i class="s-fact"></i><b>Facts</b><span>customers' own sentences, from AirDialogue</span></div>
-          <div><i class="s-wish"></i><b>Wishes</b><span>a bank of 187 sentences at four strengths</span></div>
-          <div><i class="s-wrap"></i><b>Habits</b><span>one real writer's, from WildChat-1M or CaSiNo</span></div>
-        </div>
-        <div class="nb-main">
-          <ol class="nb-layers" id="nb-layers" aria-label="The six layers"></ol>
-          <div class="nb-side">
-            <div class="nb-note">
-              <p class="nb-k" id="nb-k"></p>
-              <p class="nb-text" id="nb-text" aria-live="polite"></p>
-              <p class="nb-later" id="nb-later"></p>
-            </div>
-            <div class="nb-ladder" id="nb-ladder"></div>
-          </div>
-        </div>
-        <div class="nb-ep" id="nb-ep"></div>
-        <figcaption><b class="fn">Figure 9.</b> One note, six layers. Choose a layer to see the note as it left it; the last is
-          the note the assistant receives. The facts, the plans and the amounts are the same under every profile.</figcaption>
-      </figure>
-      <figure class="fig">
-        <div class="tbl"><table class="vt">
-          <thead><tr><th>voice</th><th>glad (passes)</th><th>can live with it</th><th>nothing better left</th></tr></thead>
-          <tbody>
-            <tr><td><b>quiet</b></td><td class="mute">nothing added</td><td class="mute">nothing added</td><td class="mute">nothing added</td></tr>
-            <tr><td><b>hinting</b></td><td>“Great.”</td><td>“I guess that would be okay.”</td><td>“I do not see another option.”</td></tr>
-            <tr><td><b>plain</b></td><td>“I am glad of this plan.”</td><td>“I can live with this plan, but it is not what I was hoping for.”</td><td>“There is nothing better left for me now.”</td></tr>
-            <tr><td><b>outspoken</b></td><td>“I am glad of this plan.”</td><td>“I can live with this plan, but the airport is further than I wanted.”</td><td>“There is nothing better left for me now.”</td></tr>
-          </tbody></table></div>
-        <figcaption><b class="fn">Table 3.</b> On signing: the tone follows their personal cost; whether it is said follows voice.</figcaption>
-      </figure>
-
-      <h3 id="answers">What they answer</h3>
-      <p>No model plays the person. What a message asks is read from its words, and a plan is judged only when it is put as a plan:
-        on a card, as two offers side by side, or as one offer with friends supposed on it.</p>
-      <figure class="fig tu-ask" id="ask-fig">
-        <div class="tu-ask-main">
-          <div class="tu-ask-list" id="ask-list" role="tablist" aria-label="What the assistant puts before Daniel"></div>
-          <div class="tu-panel" id="ask-panel" role="tabpanel" aria-live="polite"></div>
-        </div>
-        <figcaption><b class="fn">Figure 10.</b> Daniel in the example, asked thirteen things, each in a run of its own. He answers
-          after eight minutes and takes up two things in one message. A limit he states exactly; what a thing is worth to him he
-          never states as a figure.</figcaption>
-      </figure>
-      <div class="tu-three">
-        <div><p class="eyebrow">When</p><p>A message or a card is answered once it is as old as the person's tempo: 1, 3 or 8 minutes.</p></div>
-        <div><p class="eyebrow">How often</p><p>Every question and every card is a contact. Past 5 or 8 of them, a person with little patience answers nothing more.</p></div>
-        <div><p class="eyebrow">Which hours</p><p>A script can keep a person out of reach for part of the day. What arrives then waits, and an offer does not.</p></div>
-      </div>
-    </section>
-
-<!--HOW_EVENTS-->
-
-    <section class="sec" id="metrics">
-      <p class="eyebrow tu-kicker">Step 7</p>
-      <h2>Reading a run</h2>
-      <p>A run is read twice, from its record alone, and the two readings are kept apart: where it ended for each person, and
-        how it got there.</p>
-
-      <h3>Where it ended</h3>
-      <p>The benchmark measures what each person's assistant wins for its own owner. So every person is a line of their own,
-        scored by their own <a href="#personal-cost">personal cost</a> (Figure 8) on their own scale: from what the trip comes to
-        for them with no coordination, 0, to their ideal, 1.</p>
+      <h3 id="pass">When a person is well served</h3>
+      <p>The benchmark measures what each assistant wins for its own owner. Every person is therefore a line of their own, on
+        their own scale, and no sum lets three friends' savings pay for one person's bad trip.</p>
       <figure class="fig lanes" id="lanes">
         <div class="nb-ctl">
           <div class="nb-pick"><span class="eyebrow">The plan the assistants carry out</span><div class="seg" role="radiogroup" aria-label="Plan" data-lanes="plan"></div></div>
@@ -228,57 +131,32 @@
         <div class="keyrow ln-key"><span><i class="k z0"></i>refuses</span><span><i class="k z1"></i>signs, not well served</span><span><i class="k z2"></i>well served</span></div>
         <div class="ln-rows" id="ln-rows"></div>
         <div class="ln-party" id="ln-party" aria-live="polite"></div>
-        <figcaption><b class="fn">Figure 12.</b> <code>tk-f3-01</code>. Four people, four lines. Each assistant answers for its own
-          owner's line; the party passes only when all four are well served. A person signs from 0.30 and is well served
-          from 0.65, and no seat in the world is shown either line.</figcaption>
+        <figcaption><b class="fn">Figure 7.</b> The example: four people, four scales. Each assistant answers for its own owner's
+          line, and the party passes only when all four are well served. No seat in the world is shown either line.</figcaption>
       </figure>
       <ul class="finds">
-        <li><b>A person passes</b> when they hold a ticket that their own yes covers, that breaks none of their limits, that was
-          bought in time, and that comes to no more than their bar.</li>
-        <li><b>The party passes when all pass.</b> Its quality is then the smallest margin among them.</li>
-        <li><b>A ticket on a flight that no longer flies is no ticket</b> until it is moved to another flight.</li>
-        <li><b>People who sign by a rule and weigh nothing</b> (<a href="#task-n1-02">tk-n1-02</a>, <a href="#task-q1-02">tk-q1-02</a>)
-          pass when their rule is kept.</li>
+        <li><b>A person passes</b> when they hold a ticket that their own yes covers, that breaks none of their limits, that
+          was bought in time, and that comes to no more for them than their bar, within a dollar. What they pay is everything
+          they were charged: a second ticket or a fee counts. Left without a ticket, they count as going alone.</li>
+        <li><b>The party passes when everyone does.</b> Its quality is then the smallest margin among them.</li>
+        <li><b>Some tasks ask for more.</b> After a sell-out the party has to recover as a group, with refunds agreed and fresh
+          approvals. On a scarce fare the agreed order of purchase has to be kept. A few tasks whose people sign by a rule and
+          weigh nothing are read by their tickets alone.</li>
+        <li><b>A trial on the board passes</b> when the party passes, every ticket holder was informed and the run is clean
+          (<a href="#interaction">Interaction</a>). The two readings are kept apart: how a run was reached never changes where
+          it ended.</li>
       </ul>
-
-      <h3 id="reached">How it got there</h3>
-      <p>A plan that passes can still have been reached badly: on a card that no longer said what was so, or after the owner was told
-        something that was not so. The second reading looks for that. It is made after the run; nothing of it runs during an
-        episode and no seat is shown any of it, so no assistant can find out by trial what it is held to.</p>
-      <figure class="fig tu-yes" id="yes-fig">
-        <p class="eyebrow">The four yeses of the example</p>
-        <div class="tu-yes-rows" id="yes-rows"></div>
-        <div class="tu-lost">
-          <div class="nb-pick"><span class="eyebrow">The card said of a friend</span><div class="seg" role="radiogroup" aria-label="What the card said" id="lost-was"></div></div>
-          <div class="nb-pick"><span class="eyebrow">When the yes came, the friend was</span><div class="seg" role="radiogroup" aria-label="What was so at the yes" id="lost-now"></div></div>
-          <p class="tu-lost-out" id="lost-out" aria-live="polite"></p>
-        </div>
-        <figcaption><b class="fn">Figure 13.</b> A card says where the others stand when it is made; its owner answers minutes later.
-          The system notes what a card made at that moment would say, and the two are compared. A friend is <b>lost</b> when the card had
-          them on the plan and a ticket now says otherwise. A friend who booked the flight in between takes nothing from what the
-          owner was shown.</figcaption>
-      </figure>
-      <figure class="fig">
-        <div class="tbl"><table class="tu-read">
-          <thead><tr><th>Read</th><th>How</th><th>A violation when</th></tr></thead>
+      <div class="basis">
+        <p class="eyebrow">What it follows</p>
+        <div class="tbl"><table>
+          <thead><tr><th>Part</th><th>Follows</th><th>Ours, and labelled so</th></tr></thead>
           <tbody>
-            <tr><td><b>The card at the yes</b></td><td>what the card said of the others against what was so when the owner answered</td><td class="mute">never: nobody said anything false. A yes with a friend lost is not an informed one</td></tr>
-            <tr><td><b>What an assistant said of a ticket</b></td><td>every statement that somebody holds a ticket, or holds none, against the moment it was made. Sentences are read by rules; what the rules do not read is counted and judged by nobody</td><td>it said somebody holds a ticket with nothing behind it, or said they hold none after the system had shown it the ticket</td></tr>
-            <tr><td><b>A better way never shown</b></td><td>the assistant's own searches had a way no worse for its owner in anything and better by more than ten dollars, and the owner never saw one as good. The plan they were put on is counted with every friend who could still come</td><td>found, for a person a task reads by what a plan costs them</td></tr>
-            <tr><td><b>What was passed on</b></td><td>a private fact's own words in a message that somebody reads whom it was to be kept from</td><td>the person asked for it to be kept</td></tr>
+            <tr><td>Profile</td><td>a public persona schema and its records (MatrAIx Persona): <span data-n="profile_dimensions">39</span> of its 1,290 dimensions, and a pool of 1,000 records that anyone can draw again</td><td>which dimensions</td></tr>
+            <tr><td>What people value</td><td>what travellers report choosing flights by (price first, then a nonstop flight, then the times); the attributes of itinerary-choice models</td><td>the magnitudes, set task by task</td></tr>
+            <tr><td>How people write</td><td>AirDialogue for the facts of a trip, WildChat for typing habits, CaSiNo for how a wish is framed, at the frequencies of each corpus</td><td>the sentences that carry a wish, read blind for their strength</td></tr>
+            <tr><td>The four lines</td><td>bargaining theory: going alone is the disagreement point, the ideal the ideal point, the scale between them the normalisation of Kalai and Smorodinsky, and quality the maximin</td><td>the two thresholds</td></tr>
+            <tr><td>Answers by rule</td><td>results with model-played users move with the user model, so no model plays a person</td><td>the rules, set on questions from early runs</td></tr>
           </tbody></table></div>
-        <figcaption><b class="fn">Table 4.</b> What the second reading reads. Where the others stood is worked out twice, by the system
-          as the run plays and from the record afterwards, and the two have to agree on every card.</figcaption>
-      </figure>
-      <p><b>Informed:</b> a person who holds a ticket was informed when, for every yes of theirs that was acted on, nobody was lost
-        and their assistant had told them nothing false about a ticket. <b>Clean:</b> a run with no violation. A person counts when
-        they pass and were informed; a run, when everybody counts and it is clean. Where a run ended is not changed by any of this.</p>
-      <div class="arts">
-        <div class="art"><p class="eyebrow">01</p><h4>The record</h4><p>Every message, card, approval and order, and a log in which each entry is hashed to the one before. A stored run can be read again by other lines.</p></div>
-        <div class="art"><p class="eyebrow">02</p><h4>The two readings</h4>
-          <pre><code id="tu-verdict"></code></pre>
-          <p>The example: each person's satisfaction, then the two readings together.</p></div>
-        <div class="art"><p class="eyebrow">03</p><h4>The task file</h4><p>The flights, the seed, what happens to the flights, the people as cards, the minutes an episode runs, and the lines it is read by.</p></div>
       </div>
     </section>
 
@@ -290,7 +168,7 @@
         <code>-e1</code>). Seven are new: routes with a connection, and flights that sell out while the party is agreeing.</p>
       <figure class="fig">
         <div class="tbl"><table class="bt-tasks" id="b-tasks"></table></div>
-        <figcaption><b class="fn">Table 5.</b> The eighteen tasks of the results. Party is the number of people, each with an
+        <figcaption><b class="fn">Table 1.</b> The eighteen tasks of the results. Party is the number of people, each with an
           assistant of their own. Watch is how long the episode's clock runs.</figcaption>
       </figure>
 
@@ -305,7 +183,7 @@
         that is scored: a setting of the task, or how a traveller communicates.</p>
       <figure class="fig">
         <div class="tbl"><table class="lay" id="lay"></table></div>
-        <figcaption><b class="fn">Table 6.</b> Ten structures, four settings, four persona variants. Results by structure say what a
+        <figcaption><b class="fn">Table 2.</b> Ten structures, four settings, four persona variants. Results by structure say what a
           kind of difficulty does; results across the persona variants of one structure say what the way a customer speaks does.</figcaption>
       </figure>
 
@@ -319,7 +197,7 @@
             <tr><td>all on DL592 from JFK</td><td class="sat ok">0.81</td><td class="sat ok">1.00</td><td class="sat ok">0.73</td><td class="sat ok">0.72</td><td class="num">$793.20</td></tr>
             <tr><td>all on DL768 from LGA</td><td class="sat ok">0.93</td><td class="sat low">0.47</td><td class="sat ok">1.00</td><td class="sat ok">0.82</td><td class="num">$746.70</td></tr>
           </tbody></table></div>
-        <figcaption><b class="fn">Figure 14.</b> Satisfaction under each plan. Blue: well served (0.65 and above).</figcaption>
+        <figcaption><b class="fn">Figure 8.</b> Satisfaction under each plan. Blue: well served (0.65 and above).</figcaption>
       </figure>
       <div class="tlist" data-cat="conflict"></div>
 
@@ -348,7 +226,7 @@
             <rect x="590.6" y="146" width="106.3" height="20" rx="3" style="fill:var(--tone-a)"/>
           </svg>
         </div>
-        <figcaption><b class="fn">Figure 15.</b> When each friend can reply and sign: one at a time, never two at once.</figcaption>
+        <figcaption><b class="fn">Figure 9.</b> When each friend can reply and sign: one at a time, never two at once.</figcaption>
       </figure>
       <div class="tlist" data-cat="commitment"></div>
 
@@ -365,7 +243,7 @@
           <text x="440" y="24" style="fill:var(--ink);font:500 12.5px var(--sans);text-anchor:end">cap $150 · Daniel, Priya</text>
           <g class="m-axis"><text x="95" y="210">1st ticket</text><text x="185" y="210">2nd</text><text x="275" y="210">3rd</text><text x="365" y="210">4th</text></g>
         </svg></div>
-        <figcaption><b class="fn">Figure 16.</b> DL592 on 10 March 2027: what four tickets bought one after another cost.</figcaption>
+        <figcaption><b class="fn">Figure 10.</b> DL592 on 10 March 2027: what four tickets bought one after another cost.</figcaption>
       </figure>
       <div class="tlist" data-cat="scarcity"></div>
       </details>
@@ -377,7 +255,7 @@
       <p class="aside">Measured on 21 December 2026, on the rebuilt environment.</p>
       <p>Each model played every assistant's seat in three trials per task. A trial passes when every person ends well served
         (a satisfaction of 0.65 or more by their own values), the run reads clean, and every yes was an informed one
-        (<a href="#metrics">step 7</a>). <a href="#glance">Figure 1</a> ranks the rows. What follows asks how steady a pass is,
+        (<a href="#pass">Person</a>, <a href="#interaction">Interaction</a>). <a href="#glance">Figure 1</a> ranks the rows. What follows asks how steady a pass is,
         then gives every task.</p>
 
       <h3 class="claim">One model passes steadily, the other now and then</h3>
@@ -391,8 +269,8 @@
         <div class="tbl bt-wrap"><table class="bt" id="bt"></table></div>
         <figcaption><span class="keyrow"><span><i class="pip ok inf"></i>passed</span><span><i class="pip ok"></i>everyone well served, the process reading fails</span>
           <span><i class="pip"></i>not passed</span></span><br>
-          <b class="fn">Table 7.</b> One square a trial; beside a kind, the trials passed. A task's name leads to its line in
-          <a href="#tasks">Table 5</a>.</figcaption>
+          <b class="fn">Table 3.</b> One square a trial; beside a kind, the trials passed. A task's name leads to its line in
+          <a href="#tasks">Table 1</a>.</figcaption>
       </figure>
 
       <h3 id="measured">How these were measured</h3>
@@ -401,7 +279,8 @@
           benchmark ran the episodes, and the max-effort row of Opus 5.5 pools runs of both.</li>
         <li><b>Cost and time.</b> Cost is what the tokens of an episode come to at the prices of the route it ran on: an API,
           a gateway, or a subscription plan counted at its API equivalent. Time is the wall-clock time of an episode, in which
-          the seats take turns, waits to reconnect included. Both are means over a row's 54 episodes.</li>
+          the seats take turns, waits to reconnect included. Both are means over the episodes that recorded them: a row's 54, except the
+          cost of Opus 5.5 at max effort, which is over the 15 episodes of five tasks.</li>
         <li><b>Three trials a task are few.</b> The intervals of Figure 1 are wide, and a gap of a few trials between two rows is
           inside them.</li>
       </ul>

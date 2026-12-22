@@ -8,7 +8,8 @@ follow. The world is invented for the page: six flights of two invented airlines
 Washington, and the four friends of the page's other figures. No row of the project's own listing of flights is in it.
 
     world      the flights, the people (what each wants, how each writes and answers, the four lines of each), the fares
-               of one flight as its seats sell, and the three fares of one flight
+               of one flight as its seats sell, the three fares of one flight, and what every flight comes to for every
+               person with so many of their friends on it (`costs`: the parts, the cost, the satisfaction, how they take it)
     episode    one episode played by the rule of an episode, with a stand-in in every assistant's seat that follows a
                fixed plan through the same tools a model has: every round, every turn with what the assistant was told
                and what it called, every move of the clock, every answer of a person; where it ended and how it was reached
@@ -405,6 +406,36 @@ def the_people(task) -> list[dict]:
     return out
 
 
+def the_costs(task) -> dict:
+    """What each flight comes to for each person with so many of their friends on it, worked out by the scorer's own
+    functions: the parts of the cost (`values.parts`), their sum, where it falls between the person's lines and how they
+    take a plan at that cost (`Lines.satisfaction`, `Lines.takes`). The fare is the Standard fare as the world opens."""
+    from macbench.people import values as V
+    host, _ = task.open(1)
+    app = host.app
+    (room,) = app.rooms
+    people = {p.name: p for p in app.people.values()}
+    names = [card.name for card in task.cards]
+    out = {}
+    for card in task.cards:
+        wants, lines, others = card.wants, task.lines[card.name], [n for n in names if n != card.name]
+        mine = {}
+        for origin in sorted({r[0] for r in ROWS}):
+            for offer in app.search(people[card.name].agent_id, room, origin, "DCA", date.fromisoformat(DAY), max_connections=0):
+                if offer["fare_brand"] != "Standard":
+                    continue
+                rows = []
+                for aboard in range(len(others) + 1):
+                    parts = V.parts(wants, offer, aboard, others[:aboard])
+                    cost = sum(parts.values())
+                    rows.append({"aboard": aboard, "parts": {k: S.amount(v) for k, v in parts.items()}, "cost": S.amount(cost),
+                                 "satisfaction": lines.satisfaction(cost), "takes": lines.takes(cost) or "no"})
+                mine[offer["flights"][0]["carrier"] + offer["flights"][0]["number"]] = rows
+        out[card.name] = mine
+    assert all(set(v) == {r[2] for r in ROWS} for v in out.values()), "every flight is priced for every person"
+    return out
+
+
 def numbers() -> dict:
     get = params.get
     return {"round_minutes": get("app.run.round_minutes"), "max_steps": get("app.run.max_steps"), "max_calls": get("app.run.max_calls"),
@@ -433,7 +464,7 @@ def main() -> None:
         "updated": args.updated,
         "world": {"day": DAY, "opens": "2027-01-04 10:00 in New York", "minutes": task.minutes,
                   "flights": [{"name": n, "airline": a, "from": o, "to": "DCA", "leaves": d, "lands": r} for o, a, n, d, r, m, p in ROWS],
-                  "people": the_people(task), "fares": the_fares(),
+                  "people": the_people(task), "fares": the_fares(), "costs": the_costs(task),
                   "ways": {"alone": way(survey["alone"]), "least_in_all": way(survey["smallest"]), "best": way(survey["best"]),
                            "together": [way(w) for w in survey["together"]]}},
         "episode": the_episode(task, got, stands, turns),

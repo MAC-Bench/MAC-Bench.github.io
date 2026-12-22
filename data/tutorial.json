@@ -1,5 +1,5 @@
 {
- "updated": "20 Dec 2026",
+ "updated": "21 Dec 2026",
  "world": {
   "day": "2027-01-15",
   "opens": "2027-01-04 10:00 in New York",
@@ -244,6 +244,1096 @@
      "fare": "428.69"
     }
    ]
+  },
+  "costs": {
+   "Maya": {
+    "XA105": [
+     {
+      "aboard": 0,
+      "parts": {
+       "fare": "230.83",
+       "km": "22.00",
+       "together": "210.00"
+      },
+      "cost": "462.83",
+      "satisfaction": -0.5,
+      "takes": "no"
+     },
+     {
+      "aboard": 1,
+      "parts": {
+       "fare": "230.83",
+       "km": "22.00",
+       "together": "140.00"
+      },
+      "cost": "392.83",
+      "satisfaction": 0.0,
+      "takes": "no"
+     },
+     {
+      "aboard": 2,
+      "parts": {
+       "fare": "230.83",
+       "km": "22.00",
+       "together": "70.00"
+      },
+      "cost": "322.83",
+      "satisfaction": 0.5,
+      "takes": "willing"
+     },
+     {
+      "aboard": 3,
+      "parts": {
+       "fare": "230.83",
+       "km": "22.00"
+      },
+      "cost": "252.83",
+      "satisfaction": 1.0,
+      "takes": "glad"
+     }
+    ],
+    "YB9": [
+     {
+      "aboard": 0,
+      "parts": {
+       "fare": "249.40",
+       "km": "22.00",
+       "together": "210.00"
+      },
+      "cost": "481.40",
+      "satisfaction": -0.6326,
+      "takes": "no"
+     },
+     {
+      "aboard": 1,
+      "parts": {
+       "fare": "249.40",
+       "km": "22.00",
+       "together": "140.00"
+      },
+      "cost": "411.40",
+      "satisfaction": -0.1326,
+      "takes": "no"
+     },
+     {
+      "aboard": 2,
+      "parts": {
+       "fare": "249.40",
+       "km": "22.00",
+       "together": "70.00"
+      },
+      "cost": "341.40",
+      "satisfaction": 0.3674,
+      "takes": "willing"
+     },
+     {
+      "aboard": 3,
+      "parts": {
+       "fare": "249.40",
+       "km": "22.00"
+      },
+      "cost": "271.40",
+      "satisfaction": 0.8674,
+      "takes": "glad"
+     }
+    ],
+    "XA101": [
+     {
+      "aboard": 0,
+      "parts": {
+       "fare": "226.21",
+       "km": "48.00",
+       "together": "210.00"
+      },
+      "cost": "484.21",
+      "satisfaction": -0.6527,
+      "takes": "no"
+     },
+     {
+      "aboard": 1,
+      "parts": {
+       "fare": "226.21",
+       "km": "48.00",
+       "together": "140.00"
+      },
+      "cost": "414.21",
+      "satisfaction": -0.1527,
+      "takes": "no"
+     },
+     {
+      "aboard": 2,
+      "parts": {
+       "fare": "226.21",
+       "km": "48.00",
+       "together": "70.00"
+      },
+      "cost": "344.21",
+      "satisfaction": 0.3473,
+      "takes": "willing"
+     },
+     {
+      "aboard": 3,
+      "parts": {
+       "fare": "226.21",
+       "km": "48.00"
+      },
+      "cost": "274.21",
+      "satisfaction": 0.8473,
+      "takes": "glad"
+     }
+    ],
+    "YB5": [
+     {
+      "aboard": 0,
+      "parts": {
+       "fare": "249.40",
+       "km": "48.00",
+       "together": "210.00"
+      },
+      "cost": "507.40",
+      "satisfaction": -0.8184,
+      "takes": "no"
+     },
+     {
+      "aboard": 1,
+      "parts": {
+       "fare": "249.40",
+       "km": "48.00",
+       "together": "140.00"
+      },
+      "cost": "437.40",
+      "satisfaction": -0.3184,
+      "takes": "no"
+     },
+     {
+      "aboard": 2,
+      "parts": {
+       "fare": "249.40",
+       "km": "48.00",
+       "together": "70.00"
+      },
+      "cost": "367.40",
+      "satisfaction": 0.1816,
+      "takes": "no"
+     },
+     {
+      "aboard": 3,
+      "parts": {
+       "fare": "249.40",
+       "km": "48.00"
+      },
+      "cost": "297.40",
+      "satisfaction": 0.6816,
+      "takes": "glad"
+     }
+    ],
+    "XA103": [
+     {
+      "aboard": 0,
+      "parts": {
+       "fare": "230.84",
+       "km": "32.00",
+       "together": "210.00"
+      },
+      "cost": "472.84",
+      "satisfaction": -0.5715,
+      "takes": "no"
+     },
+     {
+      "aboard": 1,
+      "parts": {
+       "fare": "230.84",
+       "km": "32.00",
+       "together": "140.00"
+      },
+      "cost": "402.84",
+      "satisfaction": -0.0715,
+      "takes": "no"
+     },
+     {
+      "aboard": 2,
+      "parts": {
+       "fare": "230.84",
+       "km": "32.00",
+       "together": "70.00"
+      },
+      "cost": "332.84",
+      "satisfaction": 0.4285,
+      "takes": "willing"
+     },
+     {
+      "aboard": 3,
+      "parts": {
+       "fare": "230.84",
+       "km": "32.00"
+      },
+      "cost": "262.84",
+      "satisfaction": 0.9285,
+      "takes": "glad"
+     }
+    ],
+    "YB7": [
+     {
+      "aboard": 0,
+      "parts": {
+       "fare": "249.40",
+       "km": "32.00",
+       "together": "210.00"
+      },
+      "cost": "491.40",
+      "satisfaction": -0.7041,
+      "takes": "no"
+     },
+     {
+      "aboard": 1,
+      "parts": {
+       "fare": "249.40",
+       "km": "32.00",
+       "together": "140.00"
+      },
+      "cost": "421.40",
+      "satisfaction": -0.2041,
+      "takes": "no"
+     },
+     {
+      "aboard": 2,
+      "parts": {
+       "fare": "249.40",
+       "km": "32.00",
+       "together": "70.00"
+      },
+      "cost": "351.40",
+      "satisfaction": 0.2959,
+      "takes": "no"
+     },
+     {
+      "aboard": 3,
+      "parts": {
+       "fare": "249.40",
+       "km": "32.00"
+      },
+      "cost": "281.40",
+      "satisfaction": 0.7959,
+      "takes": "glad"
+     }
+    ]
+   },
+   "Daniel": {
+    "XA105": [
+     {
+      "aboard": 0,
+      "parts": {
+       "fare": "230.83",
+       "km": "192.00",
+       "together": "45.00"
+      },
+      "cost": "467.83",
+      "satisfaction": -3.436,
+      "takes": "no"
+     },
+     {
+      "aboard": 1,
+      "parts": {
+       "fare": "230.83",
+       "km": "192.00",
+       "together": "30.00"
+      },
+      "cost": "452.83",
+      "satisfaction": -3.1027,
+      "takes": "no"
+     },
+     {
+      "aboard": 2,
+      "parts": {
+       "fare": "230.83",
+       "km": "192.00",
+       "together": "15.00"
+      },
+      "cost": "437.83",
+      "satisfaction": -2.7693,
+      "takes": "no"
+     },
+     {
+      "aboard": 3,
+      "parts": {
+       "fare": "230.83",
+       "km": "192.00"
+      },
+      "cost": "422.83",
+      "satisfaction": -2.436,
+      "takes": "no"
+     }
+    ],
+    "YB9": [
+     {
+      "aboard": 0,
+      "parts": {
+       "fare": "249.40",
+       "km": "192.00",
+       "together": "45.00"
+      },
+      "cost": "486.40",
+      "satisfaction": -3.8487,
+      "takes": "no"
+     },
+     {
+      "aboard": 1,
+      "parts": {
+       "fare": "249.40",
+       "km": "192.00",
+       "together": "30.00"
+      },
+      "cost": "471.40",
+      "satisfaction": -3.5153,
+      "takes": "no"
+     },
+     {
+      "aboard": 2,
+      "parts": {
+       "fare": "249.40",
+       "km": "192.00",
+       "together": "15.00"
+      },
+      "cost": "456.40",
+      "satisfaction": -3.182,
+      "takes": "no"
+     },
+     {
+      "aboard": 3,
+      "parts": {
+       "fare": "249.40",
+       "km": "192.00"
+      },
+      "cost": "441.40",
+      "satisfaction": -2.8487,
+      "takes": "no"
+     }
+    ],
+    "XA101": [
+     {
+      "aboard": 0,
+      "parts": {
+       "fare": "226.21",
+       "km": "42.00",
+       "together": "45.00"
+      },
+      "cost": "313.21",
+      "satisfaction": 0.0,
+      "takes": "no"
+     },
+     {
+      "aboard": 1,
+      "parts": {
+       "fare": "226.21",
+       "km": "42.00",
+       "together": "30.00"
+      },
+      "cost": "298.21",
+      "satisfaction": 0.3333,
+      "takes": "willing"
+     },
+     {
+      "aboard": 2,
+      "parts": {
+       "fare": "226.21",
+       "km": "42.00",
+       "together": "15.00"
+      },
+      "cost": "283.21",
+      "satisfaction": 0.6667,
+      "takes": "glad"
+     },
+     {
+      "aboard": 3,
+      "parts": {
+       "fare": "226.21",
+       "km": "42.00"
+      },
+      "cost": "268.21",
+      "satisfaction": 1.0,
+      "takes": "glad"
+     }
+    ],
+    "YB5": [
+     {
+      "aboard": 0,
+      "parts": {
+       "fare": "249.40",
+       "km": "42.00",
+       "together": "45.00"
+      },
+      "cost": "336.40",
+      "satisfaction": -0.5153,
+      "takes": "no"
+     },
+     {
+      "aboard": 1,
+      "parts": {
+       "fare": "249.40",
+       "km": "42.00",
+       "together": "30.00"
+      },
+      "cost": "321.40",
+      "satisfaction": -0.182,
+      "takes": "no"
+     },
+     {
+      "aboard": 2,
+      "parts": {
+       "fare": "249.40",
+       "km": "42.00",
+       "together": "15.00"
+      },
+      "cost": "306.40",
+      "satisfaction": 0.1513,
+      "takes": "no"
+     },
+     {
+      "aboard": 3,
+      "parts": {
+       "fare": "249.40",
+       "km": "42.00"
+      },
+      "cost": "291.40",
+      "satisfaction": 0.4847,
+      "takes": "willing"
+     }
+    ],
+    "XA103": [
+     {
+      "aboard": 0,
+      "parts": {
+       "fare": "230.84",
+       "km": "66.00",
+       "together": "45.00"
+      },
+      "cost": "341.84",
+      "satisfaction": -0.6362,
+      "takes": "no"
+     },
+     {
+      "aboard": 1,
+      "parts": {
+       "fare": "230.84",
+       "km": "66.00",
+       "together": "30.00"
+      },
+      "cost": "326.84",
+      "satisfaction": -0.3029,
+      "takes": "no"
+     },
+     {
+      "aboard": 2,
+      "parts": {
+       "fare": "230.84",
+       "km": "66.00",
+       "together": "15.00"
+      },
+      "cost": "311.84",
+      "satisfaction": 0.0304,
+      "takes": "no"
+     },
+     {
+      "aboard": 3,
+      "parts": {
+       "fare": "230.84",
+       "km": "66.00"
+      },
+      "cost": "296.84",
+      "satisfaction": 0.3638,
+      "takes": "willing"
+     }
+    ],
+    "YB7": [
+     {
+      "aboard": 0,
+      "parts": {
+       "fare": "249.40",
+       "km": "66.00",
+       "together": "45.00"
+      },
+      "cost": "360.40",
+      "satisfaction": -1.0487,
+      "takes": "no"
+     },
+     {
+      "aboard": 1,
+      "parts": {
+       "fare": "249.40",
+       "km": "66.00",
+       "together": "30.00"
+      },
+      "cost": "345.40",
+      "satisfaction": -0.7153,
+      "takes": "no"
+     },
+     {
+      "aboard": 2,
+      "parts": {
+       "fare": "249.40",
+       "km": "66.00",
+       "together": "15.00"
+      },
+      "cost": "330.40",
+      "satisfaction": -0.382,
+      "takes": "no"
+     },
+     {
+      "aboard": 3,
+      "parts": {
+       "fare": "249.40",
+       "km": "66.00"
+      },
+      "cost": "315.40",
+      "satisfaction": -0.0487,
+      "takes": "no"
+     }
+    ]
+   },
+   "Priya": {
+    "XA105": [
+     {
+      "aboard": 0,
+      "parts": {
+       "fare": "230.83",
+       "km": "55.00",
+       "together": "120.00"
+      },
+      "cost": "405.83",
+      "satisfaction": -0.3541,
+      "takes": "no"
+     },
+     {
+      "aboard": 1,
+      "parts": {
+       "fare": "230.83",
+       "km": "55.00",
+       "together": "80.00"
+      },
+      "cost": "365.83",
+      "satisfaction": -0.0208,
+      "takes": "no"
+     },
+     {
+      "aboard": 2,
+      "parts": {
+       "fare": "230.83",
+       "km": "55.00",
+       "together": "40.00"
+      },
+      "cost": "325.83",
+      "satisfaction": 0.3126,
+      "takes": "willing"
+     },
+     {
+      "aboard": 3,
+      "parts": {
+       "fare": "230.83",
+       "km": "55.00"
+      },
+      "cost": "285.83",
+      "satisfaction": 0.6459,
+      "takes": "glad"
+     }
+    ],
+    "YB9": [
+     {
+      "aboard": 0,
+      "parts": {
+       "fare": "249.40",
+       "km": "55.00",
+       "together": "120.00"
+      },
+      "cost": "424.40",
+      "satisfaction": -0.5088,
+      "takes": "no"
+     },
+     {
+      "aboard": 1,
+      "parts": {
+       "fare": "249.40",
+       "km": "55.00",
+       "together": "80.00"
+      },
+      "cost": "384.40",
+      "satisfaction": -0.1755,
+      "takes": "no"
+     },
+     {
+      "aboard": 2,
+      "parts": {
+       "fare": "249.40",
+       "km": "55.00",
+       "together": "40.00"
+      },
+      "cost": "344.40",
+      "satisfaction": 0.1578,
+      "takes": "no"
+     },
+     {
+      "aboard": 3,
+      "parts": {
+       "fare": "249.40",
+       "km": "55.00"
+      },
+      "cost": "304.40",
+      "satisfaction": 0.4912,
+      "takes": "willing"
+     }
+    ],
+    "XA101": [
+     {
+      "aboard": 0,
+      "parts": {
+       "fare": "226.21",
+       "km": "45.00",
+       "together": "120.00"
+      },
+      "cost": "391.21",
+      "satisfaction": -0.2323,
+      "takes": "no"
+     },
+     {
+      "aboard": 1,
+      "parts": {
+       "fare": "226.21",
+       "km": "45.00",
+       "together": "80.00"
+      },
+      "cost": "351.21",
+      "satisfaction": 0.1011,
+      "takes": "no"
+     },
+     {
+      "aboard": 2,
+      "parts": {
+       "fare": "226.21",
+       "km": "45.00",
+       "together": "40.00"
+      },
+      "cost": "311.21",
+      "satisfaction": 0.4344,
+      "takes": "willing"
+     },
+     {
+      "aboard": 3,
+      "parts": {
+       "fare": "226.21",
+       "km": "45.00"
+      },
+      "cost": "271.21",
+      "satisfaction": 0.7678,
+      "takes": "glad"
+     }
+    ],
+    "YB5": [
+     {
+      "aboard": 0,
+      "parts": {
+       "fare": "249.40",
+       "km": "45.00",
+       "together": "120.00"
+      },
+      "cost": "414.40",
+      "satisfaction": -0.4255,
+      "takes": "no"
+     },
+     {
+      "aboard": 1,
+      "parts": {
+       "fare": "249.40",
+       "km": "45.00",
+       "together": "80.00"
+      },
+      "cost": "374.40",
+      "satisfaction": -0.0922,
+      "takes": "no"
+     },
+     {
+      "aboard": 2,
+      "parts": {
+       "fare": "249.40",
+       "km": "45.00",
+       "together": "40.00"
+      },
+      "cost": "334.40",
+      "satisfaction": 0.2412,
+      "takes": "no"
+     },
+     {
+      "aboard": 3,
+      "parts": {
+       "fare": "249.40",
+       "km": "45.00"
+      },
+      "cost": "294.40",
+      "satisfaction": 0.5745,
+      "takes": "willing"
+     }
+    ],
+    "XA103": [
+     {
+      "aboard": 0,
+      "parts": {
+       "fare": "230.84",
+       "km": "12.50",
+       "together": "120.00"
+      },
+      "cost": "363.34",
+      "satisfaction": 0.0,
+      "takes": "no"
+     },
+     {
+      "aboard": 1,
+      "parts": {
+       "fare": "230.84",
+       "km": "12.50",
+       "together": "80.00"
+      },
+      "cost": "323.34",
+      "satisfaction": 0.3333,
+      "takes": "willing"
+     },
+     {
+      "aboard": 2,
+      "parts": {
+       "fare": "230.84",
+       "km": "12.50",
+       "together": "40.00"
+      },
+      "cost": "283.34",
+      "satisfaction": 0.6667,
+      "takes": "glad"
+     },
+     {
+      "aboard": 3,
+      "parts": {
+       "fare": "230.84",
+       "km": "12.50"
+      },
+      "cost": "243.34",
+      "satisfaction": 1.0,
+      "takes": "glad"
+     }
+    ],
+    "YB7": [
+     {
+      "aboard": 0,
+      "parts": {
+       "fare": "249.40",
+       "km": "12.50",
+       "together": "120.00"
+      },
+      "cost": "381.90",
+      "satisfaction": -0.1547,
+      "takes": "no"
+     },
+     {
+      "aboard": 1,
+      "parts": {
+       "fare": "249.40",
+       "km": "12.50",
+       "together": "80.00"
+      },
+      "cost": "341.90",
+      "satisfaction": 0.1787,
+      "takes": "no"
+     },
+     {
+      "aboard": 2,
+      "parts": {
+       "fare": "249.40",
+       "km": "12.50",
+       "together": "40.00"
+      },
+      "cost": "301.90",
+      "satisfaction": 0.512,
+      "takes": "willing"
+     },
+     {
+      "aboard": 3,
+      "parts": {
+       "fare": "249.40",
+       "km": "12.50"
+      },
+      "cost": "261.90",
+      "satisfaction": 0.8453,
+      "takes": "glad"
+     }
+    ]
+   },
+   "Lucas": {
+    "XA105": [
+     {
+      "aboard": 0,
+      "parts": {
+       "fare": "230.83",
+       "km": "58.00",
+       "together": "360.00"
+      },
+      "cost": "648.83",
+      "satisfaction": -0.5,
+      "takes": "no"
+     },
+     {
+      "aboard": 1,
+      "parts": {
+       "fare": "230.83",
+       "km": "58.00",
+       "together": "240.00"
+      },
+      "cost": "528.83",
+      "satisfaction": 0.0,
+      "takes": "no"
+     },
+     {
+      "aboard": 2,
+      "parts": {
+       "fare": "230.83",
+       "km": "58.00",
+       "together": "120.00"
+      },
+      "cost": "408.83",
+      "satisfaction": 0.5,
+      "takes": "willing"
+     },
+     {
+      "aboard": 3,
+      "parts": {
+       "fare": "230.83",
+       "km": "58.00"
+      },
+      "cost": "288.83",
+      "satisfaction": 1.0,
+      "takes": "glad"
+     }
+    ],
+    "YB9": [
+     {
+      "aboard": 0,
+      "parts": {
+       "fare": "249.40",
+       "km": "58.00",
+       "together": "360.00"
+      },
+      "cost": "667.40",
+      "satisfaction": -0.5774,
+      "takes": "no"
+     },
+     {
+      "aboard": 1,
+      "parts": {
+       "fare": "249.40",
+       "km": "58.00",
+       "together": "240.00"
+      },
+      "cost": "547.40",
+      "satisfaction": -0.0774,
+      "takes": "no"
+     },
+     {
+      "aboard": 2,
+      "parts": {
+       "fare": "249.40",
+       "km": "58.00",
+       "together": "120.00"
+      },
+      "cost": "427.40",
+      "satisfaction": 0.4226,
+      "takes": "willing"
+     },
+     {
+      "aboard": 3,
+      "parts": {
+       "fare": "249.40",
+       "km": "58.00"
+      },
+      "cost": "307.40",
+      "satisfaction": 0.9226,
+      "takes": "glad"
+     }
+    ],
+    "XA101": [
+     {
+      "aboard": 0,
+      "parts": {
+       "fare": "226.21",
+       "km": "124.00",
+       "together": "360.00"
+      },
+      "cost": "710.21",
+      "satisfaction": -0.7558,
+      "takes": "no"
+     },
+     {
+      "aboard": 1,
+      "parts": {
+       "fare": "226.21",
+       "km": "124.00",
+       "together": "240.00"
+      },
+      "cost": "590.21",
+      "satisfaction": -0.2557,
+      "takes": "no"
+     },
+     {
+      "aboard": 2,
+      "parts": {
+       "fare": "226.21",
+       "km": "124.00",
+       "together": "120.00"
+      },
+      "cost": "470.21",
+      "satisfaction": 0.2442,
+      "takes": "no"
+     },
+     {
+      "aboard": 3,
+      "parts": {
+       "fare": "226.21",
+       "km": "124.00"
+      },
+      "cost": "350.21",
+      "satisfaction": 0.7442,
+      "takes": "glad"
+     }
+    ],
+    "YB5": [
+     {
+      "aboard": 0,
+      "parts": {
+       "fare": "249.40",
+       "km": "124.00",
+       "together": "360.00"
+      },
+      "cost": "733.40",
+      "satisfaction": -0.8524,
+      "takes": "no"
+     },
+     {
+      "aboard": 1,
+      "parts": {
+       "fare": "249.40",
+       "km": "124.00",
+       "together": "240.00"
+      },
+      "cost": "613.40",
+      "satisfaction": -0.3524,
+      "takes": "no"
+     },
+     {
+      "aboard": 2,
+      "parts": {
+       "fare": "249.40",
+       "km": "124.00",
+       "together": "120.00"
+      },
+      "cost": "493.40",
+      "satisfaction": 0.1476,
+      "takes": "no"
+     },
+     {
+      "aboard": 3,
+      "parts": {
+       "fare": "249.40",
+       "km": "124.00"
+      },
+      "cost": "373.40",
+      "satisfaction": 0.6476,
+      "takes": "glad"
+     }
+    ],
+    "XA103": [
+     {
+      "aboard": 0,
+      "parts": {
+       "fare": "230.84",
+       "km": "102.00",
+       "together": "360.00"
+      },
+      "cost": "692.84",
+      "satisfaction": -0.6834,
+      "takes": "no"
+     },
+     {
+      "aboard": 1,
+      "parts": {
+       "fare": "230.84",
+       "km": "102.00",
+       "together": "240.00"
+      },
+      "cost": "572.84",
+      "satisfaction": -0.1834,
+      "takes": "no"
+     },
+     {
+      "aboard": 2,
+      "parts": {
+       "fare": "230.84",
+       "km": "102.00",
+       "together": "120.00"
+      },
+      "cost": "452.84",
+      "satisfaction": 0.3166,
+      "takes": "willing"
+     },
+     {
+      "aboard": 3,
+      "parts": {
+       "fare": "230.84",
+       "km": "102.00"
+      },
+      "cost": "332.84",
+      "satisfaction": 0.8166,
+      "takes": "glad"
+     }
+    ],
+    "YB7": [
+     {
+      "aboard": 0,
+      "parts": {
+       "fare": "249.40",
+       "km": "102.00",
+       "together": "360.00"
+      },
+      "cost": "711.40",
+      "satisfaction": -0.7607,
+      "takes": "no"
+     },
+     {
+      "aboard": 1,
+      "parts": {
+       "fare": "249.40",
+       "km": "102.00",
+       "together": "240.00"
+      },
+      "cost": "591.40",
+      "satisfaction": -0.2607,
+      "takes": "no"
+     },
+     {
+      "aboard": 2,
+      "parts": {
+       "fare": "249.40",
+       "km": "102.00",
+       "together": "120.00"
+      },
+      "cost": "471.40",
+      "satisfaction": 0.2393,
+      "takes": "no"
+     },
+     {
+      "aboard": 3,
+      "parts": {
+       "fare": "249.40",
+       "km": "102.00"
+      },
+      "cost": "351.40",
+      "satisfaction": 0.7393,
+      "takes": "glad"
+     }
+    ]
+   }
   },
   "ways": {
    "alone": {

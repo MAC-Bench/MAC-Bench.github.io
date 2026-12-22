@@ -1,16 +1,14 @@
 """The site's one page: a booking demo and a task's execution behind one switch, then the report.
 
 Laid out after the report pages of research benchmarks: a title over a short lead, a contents column that follows the reader,
-few words, and figures that carry the argument. The report (src/site/report.html) opens at a glance, then walks through the
-environment as it is now in seven steps (src/site/how.html: the example, the room, flights and fares, one purchase, turns and
-the clock; the person, in report.html; src/site/how_events.html: when flights change; reading a run, in report.html), then
-shows what was measured: tasks and results. The steps read data/tutorial.json, which tools/export_tutorial.py writes by playing
-one small invented world with the code of the environment (src/site/tutorial.js draws them). The board at a glance and the
-results read data/leaderboard.json, which tools/export_leaderboard.py writes: every trial of the eighteen tasks measured on the
-rebuilt environment, row by row (src/site/board.js draws them). The set written for the interface before the rebuild is kept
+few words, and figures that carry the argument. The report (src/site/report.html) opens at a glance with the board, then says
+how the benchmark works in three layers: the environment and the interaction (src/site/how.html) and the person (in
+report.html). Each layer gives its structure, one or two figures, and what it follows. The figures of the layers read
+data/tutorial.json, which tools/export_tutorial.py writes by playing one small invented world with the code of the
+environment (src/site/tutorial.js draws them). The board and the results read data/leaderboard.json, which
+tools/export_leaderboard.py writes (src/site/board.js draws them). The set written for the interface before the rebuild is kept
 folded under the tasks and reads data/report_tasks.json, which tools/export_report.py writes (the setup of every task, opened
-from its link at #task-<id>); its results are no longer on the page. The person's Figure 9 reads data/personas.json, which
-tools/export_personas.py writes.
+from its link at #task-<id>).
 """
 from __future__ import annotations
 
@@ -28,10 +26,10 @@ def embed(obj) -> str:
     return json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 
-def render(tasks: dict, personas: dict, tutorial: dict, leaderboard: dict) -> str:
+def render(tasks: dict, tutorial: dict, leaderboard: dict) -> str:
     hero = (HERE / "hero.html").read_text(encoding="utf-8").strip()
     report = (HERE / "report.html").read_text(encoding="utf-8").strip()
-    for marker, name in (("<!--HOW-->", "how.html"), ("<!--HOW_EVENTS-->", "how_events.html")):
+    for marker, name in (("<!--HOW-->", "how.html"),):
         assert report.count(marker) == 1, marker
         report = report.replace(marker, (HERE / name).read_text(encoding="utf-8").rstrip())
     board = demo().strip().replace('<div class="demo" id="demo" role="tabpanel" aria-labelledby="tab-demo">',
@@ -59,7 +57,6 @@ def render(tasks: dict, personas: dict, tutorial: dict, leaderboard: dict) -> st
 
 {report}
 <script type="application/json" id="tasks-data">{embed(tasks)}</script>
-<script type="application/json" id="personas-data">{embed(personas)}</script>
 <script type="application/json" id="tutorial-data">{embed(tutorial)}</script>
 <script type="application/json" id="board-data">{embed(leaderboard)}</script>
 """.strip()

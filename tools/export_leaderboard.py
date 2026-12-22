@@ -10,7 +10,7 @@ task asks. A row's trials come from two places:
 - episodes played here, read from each trial's result file under a --runs folder (<folder>/<task>/trial_<n>/result.json);
 - counts reported by another operator of the benchmark, which the source file carries by task: how many of three trials
   passed. Of such trials the source file may also carry what a group of tasks cost and took in all (`reported_usage`:
-  the tasks, their episodes, the dollars, the minutes an episode), and at which effort each task was played.
+  the tasks, their episodes, and the dollars or the minutes an episode, either of which may be left out).
 
 For one row a task is one or the other, never both.
 

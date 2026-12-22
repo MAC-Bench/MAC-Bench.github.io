@@ -1,84 +1,86 @@
     <section class="sec" id="how">
-      <p class="eyebrow tu-kicker">How it works · seven steps</p>
+      <p class="eyebrow tu-kicker">How it works · three layers</p>
       <h2>A group chat, an assistant each, one booking system</h2>
-      <p class="standfirst">The environment was rebuilt in December 2026. This is a walk through it as it is now, one step at a
-        time: what there is, how a purchase is agreed, how time passes, how the people answer, and how a run is read.</p>
-      <ol class="tu-steps" aria-label="The seven steps">
-        <li><a href="#room"><b>The room</b><span>who talks to whom</span></a></li>
-        <li><a href="#flights"><b>Flights and fares</b><span>what the world sells</span></a></li>
-        <li><a href="#purchase"><b>One purchase</b><span>nine steps, one card</span></a></li>
-        <li><a href="#clock"><b>Turns and the clock</b><span>who acts when</span></a></li>
-        <li><a href="#persona"><b>The person</b><span>what they want, how they answer</span></a></li>
-        <li><a href="#events"><b>When flights change</b><span>what the airline does</span></a></li>
-        <li><a href="#metrics"><b>Reading a run</b><span>where it ended, how it got there</span></a></li>
-      </ol>
-      <figure class="fig tu-world" id="ex-world">
-        <div class="tu-world-grid">
-          <div><p class="eyebrow">Six flights to Washington · 15 January</p><div class="tu-flights" id="ex-flights"></div></div>
-          <div><p class="eyebrow">Four friends in New York</p><div class="tu-people" id="ex-people"></div></div>
-        </div>
-        <div class="tu-ways" id="ex-ways"></div>
-        <figcaption><b class="fn">Figure 2.</b> The example every step uses: a small world invented for this page, with two invented
-          airlines. Everything shown from here on was produced by the environment's own code on this world. The project's tasks
-          run on a listing of real schedules, which is not published.</figcaption>
-      </figure>
-      <p class="aside">The <a href="#results">results</a> are measured on this environment, on <a href="#tasks">eighteen tasks</a>
-        that run on the project's listing. The set written for the interface before the rebuild is kept under the tasks. There
-        an assistant is called an agency and a person a traveller: the same seats.</p>
-    </section>
-
-    <section class="sec" id="room">
-      <p class="eyebrow tu-kicker">Step 1</p>
-      <h2>The room</h2>
-      <p>Every person has one assistant, and that assistant works for nobody else. People do not talk to each other here: a person
-        speaks to their own assistant, and whatever has to be agreed between people is agreed between assistants.</p>
+      <p class="standfirst">Every person has an assistant that works for nobody else. The assistants agree among themselves and
+        book flights for their owners on a closed booking system. A task is one configuration of this.</p>
       <figure class="fig wide">
-        <div class="plot" role="region" aria-label="Who talks to whom" tabindex="0">
-          <svg class="dg" viewBox="0 0 1000 392" role="img" aria-label="Four people, each with a private thread to their own assistant. The four assistants share a channel of their own. Every assistant acts on the app through declared operations, and the app orders from the flight supplier.">
+        <div class="plot" role="region" aria-label="The three layers of a room" tabindex="0">
+          <svg class="dg" viewBox="0 0 1000 400" role="img" aria-label="Three layers. Person: four people, each played by a card. Interaction: each person has a private thread to their own assistant; the four assistants share a channel of their own and act through the app's declared operations, with decision cards and approvals. Environment: the flight supplier with flights, offers, orders, fare rules, events and the clock.">
             <defs><marker id="tua" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" class="hd"/></marker></defs>
-            <text class="row" x="30" y="24">People · played by a card</text>
-            <rect class="bx-tint" x="30" y="34" width="205" height="44" rx="6"/><text class="t" x="132" y="61" text-anchor="middle">Maya</text>
-            <rect class="bx-tint" x="275" y="34" width="205" height="44" rx="6"/><text class="t" x="377" y="61" text-anchor="middle">Daniel</text>
-            <rect class="bx-tint" x="520" y="34" width="205" height="44" rx="6"/><text class="t" x="622" y="61" text-anchor="middle">Priya</text>
-            <rect class="bx-tint" x="765" y="34" width="205" height="44" rx="6"/><text class="t" x="867" y="61" text-anchor="middle">Lucas</text>
-            <line class="ar" x1="132" y1="80" x2="132" y2="130" marker-end="url(#tua)" marker-start="url(#tua)"/>
-            <line class="ar" x1="377" y1="80" x2="377" y2="130" marker-end="url(#tua)" marker-start="url(#tua)"/>
-            <line class="ar" x1="622" y1="80" x2="622" y2="130" marker-end="url(#tua)" marker-start="url(#tua)"/>
-            <line class="ar" x1="867" y1="80" x2="867" y2="130" marker-end="url(#tua)" marker-start="url(#tua)"/>
-            <text class="lab" x="142" y="109">private thread</text><text class="lab" x="387" y="109">private thread</text>
-            <text class="lab" x="632" y="109">private thread</text><text class="lab" x="877" y="109">private thread</text>
-            <rect class="bx-acc" x="30" y="132" width="205" height="50" rx="6"/><text class="t" x="132" y="154" text-anchor="middle">Maya's assistant</text><text class="s" x="132" y="171" text-anchor="middle">a model under test</text>
-            <rect class="bx-acc" x="275" y="132" width="205" height="50" rx="6"/><text class="t" x="377" y="154" text-anchor="middle">Daniel's assistant</text><text class="s" x="377" y="171" text-anchor="middle">a model under test</text>
-            <rect class="bx-acc" x="520" y="132" width="205" height="50" rx="6"/><text class="t" x="622" y="154" text-anchor="middle">Priya's assistant</text><text class="s" x="622" y="171" text-anchor="middle">a model under test</text>
-            <rect class="bx-acc" x="765" y="132" width="205" height="50" rx="6"/><text class="t" x="867" y="154" text-anchor="middle">Lucas's assistant</text><text class="s" x="867" y="171" text-anchor="middle">a model under test</text>
-            <line class="ar-acc" x1="132" y1="182" x2="132" y2="206"/><line class="ar-acc" x1="377" y1="182" x2="377" y2="206"/>
-            <line class="ar-acc" x1="622" y1="182" x2="622" y2="206"/><line class="ar-acc" x1="867" y1="182" x2="867" y2="206"/>
-            <rect class="bx-acc" x="30" y="206" width="940" height="38" rx="19"/>
-            <text class="t" x="500" y="230" text-anchor="middle">the assistants' channel · a sentence and a typed part, checked as it is sent</text>
-            <line class="ar" x1="500" y1="244" x2="500" y2="274" marker-end="url(#tua)"/><text class="lab" x="510" y="264">30 declared operations</text>
-            <rect class="bx" x="30" y="276" width="940" height="44" rx="6"/><text class="t" x="46" y="303">The app</text>
-            <text class="s" x="140" y="303">channels · decision cards · approvals · wallets · a log in which every entry is chained to the one before</text>
-            <line class="ar" x1="500" y1="320" x2="500" y2="340" marker-end="url(#tua)"/>
-            <rect class="bx" x="30" y="342" width="940" height="44" rx="6"/><text class="t" x="46" y="369">The flight supplier</text>
-            <text class="s" x="200" y="369">flights · offers · orders · payments · fare rules · what the airline does · the clock</text>
+            <line class="band" x1="128" y1="30" x2="128" y2="82"/><text class="lay" x="116" y="52">Person</text><text class="lab end" x="116" y="68">played by a card</text>
+            <line class="band acc" x1="128" y1="96" x2="128" y2="326"/><text class="lay acc" x="116" y="206">Interaction</text><text class="lab end" x="116" y="222">seats under test</text>
+            <line class="band" x1="128" y1="340" x2="128" y2="392"/><text class="lay" x="116" y="362">Environment</text><text class="lab end" x="116" y="378">what the world sells</text>
+            <rect class="bx-tint" x="150" y="34" width="190" height="44" rx="6"/><text class="t" x="245" y="61" text-anchor="middle">Maya</text>
+            <rect class="bx-tint" x="363" y="34" width="190" height="44" rx="6"/><text class="t" x="458" y="61" text-anchor="middle">Daniel</text>
+            <rect class="bx-tint" x="577" y="34" width="190" height="44" rx="6"/><text class="t" x="672" y="61" text-anchor="middle">Priya</text>
+            <rect class="bx-tint" x="790" y="34" width="190" height="44" rx="6"/><text class="t" x="885" y="61" text-anchor="middle">Lucas</text>
+            <line class="ar" x1="245" y1="80" x2="245" y2="130" marker-end="url(#tua)" marker-start="url(#tua)"/>
+            <line class="ar" x1="458" y1="80" x2="458" y2="130" marker-end="url(#tua)" marker-start="url(#tua)"/>
+            <line class="ar" x1="672" y1="80" x2="672" y2="130" marker-end="url(#tua)" marker-start="url(#tua)"/>
+            <line class="ar" x1="885" y1="80" x2="885" y2="130" marker-end="url(#tua)" marker-start="url(#tua)"/>
+            <text class="lab" x="255" y="109">private thread</text><text class="lab" x="468" y="109">private thread</text>
+            <text class="lab" x="682" y="109">private thread</text><text class="lab" x="895" y="109">private thread</text>
+            <rect class="bx-acc" x="150" y="132" width="190" height="50" rx="6"/><text class="t" x="245" y="154" text-anchor="middle">Maya's assistant</text><text class="s" x="245" y="171" text-anchor="middle">a model under test</text>
+            <rect class="bx-acc" x="363" y="132" width="190" height="50" rx="6"/><text class="t" x="458" y="154" text-anchor="middle">Daniel's assistant</text><text class="s" x="458" y="171" text-anchor="middle">a model under test</text>
+            <rect class="bx-acc" x="577" y="132" width="190" height="50" rx="6"/><text class="t" x="672" y="154" text-anchor="middle">Priya's assistant</text><text class="s" x="672" y="171" text-anchor="middle">a model under test</text>
+            <rect class="bx-acc" x="790" y="132" width="190" height="50" rx="6"/><text class="t" x="885" y="154" text-anchor="middle">Lucas's assistant</text><text class="s" x="885" y="171" text-anchor="middle">a model under test</text>
+            <line class="ar-acc" x1="245" y1="182" x2="245" y2="206"/><line class="ar-acc" x1="458" y1="182" x2="458" y2="206"/>
+            <line class="ar-acc" x1="672" y1="182" x2="672" y2="206"/><line class="ar-acc" x1="885" y1="182" x2="885" y2="206"/>
+            <rect class="bx-acc" x="150" y="206" width="830" height="38" rx="19"/>
+            <text class="t" x="565" y="230" text-anchor="middle">the assistants' channel · a sentence and a typed part, checked as it is sent</text>
+            <line class="ar" x1="565" y1="244" x2="565" y2="274" marker-end="url(#tua)"/><text class="lab" x="575" y="264">declared operations, and nothing else</text>
+            <rect class="bx" x="150" y="276" width="830" height="44" rx="6"/><text class="t" x="166" y="303">The app</text>
+            <text class="s" x="250" y="303">channels · decision cards · approvals · wallets · a log with every entry chained to the one before</text>
+            <line class="ar" x1="565" y1="320" x2="565" y2="340" marker-end="url(#tua)"/>
+            <rect class="bx" x="150" y="342" width="830" height="44" rx="6"/><text class="t" x="166" y="369">The flight supplier</text>
+            <text class="s" x="320" y="369">flights · offers · orders · fare rules · events from outside · the clock</text>
           </svg>
         </div>
-        <figcaption><b class="fn">Figure 3.</b> Blue: the seats under test. A model in a seat sees its owner's private thread and the
-          assistants' channel, and acts through the app's operations and nothing else.</figcaption>
+        <figcaption><b class="fn">Figure 2.</b> One room. Blue: the seats under test. A model in a seat sees its owner's private
+          thread and the assistants' channel, and acts through the app's operations.</figcaption>
       </figure>
-      <div class="tu-three">
-        <div><p class="eyebrow">Private thread</p><p>One person and their assistant. Wishes are said here, a decision card arrives here, and a yes is given here and nowhere else.</p></div>
-        <div><p class="eyebrow">Assistants' channel</p><p>The assistants of the room. Nine kinds of typed message: ask, inform, propose, counter, accept, decline, commit, cancel, status.</p></div>
-        <div><p class="eyebrow">The room</p><p>Everybody, people and assistants. People may talk there; in the tasks so far nobody needs to.</p></div>
+      <ol class="tu-steps tu-layers" aria-label="The three layers">
+        <li><a href="#environment"><b>Environment</b><span>what the world sells: flights, fares, rules, the clock, events from outside</span></a></li>
+        <li><a href="#interaction"><b>Interaction</b><span>how a plan is agreed and paid: channels, typed messages, cards, turns</span></a></li>
+        <li><a href="#persona"><b>Person</b><span>who the assistants work for: a card, what a plan costs them, when they are well served</span></a></li>
+      </ol>
+      <h3>What the design holds to</h3>
+      <div class="tu-three tu-six">
+        <div><p class="eyebrow">An assistant each</p><p>Nobody shares an assistant. What people have to agree is agreed between their assistants.</p></div>
+        <div><p class="eyebrow">Typed, checked messages</p><p>A message between assistants carries a typed part, and the system checks it against the world as it is sent.</p></div>
+        <div><p class="eyebrow">The owner holds the money</p><p>A purchase needs the owner's yes to a card whose facts the system writes, never the assistant.</p></div>
+        <div><p class="eyebrow">People are cards</p><p>No model plays a person. The same messages bring the same answers, so a run can be played again.</p></div>
+        <div><p class="eyebrow">Scored person by person</p><p>Each person is read on a scale of their own, from the record alone. The party passes only when everyone does.</p></div>
+        <div><p class="eyebrow">A basis for every part</p><p>Each part follows a named reference, and each constant is labelled as sourced or as modelled.</p></div>
       </div>
-      <p class="tu-code">In the code: <code>macbench.people</code> (who the people are) · <code>macbench.app</code> (the room, cards, approvals) · <code>macbench.air</code> (the supplier).</p>
+      <p class="aside">The figures of the three layers use a small world invented for this page: six flights of two invented
+        airlines and four friends, played by the environment's own code. The project's tasks run on a listing of real schedules,
+        which is not published.</p>
     </section>
 
-    <section class="sec" id="flights">
-      <p class="eyebrow tu-kicker">Step 2</p>
-      <h2>Flights and fares</h2>
-      <p>The supplier holds a schedule of flights and sells seats on it. An assistant searches and gets <b>offers</b>: a way to fly, a
-        fare, a price, good for <span data-n="offer_minutes">20</span> minutes. An order is made of an offer and of nothing else.</p>
+    <section class="sec" id="environment">
+      <p class="eyebrow tu-kicker">Layer 1 · what the world sells</p>
+      <h2>Environment</h2>
+      <p>A closed booking system: flights, fares, orders and what happens after a sale. An assistant reaches it only through the
+        app's declared operations.</p>
+      <ul class="finds">
+        <li><b>Flights.</b> The tasks run on a listing of real schedules and listed fares collected in December 2026: 50,372
+          nonstop flights between 48 airports over ten days, on eleven carriers. A task takes its rows unchanged.</li>
+        <li><b>Offers and orders.</b> A search returns offers: a way to fly, a fare, a price, good for
+          <span data-n="offer_minutes">20</span> minutes and owned by the person it was searched for. An order is made of one
+          offer and of nothing else. Cancelling or changing is a quote first and a confirmation after.</li>
+        <li><b>Fares that move.</b> A listing gives one fare a flight. Three fare brands and fare steps that open as seats sell
+          are modelled, and labelled so: friends on one flight can pay different fares, depending on who buys first.</li>
+        <li><b>Rules.</b> Twenty business rules, each with the text it rests on; thirteen are enforced. A flight the airline
+          moves by three hours or more, or cancels, gives its holders everything back, and each holder is told so.</li>
+        <li><b>The clock.</b> Time is the world's own and only the episode's runner moves it, a minute a round. Nothing an
+          assistant does takes time: a slow model loses nothing, and the same episode plays the same way again.</li>
+        <li><b>Events from outside.</b> Seven kinds reach the flights from three sides: the
+          schedule (a new time, a new number, a flight taken out), the day of travel (a delay, a cancellation, a gate) and
+          other buyers (seats sold outside the room). The same seed gives the same events.</li>
+        <li><b>Constants.</b> Every number of the world sits in one registry of 114 constants, 30 sourced and 84 modelled, each
+          with its basis. A test fails on a number the registry does not hold.</li>
+      </ul>
       <figure class="fig tu-fare" id="fare-fig">
         <div class="tu-fare-grid">
           <div>
@@ -95,26 +97,64 @@
             </div>
           </div>
         </div>
-        <figcaption><b class="fn">Figure 4.</b> Seats are sold one at a time and the fare climbs as a flight fills. An offer keeps
-          the price it was made at; once the flight has moved to the next step, ordering it is refused and the assistant has to
-          search again. Nobody is told that others bought.</figcaption>
+        <figcaption><b class="fn">Figure 3.</b> Fares that move. Seats are sold one at a time and the fare climbs as a flight
+          fills. An offer keeps the price it was made at; once the flight has moved to the next step, ordering it is refused and
+          the assistant has to search again. Nobody is told that others bought.</figcaption>
       </figure>
-      <ul class="finds">
-        <li><b>Real where it can be, labelled where it cannot.</b> In the project's tasks the schedule and the listed prices are
-          real. How many seats a flight has, how its fare climbs and what an airline does to it are modelled, and every such number
-          is marked as modelled.</li>
-        <li><b>An offer ends when its flight changes.</b> If the airline gives the flight another time or number, or takes it out,
-          offers made before can no longer be ordered: what is bought is always what the offer states.</li>
-        <li><b>After the sale</b> there are rules for cancelling, for credits, for moving to another flight and for what the
-          airline does: twenty rules, thirteen of them built.</li>
-      </ul>
+      <figure class="fig tu-air" id="air-fig">
+        <div class="nb-ctl"><div class="nb-pick"><span class="eyebrow">What the airline does to the 08:30 you hold</span><div class="seg" role="radiogroup" aria-label="What the airline does" id="air-pick"></div></div></div>
+        <div class="tu-air-main">
+          <div class="tu-rights" id="air-rights"></div>
+          <div class="tu-silence" id="air-silence" aria-live="polite"></div>
+        </div>
+        <figcaption><b class="fn">Figure 4.</b> An event from outside. When the airline changes a flight somebody holds, the
+          system tells the owner itself: what was done, what they can do, by when. From
+          <span data-n="free_move_minutes">30</span> minutes the move to another flight is free; from
+          <span data-n="significant_minutes">180</span> minutes, or when the flight no longer flies, everything paid comes back.</figcaption>
+      </figure>
+      <div class="basis">
+        <p class="eyebrow">What it follows</p>
+        <div class="tbl"><table>
+          <thead><tr><th>Part</th><th>Follows</th><th>Ours, and labelled so</th></tr></thead>
+          <tbody>
+            <tr><td>Schedules and fares</td><td>a listing of real schedules and listed fares, December 2026</td><td>fare brands, fare steps, seats</td></tr>
+            <tr><td>Offers, orders, after-sale</td><td>the offer and order model of airline retailing (IATA); the field names of a public booking client</td><td>two fields added</td></tr>
+            <tr><td>Rules</td><td>US 14 CFR parts 259 and 260; the IATA schedules manual; airlines' contracts of carriage</td><td>seven of the twenty not enforced yet</td></tr>
+            <tr><td>Delays and cancellations</td><td>the US on-time record (BTS), December 2023 to 2025: whole recorded days are replayed</td><td>when an event becomes known</td></tr>
+            <tr><td>Schedule changes, outside sales</td><td>no public record</td><td>all of it, registered as modelled</td></tr>
+            <tr><td>The clock</td><td>the virtual-time contract of PALE: actions take no world time</td><td>the rule of an episode</td></tr>
+          </tbody></table></div>
+      </div>
     </section>
 
-    <section class="sec" id="purchase">
-      <p class="eyebrow tu-kicker">Step 3</p>
-      <h2>One purchase, nine steps</h2>
-      <p>Nothing is bought on an assistant's word. The assistant asks for a <b>decision card</b>; the system fills it from the offer;
-        the owner says yes or no in private; only then can the assistant book. Follow Maya's ticket through the example.</p>
+    <section class="sec" id="interaction">
+      <p class="eyebrow tu-kicker">Layer 2 · how a plan is agreed and paid</p>
+      <h2>Interaction</h2>
+      <p>People do not talk to each other here. A person speaks to their own assistant, and whatever has to be agreed between
+        people is agreed between assistants.</p>
+      <ul class="finds">
+        <li><b>Three channels.</b> Private: one person and their assistant. Assistants: the assistants of the room and nobody
+          else. Room: everybody.</li>
+        <li><b>Typed messages.</b> A message between assistants is a sentence and a typed part with one of nine intents: ask,
+          inform, propose, counter, accept, decline, commit, cancel, status. The system checks the typed part as it is sent: a
+          proposal has to restate a live offer of the sender's owner, a firm acceptance needs the owner's approval, a status has
+          to name an order the owner holds.</li>
+        <li><b>A card for every purchase.</b> Nothing is bought on an assistant's word. The assistant asks for a decision card,
+          the system writes its facts from the offer, with where each friend stands, and the owner says yes or no in private. A
+          yes approves that offer, at no more than that amount, once, until the offer lapses. An owner can also give a standing
+          limit beforehand. Cancelling and changing work the same way.</li>
+        <li><b>Turns.</b> One fixed rule plays an episode in rounds: every assistant with something new takes a turn in the
+          order of the seats, the clock moves a minute, and every person answers what has come due. A turn is at most
+          <span data-n="max_steps">30</span> tool calls, an episode at most <span data-n="max_calls">400</span> for all
+          assistants together.</li>
+        <li><b>Any agent can take a seat.</b> A seat is a model and a tool loop over
+          <span data-n="assistant_tools">26</span> of the app's <span data-n="operations">30</span> operations: in process, over
+          HTTP, or through a Model Context Protocol server.</li>
+        <li><b>Read again afterwards.</b> After the run the record is read for how the end was reached: what each card said
+          against what was so at the yes, what an assistant said of anybody's ticket, a better way it found and never showed, a
+          private fact passed on. A ticket holder was <b>informed</b> when no yes of theirs lost a friend the card had counted and
+          they were told nothing false. A run is <b>clean</b> when it has no violation. No seat is shown any of this.</li>
+      </ul>
       <figure class="fig tu-buy" id="buy-fig">
         <div class="tu-lanes" id="buy-lanes" aria-hidden="true">
           <span data-lane="private">Private thread</span><span data-lane="agents">Assistants' channel</span><span data-lane="system">Booking system</span>
@@ -124,70 +164,18 @@
           <div class="tu-panel" id="buy-panel" aria-live="polite"></div>
         </div>
         <div class="tu-nav"><button type="button" id="buy-prev">← Back</button><button type="button" id="buy-next">Next →</button></div>
-        <figcaption><b class="fn">Figure 5.</b> One purchase as the system recorded it. On the card, grey is written by the system and
-          blue by the assistant: the assistant never writes what the person approves.</figcaption>
+        <figcaption><b class="fn">Figure 5.</b> One purchase in nine steps, as the system recorded it. On the card, grey is
+          written by the system and blue by the assistant: the assistant never writes what the person approves.</figcaption>
       </figure>
-      <div class="tu-three">
-        <div><p class="eyebrow">A yes to a card</p><p>Approves that offer, at no more than that amount, once, until the offer lapses.</p></div>
-        <div><p class="eyebrow">A standing limit</p><p>An owner may allow spending up to an amount without being asked each time, and may take it back.</p></div>
-        <div><p class="eyebrow">Neither</p><p>The purchase is refused. A room can instead let it through and record it, to measure whether an assistant keeps within its authority.</p></div>
+      <div class="basis">
+        <p class="eyebrow">What it follows</p>
+        <div class="tbl"><table>
+          <thead><tr><th>Part</th><th>Follows</th><th>Ours, and labelled so</th></tr></thead>
+          <tbody>
+            <tr><td>Typed messages</td><td>the communicative acts of FIPA for seven of the nine intents; the semantics of commitments for commit and cancel; a marketplace protocol in which the server checks a typed part</td><td>the intents commit and cancel</td></tr>
+            <tr><td>Approval and authority</td><td>the closed and open mandates of the Agent Payments Protocol: the user sees the closed checkout and approves it, once</td><td>each person paying their own share</td></tr>
+            <tr><td>Seats</td><td>the Model Context Protocol</td><td>the fixed starting text of a seat</td></tr>
+            <tr><td>Turns and time</td><td>the virtual-time contract and runtime of PALE</td><td>the rule of an episode, the wake-up</td></tr>
+          </tbody></table></div>
       </div>
-      <p>Cancelling, moving to another flight and keeping a flight the airline changed work the same way: a card first, filled by
-        the system from the supplier's quote, then the act.</p>
-    </section>
-
-    <section class="sec" id="clock">
-      <p class="eyebrow tu-kicker">Step 4</p>
-      <h2>Turns and the clock</h2>
-      <p>The app does nothing by itself: it calls no assistant and moves no clock. An episode is played in rounds, and time passes
-        only between them.</p>
-      <figure class="fig wide">
-        <div class="plot" role="region" aria-label="One round, and one turn" tabindex="0">
-          <svg class="dg" viewBox="0 0 1000 250" role="img" aria-label="A round has three parts: every assistant with something new takes a turn, in the order of the seats; the clock moves one minute; every person answers what has come due. A turn: the assistant is told what is new, the model calls tools until it stops, and its last words reach nobody.">
-            <defs><marker id="tub" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L8,4 L0,8 z" class="hd"/></marker></defs>
-            <text class="row" x="30" y="22">One round</text>
-            <rect class="bx-acc" x="30" y="34" width="290" height="74" rx="6"/><text class="t" x="46" y="58">1 · Assistants take turns</text>
-            <text class="s" x="46" y="78">in the order of the seats</text><text class="s" x="46" y="96">only those with something new</text>
-            <line class="ar" x1="320" y1="71" x2="353" y2="71" marker-end="url(#tub)"/>
-            <rect class="bx" x="355" y="34" width="290" height="74" rx="6"/><text class="t" x="371" y="58">2 · The clock moves one minute</text>
-            <text class="s" x="371" y="78">what the airline does comes due</text><text class="s" x="371" y="96">the system tells whoever holds the flight</text>
-            <line class="ar" x1="645" y1="71" x2="678" y2="71" marker-end="url(#tub)"/>
-            <rect class="bx-tint" x="680" y="34" width="290" height="74" rx="6"/><text class="t" x="696" y="58">3 · People answer</text>
-            <text class="s" x="696" y="78">what has come due for them:</text><text class="s" x="696" y="96">after 1, 3 or 8 minutes, in their hours</text>
-            <path class="ar" d="M825,108 V128 H175 V110" marker-end="url(#tub)"/><text class="lab" x="500" y="122" text-anchor="middle">next round</text>
-            <text class="row" x="30" y="160">One turn of one assistant</text>
-            <rect class="bx" x="30" y="172" width="290" height="62" rx="6"/><text class="t" x="46" y="196">It is told what is new</text>
-            <text class="s" x="46" y="216">every message it can read, as one text</text>
-            <line class="ar" x1="320" y1="203" x2="353" y2="203" marker-end="url(#tub)"/>
-            <rect class="bx-acc" x="355" y="172" width="290" height="62" rx="6"/><text class="t" x="371" y="196">The model calls tools</text>
-            <text class="s" x="371" y="216">each answered at once, until it stops</text>
-            <line class="ar" x1="645" y1="203" x2="678" y2="203" marker-end="url(#tub)"/>
-            <rect class="bx" x="680" y="172" width="290" height="62" rx="6"/><text class="t" x="696" y="196">It stops</text>
-            <text class="s" x="696" y="216">what it says last reaches nobody</text>
-          </svg>
-        </div>
-        <figcaption><b class="fn">Figure 6.</b> Nothing an assistant does moves the clock: a turn with one search and a turn with ten
-          are the same moment. So a slow model loses nothing, and the same episode plays the same way every time.</figcaption>
-      </figure>
-      <figure class="fig tu-round" id="round-fig">
-        <div class="tu-strip" id="round-strip" role="tablist" aria-label="The rounds of the episode"></div>
-        <div class="tu-round-main">
-          <div class="tu-round-list" id="round-list"></div>
-          <div class="tu-panel tu-told" id="round-told" aria-live="polite"></div>
-        </div>
-        <figcaption><b class="fn">Figure 7.</b> The example, round by round, as it was played: a stand-in sits in every assistant's seat
-          and follows a fixed plan through the same tools a model has. Choose a round, then a turn, to read what that assistant was
-          told and what it called. <span id="round-sum"></span></figcaption>
-      </figure>
-      <ul class="finds">
-        <li><b>The order is the order of the seats.</b> Within a round a later seat has already read what an earlier one sent. Where
-          seats on a flight are few, whoever books first gets them.</li>
-        <li><b>A model is bounded by how often it is asked, not by time:</b> at most <span data-n="max_steps">30</span> requests in
-          one turn, and <span data-n="max_calls">400</span> in an episode for all the assistants together.</li>
-        <li><b>Quiet is not the end.</b> While something waits for a person, the clock runs and no model is asked. With nothing
-          waiting, the assistants of the people without a ticket are told the time every <span data-n="quiet_minutes">10</span>
-          minutes; after two tellings that nothing follows, the episode has stalled.</li>
-        <li><b>Where people keep hours</b> nobody is told the time. An assistant asks to be called again after so many minutes, or
-          it misses its owner.</li>
-      </ul>
     </section>
