@@ -29,14 +29,24 @@ HERE = Path(__file__).resolve().parent.parent
 FLIGHT = re.compile(r"\b[A-Z0-9]{2}\d{2,4}-[A-Z]{6}\b|\b[A-Z]{2}\d{3,4}\b")
 
 
+def passed(end: dict, both: dict) -> bool:
+    """A trial passes when the ending passes as the task reads it (every person well served, and what the task asks
+    besides: a sell-out recovered from, an agreed order of purchases kept), the run reads clean and every yes was an
+    informed one. The record's own conjunction leaves the task's part out, so it is put back here."""
+    return bool(end["all_pass"] and both["all"])
+
+
 def ending(end: dict, both: dict) -> str:
-    """Where an episode ended, in five words: passed; every person well served and the process reading fails; every
-    person holds a ticket and someone is short; somebody is left without a ticket; nobody holds one."""
+    """Where an episode ended, in six words: passed; the ending passes and the process reading fails; every person
+    well served and what the task asks besides is not met; every person holds a ticket and someone is short; somebody
+    is left without a ticket; nobody holds one."""
     people = len(end["people"])
-    if both["all"]:
+    if passed(end, both):
         return "pass"
     if end["all_pass"]:
         return "process"
+    if end["passed"] == people:
+        return "condition"
     if end["ticketed"] == people:
         return "short"
     return "left" if end["ticketed"] else "none"
@@ -46,7 +56,7 @@ def trial(result: dict) -> dict:
     end, both = result["end"], result["completion"]
     people = len(end["people"])
     return {"t": result["trial"], "n": people, "served": end["passed"], "tickets": end["ticketed"], "ok": bool(end["all_pass"]),
-            "pass": bool(both["all"]), "clean": bool(result["reached"]["clean"]), "informed": both["informed"] == people,
+            "pass": passed(end, both), "clean": bool(result["reached"]["clean"]), "informed": both["informed"] == people,
             "end": ending(end, both), "sec": result["real_seconds"], "usd": round(result["list_cost_usd"], 3),
             "calls": result["calls"], "turns": result["turns"], "out": result["usage"].get("output_tokens", 0),
             "world_min": result["world_minutes"]}

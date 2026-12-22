@@ -18,6 +18,7 @@
   var SETS = { all: ALL, common: COMMON }, set = 'all', tab = 'pass';
   var TABS = [['pass', 'pass@1'], ['cost', 'Cost frontier'], ['time', 'Time frontier']];
   var ENDS = [['pass', 'passed', '#174bd2', '#fff'], ['process', 'everyone well served, the process reading fails', '#a7c0ff', '#171819'],
+    ['condition', 'everyone well served, what the task asks besides is not met', '#575b62', '#fff'],
     ['short', 'everyone holds a ticket, someone is short', '#575b62', '#fff'], ['left', 'somebody is left without a ticket', '#93969c', '#171819'],
     ['none', 'nobody bought a ticket', '#dcdde0', '#171819']];
   // The makers' marks, as the Simple Icons set draws them on a 24 by 24 field (CC0 1.0; the marks themselves belong to their owners)
