@@ -60,52 +60,16 @@
   } else play();
 })();
 
-// What was measured before the rebuild (the board of the present set is in board.js): Figure 18 by kind of task, the personal
-// cost on the person's card (Figure 8), the layout of the earlier set (Table 6), the task lists, Table 8, and the setup of
-// each task opened by its link (#task-f3-01).
+// The set written before the rebuild (the board of the present set is in board.js): the personal cost on the person's card
+// (Figure 8), the layout of the earlier set (Table 6), the task lists, and the setup of each task opened by its link
+// (#task-f3-01).
 (function () {
-  var R = JSON.parse(document.getElementById('results-data').textContent), C = R.cells;
   var T = JSON.parse(document.getElementById('tasks-data').textContent);
-  var MODELS = [['sonnethigh', 'Sonnet 5.5', 'high'], ['opushigh', 'Opus 5.5', 'high'], ['sollow', 'GPT-6.2 Sol', 'low']];
-  var FORM = { base: 'base', setting: 'setting', persona: 'persona' };
-  var NAMES = { a: 'Maya', b: 'Daniel', c: 'Priya', d: 'Lucas' };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function short(id) { return id.replace(/^tk-/, ''); }
   function link(id) { return '#task-' + short(id); }
-  function ok(t) { return t.ok != null ? t.ok : t.passed === t.n; }
-  function trials(task, m) { return C[task + '|' + m] || []; }
-  function pip(t) {
-    var i = document.createElement('i');
-    i.className = 'pip' + (ok(t) ? ' ok' : '') + (ok(t) && t.informed ? ' inf' : '');
-    i.title = 'trial ' + t.trial + ': ' + t.passed + ' of ' + t.n + ' well served' + (t.informed ? ', informed' : '') + ' · ' +
-      Object.keys(t.sat).map(function (k) { return NAMES[k] + ' ' + t.sat[k].toFixed(2); }).join(', ') +
-      (t.set_file ? '' : ' · played before the task joined the set');
-    return i;
-  }
   function div(cls, html) { var d = document.createElement('div'); if (cls) d.className = cls; if (html != null) d.innerHTML = html; return d; }
   function money(c) { return c == null ? '' : '$' + (c / 100).toFixed(2); }
-
-  // Figure 18: one column a kind of task
-  var lb = document.getElementById('lb');
-  var head = div('lb-row h'); head.setAttribute('role', 'row');
-  ['Model'].concat(T.cats.map(function (c) { return c.name + ' · ' + c.tasks.length; })).concat(['All']).forEach(function (h) { head.appendChild(div('', h)); });
-  lb.appendChild(head);
-  MODELS.forEach(function (m) {
-    var row = div('lb-row'); row.setAttribute('role', 'row');
-    row.appendChild(div('m', m[1] + '<small>' + m[2] + ' effort</small>'));
-    var allOk = 0, allN = 0;
-    T.cats.forEach(function (c) {
-      var cell = div(''), ps = div('pips'), k = 0, n = 0;
-      c.tasks.forEach(function (task) { trials(task, m[0]).forEach(function (t) { ps.appendChild(pip(t)); n++; if (ok(t)) k++; }); });
-      cell.appendChild(ps); cell.appendChild(div('c', n ? k + ' / ' + n : 'not run'));
-      row.appendChild(cell); allOk += k; allN += n;
-    });
-    row.appendChild(m[3] ? div('all na', 'n/a<small>' + allOk + ' / ' + allN + ' · partial</small>')
-      : div('all', (allN ? Math.round(100 * allOk / allN) + '%' : '–') + '<small>' + allOk + ' / ' + allN + '</small>'));
-    lb.appendChild(row);
-  });
-  var up = document.getElementById('lb-updated');
-  if (up) up.textContent = 'Data as of ' + R.updated + '.';
 
   // Tasks: the three kinds, then a list under each
   var cats = document.getElementById('cats');
@@ -227,56 +191,6 @@
     draw();
   })();
 
-  function tally(ids, m) {
-    var o = { n: 0, k: 0, inf: 0, pass: 0, seats: 0, marks: {} };
-    ids.forEach(function (id) {
-      trials(id, m).forEach(function (t) {
-        o.n++; if (ok(t)) o.k++; if (ok(t) && t.informed) o.inf++; o.pass += t.passed; o.seats += t.n;
-        if (!t.set_file) o.marks['†'] = 1;
-      });
-    });
-    return o;
-  }
-  function rate(k, n, marks) {
-    if (!n) return '<td class="n z">–</td>';
-    var sup = Object.keys(marks || {}).join('');
-    return '<td class="n' + (k ? '' : ' z') + '">' + k + '/' + n + (sup ? '<sup>' + sup + '</sup>' : '') + '</td>';
-  }
-  function cells(o, full) {
-    var s = rate(o.k, o.n, o.marks).replace('<td class="n', '<td class="sep n');
-    if (!full) return s;
-    s += o.n ? '<td class="n">' + Math.round(100 * o.pass / o.seats) + '%</td>' : '<td class="n z">–</td>';
-    s += o.n ? '<td class="n' + (o.inf ? '' : ' z') + '">' + o.inf + '/' + o.n + '</td>' : '<td class="n z">–</td>';
-    return s;
-  }
-  var rt = document.getElementById('rt');
-  var h = '<thead><tr><th rowspan="2">Task</th>' + MODELS.map(function (m) {
-    return '<th class="grp sep" colspan="3">' + m[1] + ' · ' + m[2] + '</th>';
-  }).join('') + '</tr><tr>' + MODELS.map(function () {
-    return '<th class="sub sep">Success</th><th class="sub">Served</th><th class="sub">Informed</th>';
-  }).join('') + '</tr></thead><tbody>';
-  var everything = [], wide = 1 + 3 * MODELS.length;
-  function line(cls, label, ids) {
-    return '<tr class="' + cls + '"><td>' + label + '</td>' + MODELS.map(function (m) { return cells(tally(ids, m[0]), true); }).join('') + '</tr>';
-  }
-  T.cats.forEach(function (c) {
-    h += '<tr class="cat-row"><td colspan="' + wide + '">' + esc(c.name) + '</td></tr>';
-    c.tasks.forEach(function (id) {
-      var t = T.tasks[id];
-      h += '<tr class="v-' + t.variant + '"><td class="task"><a href="' + link(id) + '">' + id + '</a><i class="tag">' + FORM[t.variant] + '</i><small>' + esc(t.differs) + '</small></td>' +
-        MODELS.map(function (m) { return cells(tally([id], m[0]), true); }).join('') + '</tr>';
-    });
-    h += line('sum', esc(c.name), c.tasks);
-    everything = everything.concat(c.tasks);
-  });
-  var of = function (v) { return everything.filter(function (id) { return T.tasks[id].variant === v; }); };
-  h += '<tr class="cat-row"><td colspan="' + wide + '">By form of the task</td></tr>' +
-    line('', 'Base tasks · ' + of('base').length, of('base')) + line('', 'Settings · ' + of('setting').length, of('setting')) +
-    line('', 'Persona variants · ' + of('persona').length, of('persona')) + line('all', 'All eighteen', everything) + '</tbody>';
-  rt.innerHTML = h;
-  document.getElementById('rt-notes').textContent = '† played on the file the task had before it joined the set: the same notes ' +
-    'and cards. Data as of ' + R.updated + '.';
-
   // The setup of one task, over the page
   var tv = document.getElementById('tv'), order = [];
   T.cats.forEach(function (c) { order = order.concat(c.tasks); });
@@ -324,19 +238,8 @@
       '<p class="brief"><b>' + esc(t.differs.charAt(0).toUpperCase() + t.differs.slice(1)) + '.</b> ' + esc(t.brief) + '</p>' +
       '<h3>Travellers</h3>' + trav + plans +
       '<h3>How the scripts end</h3>' + scripts + notes +
-      '<h3>Results</h3><div class="res" id="tv-res"></div><p class="aside">† played on the file the task had before it joined the set: the same notes and cards.</p>' +
       '<div class="tv-nav">' + (i > 0 ? '<a href="' + link(order[i - 1]) + '">← ' + order[i - 1] + '</a>' : '<span></span>') +
       (i < order.length - 1 ? '<a href="' + link(order[i + 1]) + '">' + order[i + 1] + ' →</a>' : '<span></span>') + '</div></div>';
-    var res = document.getElementById('tv-res');
-    MODELS.forEach(function (m) {
-      var ts = trials(id, m[0]), s = document.createElement('span'), ps = div('pips');
-      s.appendChild(document.createTextNode(m[1]));
-      ts.forEach(function (x) { ps.appendChild(pip(x)); });
-      s.appendChild(ps);
-      var old = ts.some(function (x) { return !x.set_file; });
-      s.appendChild(document.createTextNode(ts.length ? ts.filter(ok).length + '/' + ts.length + (old ? ' †' : '') : 'not run'));
-      res.appendChild(s);
-    });
     tv.querySelector('.tv-close').addEventListener('click', function () { location.hash = 'tasks'; });
   }
   function route() {
