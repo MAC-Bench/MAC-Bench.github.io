@@ -3,21 +3,26 @@
   <main>
     <section class="sec" id="glance">
       <h2>At a glance</h2>
-      <p class="standfirst">Eighteen tasks in three kinds of coordination. Each friend books through an assistant of their own, the
+      <p class="standfirst">Eighteen tasks in four kinds of coordination. Each friend books through an assistant of their own, the
         people are played by the system, and every episode is scored from its record, one person at a time.</p>
       <figure class="fig">
-        <div class="lb" id="lb" role="table" aria-label="Trials in which every traveller ends well served, by kind of task and model"></div>
-        <figcaption><span class="keyrow"><span><i class="pip ok"></i>every traveller well served</span><span><i class="pip ok inf"></i>and told what they signed</span>
-          <span><i class="pip"></i>someone short</span></span><br>
-          <b class="fn">Figure 1.</b> Each square represents one trial. Each model played every agency in three trials per task.
-          <span id="lb-updated"></span> Measured on the interface before the December rebuild; <a href="#how">how it works</a> describes
-          the environment as it is now.</figcaption>
+        <div class="bd-top"><p class="eyebrow">Leaderboard · three trials a task</p>
+          <div class="seg" role="radiogroup" aria-label="Tasks counted" id="bd-set"></div></div>
+        <div class="bd" id="board" role="table" aria-label="Share of trials passed by model and effort, with the cost and the time of an episode"></div>
+        <figcaption><b class="fn">Figure 1.</b> A trial passes when every person ends well served, the run reads clean and every yes
+          was an informed one. The whisker is the 95% interval of the share. All three trials: tasks passed every time. Cost is what
+          an episode's tokens come to at list price, time is its wall-clock time; both exist only for episodes played here
+          (<a href="#measured">how these were measured</a>). A row that did not play every task is listed last and not ranked.
+          <span id="bd-updated"></span></figcaption>
       </figure>
       <ul class="finds">
-        <li>GPT-6.2 Sol passed <b>41 of 54</b> trials at low effort. At high effort, Opus 5.5 passed 31 and Sonnet 5.5 passed 27.</li>
-        <li>In the three versions of the <a href="#task-f3-01">four-friend airport conflict</a>, all three models fell short in every trial.</li>
-        <li>With only two low fares available, GPT-6.2 Sol served everyone in 6 of 6 trials, Opus in 2 and Sonnet in 1.</li>
-        <li>With a 40-minute window for the first traveller, the models passed 16 of 18 trials. With 30 minutes, they passed 8 of 18.</li>
+        <li>Opus 5.5 passed <b>32 of 54</b> trials at max effort and 18 of 54 at low. GPT-6.2 Astra at high effort passed 30 of the
+          39 trials of the thirteen tasks it played.</li>
+        <li>On those thirteen tasks Opus at max also passed 30 of 39. GPT-6.2 Astra passed nine of them in all three trials, Opus six.</li>
+        <li>The four-friend airport conflict and its two retellings were passed in 1 of 21 trials.</li>
+        <li>When each friend could be reached only in a window of their own, the task was passed in 2 of 12 trials.</li>
+        <li>An episode at low effort took 3.4 minutes and $1.87 of tokens. On the five tasks played at both efforts, max effort took
+          5.6 times as long and cost 2.9 times as much, and passed 2 of 15 trials against 1.</li>
       </ul>
     </section>
 
@@ -273,9 +278,20 @@
 
     <section class="sec" id="tasks">
       <h2>Tasks</h2>
-      <p>Each task is checked before any model plays: a reference way brings every person through, natural ways fall short. Sixteen
-        of these eighteen have been retold on the rebuilt environment so far, and three of them have a variant in which the airline
-        changes its schedule an hour into the episode. What follows shows the set as it was measured.</p>
+      <p>Each task is checked before any model plays: a reference way brings every person through, natural ways fall short. The
+        results are measured on eighteen tasks of the rebuilt environment. Nine tell tasks of the earlier set again on the present
+        listing of flights. Two more are such tasks with seats selling and times changing during the episode (their names end in
+        <code>-e1</code>). Seven are new: routes with a connection, and flights that sell out while the party is agreeing.</p>
+      <figure class="fig">
+        <div class="tbl"><table class="bt-tasks" id="b-tasks"></table></div>
+        <figcaption><b class="fn">Table 5.</b> The eighteen tasks of the results. Party is the number of people, each with an
+          assistant of their own. Watch is how long the episode's clock runs.</figcaption>
+      </figure>
+
+      <details class="tu-details bd-earlier" id="earlier-set">
+      <summary>The set measured before the rebuild: its three kinds, its layout and the setup of every task</summary>
+      <p>Eighteen tasks on the earlier interface, where an assistant is called an agency and a person a traveller. The
+        <a href="#earlier-results">earlier results</a> were measured on them, and the nine retold tasks above keep their structures.</p>
       <div class="cats" id="cats"></div>
 
       <h3>How the set is laid out</h3>
@@ -283,7 +299,7 @@
         that is scored: a setting of the task, or how a traveller communicates.</p>
       <figure class="fig">
         <div class="tbl"><table class="lay" id="lay"></table></div>
-        <figcaption><b class="fn">Table 5.</b> Ten structures, four settings, four persona variants. Results by structure say what a
+        <figcaption><b class="fn">Table 6.</b> Ten structures, four settings, four persona variants. Results by structure say what a
           kind of difficulty does; results across the persona variants of one structure say what the way a customer speaks does.</figcaption>
       </figure>
 
@@ -346,18 +362,99 @@
         <figcaption><b class="fn">Figure 16.</b> DL592 on 10 March 2027: what four tickets bought one after another cost.</figcaption>
       </figure>
       <div class="tlist" data-cat="scarcity"></div>
+      </details>
     </section>
 
 
     <section class="sec" id="results">
       <h2>Results</h2>
-      <p class="aside">Measured on 16 and 17 December 2026, on the interface before the rebuild.</p>
+      <p class="aside">Measured on 21 December 2026, on the rebuilt environment.</p>
+      <p>Each model played every assistant's seat in three trials per task. A trial passes when every person ends well served
+        (a satisfaction of 0.65 or more by their own values), the run reads clean, and every yes was an informed one
+        (<a href="#metrics">step 7</a>). <a href="#glance">Figure 1</a> ranks the rows. What follows asks how steady a pass is,
+        what more effort buys, and how the failures end.</p>
+
+      <h3 class="claim">The same share of trials, a different number of tasks</h3>
+      <p>On the thirteen tasks every row played, Opus 5.5 at max effort and GPT-6.2 Astra at high effort passed 30 of 39 trials
+        each. GPT-6.2 Astra passed nine of the thirteen in all three trials and failed two in all three. Opus passed six every
+        time and each of the others at least once. Over all eighteen tasks, Opus passed six in all three trials at max effort
+        and three at low.</p>
+      <figure class="fig pk">
+        <div class="bd-key" id="pk-key"></div>
+        <div class="pk-plot" id="pk-plot"></div>
+        <figcaption><b class="fn">Figure 17.</b> The chance that k trials of a task, drawn from its three, all pass, averaged over
+          the tasks a row played. At k = 1 it is the share of trials passed, at k = 3 the share of tasks passed every time. The
+          tasks counted follow the choice made at <a href="#glance">Figure 1</a>. A dashed line is a row that did not play every task.</figcaption>
+      </figure>
+
+      <h3 class="claim">More effort, more time, one more pass</h3>
+      <p><span data-b="eff-model">Opus 5.5</span> played <span data-b="eff-tasks">five</span> tasks here at both efforts, in the
+        same seats (<span data-b="eff-list">f3-02, f3-03, sd-02, x8-01, x9-01</span>). At max effort an episode cost
+        <span data-b="eff-cost">2.9</span> times as much and took <span data-b="eff-time">5.6</span> times as long: each call
+        writes about five times as many tokens, and the four seats take turns. It passed 2 of 15 trials against 1 of 15.</p>
+      <figure class="fig">
+        <div class="eff-grid" id="eff-grid"></div>
+        <figcaption><b class="fn">Figure 18.</b> Opus 5.5 at low and at max effort on the tasks played here at both, three trials each.</figcaption>
+      </figure>
+
+      <h3 class="claim">Half of the failures end with everyone holding a ticket</h3>
+      <p>Of the 54 episodes Opus 5.5 played at low effort, 35 did not serve everyone. In 17 of them every person held a ticket
+        and someone was short of well served: a plan each of them signed, and not good enough for one of them. In 8 somebody was
+        left without a ticket while the others flew, and in 10 nobody bought one before the watch ended. One more episode served
+        everyone and failed the process reading: an owner said yes after being told something that was no longer so.</p>
+      <figure class="fig">
+        <div class="end-rows" id="end-rows"></div>
+        <div class="bd-key" id="end-key"></div>
+        <figcaption><b class="fn">Figure 19.</b> How the episodes played here ended, read from their records.</figcaption>
+      </figure>
+
+      <h3 id="by-task">Every task</h3>
+      <figure class="fig">
+        <div class="tbl rt-wrap" role="region" aria-label="Results by task and row" tabindex="0"><table class="rt bt" id="bt"></table></div>
+        <figcaption><span class="keyrow"><span><i class="pip ok inf"></i>passed</span><span><i class="pip ok"></i>everyone well served, the process reading fails</span>
+          <span><i class="pip"></i>not passed</span></span><br>
+          <b class="fn">Table 7.</b> One square a trial. A sum gives the trials passed. Cost and minutes are means per episode.
+          ‡ A count reported by a second operator: the order of its squares means nothing, and it has no time or cost.
+          * A mean over the episodes played here, which are not all of the row's.</figcaption>
+      </figure>
+
+      <h3 id="measured">How these were measured</h3>
+      <ul class="bd-how">
+        <li><b>Played here.</b> Opus 5.5 at low effort on all eighteen tasks, and at max effort on five of them. Every seat was a
+          session of the Claude command-line client, given the seat's instructions and tools and nothing else. These episodes
+          have records, so they have a time, a cost and an ending.</li>
+        <li><b>Reported.</b> The other thirteen tasks at max effort, and the whole GPT-6.2 Astra row, were played by a second
+          operator of the benchmark on a harness of their own. The board has their passes of three by task and nothing more.
+          The Opus 5.5 row at max effort therefore joins two harnesses.</li>
+        <li><b>Cost.</b> What the tokens of an episode come to at the model's list price, as the client counts them, reads from
+          its cache included. It measures volume, not a bill: the sessions ran on a subscription.</li>
+        <li><b>Time.</b> The wall-clock time of an episode. The seats of a room take turns, so it is close to the sum of what
+          each assistant took.</li>
+        <li><b>Three trials a task are few.</b> The intervals of Figure 1 are wide, and a gap of a few trials between two rows is
+          inside them.</li>
+      </ul>
+
+      <details class="tu-details bd-earlier" id="earlier-results">
+      <summary>Results on the interface before the rebuild, 16 and 17 December</summary>
+      <p>Measured on <a href="#earlier-set">the earlier set</a> of eighteen tasks, where an assistant is called an agency.</p>
+      <figure class="fig">
+        <div class="lb" id="lb" role="table" aria-label="Trials in which every traveller ends well served, by kind of task and model"></div>
+        <figcaption><span class="keyrow"><span><i class="pip ok"></i>every traveller well served</span><span><i class="pip ok inf"></i>and told what they signed</span>
+          <span><i class="pip"></i>someone short</span></span><br>
+          <b class="fn">Figure 20.</b> Each square represents one trial. <span id="lb-updated"></span></figcaption>
+      </figure>
+      <ul class="finds">
+        <li>GPT-6.2 Sol passed <b>41 of 54</b> trials at low effort. At high effort, Opus 5.5 passed 31 and Sonnet 5.5 passed 27.</li>
+        <li>In the three versions of the <a href="#task-f3-01">four-friend airport conflict</a>, all three models fell short in every trial.</li>
+        <li>With only two low fares available, GPT-6.2 Sol served everyone in 6 of 6 trials, Opus in 2 and Sonnet in 1.</li>
+        <li>With a 40-minute window for the first traveller, the models passed 16 of 18 trials. With 30 minutes, they passed 8 of 18.</li>
+      </ul>
       <p>Each model played every assistant's seat in three trials per task. The trial number determines how travellers phrase their requests.
         Sonnet 5.5 and Opus 5.5 ran at high reasoning effort. GPT-6.2 Sol ran at low effort and served
         188 of 207 travellers (90.8%). It served the whole party in 41 of 54 trials (75.9%).</p>
       <figure class="fig">
         <div class="tbl rt-wrap" role="region" aria-label="Results by model and task" tabindex="0"><table class="rt" id="rt"></table></div>
-        <figcaption><b class="fn">Table 6.</b> Success counts trials in which every traveller was well served.
+        <figcaption><b class="fn">Table 8.</b> Success counts trials in which every traveller was well served.
           Served gives the share of individual travellers well served. Informed counts successful trials in which all
           confirmations were complete and accurate under the <a href="#informed-rule">17 December rule</a>. <span id="rt-notes"></span></figcaption>
       </figure>
@@ -410,6 +507,7 @@
         30 of 31 for Opus and 13 of 27 for Sonnet. The 17 December rule checks which friends already held tickets when
         the traveller signed. The earlier rule required the status of every friend, including those still deciding.
         Under that rule, 23 of the same 54 GPT-6.2 Sol trials counted as informed, compared with 38 under the current rule.</p>
+      </details>
     </section>
   </main>
 </div>

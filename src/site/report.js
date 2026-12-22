@@ -60,8 +60,9 @@
   } else play();
 })();
 
-// The report: Figure 1 by kind of task, the personal cost on the person's card (Figure 8), the layout of the set (Table 5), the
-// task lists, Table 6, and the setup of each task opened by its link (#task-f3-01).
+// What was measured before the rebuild (the board of the present set is in board.js): Figure 20 by kind of task, the personal
+// cost on the person's card (Figure 8), the layout of the earlier set (Table 6), the task lists, Table 8, and the setup of
+// each task opened by its link (#task-f3-01).
 (function () {
   var R = JSON.parse(document.getElementById('results-data').textContent), C = R.cells;
   var T = JSON.parse(document.getElementById('tasks-data').textContent);
@@ -84,7 +85,7 @@
   function div(cls, html) { var d = document.createElement('div'); if (cls) d.className = cls; if (html != null) d.innerHTML = html; return d; }
   function money(c) { return c == null ? '' : '$' + (c / 100).toFixed(2); }
 
-  // Figure 1: one column a kind of task
+  // Figure 20: one column a kind of task
   var lb = document.getElementById('lb');
   var head = div('lb-row h'); head.setAttribute('role', 'row');
   ['Model'].concat(T.cats.map(function (c) { return c.name + ' · ' + c.tasks.length; })).concat(['All']).forEach(function (h) { head.appendChild(div('', h)); });
@@ -180,7 +181,6 @@
     draw();
   })();
 
-  // Table 6: every task, three numbers a model
   // Figure 12: four travellers of tk-f3-01, a line each on a scale of their own, under one plan; then the party
   (function () {
     var box = document.getElementById('lanes'), t = T.tasks['tk-f3-01'];

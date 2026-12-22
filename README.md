@@ -10,6 +10,7 @@ python tools/export_travel.py ../MAC-benchmark    # refresh the measure of the t
 python tools/export_report.py --code ../MAC-benchmark --runs <runs>  # refresh the report's tasks and results (code at the set's commit)
 PYTHONPATH=../MAC-benchmark/src python tools/export_personas.py --code ../MAC-benchmark  # refresh the note builder of the person's card
 PYTHONPATH=<code>/src python tools/export_tutorial.py --updated "20 Dec 2026"  # refresh How it works (code: the rebuilt environment)
+python tools/export_leaderboard.py --code <code> --runs <row>=<folder> --updated "21 Dec 2026"  # refresh the board and the results (one --runs a row played here)
 ```
 
 For the GPT-6.2 Sol low-effort results, the report exporter expects
@@ -47,4 +48,5 @@ Only the trial metrics go into the public results file.
 | `data/insurance.json` | The claims scenario: seats, actions, rules, modules, checks, and every task with its scripted runs. Written by `tools/export_claims.py` |
 | `data/travel.json` | The measure of the travel tasks as the code's main branch has it: the travellers' ranges of `tk-f2-l0`, five plans with every traveller's satisfaction and margin, and the ends of the five scripts. Written by `tools/export_travel.py`, which checks the solver against the evidence the task was written with |
 | `data/ma2.json` | The negotiation set ma2: every task's seats and values, its truth and its counterfactuals. Written by `tools/export_ma2.py` |
+| `src/site/board.js`, `src/site/board.css`, `data/leaderboard_source.json`, `data/leaderboard.json` | The board and the results of the set measured on the rebuilt environment: the rows ranked by the share of trials passed, with what an episode costs and takes (Figure 1); the eighteen tasks; a task passed in k of k trials; two efforts side by side; how episodes end; every task row by row. `leaderboard_source.json` is written by hand: the rows, the kinds of task, a line for each task, and the counts another operator reported. `leaderboard.json` is written by `tools/export_leaderboard.py`, which adds every trial played here from its result file (people served, tickets, the two readings, the ending, seconds, list-price cost, calls) and refuses to write a flight or a path |
 | `data/report_tasks.json`, `data/report_results.json` | The report's data: the setup of every task of the set of eighteen (travellers, profiles, values, the plans that matter, how the scripts end), read from the code's task files and task docs; and every trial of every task and model, with the code each ran on. Written by `tools/export_report.py` |

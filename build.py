@@ -145,21 +145,25 @@ def main() -> None:
 
 
 def site() -> None:
-    """index.html: the one-page site (src/site/), from data/report_results.json and data/report_tasks.json."""
+    """index.html: the one-page site (src/site/), from data/leaderboard.json (the board and the results), data/report_results.json
+    and data/report_tasks.json (what was measured before the rebuild), data/personas.json and data/tutorial.json."""
     from src.site.page import render
     results = json.loads((HERE / "data" / "report_results.json").read_text(encoding="utf-8"))
     tasks = json.loads((HERE / "data" / "report_tasks.json").read_text(encoding="utf-8"))
     assert set(tasks["tasks"]) == {key.split("|")[0] for key in results["cells"]}, "the results and the tasks are of one set"
     personas = json.loads((HERE / "data" / "personas.json").read_text(encoding="utf-8"))
     tutorial = json.loads((HERE / "data" / "tutorial.json").read_text(encoding="utf-8"))
-    body = render(results, tasks, personas, tutorial)
+    board = json.loads((HERE / "data" / "leaderboard.json").read_text(encoding="utf-8"))
+    kinds = [task for kind in board["kinds"] for task in kind["tasks"]]
+    assert sorted(kinds) == sorted(board["tasks"]) and all(set(row["cells"]) <= set(kinds) for row in board["rows"]), "the board is of one set"
+    body = render(results, tasks, personas, tutorial, board)
     check = Balance()
     check.feed(body)
     assert not check.errors and not check.stack, (check.errors[:3], check.stack)
     ids = re.findall(r'\sid="([^"{}+]+)"', body)
     assert len(ids) == len(set(ids)), [x for x in ids if ids.count(x) > 1]
-    css = "\n".join((SRC / "site" / name).read_text(encoding="utf-8") for name in ("site.css", "demo.css", "report.css", "persona.css", "tutorial.css"))
-    js = "\n".join((SRC / "site" / name).read_text(encoding="utf-8") for name in ("site.js", "demo.js", "report.js", "persona.js", "tutorial.js"))
+    css = "\n".join((SRC / "site" / name).read_text(encoding="utf-8") for name in ("site.css", "demo.css", "report.css", "persona.css", "tutorial.css", "board.css"))
+    js = "\n".join((SRC / "site" / name).read_text(encoding="utf-8") for name in ("site.js", "demo.js", "report.js", "persona.js", "tutorial.js", "board.js"))
     description = ("A benchmark of flight booking in which every traveller has an agent of their own, and the agents have to "
                    "agree on one plan for the whole party.")
     page = ("<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
@@ -168,7 +172,8 @@ def site() -> None:
             f"<style>\n{css}\n</style>\n</head>\n<body>\n{body}\n"
             f"<script>\n{js}\n</script>\n</body>\n</html>\n")
     (HERE / "index.html").write_text(page, encoding="utf-8")
-    print(f"index.html {len(page.encode('utf-8'))} bytes; {len(tasks['tasks'])} tasks, {len(results['cells'])} cells of results")
+    print(f"index.html {len(page.encode('utf-8'))} bytes; the board: {len(board['rows'])} rows on {len(kinds)} tasks; "
+          f"before the rebuild: {len(tasks['tasks'])} tasks, {len(results['cells'])} cells of results")
 
 
 if __name__ == "__main__":
