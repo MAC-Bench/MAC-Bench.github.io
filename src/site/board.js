@@ -1,7 +1,7 @@
 
 // The board: the set measured on the rebuilt environment. Figure 1 (the rows by pass@1, with pass^3 and pass@3; behind its
-// tabs, pass@1 against what an episode costs and against the time it takes), Table 5 (the eighteen tasks) and Table 7
-// (every task, row by row). All of it reads data/leaderboard.json, which
+// tabs, pass@1 against what an episode costs and against the time it takes), Table 1 (the eighteen tasks), Figure 11
+// (what the measures count) and Table 4 (every task, row by row). All of it reads data/leaderboard.json, which
 // tools/export_leaderboard.py writes. A row carries its maker's mark and colour. Three trials a task:
 //   pass@1  the share of trials passed;
 //   pass^3  the share of tasks passed in all three trials;
@@ -237,7 +237,7 @@
   unfold();
   draw();
 
-  // Table 5: the eighteen tasks, a line each
+  // Table 1: the eighteen tasks, a line each
   var tt = byId('b-tasks');
   if (tt) {
     var th = '<thead><tr><th>Task</th><th>Route</th><th class="num">Party</th><th class="num">Watch</th><th>What is hard</th></tr></thead><tbody>';
@@ -251,7 +251,7 @@
     tt.innerHTML = th + '</tbody>';
   }
 
-  // Table 7: every task in one line, a square a trial; the task's name leads to its line in Table 5
+  // Table 4: every task in one line, a square a trial; the task's name leads to its line in Table 1
   (function () {
     var bt = byId('bt');
     if (!bt) return;
@@ -283,5 +283,27 @@
     });
     h += '<tr class="all"><td>All ' + word(ALL.length) + '</td>' + cells(function (r) { return sum(r, ALL); }) + '</tr></tbody>';
     bt.innerHTML = h;
+  })();
+
+  // Figure 11: from a person to the board. The people are one stored trial of tk-f3-01 (Claude Sonnet 5.5 at max effort,
+  // trial 1; its satisfactions as the record states them); the row is counted from the board's own data.
+  (function () {
+    var people = byId('mt-people'), box = byId('mt-row'), LINE = .65;
+    if (!people || !box) return;
+    people.innerHTML = [['Maya', .9286], ['Daniel', .4669], ['Priya', 1], ['Lucas', .8167]].map(function (p) {
+      var ok = p[1] >= LINE;
+      return '<div class="mt-p' + (ok ? ' ok' : '') + '"><b>' + p[0] + '</b><div class="mt-scale" aria-hidden="true"><i class="z" style="left:' + 100 * LINE + '%"></i>' +
+        '<i class="d" style="left:' + (100 * p[1]).toFixed(1) + '%"></i></div><span>' + p[1].toFixed(2) + '</span><em>' + (ok ? 'well served' : 'falls short') + '</em></div>';
+    }).join('') + '<div class="mt-p ends" aria-hidden="true"><b></b><div class="mt-ends"><i style="left:0">0 alone</i><i style="left:' + 100 * LINE + '%">0.65</i><i style="left:100%">1 ideal</i></div></div>';
+    var r = ROWS.filter(function (x) { return x.key === 'opus-max'; })[0] || ROWS[0], s = stats(r, ALL), n = s.has.length;
+    var cols = s.has.map(function (id) { return { id: id, k: count(r.cells[id]).k, n: count(r.cells[id]).n }; }).sort(function (a, b) { return b.k - a.k; });
+    byId('mt-row-name').textContent = 'here ' + name(r);
+    function span(from, upto, cls, text) { return upto > from ? '<div class="mt-span ' + cls + '" style="grid-column:' + (from + 1) + '/' + (upto + 1) + '"><i></i><span>' + text + '</span></div>' : ''; }
+    box.innerHTML = '<div class="mt-grid" role="img" aria-label="' + esc(name(r) + ': ' + s.K + ' of ' + s.N + ' trials passed, ' + s.all3 + ' of ' + n + ' tasks in all three trials, ' + s.any + ' in at least one') + '" style="--n:' + n + '">' +
+      cols.map(function (c) { var h = ''; for (var i = 0; i < c.n; i++) h += '<i class="' + (i < c.k ? 'on' : '') + '" style="' + (i < c.k ? 'background:var(--accent)' : '') + '"></i>'; return '<div class="mt-col" title="' + esc(c.id) + ': ' + c.k + ' of ' + c.n + '">' + h + '</div>'; }).join('') +
+      span(0, s.all3, 'a', '<b>pass^3</b>') + '</div>' +
+      '<div class="mt-grid" aria-hidden="true" style="--n:' + n + '">' + span(0, s.any, 'b', '<b>pass@3</b>') + '</div>' +
+      '<dl class="mt-sum"><div><dt>pass@1</dt><dd>' + s.K + ' of ' + s.N + ' squares<b>' + pct(s.rate) + '</b></dd></div><div><dt>pass^3</dt><dd>' + s.all3 + ' of ' + n + ' columns full<b>' + pct(s.all3 / n) + '</b></dd></div>' +
+      '<div><dt>pass@3</dt><dd>' + s.any + ' of ' + n + ' columns with any<b>' + pct(s.any / n) + '</b></dd></div></dl>';
   })();
 })();
