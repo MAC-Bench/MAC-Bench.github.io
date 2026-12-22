@@ -142,24 +142,60 @@
     pts.forEach(function (p) { p.front = p.p > best + 1e-9; if (p.front) best = p.p; });      // cheaper than every row that passes as much
     var line = pts.filter(function (p) { return p.front; }).map(function (p) { return X(p.v).toFixed(1) + ',' + Y(p.p).toFixed(1); });
     if (line.length > 1) g += '<polyline class="fr-line" points="' + line.join(' ') + '"/>';
-    var last = pts.filter(function (p) { return p.front; }).pop();
+    var last = pts.filter(function (p) { return p.front; }).pop(), segs = [], boxes = [];
+    pts.filter(function (p) { return p.front; }).forEach(function (p, i, f) { if (i) segs.push([X(f[i - 1].v), Y(f[i - 1].p), X(p.v), Y(p.p)]); });
+    pts.forEach(function (p) { p.cx = X(p.v); p.cy = Y(p.p); });
+    var pen = document.createElement('canvas').getContext('2d'), face = getComputedStyle(box).fontFamily;
+    function wide(text, weight) { pen.font = weight + ' 14px ' + face; return pen.measureText(text).width; }      // as .fr-name sets it
+    function hits(b, c) { return b[0] < c[2] && c[0] < b[2] && b[1] < c[3] && c[1] < b[3]; }
+    function crosses(b, g) {                                                        // does a piece of the frontier pass through the box
+      for (var k = 0; k <= 24; k++) { var x = g[0] + (g[2] - g[0]) * k / 24, y = g[1] + (g[3] - g[1]) * k / 24; if (x > b[0] && x < b[2] && y > b[1] && y < b[3]) return true; }
+      return false;
+    }
+    // A name sits beside its point: right of it, or left of it on the frontier, where the line leaves to the right. Where that
+    // would cover another point, another name or the line, it goes to the other side, under the point or over it. Where the
+    // names cannot all be set clear of each other, as on a narrow screen, each point carries a number and the key names them.
+    function lay(numbered) {
+      var boxes = [], bad = 0;
+      pts.forEach(function (p, i) {
+        var r = p.x.r, x = p.cx, y = p.cy, text = numbered ? String(i + 1) : r.short, tail = numbered ? '' : ' (' + r.effort + ')';
+        var w = wide(text, 600) + (tail ? wide(tail, 400) : 0) + 6, d = numbered ? 17 : 20, on = p.front && p !== last && segs.length;
+        var spots = { right: [x + d, y - 10, 'start', x + d, y + 5], left: [x - d - w, y - 10, 'end', x - d, y + 5],
+          under: [x - w / 2, y + 19, 'middle', x, y + 33], over: [x - w / 2, y - 33, 'middle', x, y - 20],
+          underRight: [x - 12, y + 19, 'start', x - 12, y + 33], underLeft: [x + 12 - w, y + 19, 'end', x + 12, y + 33],
+          overRight: [x - 12, y - 33, 'start', x - 12, y - 20], overLeft: [x + 12 - w, y - 33, 'end', x + 12, y - 20] };
+        var order = on ? ['left', 'under', 'underLeft', 'over', 'overLeft', 'right', 'underRight', 'overRight'] : ['right', 'left', 'under', 'underRight', 'underLeft', 'over', 'overRight', 'overLeft'];
+        var pick = null, least = Infinity;
+        order.forEach(function (key, rank) {
+          var s = spots[key], b = [s[0], s[1], s[0] + w, s[1] + 16], cost = rank;
+          if (b[0] < 2 || b[2] > W - 2 || b[1] < 2 || b[3] > Y(0) - 2) cost += 1000;
+          pts.forEach(function (q) { if (q !== p && hits(b, [q.cx - 15, q.cy - 15, q.cx + 15, q.cy + 15])) cost += 1000; });
+          boxes.forEach(function (c) { if (hits(b, c)) cost += 1000; });
+          segs.forEach(function (g) { if (crosses(b, g)) cost += 20; });
+          if (cost < least) { least = cost; pick = { s: s, b: b }; }
+        });
+        if (least >= 1000) bad++;
+        boxes.push(pick.b);
+        p.label = '<text class="fr-name" x="' + pick.s[3].toFixed(1) + '" y="' + pick.s[4].toFixed(1) + '" text-anchor="' + pick.s[2] + '">' + esc(text) +
+          (tail ? '<tspan>' + esc(tail) + '</tspan>' : '') + '</text>';
+      });
+      return bad;
+    }
+    var numbered = tight || lay(false) > 0;
+    if (numbered) lay(true);
     pts.forEach(function (p, i) {
-      // a name sits right of its point; on the frontier, where the line leaves to the right, it sits left of it, or under it when there is no room
-      // on a narrow screen the name is in the key over the plot and the point carries its effort alone
-      var x = X(p.v), y = Y(p.p), r = p.x.r, text = tight ? r.effort : r.short, tail = tight ? '' : ' (' + r.effort + ')';
-      var room = 26 + 7.6 * (text.length + tail.length), on = p.front && p !== last && line.length > 1;
-      var left = on ? x - room > L : x + room > W - R, under = on && !left;
+      var x = p.cx, y = p.cy, r = p.x.r;
       g += '<g class="fr-pt' + (p.front ? '' : ' off') + '" tabindex="0" data-i="' + i + '" role="img" aria-label="' + esc(name(r) + ': pass@1 ' + pct(p.p) + ', ' +
         (cost ? money(p.v) : p.v.toFixed(1) + ' minutes') + ' an episode') + '"><circle class="hit" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="20"/>' +
         '<circle class="ring" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="13" style="stroke:' + r.color + '"/>' +
         (MARKS[r.vendor] ? '<path transform="translate(' + (x - 8).toFixed(1) + ' ' + (y - 8).toFixed(1) + ') scale(.6667)" d="' + MARKS[r.vendor] + '" style="fill:' + r.color + '"/>'
-          : '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="5" style="fill:' + r.color + '"/>') +
-        '<text class="fr-name" x="' + (under ? x - 13 : x + (left ? -20 : 20)).toFixed(1) + '" y="' + (y + (under ? 33 : 5)).toFixed(1) + '"' + (left && !under ? ' text-anchor="end"' : '') + '>' + esc(text) +
-        (tail ? '<tspan>' + esc(tail) + '</tspan>' : '') + '</text></g>';
+          : '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="5" style="fill:' + r.color + '"/>') + p.label + '</g>';
     });
     var models = [];
     pts.forEach(function (p) { if (!models.some(function (m) { return m.model === p.x.r.model; })) models.push(p.x.r); });
-    box.innerHTML = '<div class="bd-key fr-key">' + models.map(function (r) { return '<span>' + mark(r, 15) + esc(r.model) + '</span>'; }).join('') + '</div>' +
+    box.innerHTML = '<div class="bd-key fr-key' + (numbered ? ' nos' : '') + '">' + (numbered
+      ? pts.map(function (p, i) { return '<span><b>' + (i + 1) + '</b>' + mark(p.x.r, 15) + esc(name(p.x.r)) + '</span>'; }).join('')
+      : models.map(function (r) { return '<span>' + mark(r, 15) + esc(r.model) + '</span>'; }).join('')) + '</div>' +
       '<svg class="fr-svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="pass@1 against the ' + what + ' of an episode, by row">' + g + '</svg>' +
       (notes ? '<p class="fr-note">' + esc(notes) + '</p>' : '');
     Array.prototype.forEach.call(box.querySelectorAll('.fr-pt'), function (el) { hook(el, card(pts[+el.getAttribute('data-i')].x)); });
@@ -227,14 +263,22 @@
       return '<span class="pips">' + s + '</span>';
     }
     function sum(r, ids) { var s = stats(r, ids); return s.N ? s.K + '/' + s.N : '–'; }
-    var h = '<thead><tr><th>Task</th>' + ROWS.map(function (r) { return '<th><span>' + mark(r, 13) + esc(r.short) + '</span><small>' + esc(r.effort) + '</small></th>'; }).join('') + '</tr></thead><tbody>';
+    // the rows of one model stand side by side under its name, a column an effort
+    var groups = [], first = {};
+    ROWS.forEach(function (r, i) {
+      var g = groups[groups.length - 1];
+      if (g && g.model === r.model) g.n++; else { groups.push({ model: r.model, r: r, n: 1 }); first[i] = true; }
+    });
+    function cells(f) { return ROWS.map(function (r, i) { return '<td' + (first[i] ? ' class="g"' : '') + '>' + f(r) + '</td>'; }).join(''); }
+    var h = '<thead><tr><th rowspan="2">Task</th>' + groups.map(function (g) { return '<th class="g" colspan="' + g.n + '"><span>' + mark(g.r, 13) + esc(g.r.short) + '</span></th>'; }).join('') + '</tr><tr>' +
+      ROWS.map(function (r, i) { return '<th class="eff' + (first[i] ? ' g' : '') + '" aria-label="' + esc(name(r)) + '">' + esc(r.effort) + '</th>'; }).join('') + '</tr></thead><tbody>';
     B.kinds.forEach(function (k) {
-      h += '<tr class="cat-row"><td>' + esc(k.name) + '</td>' + ROWS.map(function (r) { return '<td>' + sum(r, k.tasks) + '</td>'; }).join('') + '</tr>';
+      h += '<tr class="cat-row"><td>' + esc(k.name) + '</td>' + cells(function (r) { return sum(r, k.tasks); }) + '</tr>';
       k.tasks.forEach(function (id) {
-        h += '<tr><td class="tid"><a href="#t-' + short(id) + '" title="' + esc(B.tasks[id].what) + '">' + id + '</a></td>' + ROWS.map(function (r) { return '<td>' + pips(r.cells[id], (r.effort_by_task || {})[id]) + '</td>'; }).join('') + '</tr>';
+        h += '<tr><td class="tid"><a href="#t-' + short(id) + '" title="' + esc(B.tasks[id].what) + '">' + id + '</a></td>' + cells(function (r) { return pips(r.cells[id], (r.effort_by_task || {})[id]); }) + '</tr>';
       });
     });
-    h += '<tr class="all"><td>All ' + word(ALL.length) + '</td>' + ROWS.map(function (r) { return '<td>' + sum(r, ALL) + '</td>'; }).join('') + '</tr></tbody>';
+    h += '<tr class="all"><td>All ' + word(ALL.length) + '</td>' + cells(function (r) { return sum(r, ALL); }) + '</tr></tbody>';
     bt.innerHTML = h;
   })();
 })();

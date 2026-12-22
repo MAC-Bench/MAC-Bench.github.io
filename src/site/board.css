@@ -53,6 +53,8 @@
 /* pass@1 against cost, or time */
 .bd-front { padding-top: 12px; }
 .fr-key { margin-bottom: 6px; color: var(--muted); }
+.fr-key.nos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 5px 14px; }
+.fr-key.nos b { min-width: 1ch; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
 .fr-svg { display: block; max-width: 100%; height: auto; font-family: var(--sans); }
 .fr-grid { stroke: var(--grey-t); stroke-width: 1; }
 .fr-axis { stroke: var(--tone-c); stroke-width: 1; }
@@ -96,8 +98,13 @@
 .bt-wrap { max-width: 800px; }
 .bt th, .bt td { padding: 5px 14px; vertical-align: middle; white-space: nowrap; }
 .bt th { padding-block: 9px; }
+.bt thead tr:first-child th { padding-bottom: 2px; border-bottom: 0; }
+.bt thead th.g:not(.eff) { font: 600 13px var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink); }
+.bt thead th[rowspan] { vertical-align: bottom; padding-bottom: 9px; border-bottom: 1px solid var(--line); }
+.bt thead tr + tr th { padding-top: 2px; }
 .bt th span { display: inline-flex; gap: 6px; align-items: center; white-space: nowrap; }
-.bt th small { display: block; font: 500 11px var(--sans); letter-spacing: .04em; text-transform: none; color: var(--muted); }
+.bt th.eff { font: 500 11.5px var(--sans); letter-spacing: .04em; text-transform: none; color: var(--muted); }
+.bt .g { border-left: 1px solid var(--line); }
 .bt td.tid a { font: 500 13px var(--mono); text-decoration: none; }
 .bt td.tid a:hover, .bt td.tid a:focus-visible { text-decoration: underline; }
 .bt tr.cat-row td { background: var(--surface); padding-block: 6px; font: 600 12.5px var(--mono); color: var(--ink); }

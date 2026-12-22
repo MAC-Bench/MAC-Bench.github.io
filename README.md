@@ -10,7 +10,7 @@ python tools/export_travel.py ../MAC-benchmark    # refresh the measure of the t
 python tools/export_report.py --code ../MAC-benchmark --runs <runs>  # refresh the report's tasks and results (code at the set's commit)
 PYTHONPATH=../MAC-benchmark/src python tools/export_personas.py --code ../MAC-benchmark  # refresh the note builder of the person's card
 PYTHONPATH=<code>/src python tools/export_tutorial.py --updated "21 Dec 2026"  # refresh the figures of How it works (code: the rebuilt environment)
-python tools/export_leaderboard.py --code <code> --runs <row>=<folder> --updated "21 Dec 2026"  # refresh the board and the results (one --runs a row played here)
+python tools/export_leaderboard.py --code <code> --runs <row>=<folder> --updated "22 Dec 2026"  # refresh the board and the results (one --runs a row played here)
 ```
 
 For the GPT-6.2 Sol low-effort results, the report exporter expects

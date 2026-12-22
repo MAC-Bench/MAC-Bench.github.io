@@ -18,17 +18,20 @@
           (<a href="#measured">how these were measured</a>). <span id="bd-updated"></span></figcaption>
       </figure>
       <ul class="finds">
-        <li>GPT-6.3 Astra passed <b>38 of 54</b> trials at max effort and 33 at low. Claude Opus 5.5 passed 32 at max effort
-          and 18 at low.</li>
-        <li>Astra passes steadily: twelve of the eighteen tasks in all three trials, thirteen at least once. Opus at max effort
-          passed fifteen at least once and six every time.</li>
-        <li>One left short turns on the size of the party: with two or three friends it was passed in 32 of 36 trials, with four
-          friends in 1 of 36.</li>
-        <li>When each friend could be reached only in a window of their own, Astra passed 11 of 12 trials and Opus 2 of 12.</li>
-        <li>One sell-out task went the other way: Opus at max effort passed <code>tk-rf8-01</code> in all three trials, Astra in
-          none of six.</li>
+        <li>GPT-6.3 Astra passed <b>38 of 54</b> trials at max effort and 33 at low. Claude Opus 5.5 passed 32 and 18,
+          Claude Sonnet 5.5 29 and 6.</li>
+        <li>Effort moves the Claude models most: from low to max, Sonnet goes from 6 trials passed to 29 and Opus from 18 to
+          32. Astra goes from 33 to 38.</li>
+        <li>Astra passes steadily: twelve of the eighteen tasks in all three trials, thirteen at least once. At max effort Opus
+          passed fifteen at least once and six every time, Sonnet fourteen and five.</li>
+        <li>One left short turns on the size of the party: with two or three friends the three models at max effort passed 24
+          of 27 trials; with four friends, 1 trial of 54 passed across the six rows.</li>
+        <li>When each friend could be reached only in a window of their own, Astra passed 11 of 12 trials and Sonnet at max
+          effort 6 of 6. Opus passed 2 of 12, Sonnet at low effort none.</li>
+        <li>Connections order the models another way: Astra passed 11 of 12 trials, Opus 8 and Sonnet 2. One sell-out task,
+          <code>tk-rf8-01</code>, was passed by Opus at max effort in all three trials and by Astra in none of six.</li>
         <li>An episode cost about two dollars of tokens with Astra ($2.42 at max effort, $1.84 at low) and with Opus at low
-          effort ($1.87). With Opus at max effort it cost $7.09.</li>
+          effort ($1.87), and $0.92 with Sonnet at low effort. At max effort it cost $4.32 with Sonnet and $7.09 with Opus.</li>
       </ul>
     </section>
 
@@ -252,17 +255,25 @@
 
     <section class="sec" id="results">
       <h2>Results</h2>
-      <p class="aside">Measured on 21 December 2026, on the rebuilt environment.</p>
+      <p class="aside">Measured on 21 and 22 December 2026, on the rebuilt environment.</p>
       <p>Each model played every assistant's seat in three trials per task. A trial passes when every person ends well served
         (a satisfaction of 0.65 or more by their own values), the run reads clean, and every yes was an informed one
         (<a href="#pass">Person</a>, <a href="#interaction">Interaction</a>). <a href="#glance">Figure 1</a> ranks the rows. What follows asks how steady a pass is,
         then gives every task.</p>
 
-      <h3 class="claim">One model passes steadily, the other now and then</h3>
+      <h3 class="claim">One model passes steadily, the others now and then</h3>
       <p>GPT-6.3 Astra at max effort passed thirteen of the eighteen tasks at least once, and twelve of those thirteen in all
         three trials: a task was within its reach every time or never. Claude Opus 5.5 at max effort passed fifteen tasks at
-        least once, two more than Astra, and six of them every time. In <a href="#glance">Figure 1</a> that is the distance
-        between the dark bar and the light one.</p>
+        least once, two more than Astra, and six of them every time; Claude Sonnet 5.5 at max effort passed fourteen at least
+        once and five every time. In <a href="#glance">Figure 1</a> that is the distance between the dark bar and the light
+        one.</p>
+
+      <h3 class="claim">Effort decides whether Sonnet buys at all</h3>
+      <p>From low to max effort Sonnet 5.5 goes from 6 trials passed to 29, the widest step on the board; Opus 5.5 goes from
+        18 to 32 and Astra from 33 to 38. At low effort 27 of Sonnet's 54 episodes ended with no ticket bought by anyone,
+        against 10 of Opus's 54; at max effort none of Sonnet's did, and its failures are episodes in which every person
+        holds a ticket and someone is short (20 of 25). The two tasks with hours of their own show the same step: no
+        trial of six passed at low effort, all six at max.</p>
 
       <h3 id="by-task">Every task</h3>
       <figure class="fig">
@@ -276,11 +287,14 @@
       <h3 id="measured">How these were measured</h3>
       <ul class="bd-how">
         <li><b>Seats.</b> Each model played every assistant's seat of a task, three trials a task. Two operators of the
-          benchmark ran the episodes, and the max-effort row of Opus 5.5 pools runs of both.</li>
+          benchmark ran the episodes, and the max-effort row of Opus 5.5 pools runs of both. The rows of Sonnet 5.5 were
+          played a day after the others, through a later version of the client that carried the Opus episodes played here
+          (2.1.354 after 2.1.318), on the same state of the code.</li>
         <li><b>Cost and time.</b> Cost is what the tokens of an episode come to at the prices of the route it ran on: an API,
           a gateway, or a subscription plan counted at its API equivalent. Time is the wall-clock time of an episode, in which
-          the seats take turns, waits to reconnect included. Both are means over the episodes that recorded them: a row's 54, except the
-          cost of Opus 5.5 at max effort, which is over the 15 episodes of five tasks.</li>
+          the seats take turns, waits to reconnect included; the episodes played here ran five to nine side by side. Both are means over the
+          episodes that recorded them: a row's 54, except the cost of Opus 5.5 at max effort, which is over the 15 episodes
+          of five tasks.</li>
         <li><b>Three trials a task are few.</b> The intervals of Figure 1 are wide, and a gap of a few trials between two rows is
           inside them.</li>
       </ul>
@@ -291,4 +305,4 @@
 <div class="tv" id="tv" role="dialog" aria-modal="true" aria-labelledby="tv-title" hidden></div>
 <footer class="foot"><div><b>MAC-Bench</b> · <a href="https://github.com/MAC-Bench/MAC-benchmark" target="_blank" rel="noopener">MAC-Bench/MAC-benchmark</a> ·
   <a href="sim/">the simulation</a> · <a href="archive.html">earlier version of this site</a></div>
-  <div class="muted">How it works: the environment as of 20 December 2026 · Results: eighteen tasks, runs of 21 December 2026 · The earlier set of tasks at <code>8c3acc0</code>.</div></footer>
+  <div class="muted">How it works: the environment as of 20 December 2026 · Results: eighteen tasks, runs of 21 and 22 December 2026 · The earlier set of tasks at <code>8c3acc0</code>.</div></footer>
