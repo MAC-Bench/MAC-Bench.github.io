@@ -524,7 +524,7 @@
    "model": "Claude Opus 5.5",
    "short": "Opus 5.5",
    "effort": "low",
-   "color": "#6690f0",
+   "color": "#174bd2",
    "cells": {
     "tk-g2-01": {
      "trials": [
@@ -1584,9 +1584,5 @@
     }
    }
   }
- ],
- "pair": [
-  "opus-low",
-  "opus-max"
  ]
 }

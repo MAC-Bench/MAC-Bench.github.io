@@ -5,15 +5,18 @@
       <h2>At a glance</h2>
       <p class="standfirst">Eighteen tasks in four kinds of coordination. Each friend books through an assistant of their own, the
         people are played by the system, and every episode is scored from its record, one person at a time.</p>
-      <figure class="fig">
-        <div class="bd-top"><p class="eyebrow">Leaderboard · three trials a task</p>
+      <figure class="fig bd-fig" id="bd-fig">
+        <div class="bd-top"><div class="bd-tabs" role="tablist" aria-label="What the board shows" id="bd-tabs"></div>
           <div class="seg" role="radiogroup" aria-label="Tasks counted" id="bd-set"></div></div>
-        <div class="bd" id="board" role="table" aria-label="Share of trials passed by model and effort, with the cost and the time of an episode"></div>
-        <figcaption><b class="fn">Figure 1.</b> A trial passes when every person ends well served, the run reads clean and every yes
-          was an informed one. The whisker is the 95% interval of the share. All three trials: tasks passed every time. Cost is what
-          an episode's tokens come to at list price, time is its wall-clock time; both exist only for episodes played here
-          (<a href="#measured">how these were measured</a>). A row that did not play every task is listed last and not ranked.
-          <span id="bd-updated"></span></figcaption>
+        <div class="bd" id="board" role="table" aria-label="pass@1, pass^3 and pass@3 by model and effort"></div>
+        <div class="bd-front" id="bd-front" hidden></div>
+        <div class="bd-tip" id="bd-tip" hidden></div>
+        <figcaption><b class="fn">Figure 1.</b> Three trials a task. <b>pass@1</b> is the share of trials passed, with its 95%
+          interval. <b>pass^3</b> is the share of tasks passed in all three trials, and <b>pass@3</b> the share passed at least
+          once. A trial passes when every person ends well served, the run reads clean and every yes was an informed one. The
+          frontiers set pass@1 against what an episode's tokens cost at list price and against its wall-clock time, as means over
+          the episodes that recorded them (<a href="#measured">how these were measured</a>). A row that did not play every task
+          is listed last. <span id="bd-updated"></span></figcaption>
       </figure>
       <ul class="finds">
         <li>Opus 5.5 passed <b>32 of 54</b> trials at max effort and 18 of 54 at low. GPT-6.2 Astra at high effort passed 30 of the
@@ -21,8 +24,7 @@
         <li>On those thirteen tasks Opus at max also passed 30 of 39. GPT-6.2 Astra passed nine of them in all three trials, Opus six.</li>
         <li>The four-friend airport conflict and its two retellings were passed in 1 of 21 trials.</li>
         <li>When each friend could be reached only in a window of their own, the task was passed in 2 of 12 trials.</li>
-        <li>An episode at low effort took 3.4 minutes and $1.87 of tokens. On the five tasks played at both efforts, max effort took
-          5.6 times as long and cost 2.9 times as much, and passed 2 of 15 trials against 1.</li>
+        <li>An episode at low effort cost $1.87 of tokens and took 3.4 minutes. At max effort it cost $7.09 and took 21.9 minutes.</li>
       </ul>
     </section>
 
@@ -371,31 +373,14 @@
       <p class="aside">Measured on 21 December 2026, on the rebuilt environment.</p>
       <p>Each model played every assistant's seat in three trials per task. A trial passes when every person ends well served
         (a satisfaction of 0.65 or more by their own values), the run reads clean, and every yes was an informed one
-        (<a href="#metrics">step 7</a>). <a href="#glance">Figure 1</a> ranks the rows. What follows asks how steady a pass is,
-        what more effort buys, and how the failures end.</p>
+        (<a href="#metrics">step 7</a>). <a href="#glance">Figure 1</a> ranks the rows. What follows asks how steady a pass is
+        and how the failures end.</p>
 
       <h3 class="claim">The same share of trials, a different number of tasks</h3>
       <p>On the thirteen tasks every row played, Opus 5.5 at max effort and GPT-6.2 Astra at high effort passed 30 of 39 trials
         each. GPT-6.2 Astra passed nine of the thirteen in all three trials and failed two in all three. Opus passed six every
-        time and each of the others at least once. Over all eighteen tasks, Opus passed six in all three trials at max effort
-        and three at low.</p>
-      <figure class="fig pk">
-        <div class="bd-key" id="pk-key"></div>
-        <div class="pk-plot" id="pk-plot"></div>
-        <figcaption><b class="fn">Figure 17.</b> The chance that k trials of a task, drawn from its three, all pass, averaged over
-          the tasks a row played. At k = 1 it is the share of trials passed, at k = 3 the share of tasks passed every time. The
-          tasks counted follow the choice made at <a href="#glance">Figure 1</a>. A dashed line is a row that did not play every task.</figcaption>
-      </figure>
-
-      <h3 class="claim">More effort, more time, one more pass</h3>
-      <p><span data-b="eff-model">Opus 5.5</span> played <span data-b="eff-tasks">five</span> tasks here at both efforts, in the
-        same seats (<span data-b="eff-list">f3-02, f3-03, sd-02, x8-01, x9-01</span>). At max effort an episode cost
-        <span data-b="eff-cost">2.9</span> times as much and took <span data-b="eff-time">5.6</span> times as long: each call
-        writes about five times as many tokens, and the four seats take turns. It passed 2 of 15 trials against 1 of 15.</p>
-      <figure class="fig">
-        <div class="eff-grid" id="eff-grid"></div>
-        <figcaption><b class="fn">Figure 18.</b> Opus 5.5 at low and at max effort on the tasks played here at both, three trials each.</figcaption>
-      </figure>
+        time and each of the others at least once: the same pass@1, a lower pass^3 and a higher pass@3. Over all eighteen
+        tasks, Opus passed six in all three trials at max effort and three at low.</p>
 
       <h3 class="claim">Half of the failures end with everyone holding a ticket</h3>
       <p>Of the 54 episodes Opus 5.5 played at low effort, 35 did not serve everyone. In 17 of them every person held a ticket
@@ -405,31 +390,25 @@
       <figure class="fig">
         <div class="end-rows" id="end-rows"></div>
         <div class="bd-key" id="end-key"></div>
-        <figcaption><b class="fn">Figure 19.</b> How the episodes played here ended, read from their records.</figcaption>
+        <figcaption><b class="fn">Figure 17.</b> How episodes ended, for those whose record is kept.</figcaption>
       </figure>
 
       <h3 id="by-task">Every task</h3>
       <figure class="fig">
-        <div class="tbl rt-wrap" role="region" aria-label="Results by task and row" tabindex="0"><table class="rt bt" id="bt"></table></div>
+        <div class="tbl bt-wrap"><table class="bt" id="bt"></table></div>
         <figcaption><span class="keyrow"><span><i class="pip ok inf"></i>passed</span><span><i class="pip ok"></i>everyone well served, the process reading fails</span>
           <span><i class="pip"></i>not passed</span></span><br>
-          <b class="fn">Table 7.</b> One square a trial. A sum gives the trials passed. Cost and minutes are means per episode.
-          ‡ A count reported by a second operator: the order of its squares means nothing, and it has no time or cost.
-          * A mean over the episodes played here, which are not all of the row's.</figcaption>
+          <b class="fn">Table 7.</b> One square a trial; beside a kind, the trials passed. A task's name leads to its line in
+          <a href="#tasks">Table 5</a>.</figcaption>
       </figure>
 
       <h3 id="measured">How these were measured</h3>
       <ul class="bd-how">
-        <li><b>Played here.</b> Opus 5.5 at low effort on all eighteen tasks, and at max effort on five of them. Every seat was a
-          session of the Claude command-line client, given the seat's instructions and tools and nothing else. These episodes
-          have records, so they have a time, a cost and an ending.</li>
-        <li><b>Reported.</b> The other thirteen tasks at max effort, and the whole GPT-6.2 Astra row, were played by a second
-          operator of the benchmark on a harness of their own. The board has their passes of three by task and nothing more.
-          The Opus 5.5 row at max effort therefore joins two harnesses.</li>
-        <li><b>Cost.</b> What the tokens of an episode come to at the model's list price, as the client counts them, reads from
-          its cache included. It measures volume, not a bill: the sessions ran on a subscription.</li>
-        <li><b>Time.</b> The wall-clock time of an episode. The seats of a room take turns, so it is close to the sum of what
-          each assistant took.</li>
+        <li><b>Seats.</b> Each model played every assistant's seat of a task, three trials a task. The max-effort row of
+          Opus 5.5 pools the runs of two operators of the benchmark.</li>
+        <li><b>Cost and time.</b> Cost is what the tokens of an episode come to at the model's list price, reads from the cache
+          included. Time is the wall-clock time of an episode, in which the seats take turns. Both are means over the episodes
+          that recorded them: all 54 at low effort, 15 of the 54 at max effort, none for GPT-6.2 Astra.</li>
         <li><b>Three trials a task are few.</b> The intervals of Figure 1 are wide, and a gap of a few trials between two rows is
           inside them.</li>
       </ul>
@@ -441,7 +420,7 @@
         <div class="lb" id="lb" role="table" aria-label="Trials in which every traveller ends well served, by kind of task and model"></div>
         <figcaption><span class="keyrow"><span><i class="pip ok"></i>every traveller well served</span><span><i class="pip ok inf"></i>and told what they signed</span>
           <span><i class="pip"></i>someone short</span></span><br>
-          <b class="fn">Figure 20.</b> Each square represents one trial. <span id="lb-updated"></span></figcaption>
+          <b class="fn">Figure 18.</b> Each square represents one trial. <span id="lb-updated"></span></figcaption>
       </figure>
       <ul class="finds">
         <li>GPT-6.2 Sol passed <b>41 of 54</b> trials at low effort. At high effort, Opus 5.5 passed 31 and Sonnet 5.5 passed 27.</li>

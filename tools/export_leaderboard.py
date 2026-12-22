@@ -100,8 +100,7 @@ def main() -> None:
         print(f"{row['key']:10s} {len(played):2d} tasks ({here} played here, {len(played) - here} reported): "
               f"{passed}/{len(played) * source['trials']} trials passed")
 
-    board = {"updated": args.updated, "trials": source["trials"], "kinds": source["kinds"], "tasks": tasks, "rows": rows,
-             "pair": source["pair"]}
+    board = {"updated": args.updated, "trials": source["trials"], "kinds": source["kinds"], "tasks": tasks, "rows": rows}
     text = json.dumps(board, ensure_ascii=False, indent=1)
     leak = FLIGHT.search(text) or re.search(r'"/|/home/|@', text)             # a flight, a path of this machine, an address
     assert not leak, f"something of a record or of this machine is in the board: {leak.group(0)}"

@@ -60,7 +60,7 @@
   } else play();
 })();
 
-// What was measured before the rebuild (the board of the present set is in board.js): Figure 20 by kind of task, the personal
+// What was measured before the rebuild (the board of the present set is in board.js): Figure 18 by kind of task, the personal
 // cost on the person's card (Figure 8), the layout of the earlier set (Table 6), the task lists, Table 8, and the setup of
 // each task opened by its link (#task-f3-01).
 (function () {
@@ -85,7 +85,7 @@
   function div(cls, html) { var d = document.createElement('div'); if (cls) d.className = cls; if (html != null) d.innerHTML = html; return d; }
   function money(c) { return c == null ? '' : '$' + (c / 100).toFixed(2); }
 
-  // Figure 20: one column a kind of task
+  // Figure 18: one column a kind of task
   var lb = document.getElementById('lb');
   var head = div('lb-row h'); head.setAttribute('role', 'row');
   ['Model'].concat(T.cats.map(function (c) { return c.name + ' · ' + c.tasks.length; })).concat(['All']).forEach(function (h) { head.appendChild(div('', h)); });
