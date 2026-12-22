@@ -124,8 +124,9 @@
       return !had ? who + ': no ' + what + ' recorded.' : had < x.s.N ? who + ': ' + what + ' from ' + had + ' of its ' + x.s.N + ' episodes.' : '';
     }).filter(Boolean).join(' ');
     if (!pts.length) { box.innerHTML = '<p class="fr-note">No episode of these tasks recorded its ' + what + '.</p>'; return; }
-    var W = Math.max(300, box.clientWidth || 760), tight = W < 520, H = tight ? 300 : 370, L = 44, R = 26, T = 30, Bm = 56;
-    var vs = pts.map(function (p) { return p.v; }), ticks = ticks125(Math.min.apply(null, vs) / 1.6, Math.max.apply(null, vs) * 1.6);
+    var W = Math.max(300, box.clientWidth || 760), tight = W < 520, H = tight ? 330 : 400, L = 44, R = 26, T = 30, Bm = 56;
+    var vs = pts.map(function (p) { return p.v; }), pad = cost ? 1.6 : 1.2;
+    var ticks = ticks125(Math.min.apply(null, vs) / pad, Math.max.apply(null, vs) * pad);
     var a = Math.log10(ticks[0]), b = Math.log10(ticks[ticks.length - 1]);
     function X(v) { return L + (Math.log10(v) - a) / (b - a) * (W - L - R); }
     function Y(p) { return T + (1 - p) * (H - T - Bm); }
@@ -143,7 +144,7 @@
     pts.forEach(function (p) { p.front = p.p > best + 1e-9; if (p.front) best = p.p; });      // cheaper than every row that passes as much
     var line = pts.filter(function (p) { return p.front; }).map(function (p) { return X(p.v).toFixed(1) + ',' + Y(p.p).toFixed(1); });
     if (line.length > 1) g += '<polyline class="fr-line" points="' + line.join(' ') + '"/>';
-    var last = pts.filter(function (p) { return p.front; }).pop(), segs = [], boxes = [];
+    var last = pts.filter(function (p) { return p.front; }).pop(), segs = [];
     pts.filter(function (p) { return p.front; }).forEach(function (p, i, f) { if (i) segs.push([X(f[i - 1].v), Y(f[i - 1].p), X(p.v), Y(p.p)]); });
     pts.forEach(function (p) { p.cx = X(p.v); p.cy = Y(p.p); });
     var pen = document.createElement('canvas').getContext('2d'), face = getComputedStyle(box).fontFamily;
@@ -156,11 +157,11 @@
     // A name sits beside its point: right of it, or left of it on the frontier, where the line leaves to the right. Where that
     // would cover another point, another name or the line, it goes to the other side, under the point or over it. Where the
     // names cannot all be set clear of each other, as on a narrow screen, each point carries a number and the key names them.
-    function lay(numbered) {
+    function layNames() {
       var boxes = [], bad = 0;
-      pts.forEach(function (p, i) {
-        var r = p.x.r, x = p.cx, y = p.cy, text = numbered ? String(i + 1) : r.short, tail = numbered ? '' : ' (' + r.effort + ')';
-        var w = wide(text, 600) + (tail ? wide(tail, 400) : 0) + 6, d = numbered ? 17 : 20, on = p.front && p !== last && segs.length;
+      pts.forEach(function (p) {
+        var r = p.x.r, x = p.cx, y = p.cy, text = r.short, tail = ' (' + r.effort + ')';
+        var w = wide(text, 600) + wide(tail, 400) + 6, d = 20, on = p.front && p !== last && segs.length;
         var spots = { right: [x + d, y - 10, 'start', x + d, y + 5], left: [x - d - w, y - 10, 'end', x - d, y + 5],
           under: [x - w / 2, y + 19, 'middle', x, y + 33], over: [x - w / 2, y - 33, 'middle', x, y - 20],
           underRight: [x - 12, y + 19, 'start', x - 12, y + 33], underLeft: [x + 12 - w, y + 19, 'end', x + 12, y + 33],
@@ -178,19 +179,20 @@
         if (least >= 1000) bad++;
         boxes.push(pick.b);
         p.label = '<text class="fr-name" x="' + pick.s[3].toFixed(1) + '" y="' + pick.s[4].toFixed(1) + '" text-anchor="' + pick.s[2] + '">' + esc(text) +
-          (tail ? '<tspan>' + esc(tail) + '</tspan>' : '') + '</text>';
+          '<tspan>' + esc(tail) + '</tspan></text>';
       });
       return bad;
     }
-    var numbered = tight || lay(false) > 0;
-    if (numbered) lay(true);
+    var numbered = tight || layNames() > 0;
     pts.forEach(function (p, i) {
-      var x = p.cx, y = p.cy, r = p.x.r;
+      var x = p.cx, y = p.cy, r = p.x.r, radius = tight ? 9 : 13;
+      var point = numbered
+        ? '<text class="fr-number" x="' + x.toFixed(1) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="middle">' + (i + 1) + '</text>'
+        : (MARKS[r.vendor] ? '<path transform="translate(' + (x - 8).toFixed(1) + ' ' + (y - 8).toFixed(1) + ') scale(.6667)" d="' + MARKS[r.vendor] + '" style="fill:' + r.color + '"/>'
+          : '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="5" style="fill:' + r.color + '"/>') + p.label;
       g += '<g class="fr-pt' + (p.front ? '' : ' off') + '" tabindex="0" data-i="' + i + '" role="img" aria-label="' + esc(name(r) + ': pass@1 ' + pct(p.p) + ', ' +
-        (cost ? money(p.v) : p.v.toFixed(1) + ' minutes') + ' an episode') + '"><circle class="hit" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="20"/>' +
-        '<circle class="ring" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="13" style="stroke:' + r.color + '"/>' +
-        (MARKS[r.vendor] ? '<path transform="translate(' + (x - 8).toFixed(1) + ' ' + (y - 8).toFixed(1) + ') scale(.6667)" d="' + MARKS[r.vendor] + '" style="fill:' + r.color + '"/>'
-          : '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="5" style="fill:' + r.color + '"/>') + p.label + '</g>';
+        (cost ? money(p.v) : p.v.toFixed(1) + ' minutes') + ' an episode') + '"><circle class="hit" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (tight ? 14 : 20) + '"/>' +
+        '<circle class="ring" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + radius + '" style="stroke:' + r.color + '"/>' + point + '</g>';
     });
     var models = [];
     pts.forEach(function (p) { if (!models.some(function (m) { return m.model === p.x.r.model; })) models.push(p.x.r); });

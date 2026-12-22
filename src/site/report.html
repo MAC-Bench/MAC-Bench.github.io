@@ -13,25 +13,23 @@
         <div class="bd-tip" id="bd-tip" hidden></div>
         <figcaption><b class="fn">Figure 1.</b> Three trials a task. <b>pass@1</b> is the share of trials passed, with its 95%
           interval. <b>pass^3</b> is the share of tasks passed in all three trials, and <b>pass@3</b> the share passed at least
-          once. A trial passes when every person ends well served, the run reads clean and every yes was an informed one. The
-          frontiers set pass@1 against what an episode's tokens cost and against its wall-clock time
+          once. To pass, a trial must meet the task's ending conditions, serve every person well, have a clean record and
+          obtain informed approval for every purchase. The frontiers plot pass@1 against the average token cost and
+          wall-clock time per episode
           (<a href="#measured">how these were measured</a>). <span id="bd-updated"></span></figcaption>
       </figure>
       <ul class="finds">
-        <li>GPT-6.3 Astra passed <b>38 of 54</b> trials at max effort and 33 at low. Claude Opus 5.5 passed 32 and 18,
-          Claude Sonnet 5.5 28 and 6.</li>
-        <li>Effort moves the Claude models most: from low to max, Sonnet goes from 6 trials passed to 28 and Opus from 18 to
-          32. Astra goes from 33 to 38.</li>
-        <li>Astra passes steadily: twelve of the eighteen tasks in all three trials, thirteen at least once. At max effort Opus
-          passed fifteen at least once and six every time, Sonnet fourteen and four.</li>
-        <li>One left short turns on the size of the party: with two or three friends the three models at max effort passed 24
-          of 27 trials; with four friends, 1 trial of 54 passed across the six rows.</li>
-        <li>When each friend could be reached only in a window of their own, Astra passed 11 of 12 trials and Sonnet at max
-          effort 6 of 6. Opus passed 2 of 12, Sonnet at low effort none.</li>
-        <li>Connections order the models another way: Astra passed 11 of 12 trials, Opus 8 and Sonnet 2. One sell-out task,
-          <code>tk-rf8-01</code>, was passed by Opus at max effort in all three trials and by Astra in none of six.</li>
-        <li>An episode cost about two dollars of tokens with Astra ($2.42 at max effort, $1.84 at low) and with Opus at low
-          effort ($1.87), and $0.92 with Sonnet at low effort. At max effort it cost $4.32 with Sonnet and $7.09 with Opus.</li>
+        <li>GPT-6.3 Astra and GPT-6.2 Sol each passed <b>38 of 54</b> trials at max effort. Claude Opus 5.5 passed 32
+          and Claude Sonnet 5.5 passed 28. At low effort the four models passed 33, 20, 18 and 6 trials respectively.</li>
+        <li>At max effort Sol averaged $1.05 in tokens and 34.5 minutes per episode. Astra reached the same pass rate
+          at $2.42 and 12.8 minutes. Sol at low effort had the lowest average cost at $0.62 per episode.</li>
+        <li>In One left short, the four models at max effort passed 33 of 36 trials with two or three friends. With four
+          friends they passed 4 of 36. Sol accounted for three of those passes, all on <code>tk-f3-01</code>.</li>
+        <li>When each friend could be reached only in a window of their own, Astra and Sonnet each passed all six trials
+          at max effort. Sol passed four and Opus one.</li>
+        <li>On Connections, Astra and Sol each passed 11 of 12 trials across both effort levels, Opus 8 and Sonnet 2.
+          On the sell-out task <code>tk-rf8-01</code>, Opus at max effort passed all three trials, Sol and Astra none
+          at that effort.</li>
       </ul>
     </section>
 
@@ -256,24 +254,23 @@
     <section class="sec" id="results">
       <h2>Results</h2>
       <p class="aside">Measured on 21 and 22 December 2026, on the rebuilt environment.</p>
-      <p>Each model played every assistant's seat in three trials per task. A trial passes when every person ends well served
-        (a satisfaction of 0.65 or more by their own values), the run reads clean, and every yes was an informed one
-        (<a href="#pass">Person</a>, <a href="#interaction">Interaction</a>). <a href="#glance">Figure 1</a> ranks the rows. What follows asks how steady a pass is,
-        then gives every task.</p>
+      <p>Each model played every assistant's seat in three trials per task. Each person must finish with a satisfaction
+        of at least 0.65 by their own values. A pass also requires a clean record, informed approvals and any extra
+        condition the task sets (<a href="#pass">Person</a>, <a href="#interaction">Interaction</a>). For example, in one
+        max-effort trial of <code>tk-rf4-01</code>, Sol served all four people well but the flight never sold out.
+        The task requires recovery from a sell-out, so that trial failed.</p>
 
-      <h3 class="claim">One model passes steadily, the others now and then</h3>
-      <p>GPT-6.3 Astra at max effort passed thirteen of the eighteen tasks at least once, and twelve of those thirteen in all
-        three trials: a task was within its reach every time or never. Claude Opus 5.5 at max effort passed fifteen tasks at
-        least once, two more than Astra, and six of them every time; Claude Sonnet 5.5 at max effort passed fourteen at least
-        once and four every time. In <a href="#glance">Figure 1</a> that is the distance between the dark bar and the light
-        one.</p>
+      <h3 class="claim">Astra and Sol tie on trials and differ on tasks</h3>
+      <p>At max effort, GPT-6.3 Astra and GPT-6.2 Sol each passed 38 of 54 trials. Astra passed 13 tasks at least once
+        and 12 in all three trials. Sol passed 14 at least once and 11 in all three. Claude Opus 5.5 passed 15 at least
+        once and 6 in all three, and Claude Sonnet 5.5 passed 14 and 4. The light and dark bars in
+        <a href="#glance">Figure 1</a> show these two measures.</p>
 
       <h3 class="claim">Effort decides whether Sonnet buys at all</h3>
-      <p>From low to max effort Sonnet 5.5 goes from 6 trials passed to 28, the widest step on the board; Opus 5.5 goes from
-        18 to 32 and Astra from 33 to 38. At low effort 27 of Sonnet's 54 episodes ended with no ticket bought by anyone,
-        against 10 of Opus's 54; at max effort none of Sonnet's did, and most of its failures are episodes in which every
-        person holds a ticket and someone is short (19 of 26). The two tasks with hours of their own show the same step: no
-        trial of six passed at low effort, all six at max.</p>
+      <p>Raising effort from low to max added 22 passes for Sonnet 5.5, 18 for Sol, 14 for Opus 5.5 and 5 for Astra.
+        At low effort, 27 of Sonnet's 54 episodes ended without anyone buying a ticket. At max effort, someone bought
+        a ticket in every episode. In 19 of its 26 failures, everyone held a ticket but at least one person fell short.
+        On the two tasks with individual time windows, Sonnet went from zero passes in six trials to all six.</p>
 
       <h3 id="by-task">Every task</h3>
       <figure class="fig">
@@ -287,14 +284,14 @@
       <h3 id="measured">How these were measured</h3>
       <ul class="bd-how">
         <li><b>Seats.</b> Each model played every assistant's seat of a task, three trials a task. Two operators of the
-          benchmark ran the episodes, and the max-effort row of Opus 5.5 pools runs of both. The rows of Sonnet 5.5 were
-          played a day after the others, through a later version of the client that carried the Opus episodes played here
-          (2.1.354 after 2.1.318), on the same state of the code.</li>
-        <li><b>Cost and time.</b> Cost is what the tokens of an episode come to at the prices of the route it ran on: an API,
-          a gateway, or a subscription plan counted at its API equivalent. Time is the wall-clock time of an episode, in which
-          the seats take turns, waits to reconnect included; the episodes played here ran five to nine side by side. Both are means over the
-          episodes that recorded them: a row's 54, except the cost of Opus 5.5 at max effort, which is over the 15 episodes
-          of five tasks.</li>
+          benchmark ran the episodes, and the max-effort row of Opus 5.5 pools runs of both. Sol ran on 22 December
+          with Codex CLI 0.179.0 at <code>a413f51</code>. The local Opus and Sonnet runs used Claude Code 2.1.318 and
+          2.1.354 respectively at <code>ad36a35</code>.</li>
+        <li><b>Cost and time.</b> Cost uses the token prices for each route (API, gateway or subscription at its API
+          equivalent). Sol's figures are API estimates for subscription runs. Time measures elapsed minutes per episode,
+          including reconnections. The Sol batch ran up to ten episodes in parallel after requeuing interrupted runs.
+          Both means cover 54 episodes per row, except for the cost of Opus 5.5 at max effort, which covers 15 episodes
+          across five tasks.</li>
         <li><b>Three trials a task are few.</b> The intervals of Figure 1 are wide, and a gap of a few trials between two rows is
           inside them.</li>
       </ul>

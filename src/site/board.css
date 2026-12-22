@@ -68,6 +68,7 @@
 .fr-pt .ring { fill: #fff; stroke-width: 2.5; }
 .fr-pt:focus-visible .ring, .fr-pt:hover .ring { stroke-width: 4; }
 .fr-pt.off { opacity: .5; }
+.fr-number { fill: var(--ink); font: 600 12px var(--sans); }
 .fr-name { fill: var(--ink); font: 600 14px var(--sans); }
 .fr-name tspan { font-weight: 400; fill: var(--muted); }
 .fr-note { margin-top: 8px; font-size: 13px; color: var(--muted); }
@@ -97,6 +98,7 @@
 /* every task, a line each */
 .bt-wrap { max-width: 800px; }
 .bt th, .bt td { padding: 5px 14px; vertical-align: middle; white-space: nowrap; }
+.bt th[rowspan], .bt td:first-child { position: sticky; left: 0; z-index: 1; background: var(--paper); box-shadow: 1px 0 var(--line); }
 .bt th { padding-block: 9px; }
 .bt thead tr:first-child th { padding-bottom: 2px; border-bottom: 0; }
 .bt thead th.g:not(.eff) { font: 600 13px var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink); }
@@ -112,7 +114,12 @@
 .bt tr.all td { border-top: 2px solid var(--ink); font: 600 13px var(--mono); padding-block: 9px; }
 .bt tr.all td:first-child { font: 600 14px var(--sans); }
 .bt .na { color: var(--muted); }
-@media (max-width: 520px) { .bt th, .bt td { padding: 5px 8px; } }
+@media (max-width: 520px) {
+  .bt th, .bt td { padding: 5px 8px; }
+  .bt tr.cat-row td:first-child { white-space: normal; }
+  .fr-key.nos { font-size: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px 8px; }
+  .fr-key.nos span { gap: 4px; }
+}
 
 /* what was measured before, folded away */
 .bd-earlier { grid-template-columns: minmax(0, 1fr); }

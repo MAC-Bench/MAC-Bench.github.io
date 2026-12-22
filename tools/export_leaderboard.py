@@ -7,7 +7,8 @@
 A row of the board is a model at an effort. data/leaderboard_source.json names the rows, the kinds of task and what each
 task asks. A row's trials come from two places:
 
-- episodes played here, read from each trial's result file under a --runs folder (<folder>/<task>/trial_<n>/result.json);
+- episodes read from each trial's result file under a --runs folder (<folder>/<task>/trial_<n>/result.json
+  or, for Sol, <folder>/<task>/epoch_<n>/result.json with prices in <folder>/trials.csv);
 - counts reported by another operator of the benchmark, which the source file carries by task: how many of three trials
   passed. Of such trials the source file may also carry what a group of tasks cost and took in all (`reported_usage`:
   the tasks, their episodes, and the dollars or the minutes an episode, either of which may be left out).
@@ -21,6 +22,7 @@ list price, and how many calls it made. No flight, no name and no word of a conv
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import re
 from pathlib import Path
@@ -62,10 +64,34 @@ def trial(result: dict) -> dict:
             "world_min": result["world_minutes"]}
 
 
+def sol_results(folder: Path, tasks: dict, trials: int):
+    """Use only archived epochs. Match each API-equivalent cost to the validated attempt that earned it."""
+    expected = {(task, epoch) for task in tasks for epoch in range(1, trials + 1)}
+    with (folder / "trials.csv").open(encoding="utf-8-sig", newline="") as stream:
+        for entry in csv.DictReader(stream):
+            task, epoch = entry["task"], int(entry["epoch"])
+            expected.remove((task, epoch))
+            path = folder / task / f"epoch_{epoch}"
+            result = json.loads((path / "result.json").read_text(encoding="utf-8"))
+            attempt = json.loads((path / "attempt.json").read_text(encoding="utf-8"))
+            assert attempt["valid"] and attempt["replay"] and not result["errors"], path
+            assert str(attempt["job"]) == entry["slurm_id"] and attempt["epoch"] == epoch, path
+            assert attempt["task_id"] == result["task"] == task, path
+            assert attempt["trial"] == result["trial"] == int(entry["trial"]) == epoch - 1, path
+            assert attempt["model"] == result["model"] == entry["model"] == "gpt-6.2-sol", path
+            assert attempt["effort"] == result["effort"] == entry["effort"], path
+            assert result["real_seconds"] == float(entry["seconds"]), path
+            yield dict(result, trial=epoch, list_cost_usd=float(entry["estimated_usd"]),
+                       turns=len(json.loads((path / "turns.json").read_text(encoding="utf-8"))),
+                       harness="codex-cli-" + attempt["cli"], code_state=attempt["commit"])
+    assert not expected, f"missing Sol trials: {expected}"
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--code", required=True, help="a checkout of the code repository at the state the episodes were played on")
     ap.add_argument("--runs", action="append", default=[], metavar="ROW=FOLDER", help="the episodes of one row")
+    ap.add_argument("--keep-existing", action="store_true", help="retain recorded trials of rows omitted from --runs")
     ap.add_argument("--updated", required=True)
     args = ap.parse_args()
     source = json.loads((HERE / "data" / "leaderboard_source.json").read_text(encoding="utf-8"))
@@ -80,17 +106,34 @@ def main() -> None:
             file = json.loads((Path(args.code) / "tasks" / "app" / f"{task_id}.json").read_text(encoding="utf-8"))
             tasks[task_id] = {"kind": kind["key"], "party": len(file["people"]), "watch": file["minutes"], **source["tasks"][task_id]}
 
+    existing = {}
+    if args.keep_existing:
+        board = json.loads((HERE / "data" / "leaderboard.json").read_text(encoding="utf-8"))
+        assert board["tasks"] == tasks and board["trials"] == source["trials"], "the task set changed"
+        existing = {r["key"]: r for r in board["rows"] if "played_here" in r}
+
     rows = []
     for row in source["rows"]:
         cells, seats = {}, set()
         if row["key"] in runs:
-            for file in sorted(Path(runs[row["key"]]).glob("*/trial_*/result.json")):
-                result = json.loads(file.read_text(encoding="utf-8"))
+            folder = Path(runs[row["key"]])
+            if row["model"] == "GPT-6.2 Sol":
+                results = sol_results(folder, tasks, source["trials"])
+            else:
+                results = (json.loads(f.read_text(encoding="utf-8")) for f in sorted(folder.glob("*/trial_*/result.json")))
+            for result in results:
                 if result["task"] not in tasks:
                     continue
-                assert result["effort"] == row["effort"], (file, result["effort"])
+                assert result["effort"] == row["effort"], (folder, result["effort"])
                 seats.add((result["model"], result["harness"], result["code_state"]))
                 cells.setdefault(result["task"], {"trials": []})["trials"].append(trial(result))
+            assert cells, f"no trials found in {folder}"
+        elif row["key"] in existing:
+            previous = existing[row["key"]]
+            assert all(previous[k] == row[k] for k in ("model", "effort")), row["key"]
+            cells = {t: c for t, c in previous["cells"].items() if "trials" in c}
+            meta = previous["played_here"]
+            seats.add((meta["model"], meta["client"], meta["code"]))
         for cell in cells.values():
             cell["trials"].sort(key=lambda t: t["t"])
             assert len(cell["trials"]) == source["trials"], "a task played here has all its trials"

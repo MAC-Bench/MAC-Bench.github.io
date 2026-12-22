@@ -13,7 +13,20 @@ PYTHONPATH=<code>/src python tools/export_tutorial.py --updated "21 Dec 2026"  #
 python tools/export_leaderboard.py --code <code> --runs <row>=<folder> --updated "22 Dec 2026"  # refresh the board and the results (one --runs a row played here)
 ```
 
-For the GPT-6.2 Sol low-effort results, the report exporter expects
+To refresh both GPT-6.2 Sol rows on the rebuilt 18-task board while keeping other published trials, use
+
+```bash
+python tools/export_leaderboard.py --code ../MAC-benchmark --keep-existing \
+    --runs sol-max=../results/12.21-gpt/6.2-sol-max \
+    --runs sol-low=../results/12.21-gpt/6.2-sol-low --updated "22 Dec 2026"
+python build.py
+```
+
+The exporter joins each archived `epoch_1` through `epoch_3` to its API-equivalent cost in `trials.csv`.
+It requires both `end.all_pass` and `completion.all`. On `tk-rf4-01`, Sol Max epoch 2 missed the required
+sell-out recovery, so the board counts 38 passes instead of the 39 in the completion column.
+
+For the earlier GPT-6.2 Sol low-effort results, the report exporter expects
 `<runs>/set18_sol_20261217/sollow-C-<task>/<task>/trial-<n>/attempt-0/`.
 Use the 51 original trials that passed the tool check and the three checked reruns for trial 1
 of `tk-f3-02`, `tk-x9-01` and `tk-r1-01`. Generate `informed.json` alongside each score with
