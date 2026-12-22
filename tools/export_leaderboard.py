@@ -9,7 +9,8 @@ task asks. A row's trials come from two places:
 
 - episodes played here, read from each trial's result file under a --runs folder (<folder>/<task>/trial_<n>/result.json);
 - counts reported by another operator of the benchmark, which the source file carries by task: how many of three trials
-  passed, and nothing else.
+  passed. Of such trials the source file may also carry what a group of tasks cost and took in all (`reported_usage`:
+  the tasks, their episodes, the dollars, the minutes an episode), and at which effort each task was played.
 
 For one row a task is one or the other, never both.
 
@@ -89,8 +90,15 @@ def main() -> None:
             cells[task_id] = {"k": passed, "of": source["trials"]}
         assert len(seats) <= 1, f"{row['key']}: one model, one client, one state of the code: {seats}"
         played = [t for t in ids if t in cells]
-        out = {key: row[key] for key in ("key", "model", "short", "effort", "color")}
+        out = {key: row[key] for key in ("key", "vendor", "model", "short", "effort", "color")}
         out["cells"] = {t: cells[t] for t in played}
+        for group in row.get("reported_usage") or []:
+            assert all("k" in cells.get(t, {}) for t in group["tasks"]), f"{row['key']}: usage is reported for reported tasks"
+            assert group["episodes"] == len(group["tasks"]) * source["trials"], f"{row['key']}: every trial of the group is counted"
+        out["usage"] = row.get("reported_usage") or []
+        for key in ("effort_by_task", "cost_note"):
+            if key in row:
+                out[key] = row[key]
         if seats:
             model, harness, code = next(iter(seats))
             out["played_here"] = {"model": model, "client": harness, "code": code}

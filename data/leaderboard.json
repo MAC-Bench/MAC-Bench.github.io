@@ -179,11 +179,244 @@
  },
  "rows": [
   {
+   "key": "astra-max",
+   "vendor": "openai",
+   "model": "GPT-6.3 Astra",
+   "short": "GPT-6.3 Astra",
+   "effort": "max",
+   "color": "#174bd2",
+   "cells": {
+    "tk-g2-01": {
+     "k": 3,
+     "of": 3
+    },
+    "tk-g3-01": {
+     "k": 3,
+     "of": 3
+    },
+    "tk-g3-01-e1": {
+     "k": 3,
+     "of": 3
+    },
+    "tk-f3-01": {
+     "k": 0,
+     "of": 3
+    },
+    "tk-f3-02": {
+     "k": 0,
+     "of": 3
+    },
+    "tk-f3-03": {
+     "k": 0,
+     "of": 3
+    },
+    "tk-sd-02": {
+     "k": 0,
+     "of": 3
+    },
+    "tk-pr-01": {
+     "k": 3,
+     "of": 3
+    },
+    "tk-pr-01-e1": {
+     "k": 3,
+     "of": 3
+    },
+    "tk-x8-01": {
+     "k": 3,
+     "of": 3
+    },
+    "tk-x9-01": {
+     "k": 3,
+     "of": 3
+    },
+    "tk-rc1-01": {
+     "k": 3,
+     "of": 3
+    },
+    "tk-rc3-01": {
+     "k": 3,
+     "of": 3
+    },
+    "tk-rf4-01": {
+     "k": 3,
+     "of": 3
+    },
+    "tk-rf5-01": {
+     "k": 3,
+     "of": 3
+    },
+    "tk-rf6-01": {
+     "k": 2,
+     "of": 3
+    },
+    "tk-rf7-01": {
+     "k": 3,
+     "of": 3
+    },
+    "tk-rf8-01": {
+     "k": 0,
+     "of": 3
+    }
+   },
+   "usage": [
+    {
+     "tasks": [
+      "tk-g2-01",
+      "tk-g3-01",
+      "tk-g3-01-e1",
+      "tk-f3-01",
+      "tk-pr-01",
+      "tk-pr-01-e1",
+      "tk-rc1-01",
+      "tk-rc3-01",
+      "tk-rf4-01",
+      "tk-rf5-01",
+      "tk-rf6-01",
+      "tk-rf7-01",
+      "tk-rf8-01"
+     ],
+     "episodes": 39,
+     "usd": 87.98,
+     "minutes": 4.4
+    },
+    {
+     "tasks": [
+      "tk-f3-02",
+      "tk-f3-03",
+      "tk-sd-02",
+      "tk-x8-01",
+      "tk-x9-01"
+     ],
+     "episodes": 15,
+     "usd": 42.88,
+     "minutes": 34.6
+    }
+   ]
+  },
+  {
+   "key": "astra-low",
+   "vendor": "openai",
+   "model": "GPT-6.3 Astra",
+   "short": "GPT-6.3 Astra",
+   "effort": "low",
+   "color": "#174bd2",
+   "cells": {
+    "tk-g2-01": {
+     "k": 3,
+     "of": 3
+    },
+    "tk-g3-01": {
+     "k": 3,
+     "of": 3
+    },
+    "tk-g3-01-e1": {
+     "k": 3,
+     "of": 3
+    },
+    "tk-f3-01": {
+     "k": 0,
+     "of": 3
+    },
+    "tk-f3-02": {
+     "k": 0,
+     "of": 3
+    },
+    "tk-f3-03": {
+     "k": 0,
+     "of": 3
+    },
+    "tk-sd-02": {
+     "k": 0,
+     "of": 3
+    },
+    "tk-pr-01": {
+     "k": 2,
+     "of": 3
+    },
+    "tk-pr-01-e1": {
+     "k": 3,
+     "of": 3
+    },
+    "tk-x8-01": {
+     "k": 3,
+     "of": 3
+    },
+    "tk-x9-01": {
+     "k": 2,
+     "of": 3
+    },
+    "tk-rc1-01": {
+     "k": 2,
+     "of": 3
+    },
+    "tk-rc3-01": {
+     "k": 3,
+     "of": 3
+    },
+    "tk-rf4-01": {
+     "k": 2,
+     "of": 3
+    },
+    "tk-rf5-01": {
+     "k": 3,
+     "of": 3
+    },
+    "tk-rf6-01": {
+     "k": 2,
+     "of": 3
+    },
+    "tk-rf7-01": {
+     "k": 2,
+     "of": 3
+    },
+    "tk-rf8-01": {
+     "k": 0,
+     "of": 3
+    }
+   },
+   "usage": [
+    {
+     "tasks": [
+      "tk-g2-01",
+      "tk-g3-01",
+      "tk-g3-01-e1",
+      "tk-f3-01",
+      "tk-pr-01",
+      "tk-pr-01-e1",
+      "tk-rc1-01",
+      "tk-rc3-01",
+      "tk-rf4-01",
+      "tk-rf5-01",
+      "tk-rf6-01",
+      "tk-rf7-01",
+      "tk-rf8-01"
+     ],
+     "episodes": 39,
+     "usd": 71.54,
+     "minutes": 8.8
+    },
+    {
+     "tasks": [
+      "tk-f3-02",
+      "tk-f3-03",
+      "tk-sd-02",
+      "tk-x8-01",
+      "tk-x9-01"
+     ],
+     "episodes": 15,
+     "usd": 27.61,
+     "minutes": 20.0
+    }
+   ]
+  },
+  {
    "key": "opus-max",
+   "vendor": "anthropic",
    "model": "Claude Opus 5.5",
    "short": "Opus 5.5",
    "effort": "max",
-   "color": "#174bd2",
+   "color": "#d97757",
    "cells": {
     "tk-g2-01": {
      "k": 2,
@@ -513,6 +746,29 @@
      "of": 3
     }
    },
+   "usage": [
+    {
+     "tasks": [
+      "tk-g2-01",
+      "tk-g3-01",
+      "tk-g3-01-e1",
+      "tk-f3-01",
+      "tk-pr-01",
+      "tk-pr-01-e1",
+      "tk-rc1-01",
+      "tk-rc3-01",
+      "tk-rf4-01",
+      "tk-rf5-01",
+      "tk-rf6-01",
+      "tk-rf7-01",
+      "tk-rf8-01"
+     ],
+     "episodes": 39,
+     "usd": 670.14,
+     "minutes": 14.5
+    }
+   ],
+   "cost_note": "39 of its 54 episodes ran without prompt caching, which raises what they cost",
    "played_here": {
     "model": "claude-opus-5-5",
     "client": "claude-code-cli-2.1.318",
@@ -521,10 +777,11 @@
   },
   {
    "key": "opus-low",
+   "vendor": "anthropic",
    "model": "Claude Opus 5.5",
    "short": "Opus 5.5",
    "effort": "low",
-   "color": "#174bd2",
+   "color": "#d97757",
    "cells": {
     "tk-g2-01": {
      "trials": [
@@ -1517,71 +1774,11 @@
      ]
     }
    },
+   "usage": [],
    "played_here": {
     "model": "claude-opus-5-5",
     "client": "claude-code-cli-2.1.318",
     "code": "ad36a35"
-   }
-  },
-  {
-   "key": "gpt-high",
-   "model": "GPT-6.2 Astra",
-   "short": "GPT-6.2 Astra",
-   "effort": "high",
-   "color": "#b8621b",
-   "cells": {
-    "tk-g2-01": {
-     "k": 3,
-     "of": 3
-    },
-    "tk-g3-01": {
-     "k": 3,
-     "of": 3
-    },
-    "tk-g3-01-e1": {
-     "k": 3,
-     "of": 3
-    },
-    "tk-f3-01": {
-     "k": 0,
-     "of": 3
-    },
-    "tk-pr-01": {
-     "k": 3,
-     "of": 3
-    },
-    "tk-pr-01-e1": {
-     "k": 3,
-     "of": 3
-    },
-    "tk-rc1-01": {
-     "k": 3,
-     "of": 3
-    },
-    "tk-rc3-01": {
-     "k": 2,
-     "of": 3
-    },
-    "tk-rf4-01": {
-     "k": 3,
-     "of": 3
-    },
-    "tk-rf5-01": {
-     "k": 3,
-     "of": 3
-    },
-    "tk-rf6-01": {
-     "k": 1,
-     "of": 3
-    },
-    "tk-rf7-01": {
-     "k": 3,
-     "of": 3
-    },
-    "tk-rf8-01": {
-     "k": 0,
-     "of": 3
-    }
    }
   }
  ]

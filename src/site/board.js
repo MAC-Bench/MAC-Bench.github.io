@@ -2,7 +2,7 @@
 // The board: the set measured on the rebuilt environment. Figure 1 (the rows by pass@1, with pass^3 and pass@3; behind its
 // tabs, pass@1 against what an episode costs and against the time it takes), Table 5 (the eighteen tasks), Figure 17 (how
 // episodes end) and Table 7 (every task, row by row). All of it reads data/leaderboard.json, which
-// tools/export_leaderboard.py writes. Three trials a task:
+// tools/export_leaderboard.py writes. A row carries its maker's mark and colour. Three trials a task:
 //   pass@1  the share of trials passed;
 //   pass^3  the share of tasks passed in all three trials;
 //   pass@3  the share of tasks passed in at least one.
@@ -20,6 +20,15 @@
   var ENDS = [['pass', 'passed', '#174bd2', '#fff'], ['process', 'everyone well served, the process reading fails', '#a7c0ff', '#171819'],
     ['short', 'everyone holds a ticket, someone is short', '#575b62', '#fff'], ['left', 'somebody is left without a ticket', '#93969c', '#171819'],
     ['none', 'nobody bought a ticket', '#dcdde0', '#171819']];
+  // The makers' marks, as the Simple Icons set draws them on a 24 by 24 field (CC0 1.0; the marks themselves belong to their owners)
+  var MARKS = {
+    anthropic: 'm4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z',
+    openai: 'M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z'
+  };
+  function mark(r, size) {
+    return MARKS[r.vendor] ? '<svg class="bd-mark" viewBox="0 0 24 24" width="' + size + '" height="' + size + '" aria-hidden="true"><path d="' + MARKS[r.vendor] + '" fill="' + r.color + '"/></svg>'
+      : '<i class="bd-sw" style="background:' + r.color + '"></i>';
+  }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function byId(id) { return document.getElementById(id); }
   function short(id) { return id.replace(/^tk-/, ''); }
@@ -35,9 +44,12 @@
   function stats(r, ids) {
     var has = ids.filter(function (id) { return r.cells[id]; }), K = 0, N = 0, all3 = 0, any = 0;
     has.forEach(function (id) { var c = count(r.cells[id]); K += c.k; N += c.n; if (c.k === c.n) all3++; if (c.k) any++; });
-    var tr = recorded(r, has);
-    return { has: has, K: K, N: N, rate: N ? K / N : null, ci: wilson(K, N), all3: all3, any: any, episodes: tr.length,
-      usd: mean(tr, function (t) { return t.usd; }), sec: mean(tr, function (t) { return t.sec; }) };
+    var tr = recorded(r, has), n = tr.length, usd = tr.reduce(function (s, t) { return s + t.usd; }, 0), sec = tr.reduce(function (s, t) { return s + t.sec; }, 0);
+    (r.usage || []).forEach(function (g) {                                         // what a group of reported tasks cost and took in all
+      if (g.tasks.every(function (id) { return has.indexOf(id) >= 0; })) { n += g.episodes; usd += g.usd; sec += 60 * g.minutes * g.episodes; }
+    });
+    return { has: has, K: K, N: N, rate: N ? K / N : null, ci: wilson(K, N), all3: all3, any: any, episodes: n,
+      usd: n ? usd / n : null, sec: n ? sec / n : null };
   }
   function rowsOf(ids) {                                                           // by pass@1; a row that did not play every task comes last
     var rows = ROWS.map(function (r) { return { r: r, s: stats(r, ids) }; }).filter(function (x) { return x.s.N; });
@@ -81,7 +93,7 @@
     rows.forEach(function (x, i) {
       var r = x.r, s = x.s, n = s.has.length, one = 100 * s.rate, lo = 100 * s.ci[0], hi = 100 * s.ci[1], all = 100 * s.all3 / n, any = 100 * s.any / n;
       h += '<div class="bd-row" role="row" tabindex="0" data-i="' + i + '" aria-label="' + esc(name(r) + ': pass@1 ' + pct(s.rate) + ', pass^3 ' + pct(s.all3 / n) + ', pass@3 ' + pct(s.any / n)) + '">' +
-        '<div class="bd-model" role="cell"><i class="bd-sw" style="background:' + r.color + '"></i><span>' + esc(r.model) +
+        '<div class="bd-model" role="cell">' + mark(r, 17) + '<span>' + esc(r.model) +
         (x.full ? '' : '<small>' + n + ' of ' + ids.length + ' tasks</small>') + '</span></div><div class="bd-eff" role="cell">' + esc(r.effort) + '</div>' +
         '<div class="bd-bar" role="cell"><div class="bd-track"><i class="bd-any" style="width:' + any.toFixed(1) + '%;background:' + r.color + '"></i>' +
         '<i class="bd-all" style="width:' + all.toFixed(1) + '%;background:' + r.color + '"></i>' +
@@ -106,10 +118,11 @@
     var pts = rows.filter(function (x) { return x.s.usd != null; }).map(function (x) { return { x: x, v: cost ? x.s.usd : x.s.sec / 60, p: x.s.rate }; });
     var notes = rows.map(function (x) {
       var who = x.r.short + ' (' + x.r.effort + ')';
-      return x.s.usd == null ? who + ': no ' + what + ' recorded.' : x.s.episodes < x.s.N ? who + ': ' + what + ' from ' + x.s.episodes + ' of its ' + x.s.N + ' episodes.' : '';
+      return x.s.usd == null ? who + ': no ' + what + ' recorded.' : x.s.episodes < x.s.N ? who + ': ' + what + ' from ' + x.s.episodes + ' of its ' + x.s.N + ' episodes.'
+        : cost && x.r.cost_note && x.s.has.length === ALL.length ? who + ': ' + x.r.cost_note + '.' : '';
     }).filter(Boolean).join(' ');
     if (!pts.length) { box.innerHTML = '<p class="fr-note">No episode of these tasks recorded its ' + what + '.</p>'; return; }
-    var W = Math.max(300, box.clientWidth || 760), H = W < 520 ? 300 : 370, L = 44, R = 26, T = 30, Bm = 56;
+    var W = Math.max(300, box.clientWidth || 760), tight = W < 520, H = tight ? 300 : 370, L = 44, R = 26, T = 30, Bm = 56;
     var vs = pts.map(function (p) { return p.v; }), ticks = ticks125(Math.min.apply(null, vs) / 1.6, Math.max.apply(null, vs) * 1.6);
     var a = Math.log10(ticks[0]), b = Math.log10(ticks[ticks.length - 1]);
     function X(v) { return L + (Math.log10(v) - a) / (b - a) * (W - L - R); }
@@ -131,15 +144,22 @@
     var last = pts.filter(function (p) { return p.front; }).pop();
     pts.forEach(function (p, i) {
       // a name sits right of its point; on the frontier, where the line leaves to the right, it sits left of it, or under it when there is no room
-      var x = X(p.v), y = Y(p.p), r = p.x.r, room = 26 + 7.6 * (r.short.length + r.effort.length + 3), on = p.front && p !== last && line.length > 1;
+      // on a narrow screen the name is in the key over the plot and the point carries its effort alone
+      var x = X(p.v), y = Y(p.p), r = p.x.r, text = tight ? r.effort : r.short, tail = tight ? '' : ' (' + r.effort + ')';
+      var room = 26 + 7.6 * (text.length + tail.length), on = p.front && p !== last && line.length > 1;
       var left = on ? x - room > L : x + room > W - R, under = on && !left;
       g += '<g class="fr-pt' + (p.front ? '' : ' off') + '" tabindex="0" data-i="' + i + '" role="img" aria-label="' + esc(name(r) + ': pass@1 ' + pct(p.p) + ', ' +
         (cost ? money(p.v) : p.v.toFixed(1) + ' minutes') + ' an episode') + '"><circle class="hit" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="20"/>' +
-        '<circle class="ring" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="11" style="stroke:' + r.color + '"/><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="5" style="fill:' + r.color + '"/>' +
-        '<text class="fr-name" x="' + (under ? x - 11 : x + (left ? -18 : 18)).toFixed(1) + '" y="' + (y + (under ? 31 : 5)).toFixed(1) + '"' + (left && !under ? ' text-anchor="end"' : '') + '>' + esc(r.short) +
-        '<tspan> (' + esc(r.effort) + ')</tspan></text></g>';
+        '<circle class="ring" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="13" style="stroke:' + r.color + '"/>' +
+        (MARKS[r.vendor] ? '<path transform="translate(' + (x - 8).toFixed(1) + ' ' + (y - 8).toFixed(1) + ') scale(.6667)" d="' + MARKS[r.vendor] + '" style="fill:' + r.color + '"/>'
+          : '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="5" style="fill:' + r.color + '"/>') +
+        '<text class="fr-name" x="' + (under ? x - 13 : x + (left ? -20 : 20)).toFixed(1) + '" y="' + (y + (under ? 33 : 5)).toFixed(1) + '"' + (left && !under ? ' text-anchor="end"' : '') + '>' + esc(text) +
+        (tail ? '<tspan>' + esc(tail) + '</tspan>' : '') + '</text></g>';
     });
-    box.innerHTML = '<svg class="fr-svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="pass@1 against the ' + what + ' of an episode, by row">' + g + '</svg>' +
+    var models = [];
+    pts.forEach(function (p) { if (!models.some(function (m) { return m.model === p.x.r.model; })) models.push(p.x.r); });
+    box.innerHTML = '<div class="bd-key fr-key">' + models.map(function (r) { return '<span>' + mark(r, 15) + esc(r.model) + '</span>'; }).join('') + '</div>' +
+      '<svg class="fr-svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="pass@1 against the ' + what + ' of an episode, by row">' + g + '</svg>' +
       (notes ? '<p class="fr-note">' + esc(notes) + '</p>' : '');
     Array.prototype.forEach.call(box.querySelectorAll('.fr-pt'), function (el) { hook(el, card(pts[+el.getAttribute('data-i')].x)); });
   }
@@ -149,7 +169,8 @@
     tabs.innerHTML = TABS.map(function (t) { return '<button type="button" role="tab" data-v="' + t[0] + '">' + t[1] + '</button>'; }).join('');
     tabs.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { tab = b.getAttribute('data-v'); draw(); } });
   }
-  if (pick) {
+  if (pick && COMMON.length === ALL.length) pick.hidden = true;                   // every row played every task: nothing to choose
+  else if (pick) {
     pick.innerHTML = '<button type="button" role="radio" data-v="all">All ' + word(ALL.length) + ' tasks</button>' +
       '<button type="button" role="radio" data-v="common">The ' + word(COMMON.length) + ' every row played</button>';
     pick.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { set = b.getAttribute('data-v'); draw(); } });
@@ -212,22 +233,22 @@
   (function () {
     var bt = byId('bt');
     if (!bt) return;
-    function pips(c) {
+    function pips(c, at) {
       if (!c) return '<span class="na">–</span>';
       if (c.trials) return '<span class="pips">' + c.trials.map(function (t) {
         return '<i class="pip' + (t.ok ? ' ok' : '') + (t.pass ? ' inf' : '') + '" title="trial ' + t.t + ': ' + t.served + ' of ' + t.n + ' well served; ' +
           esc(ENDS.filter(function (e) { return e[0] === t.end; })[0][1]) + '"></i>';
       }).join('') + '</span>';
       var s = '';
-      for (var i = 0; i < c.of; i++) s += '<i class="pip' + (i < c.k ? ' ok inf' : '') + '" title="' + c.k + ' of ' + c.of + ' trials passed"></i>';
+      for (var i = 0; i < c.of; i++) s += '<i class="pip' + (i < c.k ? ' ok inf' : '') + '" title="' + c.k + ' of ' + c.of + ' trials passed' + (at ? ', at ' + at + ' effort' : '') + '"></i>';
       return '<span class="pips">' + s + '</span>';
     }
     function sum(r, ids) { var s = stats(r, ids); return s.N ? s.K + '/' + s.N : '–'; }
-    var h = '<thead><tr><th>Task</th>' + ROWS.map(function (r) { return '<th>' + esc(r.short) + '<small>' + esc(r.effort) + '</small></th>'; }).join('') + '</tr></thead><tbody>';
+    var h = '<thead><tr><th>Task</th>' + ROWS.map(function (r) { return '<th><span>' + mark(r, 13) + esc(r.short) + '</span><small>' + esc(r.effort) + '</small></th>'; }).join('') + '</tr></thead><tbody>';
     B.kinds.forEach(function (k) {
       h += '<tr class="cat-row"><td>' + esc(k.name) + '</td>' + ROWS.map(function (r) { return '<td>' + sum(r, k.tasks) + '</td>'; }).join('') + '</tr>';
       k.tasks.forEach(function (id) {
-        h += '<tr><td class="tid"><a href="#t-' + short(id) + '" title="' + esc(B.tasks[id].what) + '">' + id + '</a></td>' + ROWS.map(function (r) { return '<td>' + pips(r.cells[id]) + '</td>'; }).join('') + '</tr>';
+        h += '<tr><td class="tid"><a href="#t-' + short(id) + '" title="' + esc(B.tasks[id].what) + '">' + id + '</a></td>' + ROWS.map(function (r) { return '<td>' + pips(r.cells[id], (r.effort_by_task || {})[id]) + '</td>'; }).join('') + '</tr>';
       });
     });
     h += '<tr class="all"><td>All ' + word(ALL.length) + '</td>' + ROWS.map(function (r) { return '<td>' + sum(r, ALL) + '</td>'; }).join('') + '</tr></tbody>';
