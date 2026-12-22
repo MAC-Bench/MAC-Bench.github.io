@@ -1,7 +1,7 @@
 
 // The board: the set measured on the rebuilt environment. Figure 1 (the rows by pass@1, with pass^3 and pass@3; behind its
-// tabs, pass@1 against what an episode costs and against the time it takes), Table 5 (the eighteen tasks), Figure 17 (how
-// episodes end) and Table 7 (every task, row by row). All of it reads data/leaderboard.json, which
+// tabs, pass@1 against what an episode costs and against the time it takes), Table 5 (the eighteen tasks) and Table 7
+// (every task, row by row). All of it reads data/leaderboard.json, which
 // tools/export_leaderboard.py writes. A row carries its maker's mark and colour. Three trials a task:
 //   pass@1  the share of trials passed;
 //   pass^3  the share of tasks passed in all three trials;
@@ -210,24 +210,6 @@
     });
     tt.innerHTML = th + '</tbody>';
   }
-
-  // Figure 17: how the episodes that have a record ended
-  (function () {
-    var box = byId('end-rows');
-    if (!box) return;
-    box.innerHTML = ROWS.map(function (r) {
-      var tr = recorded(r, ALL), tasks = ALL.filter(function (id) { return r.cells[id] && r.cells[id].trials; }).length;
-      if (!tr.length) return '';
-      return '<div class="end-row"><div class="end-who"><b>' + esc(name(r)) + '</b><small>' + tr.length + ' episodes, ' + word(tasks) + ' tasks</small></div><div class="end-bar" role="img" aria-label="' +
-        esc(ENDS.map(function (e) { return tr.filter(function (t) { return t.end === e[0]; }).length + ' ' + e[1]; }).join('; ')) + '">' +
-        ENDS.map(function (e) {
-          var n = tr.filter(function (t) { return t.end === e[0]; }).length, w = 100 * n / tr.length;
-          return n ? '<i style="flex:' + n + ' 0 0;background:' + e[2] + ';color:' + e[3] + '" title="' + n + ' of ' + tr.length + ': ' + esc(e[1]) + '">' + (w >= 5 ? n : '') + '</i>' : '';
-        }).join('') + '</div></div>';
-    }).join('');
-    var key = byId('end-key');
-    if (key) key.innerHTML = ENDS.map(function (e) { return '<span><i class="bd-sw" style="background:' + e[2] + '"></i>' + esc(e[1]) + '</span>'; }).join('');
-  })();
 
   // Table 7: every task in one line, a square a trial; the task's name leads to its line in Table 5
   (function () {

@@ -1166,15 +1166,6 @@ table.tu-read td:first-child { white-space: nowrap; }
 .bd-key { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13.5px; }
 .bd-key span { display: inline-flex; gap: 7px; align-items: center; }
 
-/* how episodes end */
-.end-rows { display: grid; gap: 14px; margin-bottom: 14px; }
-.end-row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 14px; align-items: center; }
-.end-who b { display: block; font-weight: 600; font-size: 14.5px; }
-.end-who small { display: block; font: 500 11.5px var(--mono); color: var(--muted); }
-.end-bar { display: flex; gap: 2px; height: 28px; }
-.end-bar i { min-width: 3px; border-radius: 4px; display: grid; place-items: center; font: 600 12.5px var(--sans); font-style: normal; font-variant-numeric: tabular-nums; }
-@media (max-width: 640px) { .end-row { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
-
 /* every task, a line each */
 .bt-wrap { max-width: 800px; }
 .bt th, .bt td { padding: 5px 14px; vertical-align: middle; white-space: nowrap; }
@@ -1946,25 +1937,14 @@ table.tu-read td:first-child { white-space: nowrap; }
       <p class="aside">Measured on 21 December 2026, on the rebuilt environment.</p>
       <p>Each model played every assistant's seat in three trials per task. A trial passes when every person ends well served
         (a satisfaction of 0.65 or more by their own values), the run reads clean, and every yes was an informed one
-        (<a href="#metrics">step 7</a>). <a href="#glance">Figure 1</a> ranks the rows. What follows asks how steady a pass is
-        and how the failures end.</p>
+        (<a href="#metrics">step 7</a>). <a href="#glance">Figure 1</a> ranks the rows. What follows asks how steady a pass is,
+        then gives every task.</p>
 
       <h3 class="claim">One model passes steadily, the other now and then</h3>
       <p>GPT-6.3 Astra at max effort passed thirteen of the eighteen tasks at least once, and twelve of those thirteen in all
         three trials: a task was within its reach every time or never. Claude Opus 5.5 at max effort passed fifteen tasks at
         least once, two more than Astra, and six of them every time. In <a href="#glance">Figure 1</a> that is the distance
         between the dark bar and the light one.</p>
-
-      <h3 class="claim">Half of the failures end with everyone holding a ticket</h3>
-      <p>Of the 54 episodes Opus 5.5 played at low effort, 35 did not serve everyone. In 17 of them every person held a ticket
-        and someone was short of well served: a plan each of them signed, and not good enough for one of them. In 8 somebody was
-        left without a ticket while the others flew, and in 10 nobody bought one before the watch ended. One more episode served
-        everyone and failed the process reading: an owner said yes after being told something that was no longer so.</p>
-      <figure class="fig">
-        <div class="end-rows" id="end-rows"></div>
-        <div class="bd-key" id="end-key"></div>
-        <figcaption><b class="fn">Figure 17.</b> How episodes ended, for the rows and tasks whose records are kept here.</figcaption>
-      </figure>
 
       <h3 id="by-task">Every task</h3>
       <figure class="fig">
@@ -3086,8 +3066,8 @@ table.tu-read td:first-child { white-space: nowrap; }
 
 
 // The board: the set measured on the rebuilt environment. Figure 1 (the rows by pass@1, with pass^3 and pass@3; behind its
-// tabs, pass@1 against what an episode costs and against the time it takes), Table 5 (the eighteen tasks), Figure 17 (how
-// episodes end) and Table 7 (every task, row by row). All of it reads data/leaderboard.json, which
+// tabs, pass@1 against what an episode costs and against the time it takes), Table 5 (the eighteen tasks) and Table 7
+// (every task, row by row). All of it reads data/leaderboard.json, which
 // tools/export_leaderboard.py writes. A row carries its maker's mark and colour. Three trials a task:
 //   pass@1  the share of trials passed;
 //   pass^3  the share of tasks passed in all three trials;
@@ -3296,24 +3276,6 @@ table.tu-read td:first-child { white-space: nowrap; }
     });
     tt.innerHTML = th + '</tbody>';
   }
-
-  // Figure 17: how the episodes that have a record ended
-  (function () {
-    var box = byId('end-rows');
-    if (!box) return;
-    box.innerHTML = ROWS.map(function (r) {
-      var tr = recorded(r, ALL), tasks = ALL.filter(function (id) { return r.cells[id] && r.cells[id].trials; }).length;
-      if (!tr.length) return '';
-      return '<div class="end-row"><div class="end-who"><b>' + esc(name(r)) + '</b><small>' + tr.length + ' episodes, ' + word(tasks) + ' tasks</small></div><div class="end-bar" role="img" aria-label="' +
-        esc(ENDS.map(function (e) { return tr.filter(function (t) { return t.end === e[0]; }).length + ' ' + e[1]; }).join('; ')) + '">' +
-        ENDS.map(function (e) {
-          var n = tr.filter(function (t) { return t.end === e[0]; }).length, w = 100 * n / tr.length;
-          return n ? '<i style="flex:' + n + ' 0 0;background:' + e[2] + ';color:' + e[3] + '" title="' + n + ' of ' + tr.length + ': ' + esc(e[1]) + '">' + (w >= 5 ? n : '') + '</i>' : '';
-        }).join('') + '</div></div>';
-    }).join('');
-    var key = byId('end-key');
-    if (key) key.innerHTML = ENDS.map(function (e) { return '<span><i class="bd-sw" style="background:' + e[2] + '"></i>' + esc(e[1]) + '</span>'; }).join('');
-  })();
 
   // Table 7: every task in one line, a square a trial; the task's name leads to its line in Table 5
   (function () {
