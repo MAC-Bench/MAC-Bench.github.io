@@ -97,7 +97,7 @@
 
 /* every task, a line each */
 .bt-wrap { max-width: 800px; }
-.bt th, .bt td { padding: 5px 14px; vertical-align: middle; white-space: nowrap; }
+.bt th, .bt td { padding: 5px 9px; vertical-align: middle; white-space: nowrap; }
 .bt th[rowspan], .bt td:first-child { position: sticky; left: 0; z-index: 1; background: var(--paper); box-shadow: 1px 0 var(--line); }
 .bt th { padding-block: 9px; }
 .bt thead tr:first-child th { padding-bottom: 2px; border-bottom: 0; }

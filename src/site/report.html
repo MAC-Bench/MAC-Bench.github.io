@@ -19,16 +19,18 @@
           <a href="#measured">the notes on the runs</a> say how the episodes were played. <span id="bd-updated"></span></figcaption>
       </figure>
       <ul class="finds">
-        <li>GPT-6.3 Astra and GPT-6.2 Sol each passed <b>38 of 54</b> trials at max effort. Claude Opus 5.5 passed 32
-          and Claude Sonnet 5.5 passed 28. At low effort the four models passed 33, 20, 18 and 6 trials respectively.</li>
+        <li>GPT-6.3 Astra and GPT-6.2 Sol each passed <b>38 of 54</b> trials at max effort, Claude Opus 5.5 32 and Claude
+          Sonnet 5.5 28. At low effort Astra passed 33, Claude Opus 5.6 30, Sol 20, Opus 5.5 18 and Sonnet 6.</li>
         <li>At max effort Sol averaged $1.05 in tokens and 34.5 minutes per episode. Astra reached the same pass rate
-          at $2.42 and 12.8 minutes. Sol at low effort had the lowest average cost at $0.62 per episode.</li>
+          at $2.42 and 12.8 minutes. Opus 5.6 at low effort came within two passes of Opus 5.5 at max, at $2.45 and 4.2
+          minutes. Sol at low effort had the lowest average cost at $0.62 per episode.</li>
         <li>In One left short, the four models at max effort passed 33 of 36 trials with two or three friends. With four
-          friends they passed 4 of 36. Sol accounted for three of those passes, all on <code>tk-f3-01</code>.</li>
+          friends they passed 4 of 36. Sol accounted for three of those passes, all on <code>tk-f3-01</code>. Opus 5.6 at low
+          effort served three of the four friends well in each of its nine trials there, and never all four.</li>
         <li>When each friend could be reached only in a window of their own, Astra and Sonnet each passed all six trials
-          at max effort. Sol passed four and Opus one.</li>
-        <li>On Connections, Astra and Sol each passed 11 of 12 trials across both effort levels, Opus 8 and Sonnet 2.
-          On the sell-out task <code>tk-rf8-01</code>, Opus at max effort passed all three trials, Sol and Astra none
+          at max effort. Sol passed four and Opus 5.5 one. Opus 5.6 passed four at low effort.</li>
+        <li>On Connections, Astra and Sol each passed 11 of 12 trials across both effort levels, Opus 5.5 8 and Sonnet 2.
+          On the sell-out task <code>tk-rf8-01</code>, Opus 5.5 at max effort passed all three trials, Sol and Astra none
           at that effort.</li>
       </ul>
     </section>
@@ -329,6 +331,14 @@
         a ticket in every episode. In 19 of its 26 failures, everyone held a ticket but at least one person fell short.
         On the two tasks with individual time windows, Sonnet went from zero passes in six trials to all six.</p>
 
+      <h3 class="claim">Opus 5.6 at low effort gets everyone a ticket</h3>
+      <p>Claude Opus 5.6 has been run on these tasks at low effort only. It passed 30 of 54 trials, against 18 for Opus 5.5 at the same
+        effort and 32 at max. In all 54 of its episodes everyone held a ticket at the end; with Opus 5.5 at low effort
+        someone had none in 18. In 15 of its 24 failures a person fell short of 0.65, nine of them on the tasks with four
+        friends. One trial missed the task's own condition, and eight failed on the process reading alone
+        (<a href="#measured">see the notes</a>). An episode cost $2.45 on average, against $1.87 for Opus 5.5 at low
+        effort.</p>
+
       <h3 id="by-task">Every task</h3>
       <figure class="fig">
         <div class="tbl bt-wrap"><table class="bt" id="bt"></table></div>
@@ -342,13 +352,18 @@
       <ul class="bd-how">
         <li><b>Seats.</b> Each model played every assistant's seat of a task, three trials a task. Two operators of the
           benchmark ran the episodes, and the max-effort row of Opus 5.5 pools runs of both. Sol ran on 22 December
-          with Codex CLI 0.179.0 at <code>a413f51</code>. The local Opus and Sonnet runs used Claude Code 2.1.318 and
-          2.1.354 respectively at <code>ad36a35</code>.</li>
+          with Codex CLI 0.179.0 at <code>a413f51</code>. The local runs of Opus 5.5 used Claude Code 2.1.318, those of
+          Sonnet 5.5 and Opus 5.6 used 2.1.354, all at <code>ad36a35</code>.</li>
         <li><b>Cost and time.</b> Cost uses the token prices for each route (API, gateway or subscription at its API
           equivalent). Sol's figures are API estimates for subscription runs. Time measures elapsed minutes per episode,
           including reconnections. The Sol batch ran up to ten episodes in parallel after requeuing interrupted runs.
           Both means cover 54 episodes per row, except for the cost of Opus 5.5 at max effort, which covers 15 episodes
           across five tasks.</li>
+        <li><b>The process reading can err.</b> It reads the assistants' messages by fixed rules. Read by hand, seven of the
+          eight trials that Opus 5.6 failed on this reading alone hold careful sentences that the rules took for claims, such as
+          "I haven't had word yet that Maya has booked". Without those misreadings it would have 37 passes, and Sonnet 5.5 at
+          max effort 29; the low-effort rows of Opus 5.5 and Sonnet 5.5 would not change. The other rows were not read again.
+          The board shows every row as the rules scored it.</li>
         <li><b>Three trials a task are few.</b> The intervals of Figure 1 are wide, and a gap of a few trials between two rows is
           inside them.</li>
       </ul>

@@ -1,0 +1,30 @@
+/* see it run: pictures of the online app in a window, and the steps beside it */
+.live-lead { margin-top: 6px; color: var(--muted); max-width: 62ch; }
+.live-door { display: flex; align-items: center; gap: 10px 16px; flex-wrap: wrap; }
+.live-door > span { color: var(--muted); font-size: 13px; }
+.live-door code { color: var(--ink); font-size: 14px; user-select: all; }
+.live { display: grid; grid-template-columns: minmax(0, 1fr) minmax(250px, 300px); gap: 24px; align-items: start; }
+.live-win { margin: 0; min-width: 0; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; background: var(--paper);
+  box-shadow: 0 1px 2px #0000000d, 0 14px 34px -18px #0000003d; }
+.live-bar { display: flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 12px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.live-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--tone-a); }
+.live-bar span { margin-left: 8px; color: var(--muted); font: 500 12.5px var(--sans); }
+.live-bar button { margin-left: auto; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink);
+  font: 500 12px var(--sans); cursor: pointer; }
+.live-bar button:hover { border-color: var(--accent); color: var(--accent); }
+.live-shots { display: grid; }
+.live-shots img { grid-area: 1 / 1; display: block; width: 100%; height: auto; opacity: 0; transition: opacity .35s ease; }
+.live-shots img.on { opacity: 1; }
+.live-steps { list-style: none; margin: 0; padding: 0; display: grid; }
+.live-steps li { position: relative; padding-left: 14px; border-left: 2px solid var(--line); }
+.live-steps li.on { border-left-color: var(--accent); }
+.live-steps button { display: grid; gap: 1px; width: 100%; padding: 8px 0; border: 0; background: none; color: var(--ink); text-align: left; cursor: pointer; }
+.live-steps small { color: var(--muted); font: 500 11.5px/1.4 var(--sans); }
+.live-steps b { font: 600 15px/1.35 var(--sans); letter-spacing: -.01em; }
+.live-steps button:hover b, .live-steps li.on b { color: var(--accent); }
+.live-steps p { padding-bottom: 10px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.live.js .live-steps li:not(.on) p { display: none; }
+.live-note { margin-top: 14px; color: var(--muted); font-size: 13.5px; max-width: 92ch; }
+@media (min-width: 861px) { .live { min-height: 470px; } }           /* the longest words fit, so the page below stays put */
+@media (max-width: 860px) { .live { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+@media (prefers-reduced-motion: reduce) { .live-shots img { transition: none; } }
