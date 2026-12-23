@@ -206,3 +206,36 @@
   .mt-grid { gap: 3px; }
   .mt-col i { border-radius: 2px; }
 }
+
+/* the types of task: a card each, a drawing over a name and a sentence (kinds.py) */
+.kds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 4px; }
+.kd { display: grid; gap: 8px; align-content: start; grid-template-rows: auto auto 1fr auto; padding: 14px 16px 16px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); }
+.kd svg { display: block; width: 100%; max-width: 320px; height: auto; margin: 0 auto 4px; }
+.kd h3 { margin: 0; font-size: 18px; }
+.kd p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+.kd .chips a { font-size: 11.5px; padding: 1px 7px; }
+.kds { --bad: #c2452d; --bad-soft: #fcece8; }
+.k-face circle { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+.k-face path { fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linecap: round; }
+.k-face .eye { fill: var(--accent); stroke: none; }
+.k-face.sad circle { fill: var(--bad-soft); stroke: var(--bad); } .k-face.sad path { stroke: var(--bad); } .k-face.sad .eye { fill: var(--bad); }
+.k-face.two circle { fill: var(--grey-t); stroke: var(--ink); } .k-face.two path { stroke: var(--ink); } .k-face.two .eye { fill: var(--ink); }
+.k-plane { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.k-plane.good { stroke: var(--accent); } .k-plane.bad, .k-plane.soft { stroke: var(--tone-c); }
+.k-box { fill: var(--surface); stroke: var(--line); } .k-box.good { fill: var(--accent-soft); stroke: var(--accent-light); }
+.k-t { font: 500 12.5px var(--sans); fill: var(--muted); }
+.k-t.good { fill: var(--accent); font-weight: 600; } .k-t.bad { fill: var(--bad); font-weight: 600; } .k-t.on { fill: #fff; font-weight: 600; }
+.k-t.big { font: 600 16px var(--mono); fill: var(--ink); } .k-t.big.good { fill: var(--accent); } .k-t.big.soft { fill: var(--muted); }
+.k-line { fill: none; stroke: var(--tone-c); stroke-width: 1.6; } .k-line.good { stroke: var(--accent); } .k-line.dark { stroke: var(--ink); }
+.k-tip { fill: var(--tone-c); } .k-tip.good { fill: var(--accent); } .k-tip.dark { fill: var(--ink); }
+.k-pin.good { fill: var(--accent); } .k-pin.dark { fill: var(--ink); }
+.k-tear { fill: none; stroke: var(--bad); stroke-width: 1.8; stroke-linejoin: round; }
+.k-strike { stroke: var(--bad); stroke-width: 2.2; }
+.k-lane { stroke: var(--line); stroke-width: 1.4; } .k-slot { fill: var(--accent); }
+.k-leg { fill: none; stroke: var(--tone-c); stroke-width: 1.6; stroke-dasharray: 4 4; }
+.k-dot { fill: var(--ink); } .k-dot.stop { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
+.k-seat { fill: var(--tone-a); } .k-stamp { fill: var(--paper); stroke: var(--bad); stroke-width: 2; }
+.k-t.stamp { font: 700 14px var(--sans); letter-spacing: .06em; fill: var(--bad); }
+.k-ring { fill: var(--accent-soft); stroke: var(--accent-light); }
+@media (max-width: 960px) { .kds { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .kds { grid-template-columns: minmax(0, 1fr); } }

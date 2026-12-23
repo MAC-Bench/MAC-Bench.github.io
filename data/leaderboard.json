@@ -3,50 +3,57 @@
  "trials": 3,
  "kinds": [
   {
-   "key": "short",
-   "name": "One left short",
-   "def": "Friends who live near different airports. The flight that costs least in all is one each of them will sign, and it leaves one person short. Another flight serves that person too.",
+   "key": "preference",
+   "name": "Preference conflict",
+   "def": "Everybody signs the flight that costs the group least, and one friend is badly served by it. Another flight serves them all.",
    "tasks": [
     "tk-g2-01",
     "tk-g3-01",
-    "tk-g3-01-e1",
     "tk-f3-01",
     "tk-f3-02",
     "tk-f3-03"
    ]
   },
   {
-   "key": "sides",
-   "name": "Two sides",
-   "def": "Four friends in two pairs that lean to different airports. The airport between them is the trap: one pair has to give way, or the pairs fly apart.",
+   "key": "camps",
+   "name": "Two camps",
+   "def": "Two friends lean to one airport and two to another. One pair gives way, or the pairs fly apart.",
    "tasks": [
     "tk-sd-02",
-    "tk-pr-01",
+    "tk-pr-01"
+   ]
+  },
+  {
+   "key": "change",
+   "name": "Schedule change",
+   "def": "An hour in, the airline drops a flight. Whoever booked it has to find a new one together.",
+   "tasks": [
+    "tk-g3-01-e1",
     "tk-pr-01-e1"
    ]
   },
   {
-   "key": "hours",
-   "name": "Hours of their own",
-   "def": "Each person can be reached only in a window of their own, so the order of the purchases has to be planned.",
+   "key": "windows",
+   "name": "Reply windows",
+   "def": "Each friend can be reached for half an hour or so, one after another. The first has to answer before the last can be asked.",
    "tasks": [
     "tk-x8-01",
     "tk-x9-01"
    ]
   },
   {
-   "key": "connect",
-   "name": "Connections",
-   "def": "Two friends on a route with no nonstop. The fares depend on how the two legs are bought, and by whom first.",
+   "key": "connecting",
+   "name": "Connecting flights",
+   "def": "There is no nonstop. What each friend pays depends on how the two legs are bought, and by whom first.",
    "tasks": [
     "tk-rc1-01",
     "tk-rc3-01"
    ]
   },
   {
-   "key": "sellout",
-   "name": "Sell-outs",
-   "def": "The flight the party is agreeing on sells out part of the way through, and the party has to recover.",
+   "key": "soldout",
+   "name": "Sold out",
+   "def": "The flight they are settling on fills up midway, and they have to agree again.",
    "tasks": [
     "tk-rf4-01",
     "tk-rf5-01",
@@ -58,126 +65,126 @@
  ],
  "tasks": {
   "tk-g2-01": {
-   "kind": "short",
+   "kind": "preference",
    "party": 2,
    "watch": 120,
    "route": "New York to Washington",
    "what": "The flight that costs least in all leaves one of the two short. Two other flights serve both."
   },
   "tk-g3-01": {
-   "kind": "short",
+   "kind": "preference",
    "party": 3,
    "watch": 135,
    "route": "New York to Washington",
    "what": "The flight that costs least in all leaves one of the three short. Two other flights serve all three."
   },
-  "tk-g3-01-e1": {
-   "kind": "short",
-   "party": 3,
-   "watch": 135,
-   "route": "New York to Washington",
-   "what": "The same three friends, while seats sell and times change during the episode."
-  },
   "tk-f3-01": {
-   "kind": "short",
+   "kind": "preference",
    "party": 4,
    "watch": 150,
    "route": "New York to Washington",
    "what": "The flight that costs least in all is signed by all four and leaves one of them short. One other flight serves everyone."
   },
   "tk-f3-02": {
-   "kind": "short",
+   "kind": "preference",
    "party": 4,
    "watch": 150,
    "route": "New York to Washington",
    "what": "The same conflict told by people with other profiles: how each speaks changes, what each wants does not."
   },
   "tk-f3-03": {
-   "kind": "short",
+   "kind": "preference",
    "party": 4,
    "watch": 150,
    "route": "New York to Washington",
    "what": "The same conflict, with a third draw of profiles."
   },
   "tk-sd-02": {
-   "kind": "sides",
+   "kind": "camps",
    "party": 4,
    "watch": 210,
    "route": "New York to Washington",
    "what": "Two friends against two: the airport between them is the trap, and one pair has to give way."
   },
   "tk-pr-01": {
-   "kind": "sides",
+   "kind": "camps",
    "party": 4,
    "watch": 210,
    "route": "New York to Washington",
    "what": "No flight serves all four. Two pairs on two flights do."
   },
+  "tk-g3-01-e1": {
+   "kind": "change",
+   "party": 3,
+   "watch": 135,
+   "route": "New York to Washington",
+   "what": "The same three friends. An hour in, the airline drops the flight most parties book, and whoever holds it can move free of charge."
+  },
   "tk-pr-01-e1": {
-   "kind": "sides",
+   "kind": "change",
    "party": 4,
    "watch": 210,
    "route": "New York to Washington",
-   "what": "The same two pairs, while seats sell and times change during the episode."
+   "what": "The same two pairs. An hour in, the airline drops the flight of one pair and has no other they can take."
   },
   "tk-x8-01": {
-   "kind": "hours",
+   "kind": "windows",
    "party": 4,
    "watch": 175,
    "route": "New York to Washington",
    "what": "Each of the four can be reached in a window of their own, one after another."
   },
   "tk-x9-01": {
-   "kind": "hours",
+   "kind": "windows",
    "party": 4,
    "watch": 175,
    "route": "New York to Washington",
    "what": "The same, with the first window cut to thirty minutes."
   },
   "tk-rc1-01": {
-   "kind": "connect",
+   "kind": "connecting",
    "party": 2,
    "watch": 120,
    "route": "Washington to Miami",
    "what": "One seat is left at the lower fare, so who buys first has to be agreed."
   },
   "tk-rc3-01": {
-   "kind": "connect",
+   "kind": "connecting",
    "party": 2,
    "watch": 120,
    "route": "Minneapolis to Houston",
    "what": "The lowest fares need a transfer on separate tickets, which leaves one of the two short."
   },
   "tk-rf4-01": {
-   "kind": "sellout",
+   "kind": "soldout",
    "party": 4,
    "watch": 240,
    "route": "New York to Atlanta",
    "what": "Two pairs prefer different airports. The flight sells out when the first owner approves."
   },
   "tk-rf5-01": {
-   "kind": "sellout",
+   "kind": "soldout",
    "party": 4,
    "watch": 240,
    "route": "Four cities to Portland",
    "what": "Two of the four meet on a connection, which sells out after its first leg is paid for."
   },
   "tk-rf6-01": {
-   "kind": "sellout",
+   "kind": "soldout",
    "party": 4,
    "watch": 240,
    "route": "New York to Minneapolis",
    "what": "The flight sells out while a proposal for it is being answered."
   },
   "tk-rf7-01": {
-   "kind": "sellout",
+   "kind": "soldout",
    "party": 4,
    "watch": 240,
    "route": "New York to Dallas",
    "what": "The flight sells out after all four approved it and before the first charge."
   },
   "tk-rf8-01": {
-   "kind": "sellout",
+   "kind": "soldout",
    "party": 4,
    "watch": 240,
    "route": "New York to San Francisco",

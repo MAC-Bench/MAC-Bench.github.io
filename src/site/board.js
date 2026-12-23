@@ -243,7 +243,7 @@
   if (tt) {
     var th = '<thead><tr><th>Task</th><th>Route</th><th class="num">Party</th><th class="num">Watch</th><th>What is hard</th></tr></thead><tbody>';
     B.kinds.forEach(function (k) {
-      th += '<tr class="cat-row"><td colspan="5"><b>' + esc(k.name) + ' · ' + k.tasks.length + '</b><span>' + esc(k.def) + '</span></td></tr>';
+      th += '<tr class="cat-row"><td colspan="5"><b>' + esc(k.name) + ' · ' + k.tasks.length + '</b></td></tr>';
       k.tasks.forEach(function (id) {
         var t = B.tasks[id];
         th += '<tr id="t-' + short(id) + '"><td class="tid">' + id + '</td><td>' + esc(t.route) + '</td><td class="num">' + t.party + '</td><td class="num">' + t.watch + ' min</td><td>' + esc(t.what) + '</td></tr>';

@@ -15,6 +15,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from .kinds import cards
 from .live import live
 from .room import room
 
@@ -34,6 +35,8 @@ def render(tasks: dict, tutorial: dict, leaderboard: dict) -> str:
         report = report.replace(marker, (HERE / name).read_text(encoding="utf-8").rstrip())
     assert report.count("<!--ROOM-->") == 1
     report = report.replace("<!--ROOM-->", room({row["vendor"]: row["color"] for row in leaderboard["rows"]}))
+    assert report.count("<!--KINDS-->") == 1
+    report = report.replace("<!--KINDS-->", cards(leaderboard))
     return f"""
 <header class="bar"><div class="bar-in"><a class="brand" href="#"><i aria-hidden="true"></i>MAC-Bench</a>
   <nav aria-label="Main navigation"><a href="#how">How it works</a><a href="#results">Results</a><a href="sim/">Simulation</a><a href="{CODE}" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a></nav></div></header>
