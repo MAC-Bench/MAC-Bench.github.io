@@ -16,19 +16,21 @@
           once. To pass, a trial must meet the task's ending conditions, serve every person well, have a clean record and
           obtain informed approval for every purchase. The frontiers plot pass@1 against the average token cost and
           wall-clock time per episode. <a href="#metrics">Metrics</a> defines each measure, and
-          <a href="#measured">the notes on the runs</a> say how the episodes were played. <span id="bd-updated"></span></figcaption>
+          <a href="#measured">the notes on the runs</a> say how the episodes were played. † Read with a scoring rule corrected on
+          23 December; the other rows still stand as the earlier rule read them
+          (<a href="#reread">what changed</a>). <span id="bd-updated"></span></figcaption>
       </figure>
       <ul class="finds">
         <li>GPT-6.3 Astra and GPT-6.2 Sol each passed <b>38 of 54</b> trials at max effort, Claude Opus 5.5 32 and Claude
-          Sonnet 5.5 28. At low effort Astra passed 33, Claude Opus 5.6 30, Sol 20, Opus 5.5 18 and Sonnet 6.</li>
+          Sonnet 5.5 28. At low effort Claude Opus 5.6 passed 37†, Astra 33, Sol 20, Opus 5.5 18 and Sonnet 6.</li>
         <li>At max effort Sol averaged $1.05 in tokens and 34.5 minutes per episode. Astra reached the same pass rate
-          at $2.42 and 12.8 minutes. Opus 5.6 at low effort came within two passes of Opus 5.5 at max, at $2.45 and 4.2
+          at $2.42 and 12.8 minutes. Opus 5.6 at low effort passed one trial fewer than both, at $2.45 and 4.2
           minutes. Sol at low effort had the lowest average cost at $0.62 per episode.</li>
         <li>In One left short, the four models at max effort passed 33 of 36 trials with two or three friends. With four
           friends they passed 4 of 36. Sol accounted for three of those passes, all on <code>tk-f3-01</code>. Opus 5.6 at low
-          effort served three of the four friends well in each of its nine trials there, and never all four.</li>
+          effort passed all nine trials with two or three friends. With four it served three of them well in every trial, and never all four.</li>
         <li>When each friend could be reached only in a window of their own, Astra and Sonnet each passed all six trials
-          at max effort. Sol passed four and Opus 5.5 one. Opus 5.6 passed four at low effort.</li>
+          at max effort. Sol passed four and Opus 5.5 one. Opus 5.6 passed all six at low effort.</li>
         <li>On Connections, Astra and Sol each passed 11 of 12 trials across both effort levels, Opus 5.5 8 and Sonnet 2.
           On the sell-out task <code>tk-rf8-01</code>, Opus 5.5 at max effort passed all three trials, Sol and Astra none
           at that effort.</li>
@@ -332,11 +334,11 @@
         On the two tasks with individual time windows, Sonnet went from zero passes in six trials to all six.</p>
 
       <h3 class="claim">Opus 5.6 at low effort gets everyone a ticket</h3>
-      <p>Claude Opus 5.6 has been run on these tasks at low effort only. It passed 30 of 54 trials, against 18 for Opus 5.5 at the same
-        effort and 32 at max. In all 54 of its episodes everyone held a ticket at the end; with Opus 5.5 at low effort
-        someone had none in 18. In 15 of its 24 failures a person fell short of 0.65, nine of them on the tasks with four
-        friends. One trial missed the task's own condition, and eight failed on the process reading alone
-        (<a href="#measured">see the notes</a>). An episode cost $2.45 on average, against $1.87 for Opus 5.5 at low
+      <p>Claude Opus 5.6 has been run on these tasks at low effort only. It passed 37 of 54 trials†, against 18 for Opus 5.5 at the same
+        effort and 32 at max. It passed 15 tasks at least once and 9 in all three trials. In all 54 of its episodes everyone held a ticket at the end; with Opus 5.5 at low effort
+        someone had none in 18. In 15 of its 17 failures a person fell short of 0.65, nine of them on the tasks with four
+        friends. One trial missed the task's own condition, and one failed because a person approved without being fully
+        informed. An episode cost $2.45 on average, against $1.87 for Opus 5.5 at low
         effort.</p>
 
       <h3 id="by-task">Every task</h3>
@@ -345,7 +347,7 @@
         <figcaption><span class="keyrow"><span><i class="pip ok inf"></i>passed</span><span><i class="pip ok"></i>everyone well served, the process reading fails</span>
           <span><i class="pip"></i>not passed</span></span><br>
           <b class="fn">Table 4.</b> One square a trial; beside a kind, the trials passed. A task's name leads to its line in
-          <a href="#tasks">Table 1</a>.</figcaption>
+          <a href="#tasks">Table 1</a>. † Read with <a href="#reread">the corrected rule</a>.</figcaption>
       </figure>
 
       <h3 id="measured">How these were measured</h3>
@@ -359,11 +361,14 @@
           including reconnections. The Sol batch ran up to ten episodes in parallel after requeuing interrupted runs.
           Both means cover 54 episodes per row, except for the cost of Opus 5.5 at max effort, which covers 15 episodes
           across five tasks.</li>
-        <li><b>The process reading can err.</b> It reads the assistants' messages by fixed rules. Read by hand, seven of the
-          eight trials that Opus 5.6 failed on this reading alone hold careful sentences that the rules took for claims, such as
-          "I haven't had word yet that Maya has booked". Without those misreadings it would have 37 passes, and Sonnet 5.5 at
-          max effort 29; the low-effort rows of Opus 5.5 and Sonnet 5.5 would not change. The other rows were not read again.
-          The board shows every row as the rules scored it.</li>
+        <li id="reread"><b>† One scoring rule was corrected on 23 December.</b> Fixed rules read the assistants' messages for claims that
+          the record does not support. They took careful sentences such as "I haven't had word yet that Maya has booked" for a
+          claim that Maya had booked. The corrected rule (<code>0624c45</code>) reads them as what they are. Only the reading
+          of the stored messages changed; no episode was played again. So far only the row of Opus 5.6 has been read again,
+          which took it from 30 passes to 37. Read with the corrected rule, Sonnet 5.5 at max effort would have 29 passes in place of 28,
+          the low-effort rows of Opus 5.5 and Sonnet 5.5 would not change, and each row of Sol could gain one pass at most.
+          The effect on Astra and on 39 of the trials of Opus 5.5 at max effort is not known yet. The other rows will be
+          read again together.</li>
         <li><b>Three trials a task are few.</b> The intervals of Figure 1 are wide, and a gap of a few trials between two rows is
           inside them.</li>
       </ul>

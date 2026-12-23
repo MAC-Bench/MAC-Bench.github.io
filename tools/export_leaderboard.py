@@ -15,6 +15,9 @@ task asks. A row's trials come from two places:
 
 For one row a task is one or the other, never both.
 
+A row whose stored episodes were read again with a later state of the scoring rules says so in the source file (`reread`: the
+day), and the page marks it until every row is read by the same rules.
+
 Of an episode only this leaves its record: how many people it had, how many held a ticket and how many were well served,
 whether the run reads clean and every yes was an informed one, how it ended, how long it took, what its tokens come to at
 list price, and how many calls it made. No flight, no name and no word of a conversation is written.
@@ -149,7 +152,7 @@ def main() -> None:
             assert all("k" in cells.get(t, {}) for t in group["tasks"]), f"{row['key']}: usage is reported for reported tasks"
             assert group["episodes"] == len(group["tasks"]) * source["trials"], f"{row['key']}: every trial of the group is counted"
         out["usage"] = row.get("reported_usage") or []
-        for key in ("effort_by_task", "cost_note"):
+        for key in ("effort_by_task", "cost_note", "reread"):
             if key in row:
                 out[key] = row[key]
         if seats:

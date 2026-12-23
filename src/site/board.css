@@ -26,6 +26,7 @@
   background: linear-gradient(var(--ink), var(--ink)) center / 100% 1.5px no-repeat; }
 .k-one::after { content: ""; position: absolute; left: 50%; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: var(--ink); }
 .bd-model { display: flex; gap: 9px; align-items: center; min-width: 0; font-weight: 600; font-size: 14.5px; line-height: 1.3; }
+.bd-re { margin-left: 2px; font-size: .75em; line-height: 0; color: var(--muted); }
 .bd-model small { display: block; font: 500 11.5px var(--mono); color: var(--muted); }
 .bd-eff { font-size: 13.5px; color: var(--muted); }
 .bd-bar { padding-right: 50px; min-width: 0; }

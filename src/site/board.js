@@ -34,6 +34,7 @@
   function byId(id) { return document.getElementById(id); }
   function short(id) { return id.replace(/^tk-/, ''); }
   function name(r) { return r.short + ' · ' + r.effort; }
+  function dagger(r) { return r.reread ? '<sup class="bd-re">†</sup>' : ''; }                // a row read with the corrected rule, while others are not yet
   function count(c) { return c.trials ? { k: c.trials.filter(function (t) { return t.pass; }).length, n: c.trials.length } : { k: c.k, n: c.of }; }
   function recorded(r, ids) { var out = []; ids.forEach(function (id) { var c = r.cells[id]; if (c && c.trials) out = out.concat(c.trials); }); return out; }
   function mean(xs, f) { return xs.length ? xs.reduce(function (s, x) { return s + f(x); }, 0) / xs.length : null; }
@@ -80,7 +81,7 @@
   }
   function card(x) {
     var s = x.s, n = s.has.length;
-    return '<b>' + esc(name(x.r)) + '</b><span>pass@1<em>' + pct(s.rate) + ' · ' + s.K + '/' + s.N + '</em></span>' +
+    return '<b>' + esc(name(x.r)) + '</b>' + (x.r.reread ? '<span class="sub">† read with the corrected rule</span>' : '') + '<span>pass@1<em>' + pct(s.rate) + ' · ' + s.K + '/' + s.N + '</em></span>' +
       '<span>95% interval<em>' + Math.round(100 * s.ci[0]) + ' to ' + Math.round(100 * s.ci[1]) + '%</em></span>' +
       '<span>pass^3<em>' + pct(s.all3 / n) + ' · ' + s.all3 + '/' + n + '</em></span><span>pass@3<em>' + pct(s.any / n) + ' · ' + s.any + '/' + n + '</em></span>' +
       (s.usd == null ? '' : '<span>cost / episode<em>' + money(s.usd) + '</em></span>' + (s.priced < s.N ? '<span class="sub">cost: ' + s.priced + ' of ' + s.N + ' episodes</span>' : '')) +
@@ -96,7 +97,7 @@
     rows.forEach(function (x, i) {
       var r = x.r, s = x.s, n = s.has.length, one = 100 * s.rate, lo = 100 * s.ci[0], hi = 100 * s.ci[1], all = 100 * s.all3 / n, any = 100 * s.any / n;
       h += '<div class="bd-row" role="row" tabindex="0" data-i="' + i + '" aria-label="' + esc(name(r) + ': pass@1 ' + pct(s.rate) + ', pass^3 ' + pct(s.all3 / n) + ', pass@3 ' + pct(s.any / n)) + '">' +
-        '<div class="bd-model" role="cell">' + mark(r, 17) + '<span>' + esc(r.model) +
+        '<div class="bd-model" role="cell">' + mark(r, 17) + '<span>' + esc(r.model) + dagger(r) +
         (x.full ? '' : '<small>' + n + ' of ' + ids.length + ' tasks</small>') + '</span></div><div class="bd-eff" role="cell">' + esc(r.effort) + '</div>' +
         '<div class="bd-bar" role="cell"><div class="bd-track"><i class="bd-any" style="width:' + any.toFixed(1) + '%;background:' + r.color + '"></i>' +
         '<i class="bd-all" style="width:' + all.toFixed(1) + '%;background:' + r.color + '"></i>' +
@@ -121,7 +122,7 @@
     var pts = rows.filter(function (x) { return (cost ? x.s.usd : x.s.sec) != null; }).map(function (x) { return { x: x, v: cost ? x.s.usd : x.s.sec / 60, p: x.s.rate }; });
     var notes = rows.map(function (x) {
       var who = x.r.short + ' (' + x.r.effort + ')', had = cost ? x.s.priced : x.s.timed;
-      return !had ? who + ': no ' + what + ' recorded.' : had < x.s.N ? who + ': ' + what + ' from ' + had + ' of its ' + x.s.N + ' episodes.' : '';
+      return (x.r.reread ? '† ' + who + ': read with the corrected rule. ' : '') + (!had ? who + ': no ' + what + ' recorded.' : had < x.s.N ? who + ': ' + what + ' from ' + had + ' of its ' + x.s.N + ' episodes.' : '');
     }).filter(Boolean).join(' ');
     if (!pts.length) { box.innerHTML = '<p class="fr-note">No episode of these tasks recorded its ' + what + '.</p>'; return; }
     var W = Math.max(300, box.clientWidth || 760), tight = W < 520, H = tight ? 330 : 400, L = 44, R = 26, T = 30, Bm = 56;
@@ -160,7 +161,7 @@
     function layNames() {
       var boxes = [], bad = 0;
       pts.forEach(function (p) {
-        var r = p.x.r, x = p.cx, y = p.cy, text = r.short, tail = ' (' + r.effort + ')';
+        var r = p.x.r, x = p.cx, y = p.cy, text = r.short, tail = ' (' + r.effort + ')' + (r.reread ? '†' : '');
         var w = wide(text, 600) + wide(tail, 400) + 6, d = 20, on = p.front && p !== last && segs.length;
         var spots = { right: [x + d, y - 10, 'start', x + d, y + 5], left: [x - d - w, y - 10, 'end', x - d, y + 5],
           under: [x - w / 2, y + 19, 'middle', x, y + 33], over: [x - w / 2, y - 33, 'middle', x, y - 20],
@@ -274,7 +275,7 @@
     });
     function cells(f) { return ROWS.map(function (r, i) { return '<td' + (first[i] ? ' class="g"' : '') + '>' + f(r) + '</td>'; }).join(''); }
     var h = '<thead><tr><th rowspan="2">Task</th>' + groups.map(function (g) { return '<th class="g" colspan="' + g.n + '"><span>' + mark(g.r, 13) + esc(g.r.short) + '</span></th>'; }).join('') + '</tr><tr>' +
-      ROWS.map(function (r, i) { return '<th class="eff' + (first[i] ? ' g' : '') + '" aria-label="' + esc(name(r)) + '">' + esc(r.effort) + '</th>'; }).join('') + '</tr></thead><tbody>';
+      ROWS.map(function (r, i) { return '<th class="eff' + (first[i] ? ' g' : '') + '" aria-label="' + esc(name(r)) + '">' + esc(r.effort) + dagger(r) + '</th>'; }).join('') + '</tr></thead><tbody>';
     B.kinds.forEach(function (k) {
       h += '<tr class="cat-row"><td>' + esc(k.name) + '</td>' + cells(function (r) { return sum(r, k.tasks); }) + '</tr>';
       k.tasks.forEach(function (id) {
