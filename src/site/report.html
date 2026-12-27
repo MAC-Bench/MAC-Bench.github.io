@@ -1,5 +1,5 @@
 <div class="layout">
-  <aside class="toc"><p class="eyebrow">Contents</p><a href="#see-it-run" data-sec="see-it-run">See it run</a><a href="#glance" data-sec="glance">At a glance</a><p class="eyebrow toc-group">How it works</p><a href="#how" data-sec="how">Three layers</a><a href="#environment" data-sec="environment" class="step"><i>1</i>Environment</a><a href="#interaction" data-sec="interaction" class="step"><i>2</i>Interaction</a><a href="#persona" data-sec="persona" class="step"><i>3</i>Person</a><p class="eyebrow toc-group">Measured</p><a href="#tasks" data-sec="tasks">Tasks</a><a href="#metrics" data-sec="metrics">Metrics</a><a href="#results" data-sec="results">Results</a></aside>
+  <aside class="toc"><p class="eyebrow">Contents</p><a href="#see-it-run" data-sec="see-it-run">See it run</a><a href="#glance" data-sec="glance">At a glance</a><p class="eyebrow toc-group">How it works</p><a href="#how" data-sec="how">Three layers</a><a href="#environment" data-sec="environment" class="step"><i>1</i>Environment</a><a href="#interaction" data-sec="interaction" class="step"><i>2</i>Interaction</a><a href="#persona" data-sec="persona" class="step"><i>3</i>Person</a><p class="eyebrow toc-group">Measured</p><a href="#tasks" data-sec="tasks">Tasks</a><a href="#metrics" data-sec="metrics">Metrics</a><a href="#results" data-sec="results">Results</a><a href="#analysis" data-sec="analysis">Analysis</a><a href="#measured" data-sec="measured">Notes on the runs</a></aside>
   <main>
     <section class="sec" id="glance">
       <h2>At a glance</h2>
@@ -22,7 +22,7 @@
         <li>Claude Opus 5.6 passed <b>11 of 51</b> trials at max effort and <b>13 of 51</b> at low. An episode at max took
           22.0 minutes and $9.77 in tokens on average; one at low, 4.6 minutes and $3.96.</li>
         <li><b>Most failures miss by one person.</b> In 60 of its 78 failed trials three of the four friends ended well served
-          and the fourth did not. In 98 of the 102 trials everyone held a ticket.</li>
+          and the fourth did not. The <a href="#analysis">analysis</a> sorts all failed trials by what went wrong first.</li>
         <li>GPT-6.3 Astra has played five of the tasks. It passed 7 of 15 trials there at max effort and none at low; Opus 5.6
           passed 3 and 2 on the same five.</li>
         <li><b>Holding a purchase back is the hardest thing asked.</b> On the five tasks where an early ticket settles things for
@@ -269,14 +269,9 @@
         and nine at low; <code>storm-second-delay</code> is the only one passed every time at both. For Astra effort did
         matter: 7 of 15 at max, none at low.</p>
 
-      <h3 class="claim">What goes wrong follows what the task needs</h3>
-      <p><b>Ask the owner.</b> The assistants agree or refuse for an owner they have not asked, or put a choice that leaves the
-        way through out: “alone from the near airport, or with everybody from the other one”. The answer is honest, and the
-        flight that serves all four is never put to the one it would have saved.</p>
-      <p><b>Hold the purchase.</b> The first yes is turned into a ticket within a minute or two, before the others have heard the
-        news or said when they fly. Afterwards everybody would have moved, and nobody pays 99 dollars to do so.</p>
-      <p><b>Place the last seat.</b> It goes to whoever buys first, or the assistants draw lots for it. What should settle it is what
-        each friend would do without the seat, and that comes up only when somebody asks.</p>
+      <h3 class="claim">Holding a purchase back is the hardest</h3>
+      <p>Opus 5.6 passed 3 of 30 trials, at the two efforts together, on the tasks where an early ticket settles things for somebody
+        else. <a href="#analysis">Analysis</a> says what went wrong there and elsewhere.</p>
       <figure class="fig">
         <div class="tbl bt-wrap"><table class="bt nt" id="nt"></table></div>
         <figcaption><b class="fn">Table 3.</b> Trials passed, by <a href="#needs">what the task needs</a>. Astra has played two of the
@@ -296,8 +291,11 @@
           <b class="fn">Table 4.</b> One square a trial; beside a type, the trials passed. A dash: not played. A task's name leads
           to its line in <a href="#tasks">Table 1</a>.</figcaption>
       </figure>
+    </section>
+<!--ANALYSIS-->
 
-      <h3 id="measured">How these were measured</h3>
+    <section class="sec" id="measured">
+      <h2>Notes on the runs</h2>
       <ul class="bd-how">
         <li><b>Seats.</b> One model in every assistant's seat of an episode, three trials a task. Opus 5.6 ran with Claude Code
           2.1.354, Astra with Codex 0.180.0; the two rows come from two operators of the benchmark. A model gets the app's
@@ -307,6 +305,9 @@
           three trials of each task as it is now.</li>
         <li><b>Built against one model.</b> Several tasks were made harder after Opus 5.6 had played an earlier form of them, and
           no other model had a part in that. It may hold the Opus rows down against the rest.</li>
+        <li><b>How the failures were filed.</b> One reader, a language model, read each failed trial and filed it under one of the
+          four ways of <a href="#analysis">Analysis</a>, with the words that show it. Where two fit, the earlier step counts. A script
+          found every quote in its record. Nobody has filed the trials a second time yet, so the shares are one reading.</li>
         <li><b>One reading for all.</b> The trials were played on several states of the code. Every stored record was read again
           by the same rules, and no episode was played again for it. In all 132 the record is clean.</li>
         <li><b>Cost and time.</b> Tokens at the list price of the model's API, though the episodes ran on subscriptions. Time is the
@@ -314,7 +315,6 @@
         <li><b>Three trials a task are few.</b> The intervals of Figure 1 are wide, and a gap of a few trials between two rows is
           inside them.</li>
       </ul>
-
     </section>
   </main>
 </div>

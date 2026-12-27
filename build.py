@@ -146,19 +146,21 @@ def main() -> None:
 
 def site() -> None:
     """index.html: the one-page site (src/site/), from data/leaderboard.json (the board and the results), data/tutorial.json
-    (the figures of the three layers)."""
+    (the figures of the three layers) and data/analysis.json (why trials failed)."""
     from src.site.page import render
     tutorial = json.loads((HERE / "data" / "tutorial.json").read_text(encoding="utf-8"))
     board = json.loads((HERE / "data" / "leaderboard.json").read_text(encoding="utf-8"))
     kinds = [task for kind in board["kinds"] for task in kind["tasks"]]
     assert sorted(kinds) == sorted(board["tasks"]) and all(set(row["cells"]) <= set(kinds) for row in board["rows"]), "the board is of one set"
-    body = render(tutorial, board)
+    failures = json.loads((HERE / "data" / "analysis.json").read_text(encoding="utf-8"))
+    assert failures["failed"] == sum(not t["pass"] for row in board["rows"] for cell in row["cells"].values() for t in cell["trials"]), "the analysis is of this board: run tools/export_analysis.py"
+    body = render(tutorial, board, failures)
     check = Balance()
     check.feed(body)
     assert not check.errors and not check.stack, (check.errors[:3], check.stack)
     ids = re.findall(r'\sid="([^"{}+]+)"', body)
     assert len(ids) == len(set(ids)), [x for x in ids if ids.count(x) > 1]
-    css = "\n".join((SRC / "site" / name).read_text(encoding="utf-8") for name in ("site.css", "live.css", "report.css", "persona.css", "tutorial.css", "board.css"))
+    css = "\n".join((SRC / "site" / name).read_text(encoding="utf-8") for name in ("site.css", "live.css", "report.css", "persona.css", "tutorial.css", "board.css", "analysis.css"))
     js = "\n".join((SRC / "site" / name).read_text(encoding="utf-8") for name in ("site.js", "live.js", "tutorial.js", "board.js"))
     description = ("A benchmark of flight booking in which every traveller has an agent of their own, and the agents have to "
                    "agree on one plan for the whole party.")

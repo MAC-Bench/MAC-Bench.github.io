@@ -265,4 +265,4 @@ table.tu-read td:first-child { white-space: nowrap; }
 
 /* the bar keeps to one line on a phone */
 .bar nav a { white-space: nowrap; }
-@media (max-width: 520px) { .bar nav a[href="#results"] { display: none; } .bar nav { gap: 14px; } }
+@media (max-width: 520px) { .bar nav a[href="#results"], .bar nav a[href="#analysis"] { display: none; } .bar nav { gap: 14px; } }
