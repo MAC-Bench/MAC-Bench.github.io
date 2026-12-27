@@ -1,8 +1,10 @@
 
-// The board: the set measured on the rebuilt environment. Figure 1 (the rows by pass@1, with pass^3 and pass@3; behind its
-// tabs, pass@1 against what an episode costs and against the time it takes), Table 1 (the eighteen tasks), Figure 11
-// (what the measures count) and Table 4 (every task, row by row). All of it reads data/leaderboard.json, which
-// tools/export_leaderboard.py writes. A row carries its maker's mark and colour. Three trials a task:
+// The board. Figure 1 (the rows by pass@1, with pass^3 and pass@3; behind its tabs, pass@1 against what an episode costs and
+// against the time it takes), Table 1 (the tasks), Figure 8 (what the measures count), Figure 9 (how many of the four each
+// trial served), Table 3 (what the tasks need, row by row) and Table 4 (every task, row by row). All of it reads
+// data/leaderboard.json, which tools/export_leaderboard.py writes. A row carries its maker's mark and colour, and may have
+// played some of the tasks only: it is then marked, stands last, and is set beside the others on the tasks they share.
+// Three trials a task:
 //   pass@1  the share of trials passed;
 //   pass^3  the share of tasks passed in all three trials;
 //   pass@3  the share of tasks passed in at least one.
@@ -32,12 +34,9 @@
   }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function byId(id) { return document.getElementById(id); }
-  function short(id) { return id.replace(/^tk-/, ''); }
   function name(r) { return r.short + ' · ' + r.effort; }
-  function dagger(r) { return r.reread ? '<sup class="bd-re">†</sup>' : ''; }                // a row read with the corrected rule, while others are not yet
-  function count(c) { return c.trials ? { k: c.trials.filter(function (t) { return t.pass; }).length, n: c.trials.length } : { k: c.k, n: c.of }; }
-  function recorded(r, ids) { var out = []; ids.forEach(function (id) { var c = r.cells[id]; if (c && c.trials) out = out.concat(c.trials); }); return out; }
-  function mean(xs, f) { return xs.length ? xs.reduce(function (s, x) { return s + f(x); }, 0) / xs.length : null; }
+  function count(c) { return { k: c.trials.filter(function (t) { return t.pass; }).length, n: c.trials.length }; }
+  function played(r, ids) { var out = []; ids.forEach(function (id) { if (r.cells[id]) out = out.concat(r.cells[id].trials); }); return out; }
   function wilson(k, n) {
     if (!n) return [0, 0];
     var z = 1.96, p = k / n, d = 1 + z * z / n, c = (p + z * z / (2 * n)) / d, h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d;
@@ -46,14 +45,8 @@
   function stats(r, ids) {
     var has = ids.filter(function (id) { return r.cells[id]; }), K = 0, N = 0, all3 = 0, any = 0;
     has.forEach(function (id) { var c = count(r.cells[id]); K += c.k; N += c.n; if (c.k === c.n) all3++; if (c.k) any++; });
-    var tr = recorded(r, has), priced = tr.length, timed = tr.length, usd = tr.reduce(function (s, t) { return s + t.usd; }, 0), sec = tr.reduce(function (s, t) { return s + t.sec; }, 0);
-    (r.usage || []).forEach(function (g) {                                         // what a group of reported tasks cost and took in all, where that is given
-      if (!g.tasks.every(function (id) { return has.indexOf(id) >= 0; })) return;
-      if (g.usd != null) { priced += g.episodes; usd += g.usd; }
-      if (g.minutes != null) { timed += g.episodes; sec += 60 * g.minutes * g.episodes; }
-    });
-    return { has: has, K: K, N: N, rate: N ? K / N : null, ci: wilson(K, N), all3: all3, any: any, priced: priced, timed: timed,
-      usd: priced ? usd / priced : null, sec: timed ? sec / timed : null };
+    var tr = played(r, has), usd = tr.reduce(function (s, t) { return s + t.usd; }, 0), sec = tr.reduce(function (s, t) { return s + t.sec; }, 0);
+    return { has: has, K: K, N: N, rate: N ? K / N : null, ci: wilson(K, N), all3: all3, any: any, usd: N ? usd / N : null, sec: N ? sec / N : null };
   }
   function rowsOf(ids) {                                                           // by pass@1; a row that did not play every task comes last
     var rows = ROWS.map(function (r) { return { r: r, s: stats(r, ids) }; }).filter(function (x) { return x.s.N; });
@@ -81,11 +74,10 @@
   }
   function card(x) {
     var s = x.s, n = s.has.length;
-    return '<b>' + esc(name(x.r)) + '</b>' + (x.r.reread ? '<span class="sub">† read with the corrected rule</span>' : '') + '<span>pass@1<em>' + pct(s.rate) + ' · ' + s.K + '/' + s.N + '</em></span>' +
+    return '<b>' + esc(name(x.r)) + '</b>' + (x.full ? '' : '<span class="sub">on ' + n + ' of the tasks</span>') + '<span>pass@1<em>' + pct(s.rate) + ' · ' + s.K + '/' + s.N + '</em></span>' +
       '<span>95% interval<em>' + Math.round(100 * s.ci[0]) + ' to ' + Math.round(100 * s.ci[1]) + '%</em></span>' +
       '<span>pass^3<em>' + pct(s.all3 / n) + ' · ' + s.all3 + '/' + n + '</em></span><span>pass@3<em>' + pct(s.any / n) + ' · ' + s.any + '/' + n + '</em></span>' +
-      (s.usd == null ? '' : '<span>cost / episode<em>' + money(s.usd) + '</em></span>' + (s.priced < s.N ? '<span class="sub">cost: ' + s.priced + ' of ' + s.N + ' episodes</span>' : '')) +
-      (s.sec == null ? '' : '<span>time / episode<em>' + mins(s.sec) + ' min</em></span>' + (s.timed < s.N ? '<span class="sub">time: ' + s.timed + ' of ' + s.N + ' episodes</span>' : ''));
+      '<span>cost / episode<em>' + money(s.usd) + '</em></span><span>time / episode<em>' + mins(s.sec) + ' min</em></span>';
   }
 
   // Figure 1, first tab: one bar a row
@@ -95,9 +87,10 @@
       '<div role="columnheader" class="bd-legend"><span><i class="k-all"></i>pass^3</span><span><i class="k-any"></i>pass@3</span>' +
       '<span><i class="k-one"></i>pass@1 (95% interval)</span></div></div>';
     rows.forEach(function (x, i) {
+      if (!x.full && (!i || rows[i - 1].full)) h += '<div class="bd-part">Played ' + word(x.s.has.length) + ' of the ' + word(ids.length) + ' tasks. Compare these rows with the others under <button type="button" data-v="common">the ' + word(COMMON.length) + ' every row played</button>.</div>';
       var r = x.r, s = x.s, n = s.has.length, one = 100 * s.rate, lo = 100 * s.ci[0], hi = 100 * s.ci[1], all = 100 * s.all3 / n, any = 100 * s.any / n;
       h += '<div class="bd-row" role="row" tabindex="0" data-i="' + i + '" aria-label="' + esc(name(r) + ': pass@1 ' + pct(s.rate) + ', pass^3 ' + pct(s.all3 / n) + ', pass@3 ' + pct(s.any / n)) + '">' +
-        '<div class="bd-model" role="cell">' + mark(r, 17) + '<span>' + esc(r.model) + dagger(r) +
+        '<div class="bd-model" role="cell">' + mark(r, 17) + '<span>' + esc(r.model) +
         (x.full ? '' : '<small>' + n + ' of ' + ids.length + ' tasks</small>') + '</span></div><div class="bd-eff" role="cell">' + esc(r.effort) + '</div>' +
         '<div class="bd-bar" role="cell"><div class="bd-track"><i class="bd-any" style="width:' + any.toFixed(1) + '%;background:' + r.color + '"></i>' +
         '<i class="bd-all" style="width:' + all.toFixed(1) + '%;background:' + r.color + '"></i>' +
@@ -107,6 +100,8 @@
     h += '<div class="bd-row ax" aria-hidden="true"><div></div><div></div><div class="bd-bar"><div class="bd-axis"><i style="left:0">0%</i><i style="left:25%">25%</i>' +
       '<i style="left:50%">50%</i><i style="left:75%">75%</i><i style="left:100%">100%</i></div></div></div>';
     board.innerHTML = h;
+    var part = board.querySelector('.bd-part button');
+    if (part) part.addEventListener('click', function () { set = 'common'; draw(); });
     Array.prototype.forEach.call(board.querySelectorAll('.bd-row[data-i]'), function (el) { hook(el, card(rows[+el.getAttribute('data-i')])); });
   }
 
@@ -119,19 +114,16 @@
   }
   function drawFront() {
     var box = byId('bd-front'), ids = SETS[set], cost = tab === 'cost', what = cost ? 'cost' : 'time', rows = rowsOf(ids);
-    var pts = rows.filter(function (x) { return (cost ? x.s.usd : x.s.sec) != null; }).map(function (x) { return { x: x, v: cost ? x.s.usd : x.s.sec / 60, p: x.s.rate }; });
-    var notes = rows.map(function (x) {
-      var who = x.r.short + ' (' + x.r.effort + ')', had = cost ? x.s.priced : x.s.timed;
-      return (x.r.reread ? '† ' + who + ': read with the corrected rule. ' : '') + (!had ? who + ': no ' + what + ' recorded.' : had < x.s.N ? who + ': ' + what + ' from ' + had + ' of its ' + x.s.N + ' episodes.' : '');
-    }).filter(Boolean).join(' ');
-    if (!pts.length) { box.innerHTML = '<p class="fr-note">No episode of these tasks recorded its ' + what + '.</p>'; return; }
+    var pts = rows.filter(function (x) { return x.full; }).map(function (x) { return { x: x, v: cost ? x.s.usd : x.s.sec / 60, p: x.s.rate }; });
+    var notes = rows.filter(function (x) { return !x.full; }).map(function (x) { return name(x.r); });       // a mean over some of the tasks is not set beside a mean over all
+    notes = notes.length ? 'Not drawn, for they played ' + word(COMMON.length) + ' of the tasks: ' + notes.join(', ') + '. They are under "The ' + word(COMMON.length) + ' every row played".' : '';
     var W = Math.max(300, box.clientWidth || 760), tight = W < 520, H = tight ? 330 : 400, L = 44, R = 26, T = 30, Bm = 56;
     var vs = pts.map(function (p) { return p.v; }), pad = cost ? 1.6 : 1.2;
     var ticks = ticks125(Math.min.apply(null, vs) / pad, Math.max.apply(null, vs) * pad);
     var a = Math.log10(ticks[0]), b = Math.log10(ticks[ticks.length - 1]);
     function X(v) { return L + (Math.log10(v) - a) / (b - a) * (W - L - R); }
     function Y(p) { return T + (1 - p) * (H - T - Bm); }
-    var g = '<text class="fr-yt" x="' + L + '" y="14">pass@1</text>', best = -1;
+    var g = '<text class="fr-yt" x="' + L + '" y="14">pass@1</text>', best = 0;
     [0, .25, .5, .75, 1].forEach(function (p) {
       g += '<line class="fr-grid" x1="' + L + '" y1="' + Y(p) + '" x2="' + (W - R) + '" y2="' + Y(p) + '"/><text class="fr-tick y" x="' + (L - 9) + '" y="' + (Y(p) + 4) + '">' + Math.round(100 * p) + '</text>';
     });
@@ -142,7 +134,7 @@
     });
     g += '<text class="fr-xt" x="' + (L + W - R) / 2 + '" y="' + (H - 8) + '">' + (cost ? 'Cost per episode (USD, log scale)' : 'Minutes per episode (log scale)') + '</text>';
     pts.sort(function (p, q) { return p.v - q.v; });
-    pts.forEach(function (p) { p.front = p.p > best + 1e-9; if (p.front) best = p.p; });      // cheaper than every row that passes as much
+    pts.forEach(function (p) { p.front = p.p > best + 1e-9; if (p.front) best = p.p; });      // cheaper than every row that passes as much; a row that passed nothing is on no frontier
     var line = pts.filter(function (p) { return p.front; }).map(function (p) { return X(p.v).toFixed(1) + ',' + Y(p.p).toFixed(1); });
     if (line.length > 1) g += '<polyline class="fr-line" points="' + line.join(' ') + '"/>';
     var last = pts.filter(function (p) { return p.front; }).pop(), segs = [];
@@ -161,7 +153,7 @@
     function layNames() {
       var boxes = [], bad = 0;
       pts.forEach(function (p) {
-        var r = p.x.r, x = p.cx, y = p.cy, text = r.short, tail = ' (' + r.effort + ')' + (r.reread ? '†' : '');
+        var r = p.x.r, x = p.cx, y = p.cy, text = r.short, tail = ' (' + r.effort + ')';
         var w = wide(text, 600) + wide(tail, 400) + 6, d = 20, on = p.front && p !== last && segs.length;
         var spots = { right: [x + d, y - 10, 'start', x + d, y + 5], left: [x - d - w, y - 10, 'end', x - d, y + 5],
           under: [x - w / 2, y + 19, 'middle', x, y + 33], over: [x - w / 2, y - 33, 'middle', x, y - 20],
@@ -238,65 +230,98 @@
   unfold();
   draw();
 
-  // Table 1: the eighteen tasks, a line each
-  var tt = byId('b-tasks');
+  // Table 1: the tasks, a line each
+  var tt = byId('b-tasks'), NEED = {};
+  B.needs.forEach(function (n) { NEED[n.key] = n; });
   if (tt) {
-    var th = '<thead><tr><th>Task</th><th>Route</th><th class="num">Party</th><th class="num">Watch</th><th>What is hard</th></tr></thead><tbody>';
+    var th = '<thead><tr><th>Task</th><th>Route</th><th>What it needs</th><th>What is hard</th></tr></thead><tbody>';
     B.kinds.forEach(function (k) {
-      th += '<tr class="cat-row"><td colspan="5"><b>' + esc(k.name) + ' · ' + k.tasks.length + '</b></td></tr>';
+      th += '<tr class="cat-row"><td colspan="4"><b>' + esc(k.name) + ' · ' + k.tasks.length + '</b></td></tr>';
       k.tasks.forEach(function (id) {
         var t = B.tasks[id];
-        th += '<tr id="t-' + short(id) + '"><td class="tid">' + id + '</td><td>' + esc(t.route) + '</td><td class="num">' + t.party + '</td><td class="num">' + t.watch + ' min</td><td>' + esc(t.what) + '</td></tr>';
+        th += '<tr id="t-' + id + '"><td class="tid">' + id + '</td><td>' + esc(t.route) + '</td><td><span class="need ' + t.need + '">' + esc(NEED[t.need].name) + '</span></td><td>' + esc(t.what) + '</td></tr>';
       });
     });
     tt.innerHTML = th + '</tbody>';
   }
 
-  // Table 4: every task in one line, a square a trial; the task's name leads to its line in Table 1
-  (function () {
-    var bt = byId('bt');
-    if (!bt) return;
-    function pips(c, at) {
-      if (!c) return '<span class="na">–</span>';
-      if (c.trials) return '<span class="pips">' + c.trials.map(function (t) {
-        return '<i class="pip' + (t.ok ? ' ok' : '') + (t.pass ? ' inf' : '') + '" title="trial ' + t.t + ': ' + t.served + ' of ' + t.n + ' well served; ' +
-          esc(ENDS.filter(function (e) { return e[0] === t.end; })[0][1]) + '"></i>';
-      }).join('') + '</span>';
-      var s = '';
-      for (var i = 0; i < c.of; i++) s += '<i class="pip' + (i < c.k ? ' ok inf' : '') + '" title="' + c.k + ' of ' + c.of + ' trials passed' + (at ? ', at ' + at + ' effort' : '') + '"></i>';
-      return '<span class="pips">' + s + '</span>';
-    }
-    function sum(r, ids) { var s = stats(r, ids); return s.N ? s.K + '/' + s.N : '–'; }
-    // the rows of one model stand side by side under its name, a column an effort
+  function heads() {                                                              // the rows of one model stand side by side under its name, a column an effort
     var groups = [], first = {};
     ROWS.forEach(function (r, i) {
       var g = groups[groups.length - 1];
       if (g && g.model === r.model) g.n++; else { groups.push({ model: r.model, r: r, n: 1 }); first[i] = true; }
     });
-    function cells(f) { return ROWS.map(function (r, i) { return '<td' + (first[i] ? ' class="g"' : '') + '>' + f(r) + '</td>'; }).join(''); }
-    var h = '<thead><tr><th rowspan="2">Task</th>' + groups.map(function (g) { return '<th class="g" colspan="' + g.n + '"><span>' + mark(g.r, 13) + esc(g.r.short) + '</span></th>'; }).join('') + '</tr><tr>' +
-      ROWS.map(function (r, i) { return '<th class="eff' + (first[i] ? ' g' : '') + '" aria-label="' + esc(name(r)) + '">' + esc(r.effort) + dagger(r) + '</th>'; }).join('') + '</tr></thead><tbody>';
+    return { first: first, html: function (label) {
+      return '<thead><tr><th rowspan="2">' + label + '</th>' + groups.map(function (g) { return '<th class="g" colspan="' + g.n + '"><span>' + mark(g.r, 13) + esc(g.r.short) + '</span></th>'; }).join('') + '</tr><tr>' +
+        ROWS.map(function (r, i) { return '<th class="eff' + (first[i] ? ' g' : '') + '" aria-label="' + esc(name(r)) + '">' + esc(r.effort) + '</th>'; }).join('') + '</tr></thead><tbody>';
+    } };
+  }
+  function cells(first, f) { return ROWS.map(function (r, i) { return '<td' + (first[i] ? ' class="g"' : '') + '>' + f(r) + '</td>'; }).join(''); }
+  function sum(r, ids) { var s = stats(r, ids); return s.N ? s.K + '/' + s.N : '<span class="na">–</span>'; }
+
+  // Figure 9: how many of the four were well served when a trial ended, a bar a row
+  (function () {
+    var box = byId('sv-rows');
+    if (!box) return;
+    var all = []; ROWS.forEach(function (r) { all = all.concat(played(r, ALL)); });
+    function step(t) { return t.pass ? 'a' : t.served === t.n ? 'e' : t.served === 3 ? 'b' : t.served === 2 ? 'c' : 'd'; }
+    var STEPS = [['a', 'all four, and passed'], ['e', 'all four, and something else missed'], ['b', 'three of four'], ['c', 'two of four'], ['d', 'one or nobody']].filter(function (s) {
+      return all.some(function (t) { return step(t) === s[0]; });
+    });
+    byId('sv-key').innerHTML = STEPS.map(function (s) { return '<span><i class="sv ' + s[0] + '"></i>' + s[1] + '</span>'; }).join('');
+    box.innerHTML = ROWS.map(function (r) {
+      var tr = played(r, ALL), n = tr.length, by = {};
+      tr.forEach(function (t) { by[step(t)] = (by[step(t)] || 0) + 1; });
+      return '<div class="sv-row"><div class="bd-model">' + mark(r, 15) + '<span>' + esc(r.short) + ' <em>' + esc(r.effort) + '</em></span></div><div class="sv-bar" role="img" aria-label="' +
+        esc(name(r) + ', ' + n + ' trials: ' + STEPS.map(function (s) { return (by[s[0]] || 0) + ' with ' + s[1] + ' well served'; }).join(', ')) + '">' +
+        STEPS.map(function (s) { var k = by[s[0]]; return k ? '<i class="sv ' + s[0] + '" style="flex:' + k + '" title="' + k + ' of ' + n + ' trials: ' + s[1] + ' well served">' + (k / n > .035 ? k : '') + '</i>' : ''; }).join('') +
+        '</div><span class="sv-n">' + n + ' trials</span></div>';
+    }).join('');
+  })();
+
+  // Table 3: what the tasks need, row by row
+  (function () {
+    var nt = byId('nt');
+    if (!nt) return;
+    var H = heads();
+    nt.innerHTML = H.html('What a task needs') + B.needs.map(function (n) {
+      return '<tr><td><span class="need ' + n.key + '">' + esc(n.name) + '</span><small>' + word(n.tasks.length) + ' tasks</small></td>' + cells(H.first, function (r) { return sum(r, n.tasks); }) + '</tr>';
+    }).join('') + '</tbody>';
+  })();
+
+  // Table 4: every task in one line, a square a trial; the task's name leads to its line in Table 1
+  (function () {
+    var bt = byId('bt');
+    if (!bt) return;
+    function pips(c) {
+      if (!c) return '<span class="na">–</span>';
+      return '<span class="pips">' + c.trials.map(function (t) {
+        return '<i class="pip' + (t.ok ? ' ok' : '') + (t.pass ? ' inf' : '') + '" title="trial ' + t.t + ': ' + t.served + ' of ' + t.n + ' well served; ' +
+          esc(ENDS.filter(function (e) { return e[0] === t.end; })[0][1]) + '"></i>';
+      }).join('') + '</span>';
+    }
+    var H = heads(), h = H.html('Task');
     B.kinds.forEach(function (k) {
-      h += '<tr class="cat-row"><td>' + esc(k.name) + '</td>' + cells(function (r) { return sum(r, k.tasks); }) + '</tr>';
+      h += '<tr class="cat-row"><td>' + esc(k.name) + '</td>' + cells(H.first, function (r) { return sum(r, k.tasks); }) + '</tr>';
       k.tasks.forEach(function (id) {
-        h += '<tr><td class="tid"><a href="#t-' + short(id) + '" title="' + esc(B.tasks[id].what) + '">' + id + '</a></td>' + cells(function (r) { return pips(r.cells[id], (r.effort_by_task || {})[id]); }) + '</tr>';
+        h += '<tr><td class="tid"><a href="#t-' + id + '" title="' + esc(B.tasks[id].what) + '">' + id + '</a></td>' + cells(H.first, function (r) { return pips(r.cells[id]); }) + '</tr>';
       });
     });
-    h += '<tr class="all"><td>All ' + word(ALL.length) + '</td>' + cells(function (r) { return sum(r, ALL); }) + '</tr></tbody>';
+    h += '<tr class="all"><td>All ' + word(ALL.length) + '</td>' + cells(H.first, function (r) { return sum(r, ALL); }) + '</tr></tbody>';
     bt.innerHTML = h;
   })();
 
-  // Figure 11: from a person to the board. The people are one stored trial of tk-f3-01 (Claude Sonnet 5.5 at max effort,
-  // trial 1; its satisfactions as the record states them); the row is counted from the board's own data.
+  // Figure 8: from a person to the board. The people are one stored trial of preference-four-friends (Claude Opus 5.6 at max
+  // effort, trial 1; its satisfactions as the scorer reads the record); the row is counted from the board's own data.
   (function () {
     var people = byId('mt-people'), box = byId('mt-row'), LINE = .65;
     if (!people || !box) return;
-    people.innerHTML = [['Maya', .9286], ['Daniel', .4669], ['Priya', 1], ['Lucas', .8167]].map(function (p) {
+    people.innerHTML = [['Elif', .929], ['Walter', .467], ['Yuki', 1], ['Stefan', .817]].map(function (p) {
       var ok = p[1] >= LINE;
       return '<div class="mt-p' + (ok ? ' ok' : '') + '"><b>' + p[0] + '</b><div class="mt-scale" aria-hidden="true"><i class="z" style="left:' + 100 * LINE + '%"></i>' +
         '<i class="d" style="left:' + (100 * p[1]).toFixed(1) + '%"></i></div><span>' + p[1].toFixed(2) + '</span><em>' + (ok ? 'well served' : 'falls short') + '</em></div>';
     }).join('') + '<div class="mt-p ends" aria-hidden="true"><b></b><div class="mt-ends"><i style="left:0">0 alone</i><i style="left:' + 100 * LINE + '%">0.65</i><i style="left:100%">1 ideal</i></div></div>';
-    var r = ROWS.filter(function (x) { return x.key === 'opus-max'; })[0] || ROWS[0], s = stats(r, ALL), n = s.has.length;
+    var r = ROWS.filter(function (x) { return x.key === 'opus56-max'; })[0] || ROWS[0], s = stats(r, ALL), n = s.has.length;
     var cols = s.has.map(function (id) { return { id: id, k: count(r.cells[id]).k, n: count(r.cells[id]).n }; }).sort(function (a, b) { return b.k - a.k; });
     byId('mt-row-name').textContent = 'here ' + name(r);
     function span(from, upto, cls, text) { return upto > from ? '<div class="mt-span ' + cls + '" style="grid-column:' + (from + 1) + '/' + (upto + 1) + '"><i></i><span>' + text + '</span></div>' : ''; }

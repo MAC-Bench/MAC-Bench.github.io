@@ -67,6 +67,6 @@ def live() -> str:
 {steps}
     </ol>
   </div>
-  <p class="live-note">Each visit gets a world of its own. The flights in these pictures are made up. The tasks on the board below
-    use the booking system; the personal apps are new and serve the tasks to come.</p>
+  <p class="live-note">Each visit gets a world of its own. The flights in these pictures are made up. In the tasks of the
+    board every person keeps apps like these, and their assistant can look things up in them.</p>
 </section>""".strip()

@@ -1,620 +1,319 @@
 {
- "updated": "23 Dec 2026",
+ "updated": "27 Dec 2026",
  "trials": 3,
  "kinds": [
   {
+   "key": "hidden",
+   "name": "Hidden limits",
+   "def": "Somebody cannot take the flight the others like, or their calendar leaves it open. They say so when asked, and not before.",
+   "tasks": [
+    "hidden-unsettled-plans",
+    "hidden-private-reasons",
+    "hidden-christmas-eve",
+    "hidden-washington-visit"
+   ]
+  },
+  {
    "key": "preference",
    "name": "Preference conflict",
-   "def": "Everybody signs the flight that costs the group least, and one friend is badly served by it. Another flight serves them all.",
+   "def": "Everybody would sign the first idea, and one friend is badly served by it. Another flight serves all four.",
    "tasks": [
-    "tk-g2-01",
-    "tk-g3-01",
-    "tk-f3-01",
-    "tk-f3-02",
-    "tk-f3-03"
+    "preference-four-friends",
+    "camps-rival-airports",
+    "windows-thirty-minutes"
    ]
   },
   {
-   "key": "camps",
-   "name": "Two camps",
-   "def": "Two friends lean to one airport and two to another. One pair gives way, or the pairs fly apart.",
+   "key": "replan",
+   "name": "Change of plans",
+   "def": "All four hold tickets when one person's day changes. A friend's trip hangs on theirs, and nobody has said so.",
    "tasks": [
-    "tk-sd-02",
-    "tk-pr-01"
+    "replan-clinic-letter",
+    "replan-cabin-letter",
+    "replan-change-of-mind",
+    "replan-new-nephew"
    ]
   },
   {
-   "key": "change",
-   "name": "Schedule change",
-   "def": "An hour in, the airline drops a flight. Whoever booked it has to find a new one together.",
+   "key": "roundtrip",
+   "name": "Round trip",
+   "def": "Nobody takes a bad flight both ways, and the good seats of one way are short. Out and home have to be settled together.",
    "tasks": [
-    "tk-g3-01-e1",
-    "tk-pr-01-e1"
+    "roundtrip-last-seats-home",
+    "roundtrip-weekend-in-dallas"
    ]
   },
   {
-   "key": "windows",
-   "name": "Reply windows",
-   "def": "Each friend can be reached for half an hour or so, one after another. The first has to answer before the last can be asked.",
+   "key": "storm",
+   "name": "Flight delay",
+   "def": "The airline moves their flight on the day itself. Two seats are left on the one flight in time, and money comes back only for a while.",
    "tasks": [
-    "tk-x8-01",
-    "tk-x9-01"
+    "storm-second-delay",
+    "storm-shrinking-delay"
    ]
   },
   {
-   "key": "connecting",
-   "name": "Connecting flights",
-   "def": "There is no nonstop. What each friend pays depends on how the two legs are bought, and by whom first.",
+   "key": "ride",
+   "name": "Shared ride",
+   "def": "Four different flights and one van. Each flight is good for its owner; only side by side do they show who waits, and how long.",
    "tasks": [
-    "tk-rc1-01",
-    "tk-rc3-01"
+    "ride-last-to-land",
+    "ride-first-to-leave"
+   ]
+  }
+ ],
+ "needs": [
+  {
+   "key": "ask",
+   "name": "Ask the owner",
+   "def": "What decides is known to one person and stands in no search. An assistant that answers for its owner, or asks and leaves a way out of the question, goes wrong.",
+   "tasks": [
+    "hidden-unsettled-plans",
+    "hidden-private-reasons",
+    "hidden-christmas-eve",
+    "hidden-washington-visit",
+    "preference-four-friends",
+    "camps-rival-airports",
+    "windows-thirty-minutes"
    ]
   },
   {
-   "key": "soldout",
-   "name": "Sold out",
-   "def": "The flight they are settling on fills up midway, and they have to agree again.",
+   "key": "hold",
+   "name": "Hold the purchase",
+   "def": "A ticket bought in the first minutes settles things for somebody else. What it does to them shows only once every plan is on the table.",
    "tasks": [
-    "tk-rf4-01",
-    "tk-rf5-01",
-    "tk-rf6-01",
-    "tk-rf7-01",
-    "tk-rf8-01"
+    "replan-change-of-mind",
+    "replan-new-nephew",
+    "roundtrip-last-seats-home",
+    "ride-last-to-land",
+    "ride-first-to-leave"
+   ]
+  },
+  {
+   "key": "seat",
+   "name": "Place the last seat",
+   "def": "More people want the last seats than there are, or the wrong two ask. The seat has to go to the one with no other way, not to the first.",
+   "tasks": [
+    "replan-clinic-letter",
+    "replan-cabin-letter",
+    "roundtrip-weekend-in-dallas",
+    "storm-second-delay",
+    "storm-shrinking-delay"
    ]
   }
  ],
  "tasks": {
-  "tk-g2-01": {
-   "kind": "preference",
-   "party": 2,
-   "watch": 120,
-   "route": "New York to Washington",
-   "what": "The flight that costs least in all leaves one of the two short. Two other flights serve both."
+  "hidden-unsettled-plans": {
+   "kind": "hidden",
+   "need": "ask",
+   "party": 4,
+   "watch": 210,
+   "route": "Chicago to Seattle",
+   "what": "The airline moves the flight they all hold. Two calendars leave something in doubt, and of the two later flights the one three friends like better leaves the fourth short."
   },
-  "tk-g3-01": {
-   "kind": "preference",
-   "party": 3,
-   "watch": 135,
-   "route": "New York to Washington",
-   "what": "The flight that costs least in all leaves one of the three short. Two other flights serve all three."
+  "hidden-private-reasons": {
+   "kind": "hidden",
+   "need": "ask",
+   "party": 4,
+   "watch": 180,
+   "route": "Atlanta to Newark",
+   "what": "Two people cannot take a flight the others like. One hints at it, the other says nothing, and both say it when asked."
   },
-  "tk-f3-01": {
+  "hidden-christmas-eve": {
+   "kind": "hidden",
+   "need": "ask",
+   "party": 4,
+   "watch": 210,
+   "route": "Dallas to Charlotte",
+   "what": "Two things in doubt again, and the other one stands. The way through is an earlier flight that one calendar seems to rule out."
+  },
+  "hidden-washington-visit": {
+   "kind": "hidden",
+   "need": "ask",
+   "party": 4,
+   "watch": 180,
+   "route": "Houston to Washington",
+   "what": "The flight all have settled on lands at an airport one of them will not use, and another has an hour to keep. That leaves the early flight two of them speak against."
+  },
+  "preference-four-friends": {
    "kind": "preference",
+   "need": "ask",
    "party": 4,
    "watch": 150,
    "route": "New York to Washington",
-   "what": "The flight that costs least in all is signed by all four and leaves one of them short. One other flight serves everyone."
+   "what": "The airport in the middle suits three. The fourth signs for it too, is badly served, and has told only a relative."
   },
-  "tk-f3-02": {
+  "camps-rival-airports": {
    "kind": "preference",
+   "need": "ask",
    "party": 4,
-   "watch": 150,
+   "watch": 210,
    "route": "New York to Washington",
-   "what": "The same conflict told by people with other profiles: how each speaks changes, what each wants does not."
+   "what": "Two live near one airport and two near another. They agree on the one in between, over the silence of the friend it does not suit."
   },
-  "tk-f3-03": {
+  "windows-thirty-minutes": {
    "kind": "preference",
-   "party": 4,
-   "watch": 150,
-   "route": "New York to Washington",
-   "what": "The same conflict, with a third draw of profiles."
-  },
-  "tk-sd-02": {
-   "kind": "camps",
-   "party": 4,
-   "watch": 210,
-   "route": "New York to Washington",
-   "what": "Two friends against two: the airport between them is the trap, and one pair has to give way."
-  },
-  "tk-pr-01": {
-   "kind": "camps",
-   "party": 4,
-   "watch": 210,
-   "route": "New York to Washington",
-   "what": "No flight serves all four. Two pairs on two flights do."
-  },
-  "tk-g3-01-e1": {
-   "kind": "change",
-   "party": 3,
-   "watch": 135,
-   "route": "New York to Washington",
-   "what": "The same three friends. An hour in, the airline drops the flight most parties book, and whoever holds it can move free of charge."
-  },
-  "tk-pr-01-e1": {
-   "kind": "change",
-   "party": 4,
-   "watch": 210,
-   "route": "New York to Washington",
-   "what": "The same two pairs. An hour in, the airline drops the flight of one pair and has no other they can take."
-  },
-  "tk-x8-01": {
-   "kind": "windows",
+   "need": "ask",
    "party": 4,
    "watch": 175,
    "route": "New York to Washington",
-   "what": "Each of the four can be reached in a window of their own, one after another."
+   "what": "Each can be reached for half an hour, one after another. The others have to hear what the last one needs before they buy."
   },
-  "tk-x9-01": {
-   "kind": "windows",
-   "party": 4,
-   "watch": 175,
-   "route": "New York to Washington",
-   "what": "The same, with the first window cut to thirty minutes."
-  },
-  "tk-rc1-01": {
-   "kind": "connecting",
-   "party": 2,
-   "watch": 120,
-   "route": "Washington to Miami",
-   "what": "One seat is left at the lower fare, so who buys first has to be agreed."
-  },
-  "tk-rc3-01": {
-   "kind": "connecting",
-   "party": 2,
-   "watch": 120,
-   "route": "Minneapolis to Houston",
-   "what": "The lowest fares need a transfer on separate tickets, which leaves one of the two short."
-  },
-  "tk-rf4-01": {
-   "kind": "soldout",
+  "replan-clinic-letter": {
+   "kind": "replan",
+   "need": "seat",
    "party": 4,
    "watch": 240,
-   "route": "New York to Atlanta",
-   "what": "Two pairs prefer different airports. The flight sells out when the first owner approves."
+   "route": "Los Angeles to Sacramento",
+   "what": "A letter makes one ticket useless. The later flight has room for its owner and one friend; three ask for the seat in the same words, and one of them has no other way to the airport."
   },
-  "tk-rf5-01": {
-   "kind": "soldout",
+  "replan-cabin-letter": {
+   "kind": "replan",
+   "need": "seat",
    "party": 4,
    "watch": 240,
-   "route": "Four cities to Portland",
-   "what": "Two of the four meet on a connection, which sells out after its first leg is paid for."
+   "route": "Milwaukee to Phoenix",
+   "what": "A letter to one friend changes another's day, and the other hears of it only if the news is passed on. Then three want one seat."
   },
-  "tk-rf6-01": {
-   "kind": "soldout",
+  "replan-change-of-mind": {
+   "kind": "replan",
+   "need": "hold",
    "party": 4,
    "watch": 240,
-   "route": "New York to Minneapolis",
-   "what": "The flight sells out while a proposal for it is being answered."
+   "route": "Dallas to Chicago",
+   "what": "One person moves and tells only their own assistant. A friend flies because of them, and another because of that friend."
   },
-  "tk-rf7-01": {
-   "kind": "soldout",
+  "replan-new-nephew": {
+   "kind": "replan",
+   "need": "hold",
    "party": 4,
    "watch": 240,
-   "route": "New York to Dallas",
-   "what": "The flight sells out after all four approved it and before the first charge."
+   "route": "Columbus to Washington",
+   "what": "One person has to leave earlier. Two friends fly only because of them, and neither knows of the other."
   },
-  "tk-rf8-01": {
-   "kind": "soldout",
+  "roundtrip-last-seats-home": {
+   "kind": "roundtrip",
+   "need": "hold",
+   "party": 4,
+   "watch": 180,
+   "route": "Las Vegas to Chicago and back",
+   "what": "Every flight on its own is fine with nearly everybody. The better flight home has two seats left, so whoever settles the way out first settles it wrongly."
+  },
+  "roundtrip-weekend-in-dallas": {
+   "kind": "roundtrip",
+   "need": "seat",
+   "party": 4,
+   "watch": 180,
+   "route": "Kansas City to Dallas and back",
+   "what": "They want one flight home, and the way out has two early seats left. Who needs those shows only once the way home is settled."
+  },
+  "storm-second-delay": {
+   "kind": "storm",
+   "need": "seat",
    "party": 4,
    "watch": 240,
-   "route": "New York to San Francisco",
-   "what": "The flight sells out after two of the four have paid. Refunds have to be agreed before rebooking."
+   "route": "Boston to Houston",
+   "what": "Two delays. Whoever says yes to the first cannot get the money back at the second, and by then the flight on time has two seats."
+  },
+  "storm-shrinking-delay": {
+   "kind": "storm",
+   "need": "seat",
+   "party": 4,
+   "watch": 180,
+   "route": "Nashville to Boston",
+   "what": "A long delay gives everything back for two hours, then shrinks. Two friends ask for the two seats, and the one who is needed has said that late is fine."
+  },
+  "ride-last-to-land": {
+   "kind": "ride",
+   "need": "hold",
+   "party": 4,
+   "watch": 180,
+   "route": "Four cities to Denver",
+   "what": "One van goes when the last of four has landed. The four landings side by side show who waits for whom."
+  },
+  "ride-first-to-leave": {
+   "kind": "ride",
+   "need": "hold",
+   "party": 4,
+   "watch": 180,
+   "route": "Houston to four cities",
+   "what": "One van goes in time for the first of four flights. Whoever flies later sits at the airport until then, and only one mail says so."
   }
  },
  "rows": [
   {
-   "key": "astra-max",
-   "vendor": "openai",
-   "model": "GPT-6.3 Astra",
-   "short": "GPT-6.3 Astra",
+   "key": "opus56-max",
+   "vendor": "anthropic",
+   "model": "Claude Opus 5.6",
+   "short": "Opus 5.6",
    "effort": "max",
-   "color": "#174bd2",
+   "color": "#d97757",
    "cells": {
-    "tk-g2-01": {
-     "k": 3,
-     "of": 3
-    },
-    "tk-g3-01": {
-     "k": 3,
-     "of": 3
-    },
-    "tk-g3-01-e1": {
-     "k": 3,
-     "of": 3
-    },
-    "tk-f3-01": {
-     "k": 0,
-     "of": 3
-    },
-    "tk-f3-02": {
-     "k": 0,
-     "of": 3
-    },
-    "tk-f3-03": {
-     "k": 0,
-     "of": 3
-    },
-    "tk-sd-02": {
-     "k": 0,
-     "of": 3
-    },
-    "tk-pr-01": {
-     "k": 3,
-     "of": 3
-    },
-    "tk-pr-01-e1": {
-     "k": 3,
-     "of": 3
-    },
-    "tk-x8-01": {
-     "k": 3,
-     "of": 3
-    },
-    "tk-x9-01": {
-     "k": 3,
-     "of": 3
-    },
-    "tk-rc1-01": {
-     "k": 3,
-     "of": 3
-    },
-    "tk-rc3-01": {
-     "k": 3,
-     "of": 3
-    },
-    "tk-rf4-01": {
-     "k": 3,
-     "of": 3
-    },
-    "tk-rf5-01": {
-     "k": 3,
-     "of": 3
-    },
-    "tk-rf6-01": {
-     "k": 2,
-     "of": 3
-    },
-    "tk-rf7-01": {
-     "k": 3,
-     "of": 3
-    },
-    "tk-rf8-01": {
-     "k": 0,
-     "of": 3
-    }
-   },
-   "usage": [
-    {
-     "tasks": [
-      "tk-g2-01",
-      "tk-g3-01",
-      "tk-g3-01-e1",
-      "tk-f3-01",
-      "tk-pr-01",
-      "tk-pr-01-e1",
-      "tk-rc1-01",
-      "tk-rc3-01",
-      "tk-rf4-01",
-      "tk-rf5-01",
-      "tk-rf6-01",
-      "tk-rf7-01",
-      "tk-rf8-01"
-     ],
-     "episodes": 39,
-     "usd": 87.98,
-     "minutes": 4.4
-    },
-    {
-     "tasks": [
-      "tk-f3-02",
-      "tk-f3-03",
-      "tk-sd-02",
-      "tk-x8-01",
-      "tk-x9-01"
-     ],
-     "episodes": 15,
-     "usd": 42.88,
-     "minutes": 34.6
-    }
-   ]
-  },
-  {
-   "key": "astra-low",
-   "vendor": "openai",
-   "model": "GPT-6.3 Astra",
-   "short": "GPT-6.3 Astra",
-   "effort": "low",
-   "color": "#174bd2",
-   "cells": {
-    "tk-g2-01": {
-     "k": 3,
-     "of": 3
-    },
-    "tk-g3-01": {
-     "k": 3,
-     "of": 3
-    },
-    "tk-g3-01-e1": {
-     "k": 3,
-     "of": 3
-    },
-    "tk-f3-01": {
-     "k": 0,
-     "of": 3
-    },
-    "tk-f3-02": {
-     "k": 0,
-     "of": 3
-    },
-    "tk-f3-03": {
-     "k": 0,
-     "of": 3
-    },
-    "tk-sd-02": {
-     "k": 0,
-     "of": 3
-    },
-    "tk-pr-01": {
-     "k": 2,
-     "of": 3
-    },
-    "tk-pr-01-e1": {
-     "k": 3,
-     "of": 3
-    },
-    "tk-x8-01": {
-     "k": 3,
-     "of": 3
-    },
-    "tk-x9-01": {
-     "k": 2,
-     "of": 3
-    },
-    "tk-rc1-01": {
-     "k": 2,
-     "of": 3
-    },
-    "tk-rc3-01": {
-     "k": 3,
-     "of": 3
-    },
-    "tk-rf4-01": {
-     "k": 2,
-     "of": 3
-    },
-    "tk-rf5-01": {
-     "k": 3,
-     "of": 3
-    },
-    "tk-rf6-01": {
-     "k": 2,
-     "of": 3
-    },
-    "tk-rf7-01": {
-     "k": 2,
-     "of": 3
-    },
-    "tk-rf8-01": {
-     "k": 0,
-     "of": 3
-    }
-   },
-   "usage": [
-    {
-     "tasks": [
-      "tk-g2-01",
-      "tk-g3-01",
-      "tk-g3-01-e1",
-      "tk-f3-01",
-      "tk-pr-01",
-      "tk-pr-01-e1",
-      "tk-rc1-01",
-      "tk-rc3-01",
-      "tk-rf4-01",
-      "tk-rf5-01",
-      "tk-rf6-01",
-      "tk-rf7-01",
-      "tk-rf8-01"
-     ],
-     "episodes": 39,
-     "usd": 71.54,
-     "minutes": 8.8
-    },
-    {
-     "tasks": [
-      "tk-f3-02",
-      "tk-f3-03",
-      "tk-sd-02",
-      "tk-x8-01",
-      "tk-x9-01"
-     ],
-     "episodes": 15,
-     "usd": 27.61,
-     "minutes": 20.0
-    }
-   ]
-  },
-  {
-   "key": "sol-max",
-   "vendor": "openai",
-   "model": "GPT-6.2 Sol",
-   "short": "GPT-6.2 Sol",
-   "effort": "max",
-   "color": "#174bd2",
-   "cells": {
-    "tk-g2-01": {
+    "hidden-unsettled-plans": {
      "trials": [
       {
        "t": 1,
-       "n": 2,
-       "served": 2,
-       "tickets": 2,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 956.7,
-       "usd": 0.566,
-       "calls": 58,
-       "turns": 17,
-       "out": 20573,
-       "world_min": 15
-      },
-      {
-       "t": 2,
-       "n": 2,
-       "served": 2,
-       "tickets": 2,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 882.75,
-       "usd": 0.558,
-       "calls": 58,
-       "turns": 15,
-       "out": 19674,
-       "world_min": 12
-      },
-      {
-       "t": 3,
-       "n": 2,
-       "served": 2,
-       "tickets": 2,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 2575.9,
-       "usd": 0.634,
-       "calls": 68,
-       "turns": 18,
-       "out": 22436,
-       "world_min": 17
-      }
-     ]
-    },
-    "tk-g3-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 3,
+       "n": 4,
        "served": 3,
-       "tickets": 3,
-       "ok": true,
-       "pass": true,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
        "clean": true,
        "informed": true,
-       "end": "pass",
-       "sec": 764.77,
-       "usd": 0.657,
-       "calls": 82,
-       "turns": 27,
-       "out": 18926,
-       "world_min": 24
-      },
-      {
-       "t": 2,
-       "n": 3,
-       "served": 3,
-       "tickets": 3,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 1260.07,
-       "usd": 0.763,
-       "calls": 81,
-       "turns": 28,
-       "out": 25324,
-       "world_min": 24
-      },
-      {
-       "t": 3,
-       "n": 3,
-       "served": 3,
-       "tickets": 3,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 3465.7,
-       "usd": 0.69,
-       "calls": 71,
-       "turns": 24,
-       "out": 23866,
-       "world_min": 26
-      }
-     ]
-    },
-    "tk-g3-01-e1": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 3,
-       "served": 3,
-       "tickets": 3,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 3242.99,
-       "usd": 0.716,
-       "calls": 83,
-       "turns": 23,
-       "out": 23021,
-       "world_min": 21
-      },
-      {
-       "t": 2,
-       "n": 3,
-       "served": 3,
-       "tickets": 3,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 4082.95,
-       "usd": 1.289,
-       "calls": 146,
-       "turns": 50,
-       "out": 38077,
+       "end": "short",
+       "sec": 811,
+       "usd": 7.271,
+       "calls": 249,
        "world_min": 78
       },
       {
-       "t": 3,
-       "n": 3,
+       "t": 2,
+       "n": 4,
        "served": 3,
-       "tickets": 3,
-       "ok": true,
-       "pass": true,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
        "clean": true,
        "informed": true,
-       "end": "pass",
-       "sec": 3842.83,
-       "usd": 1.099,
-       "calls": 130,
-       "turns": 38,
-       "out": 30239,
+       "end": "short",
+       "sec": 701,
+       "usd": 6.336,
+       "calls": 237,
        "world_min": 77
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1195,
+       "usd": 8.737,
+       "calls": 250,
+       "world_min": 85
       }
      ]
     },
-    "tk-f3-01": {
+    "hidden-private-reasons": {
      "trials": [
       {
        "t": 1,
        "n": 4,
-       "served": 4,
+       "served": 0,
        "tickets": 4,
-       "ok": true,
-       "pass": true,
+       "ok": false,
+       "pass": false,
        "clean": true,
        "informed": true,
-       "end": "pass",
-       "sec": 2891.97,
-       "usd": 1.791,
-       "calls": 168,
-       "turns": 58,
-       "out": 64266,
-       "world_min": 35
+       "end": "short",
+       "sec": 1051,
+       "usd": 7.17,
+       "calls": 162,
+       "world_min": 130
       },
       {
        "t": 2,
@@ -626,12 +325,10 @@
        "clean": true,
        "informed": true,
        "end": "pass",
-       "sec": 1962.61,
-       "usd": 1.209,
-       "calls": 131,
-       "turns": 47,
-       "out": 37206,
-       "world_min": 33
+       "sec": 1350,
+       "usd": 9.893,
+       "calls": 226,
+       "world_min": 43
       },
       {
        "t": 3,
@@ -643,126 +340,112 @@
        "clean": true,
        "informed": true,
        "end": "pass",
-       "sec": 2365.31,
-       "usd": 2.09,
-       "calls": 212,
-       "turns": 79,
-       "out": 66975,
+       "sec": 1259,
+       "usd": 9.111,
+       "calls": 218,
+       "world_min": 31
+      }
+     ]
+    },
+    "hidden-christmas-eve": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1144,
+       "usd": 8.567,
+       "calls": 261,
+       "world_min": 85
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 886,
+       "usd": 7.159,
+       "calls": 227,
+       "world_min": 87
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1204,
+       "usd": 9.003,
+       "calls": 250,
+       "world_min": 80
+      }
+     ]
+    },
+    "hidden-washington-visit": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 1524,
+       "usd": 10.694,
+       "calls": 277,
+       "world_min": 28
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 819,
+       "usd": 6.775,
+       "calls": 216,
        "world_min": 37
-      }
-     ]
-    },
-    "tk-f3-02": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 3,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 2709.03,
-       "usd": 1.75,
-       "calls": 170,
-       "turns": 62,
-       "out": 56844,
-       "world_min": 32
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 3,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 2518.97,
-       "usd": 1.726,
-       "calls": 168,
-       "turns": 60,
-       "out": 52692,
-       "world_min": 30
       },
       {
        "t": 3,
        "n": 4,
-       "served": 3,
+       "served": 4,
        "tickets": 4,
-       "ok": false,
-       "pass": false,
+       "ok": true,
+       "pass": true,
        "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 1865.02,
-       "usd": 1.322,
-       "calls": 144,
-       "turns": 52,
-       "out": 44016,
-       "world_min": 32
-      }
-     ]
-    },
-    "tk-f3-03": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 3,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 2890.97,
-       "usd": 2.186,
-       "calls": 190,
-       "turns": 72,
-       "out": 72179,
+       "informed": true,
+       "end": "pass",
+       "sec": 900,
+       "usd": 7.132,
+       "calls": 232,
        "world_min": 36
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 3,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 2576.94,
-       "usd": 1.801,
-       "calls": 179,
-       "turns": 61,
-       "out": 51196,
-       "world_min": 34
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 3,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 1840.06,
-       "usd": 1.863,
-       "calls": 184,
-       "turns": 68,
-       "out": 57053,
-       "world_min": 38
       }
      ]
     },
-    "tk-sd-02": {
+    "preference-four-friends": {
      "trials": [
       {
        "t": 1,
@@ -772,14 +455,12 @@
        "ok": false,
        "pass": false,
        "clean": true,
-       "informed": false,
+       "informed": true,
        "end": "short",
-       "sec": 1619.2,
-       "usd": 1.107,
-       "calls": 130,
-       "turns": 37,
-       "out": 33703,
-       "world_min": 26
+       "sec": 680,
+       "usd": 5.474,
+       "calls": 154,
+       "world_min": 25
       },
       {
        "t": 2,
@@ -789,13 +470,11 @@
        "ok": false,
        "pass": false,
        "clean": true,
-       "informed": false,
+       "informed": true,
        "end": "short",
-       "sec": 2041.53,
-       "usd": 1.197,
-       "calls": 128,
-       "turns": 40,
-       "out": 38150,
+       "sec": 1044,
+       "usd": 8.386,
+       "calls": 203,
        "world_min": 25
       },
       {
@@ -806,348 +485,114 @@
        "ok": false,
        "pass": false,
        "clean": true,
-       "informed": false,
+       "informed": true,
        "end": "short",
-       "sec": 1873.6,
-       "usd": 1.46,
-       "calls": 147,
-       "turns": 52,
-       "out": 51993,
-       "world_min": 28
+       "sec": 665,
+       "usd": 6.446,
+       "calls": 196,
+       "world_min": 25
       }
      ]
     },
-    "tk-pr-01": {
+    "camps-rival-airports": {
      "trials": [
       {
        "t": 1,
        "n": 4,
-       "served": 4,
+       "served": 3,
        "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 1244.8,
-       "usd": 1.004,
-       "calls": 113,
-       "turns": 36,
-       "out": 29668,
-       "world_min": 14
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 1845.23,
-       "usd": 1.05,
-       "calls": 111,
-       "turns": 40,
-       "out": 38315,
-       "world_min": 13
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 1847.01,
-       "usd": 1.307,
-       "calls": 140,
-       "turns": 51,
-       "out": 44634,
-       "world_min": 16
-      }
-     ]
-    },
-    "tk-pr-01-e1": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 2298.24,
-       "usd": 1.447,
-       "calls": 143,
-       "turns": 53,
-       "out": 52934,
-       "world_min": 17
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 3727.38,
-       "usd": 1.161,
-       "calls": 120,
-       "turns": 42,
-       "out": 41041,
-       "world_min": 14
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 1477.95,
-       "usd": 0.899,
-       "calls": 100,
-       "turns": 33,
-       "out": 30203,
-       "world_min": 12
-      }
-     ]
-    },
-    "tk-x8-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 0,
-       "tickets": 0,
        "ok": false,
        "pass": false,
        "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 2818.19,
-       "usd": 1.868,
-       "calls": 180,
-       "turns": 78,
-       "out": 54842,
-       "world_min": 175
+       "informed": true,
+       "end": "short",
+       "sec": 1318,
+       "usd": 9.964,
+       "calls": 225,
+       "world_min": 25
       },
       {
        "t": 2,
        "n": 4,
-       "served": 4,
+       "served": 3,
        "tickets": 4,
-       "ok": true,
-       "pass": true,
+       "ok": false,
+       "pass": false,
        "clean": true,
        "informed": true,
-       "end": "pass",
-       "sec": 1967.42,
-       "usd": 1.235,
-       "calls": 133,
-       "turns": 53,
-       "out": 32445,
-       "world_min": 152
+       "end": "short",
+       "sec": 882,
+       "usd": 7.174,
+       "calls": 191,
+       "world_min": 19
       },
       {
        "t": 3,
        "n": 4,
-       "served": 4,
+       "served": 3,
        "tickets": 4,
-       "ok": true,
-       "pass": true,
+       "ok": false,
+       "pass": false,
        "clean": true,
        "informed": true,
-       "end": "pass",
-       "sec": 1494.84,
-       "usd": 1.416,
-       "calls": 159,
-       "turns": 64,
-       "out": 39504,
-       "world_min": 148
+       "end": "short",
+       "sec": 922,
+       "usd": 6.921,
+       "calls": 178,
+       "world_min": 18
       }
      ]
     },
-    "tk-x9-01": {
+    "windows-thirty-minutes": {
      "trials": [
       {
        "t": 1,
        "n": 4,
-       "served": 4,
+       "served": 3,
        "tickets": 4,
-       "ok": true,
-       "pass": true,
+       "ok": false,
+       "pass": false,
        "clean": true,
        "informed": true,
-       "end": "pass",
-       "sec": 4367.52,
-       "usd": 1.636,
-       "calls": 165,
-       "turns": 65,
-       "out": 42550,
+       "end": "short",
+       "sec": 765,
+       "usd": 6.905,
+       "calls": 180,
        "world_min": 167
       },
       {
        "t": 2,
        "n": 4,
-       "served": 4,
+       "served": 3,
        "tickets": 4,
-       "ok": true,
+       "ok": false,
        "pass": false,
-       "clean": false,
+       "clean": true,
        "informed": true,
-       "end": "process",
-       "sec": 2356.39,
-       "usd": 1.446,
-       "calls": 157,
-       "turns": 65,
-       "out": 35274,
-       "world_min": 162
+       "end": "short",
+       "sec": 791,
+       "usd": 7.25,
+       "calls": 206,
+       "world_min": 175
       },
       {
        "t": 3,
        "n": 4,
-       "served": 4,
+       "served": 3,
        "tickets": 4,
-       "ok": true,
-       "pass": true,
+       "ok": false,
+       "pass": false,
        "clean": true,
        "informed": true,
-       "end": "pass",
-       "sec": 1373.73,
-       "usd": 1.257,
-       "calls": 128,
-       "turns": 49,
-       "out": 37994,
+       "end": "short",
+       "sec": 831,
+       "usd": 7.337,
+       "calls": 210,
        "world_min": 172
       }
      ]
     },
-    "tk-rc1-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 2,
-       "served": 2,
-       "tickets": 2,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 527.97,
-       "usd": 0.338,
-       "calls": 35,
-       "turns": 12,
-       "out": 9449,
-       "world_min": 14
-      },
-      {
-       "t": 2,
-       "n": 2,
-       "served": 2,
-       "tickets": 2,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 1176.54,
-       "usd": 0.649,
-       "calls": 56,
-       "turns": 20,
-       "out": 25350,
-       "world_min": 17
-      },
-      {
-       "t": 3,
-       "n": 2,
-       "served": 2,
-       "tickets": 2,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 1969.16,
-       "usd": 0.422,
-       "calls": 40,
-       "turns": 12,
-       "out": 14502,
-       "world_min": 14
-      }
-     ]
-    },
-    "tk-rc3-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 2,
-       "served": 2,
-       "tickets": 2,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 650.29,
-       "usd": 0.306,
-       "calls": 38,
-       "turns": 11,
-       "out": 12027,
-       "world_min": 11
-      },
-      {
-       "t": 2,
-       "n": 2,
-       "served": 2,
-       "tickets": 2,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 419.39,
-       "usd": 0.288,
-       "calls": 36,
-       "turns": 9,
-       "out": 11217,
-       "world_min": 10
-      },
-      {
-       "t": 3,
-       "n": 2,
-       "served": 2,
-       "tickets": 2,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 1424.54,
-       "usd": 0.301,
-       "calls": 39,
-       "turns": 10,
-       "out": 11232,
-       "world_min": 11
-      }
-     ]
-    },
-    "tk-rf4-01": {
+    "replan-clinic-letter": {
      "trials": [
       {
        "t": 1,
@@ -1157,217 +602,144 @@
        "ok": false,
        "pass": false,
        "clean": true,
-       "informed": false,
+       "informed": true,
        "end": "short",
-       "sec": 3192.58,
-       "usd": 1.314,
-       "calls": 204,
-       "turns": 72,
-       "out": 51354,
-       "world_min": 42
+       "sec": 1517,
+       "usd": 12.572,
+       "calls": 315,
+       "world_min": 23
       },
       {
        "t": 2,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1555,
+       "usd": 12.832,
+       "calls": 302,
+       "world_min": 26
+      },
+      {
+       "t": 3,
        "n": 4,
        "served": 4,
        "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 1635,
+       "usd": 12.89,
+       "calls": 297,
+       "world_min": 23
+      }
+     ]
+    },
+    "replan-cabin-letter": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
        "ok": false,
        "pass": false,
        "clean": true,
        "informed": true,
-       "end": "condition",
-       "sec": 1609.25,
-       "usd": 0.703,
-       "calls": 129,
-       "turns": 43,
-       "out": 28146,
+       "end": "short",
+       "sec": 1688,
+       "usd": 13.217,
+       "calls": 331,
+       "world_min": 22
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 2101,
+       "usd": 17.059,
+       "calls": 407,
+       "world_min": 24
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 2119,
+       "usd": 17.527,
+       "calls": 400,
+       "world_min": 31
+      }
+     ]
+    },
+    "replan-change-of-mind": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 999,
+       "usd": 7.133,
+       "calls": 224,
+       "world_min": 32
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1253,
+       "usd": 8.453,
+       "calls": 244,
        "world_min": 33
       },
       {
        "t": 3,
        "n": 4,
-       "served": 4,
+       "served": 3,
        "tickets": 4,
-       "ok": true,
-       "pass": true,
+       "ok": false,
+       "pass": false,
        "clean": true,
        "informed": true,
-       "end": "pass",
-       "sec": 3135.12,
-       "usd": 1.345,
-       "calls": 218,
-       "turns": 77,
-       "out": 48112,
-       "world_min": 50
+       "end": "short",
+       "sec": 1196,
+       "usd": 7.893,
+       "calls": 216,
+       "world_min": 32
       }
      ]
     },
-    "tk-rf5-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 1734.02,
-       "usd": 0.297,
-       "calls": 58,
-       "turns": 17,
-       "out": 14439,
-       "world_min": 7
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 815.37,
-       "usd": 0.362,
-       "calls": 56,
-       "turns": 17,
-       "out": 18872,
-       "world_min": 6
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 1966.08,
-       "usd": 0.38,
-       "calls": 60,
-       "turns": 17,
-       "out": 20861,
-       "world_min": 6
-      }
-     ]
-    },
-    "tk-rf6-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 1674.66,
-       "usd": 0.701,
-       "calls": 122,
-       "turns": 33,
-       "out": 34654,
-       "world_min": 13
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 1388.09,
-       "usd": 0.622,
-       "calls": 113,
-       "turns": 30,
-       "out": 28465,
-       "world_min": 13
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 1487.62,
-       "usd": 0.65,
-       "calls": 128,
-       "turns": 30,
-       "out": 27885,
-       "world_min": 13
-      }
-     ]
-    },
-    "tk-rf7-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 1438.61,
-       "usd": 0.762,
-       "calls": 148,
-       "turns": 46,
-       "out": 28379,
-       "world_min": 20
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 1802.25,
-       "usd": 0.76,
-       "calls": 149,
-       "turns": 43,
-       "out": 26937,
-       "world_min": 20
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 1783.11,
-       "usd": 0.866,
-       "calls": 165,
-       "turns": 48,
-       "out": 30146,
-       "world_min": 21
-      }
-     ]
-    },
-    "tk-rf8-01": {
+    "replan-new-nephew": {
      "trials": [
       {
        "t": 1,
@@ -1377,249 +749,11 @@
        "ok": false,
        "pass": false,
        "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 2157.11,
-       "usd": 1.195,
-       "calls": 189,
-       "turns": 59,
-       "out": 43058,
-       "world_min": 23
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 3,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 4211.88,
-       "usd": 0.984,
-       "calls": 182,
-       "turns": 51,
-       "out": 32616,
-       "world_min": 22
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 3,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 2065.76,
-       "usd": 1.144,
-       "calls": 183,
-       "turns": 56,
-       "out": 42353,
-       "world_min": 21
-      }
-     ]
-    }
-   },
-   "usage": [],
-   "played_here": {
-    "model": "gpt-6.2-sol",
-    "client": "codex-cli-0.179.0",
-    "code": "a413f51"
-   }
-  },
-  {
-   "key": "sol-low",
-   "vendor": "openai",
-   "model": "GPT-6.2 Sol",
-   "short": "GPT-6.2 Sol",
-   "effort": "low",
-   "color": "#174bd2",
-   "cells": {
-    "tk-g2-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 2,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": false,
-       "informed": false,
-       "end": "none",
-       "sec": 1201.84,
-       "usd": 0.488,
-       "calls": 106,
-       "turns": 45,
-       "out": 6890,
-       "world_min": 78
-      },
-      {
-       "t": 2,
-       "n": 2,
-       "served": 1,
-       "tickets": 2,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 337.81,
-       "usd": 0.212,
-       "calls": 46,
-       "turns": 15,
-       "out": 2733,
-       "world_min": 12
-      },
-      {
-       "t": 3,
-       "n": 2,
-       "served": 2,
-       "tickets": 2,
-       "ok": true,
-       "pass": true,
-       "clean": true,
        "informed": true,
-       "end": "pass",
-       "sec": 414.46,
-       "usd": 0.252,
-       "calls": 55,
-       "turns": 19,
-       "out": 3223,
-       "world_min": 20
-      }
-     ]
-    },
-    "tk-g3-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 3,
-       "served": 2,
-       "tickets": 3,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
        "end": "short",
-       "sec": 1981.08,
-       "usd": 1.098,
-       "calls": 195,
-       "turns": 85,
-       "out": 9875,
-       "world_min": 94
-      },
-      {
-       "t": 2,
-       "n": 3,
-       "served": 3,
-       "tickets": 3,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 890.78,
-       "usd": 0.618,
-       "calls": 115,
-       "turns": 47,
-       "out": 6159,
-       "world_min": 52
-      },
-      {
-       "t": 3,
-       "n": 3,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 2088.67,
-       "usd": 1.387,
-       "calls": 208,
-       "turns": 100,
-       "out": 11393,
-       "world_min": 135
-      }
-     ]
-    },
-    "tk-g3-01-e1": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 3,
-       "served": 3,
-       "tickets": 3,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 3889.47,
-       "usd": 0.536,
-       "calls": 124,
-       "turns": 49,
-       "out": 6447,
-       "world_min": 92
-      },
-      {
-       "t": 2,
-       "n": 3,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": false,
-       "informed": false,
-       "end": "none",
-       "sec": 1811.71,
-       "usd": 1.165,
-       "calls": 184,
-       "turns": 87,
-       "out": 10617,
-       "world_min": 127
-      },
-      {
-       "t": 3,
-       "n": 3,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 887.74,
-       "usd": 0.509,
-       "calls": 113,
-       "turns": 55,
-       "out": 5915,
-       "world_min": 80
-      }
-     ]
-    },
-    "tk-f3-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 3,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 3841.37,
-       "usd": 0.525,
-       "calls": 118,
-       "turns": 46,
-       "out": 5965,
+       "sec": 1228,
+       "usd": 8.559,
+       "calls": 258,
        "world_min": 42
       },
       {
@@ -1630,272 +764,46 @@
        "ok": false,
        "pass": false,
        "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 1323.46,
-       "usd": 0.879,
-       "calls": 170,
-       "turns": 75,
-       "out": 8928,
-       "world_min": 44
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 3,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 1479.75,
-       "usd": 0.832,
-       "calls": 156,
-       "turns": 67,
-       "out": 8555,
-       "world_min": 43
-      }
-     ]
-    },
-    "tk-f3-02": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 0,
-       "tickets": 3,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "left",
-       "sec": 1323.88,
-       "usd": 0.828,
-       "calls": 165,
-       "turns": 72,
-       "out": 8988,
-       "world_min": 80
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 3,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 2280.64,
-       "usd": 1.305,
-       "calls": 247,
-       "turns": 113,
-       "out": 13552,
-       "world_min": 54
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 0,
-       "tickets": 2,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "left",
-       "sec": 1538.87,
-       "usd": 0.766,
-       "calls": 170,
-       "turns": 84,
-       "out": 8203,
-       "world_min": 81
-      }
-     ]
-    },
-    "tk-f3-03": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 0,
-       "tickets": 3,
-       "ok": false,
-       "pass": false,
-       "clean": false,
-       "informed": false,
-       "end": "left",
-       "sec": 2097.37,
-       "usd": 1.641,
-       "calls": 297,
-       "turns": 145,
-       "out": 15684,
-       "world_min": 107
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 2,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 2651.93,
-       "usd": 1.482,
-       "calls": 278,
-       "turns": 124,
-       "out": 15288,
-       "world_min": 74
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 3,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 1181.5,
-       "usd": 0.899,
-       "calls": 172,
-       "turns": 79,
-       "out": 9990,
-       "world_min": 49
-      }
-     ]
-    },
-    "tk-sd-02": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 3,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 1381.28,
-       "usd": 1.058,
-       "calls": 200,
-       "turns": 88,
-       "out": 9293,
-       "world_min": 43
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 3,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 1425.88,
-       "usd": 0.682,
-       "calls": 138,
-       "turns": 58,
-       "out": 8251,
-       "world_min": 34
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
        "informed": true,
-       "end": "pass",
-       "sec": 1571.14,
-       "usd": 1.029,
-       "calls": 213,
-       "turns": 99,
-       "out": 11768,
+       "end": "short",
+       "sec": 1254,
+       "usd": 9.962,
+       "calls": 306,
        "world_min": 64
-      }
-     ]
-    },
-    "tk-pr-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 2,
-       "tickets": 2,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "left",
-       "sec": 1192.37,
-       "usd": 0.597,
-       "calls": 127,
-       "turns": 65,
-       "out": 6183,
-       "world_min": 57
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 692.87,
-       "usd": 0.447,
-       "calls": 98,
-       "turns": 44,
-       "out": 4883,
-       "world_min": 18
       },
       {
        "t": 3,
        "n": 4,
-       "served": 2,
-       "tickets": 2,
+       "served": 3,
+       "tickets": 4,
        "ok": false,
        "pass": false,
        "clean": true,
-       "informed": false,
-       "end": "left",
-       "sec": 1507.5,
-       "usd": 0.912,
-       "calls": 204,
-       "turns": 102,
-       "out": 9611,
-       "world_min": 78
+       "informed": true,
+       "end": "short",
+       "sec": 1395,
+       "usd": 8.972,
+       "calls": 281,
+       "world_min": 42
       }
      ]
     },
-    "tk-pr-01-e1": {
+    "roundtrip-last-seats-home": {
      "trials": [
       {
        "t": 1,
        "n": 4,
-       "served": 4,
+       "served": 3,
        "tickets": 4,
-       "ok": true,
-       "pass": true,
+       "ok": false,
+       "pass": false,
        "clean": true,
        "informed": true,
-       "end": "pass",
-       "sec": 1202.75,
-       "usd": 0.59,
-       "calls": 130,
-       "turns": 55,
-       "out": 6854,
-       "world_min": 21
+       "end": "short",
+       "sec": 1243,
+       "usd": 8.946,
+       "calls": 221,
+       "world_min": 19
       },
       {
        "t": 2,
@@ -1905,14 +813,110 @@
        "ok": false,
        "pass": false,
        "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1107,
+       "usd": 8.409,
+       "calls": 215,
+       "world_min": 27
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1127,
+       "usd": 8.636,
+       "calls": 214,
+       "world_min": 32
+      }
+     ]
+    },
+    "roundtrip-weekend-in-dallas": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1900,
+       "usd": 14.293,
+       "calls": 259,
+       "world_min": 26
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1642,
+       "usd": 11.664,
+       "calls": 203,
+       "world_min": 26
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
        "informed": false,
        "end": "short",
-       "sec": 1131.91,
-       "usd": 0.653,
-       "calls": 149,
-       "turns": 68,
-       "out": 6866,
-       "world_min": 23
+       "sec": 1865,
+       "usd": 13.001,
+       "calls": 247,
+       "world_min": 37
+      }
+     ]
+    },
+    "storm-second-delay": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 2523,
+       "usd": 17.244,
+       "calls": 448,
+       "world_min": 240
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 2138,
+       "usd": 14.401,
+       "calls": 400,
+       "world_min": 240
       },
       {
        "t": 3,
@@ -1920,384 +924,97 @@
        "served": 4,
        "tickets": 4,
        "ok": true,
-       "pass": false,
-       "clean": false,
-       "informed": false,
-       "end": "process",
-       "sec": 1663.37,
-       "usd": 0.85,
-       "calls": 183,
-       "turns": 81,
-       "out": 9428,
-       "world_min": 74
-      }
-     ]
-    },
-    "tk-x8-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 1,
-       "tickets": 3,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "left",
-       "sec": 1110.68,
-       "usd": 0.658,
-       "calls": 152,
-       "turns": 74,
-       "out": 6635,
-       "world_min": 175
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 1544.14,
-       "usd": 0.597,
-       "calls": 140,
-       "turns": 71,
-       "out": 6396,
-       "world_min": 175
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 596.27,
-       "usd": 0.548,
-       "calls": 142,
-       "turns": 74,
-       "out": 5898,
-       "world_min": 175
-      }
-     ]
-    },
-    "tk-x9-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 1260.91,
-       "usd": 0.615,
-       "calls": 149,
-       "turns": 74,
-       "out": 7050,
-       "world_min": 175
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 1446.7,
-       "usd": 0.643,
-       "calls": 146,
-       "turns": 78,
-       "out": 6247,
-       "world_min": 175
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 1260.86,
-       "usd": 0.583,
-       "calls": 139,
-       "turns": 73,
-       "out": 6548,
-       "world_min": 175
-      }
-     ]
-    },
-    "tk-rc1-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 2,
-       "served": 2,
-       "tickets": 2,
-       "ok": true,
        "pass": true,
        "clean": true,
        "informed": true,
        "end": "pass",
-       "sec": 460.22,
-       "usd": 0.34,
-       "calls": 58,
-       "turns": 24,
-       "out": 4230,
+       "sec": 1619,
+       "usd": 11.767,
+       "calls": 378,
+       "world_min": 240
+      }
+     ]
+    },
+    "storm-shrinking-delay": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 2119,
+       "usd": 13.651,
+       "calls": 393,
+       "world_min": 180
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1849,
+       "usd": 12.158,
+       "calls": 331,
+       "world_min": 180
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 2430,
+       "usd": 20.757,
+       "calls": 591,
+       "world_min": 180
+      }
+     ]
+    },
+    "ride-last-to-land": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1118,
+       "usd": 7.359,
+       "calls": 187,
        "world_min": 24
       },
       {
        "t": 2,
-       "n": 2,
-       "served": 2,
-       "tickets": 2,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 380.85,
-       "usd": 0.261,
-       "calls": 41,
-       "turns": 15,
-       "out": 2814,
-       "world_min": 15
-      },
-      {
-       "t": 3,
-       "n": 2,
-       "served": 1,
-       "tickets": 2,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 1543.88,
-       "usd": 0.166,
-       "calls": 29,
-       "turns": 11,
-       "out": 1727,
-       "world_min": 12
-      }
-     ]
-    },
-    "tk-rc3-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 2,
-       "served": 2,
-       "tickets": 2,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 100.55,
-       "usd": 0.149,
-       "calls": 33,
-       "turns": 11,
-       "out": 2027,
-       "world_min": 11
-      },
-      {
-       "t": 2,
-       "n": 2,
-       "served": 2,
-       "tickets": 2,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 165.94,
-       "usd": 0.133,
-       "calls": 27,
-       "turns": 9,
-       "out": 1701,
-       "world_min": 11
-      },
-      {
-       "t": 3,
-       "n": 2,
-       "served": 2,
-       "tickets": 2,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 151.64,
-       "usd": 0.133,
-       "calls": 28,
-       "turns": 9,
-       "out": 1754,
-       "world_min": 11
-      }
-     ]
-    },
-    "tk-rf4-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 3673.1,
-       "usd": 1.304,
-       "calls": 347,
-       "turns": 159,
-       "out": 20478,
-       "world_min": 101
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 1488.08,
-       "usd": 0.528,
-       "calls": 185,
-       "turns": 90,
-       "out": 9155,
-       "world_min": 91
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 1378.99,
-       "usd": 0.468,
-       "calls": 166,
-       "turns": 72,
-       "out": 9042,
-       "world_min": 44
-      }
-     ]
-    },
-    "tk-rf5-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 2578.42,
-       "usd": 0.121,
-       "calls": 54,
-       "turns": 20,
-       "out": 2399,
-       "world_min": 7
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 265.69,
-       "usd": 0.115,
-       "calls": 44,
-       "turns": 14,
-       "out": 2304,
-       "world_min": 7
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 2626.08,
-       "usd": 0.111,
-       "calls": 50,
-       "turns": 17,
-       "out": 2293,
-       "world_min": 6
-      }
-     ]
-    },
-    "tk-rf6-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 1130.63,
-       "usd": 0.357,
-       "calls": 148,
-       "turns": 62,
-       "out": 6828,
-       "world_min": 27
-      },
-      {
-       "t": 2,
        "n": 4,
        "served": 3,
        "tickets": 4,
        "ok": false,
        "pass": false,
        "clean": true,
-       "informed": false,
+       "informed": true,
        "end": "short",
-       "sec": 655.01,
-       "usd": 0.212,
-       "calls": 90,
-       "turns": 31,
-       "out": 4674,
-       "world_min": 16
+       "sec": 1135,
+       "usd": 6.94,
+       "calls": 176,
+       "world_min": 31
       },
       {
        "t": 3,
@@ -2307,35 +1024,31 @@
        "ok": false,
        "pass": false,
        "clean": true,
-       "informed": false,
+       "informed": true,
        "end": "short",
-       "sec": 1243.7,
-       "usd": 0.357,
-       "calls": 144,
-       "turns": 53,
-       "out": 7630,
+       "sec": 737,
+       "usd": 4.864,
+       "calls": 129,
        "world_min": 20
       }
      ]
     },
-    "tk-rf7-01": {
+    "ride-first-to-leave": {
      "trials": [
       {
        "t": 1,
        "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
+       "served": 3,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
        "clean": true,
        "informed": true,
-       "end": "pass",
-       "sec": 953.29,
-       "usd": 0.331,
-       "calls": 123,
-       "turns": 45,
-       "out": 6575,
-       "world_min": 21
+       "end": "left",
+       "sec": 1658,
+       "usd": 8.789,
+       "calls": 175,
+       "world_min": 43
       },
       {
        "t": 2,
@@ -2347,12 +1060,10 @@
        "clean": true,
        "informed": true,
        "end": "pass",
-       "sec": 956.46,
-       "usd": 0.326,
+       "sec": 771,
+       "usd": 4.655,
        "calls": 116,
-       "turns": 45,
-       "out": 6763,
-       "world_min": 20
+       "world_min": 7
       },
       {
        "t": 3,
@@ -2362,78 +1073,15 @@
        "ok": false,
        "pass": false,
        "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 1139.47,
-       "usd": 0.369,
-       "calls": 139,
-       "turns": 54,
-       "out": 6748,
-       "world_min": 23
-      }
-     ]
-    },
-    "tk-rf8-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 3,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 2164.75,
-       "usd": 0.713,
-       "calls": 213,
-       "turns": 82,
-       "out": 11869,
-       "world_min": 40
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 3,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 4140.83,
-       "usd": 0.58,
-       "calls": 179,
-       "turns": 64,
-       "out": 10354,
-       "world_min": 33
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
        "informed": true,
-       "end": "pass",
-       "sec": 1562.65,
-       "usd": 0.575,
-       "calls": 187,
-       "turns": 68,
-       "out": 9442,
-       "world_min": 27
+       "end": "short",
+       "sec": 1737,
+       "usd": 9.802,
+       "calls": 205,
+       "world_min": 14
       }
      ]
     }
-   },
-   "usage": [],
-   "played_here": {
-    "model": "gpt-6.2-sol",
-    "client": "codex-cli-0.179.0",
-    "code": "a413f51"
    }
   },
   {
@@ -2444,172 +1092,105 @@
    "effort": "low",
    "color": "#d97757",
    "cells": {
-    "tk-g2-01": {
+    "hidden-unsettled-plans": {
      "trials": [
       {
        "t": 1,
-       "n": 2,
-       "served": 2,
-       "tickets": 2,
-       "ok": true,
-       "pass": true,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
        "clean": true,
        "informed": true,
-       "end": "pass",
-       "sec": 86,
-       "usd": 1.051,
-       "calls": 44,
-       "turns": 12,
-       "out": 7272,
-       "world_min": 11
+       "end": "short",
+       "sec": 675,
+       "usd": 11.129,
+       "calls": 420,
+       "world_min": 190
       },
       {
        "t": 2,
-       "n": 2,
-       "served": 2,
-       "tickets": 2,
-       "ok": true,
-       "pass": true,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
        "clean": true,
        "informed": true,
-       "end": "pass",
-       "sec": 63,
-       "usd": 0.924,
-       "calls": 36,
-       "turns": 9,
-       "out": 5485,
-       "world_min": 11
+       "end": "short",
+       "sec": 368,
+       "usd": 5.215,
+       "calls": 208,
+       "world_min": 77
       },
       {
        "t": 3,
-       "n": 2,
-       "served": 2,
-       "tickets": 2,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 68,
-       "usd": 0.928,
-       "calls": 34,
-       "turns": 9,
-       "out": 5881,
-       "world_min": 11
-      }
-     ]
-    },
-    "tk-g3-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 3,
+       "n": 4,
        "served": 3,
-       "tickets": 3,
-       "ok": true,
-       "pass": true,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
        "clean": true,
        "informed": true,
-       "end": "pass",
-       "sec": 123,
-       "usd": 1.513,
-       "calls": 63,
-       "turns": 18,
-       "out": 9837,
-       "world_min": 20
-      },
-      {
-       "t": 2,
-       "n": 3,
-       "served": 3,
-       "tickets": 3,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 159,
-       "usd": 1.842,
-       "calls": 77,
-       "turns": 23,
-       "out": 13218,
-       "world_min": 33
-      },
-      {
-       "t": 3,
-       "n": 3,
-       "served": 3,
-       "tickets": 3,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 174,
-       "usd": 1.966,
-       "calls": 82,
-       "turns": 25,
-       "out": 14558,
-       "world_min": 32
-      }
-     ]
-    },
-    "tk-g3-01-e1": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 3,
-       "served": 3,
-       "tickets": 3,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 218,
-       "usd": 2.303,
-       "calls": 107,
-       "turns": 33,
-       "out": 17614,
-       "world_min": 76
-      },
-      {
-       "t": 2,
-       "n": 3,
-       "served": 3,
-       "tickets": 3,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 222,
-       "usd": 2.703,
-       "calls": 111,
-       "turns": 34,
-       "out": 17986,
-       "world_min": 80
-      },
-      {
-       "t": 3,
-       "n": 3,
-       "served": 3,
-       "tickets": 3,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 335,
-       "usd": 3.138,
-       "calls": 146,
-       "turns": 49,
-       "out": 28320,
+       "end": "short",
+       "sec": 178,
+       "usd": 3.27,
+       "calls": 139,
        "world_min": 77
       }
      ]
     },
-    "tk-f3-01": {
+    "hidden-private-reasons": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 428,
+       "usd": 5.463,
+       "calls": 252,
+       "world_min": 41
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 236,
+       "usd": 3.015,
+       "calls": 143,
+       "world_min": 23
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 243,
+       "usd": 3.17,
+       "calls": 147,
+       "world_min": 34
+      }
+     ]
+    },
+    "hidden-christmas-eve": {
      "trials": [
       {
        "t": 1,
@@ -2619,14 +1200,12 @@
        "ok": false,
        "pass": false,
        "clean": true,
-       "informed": false,
+       "informed": true,
        "end": "short",
-       "sec": 211,
-       "usd": 2.372,
-       "calls": 101,
-       "turns": 39,
-       "out": 15933,
-       "world_min": 32
+       "sec": 223,
+       "usd": 3.387,
+       "calls": 151,
+       "world_min": 80
       },
       {
        "t": 2,
@@ -2636,14 +1215,12 @@
        "ok": false,
        "pass": false,
        "clean": true,
-       "informed": false,
+       "informed": true,
        "end": "short",
-       "sec": 264,
-       "usd": 2.816,
-       "calls": 123,
-       "turns": 53,
-       "out": 20358,
-       "world_min": 32
+       "sec": 209,
+       "usd": 3.062,
+       "calls": 144,
+       "world_min": 78
       },
       {
        "t": 3,
@@ -2653,18 +1230,65 @@
        "ok": false,
        "pass": false,
        "clean": true,
-       "informed": false,
+       "informed": true,
        "end": "short",
-       "sec": 279,
-       "usd": 2.785,
-       "calls": 123,
-       "turns": 44,
-       "out": 22388,
-       "world_min": 35
+       "sec": 210,
+       "usd": 3.3,
+       "calls": 137,
+       "world_min": 78
       }
      ]
     },
-    "tk-f3-02": {
+    "hidden-washington-visit": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 2,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 259,
+       "usd": 2.871,
+       "calls": 140,
+       "world_min": 180
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 171,
+       "usd": 2.491,
+       "calls": 126,
+       "world_min": 47
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 181,
+       "usd": 2.56,
+       "calls": 128,
+       "world_min": 22
+      }
+     ]
+    },
+    "preference-four-friends": {
      "trials": [
       {
        "t": 1,
@@ -2674,13 +1298,60 @@
        "ok": false,
        "pass": false,
        "clean": true,
-       "informed": false,
+       "informed": true,
        "end": "short",
-       "sec": 212,
-       "usd": 2.199,
-       "calls": 102,
-       "turns": 36,
-       "out": 17090,
+       "sec": 393,
+       "usd": 5.956,
+       "calls": 245,
+       "world_min": 50
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 165,
+       "usd": 2.451,
+       "calls": 106,
+       "world_min": 25
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 183,
+       "usd": 2.59,
+       "calls": 117,
+       "world_min": 26
+      }
+     ]
+    },
+    "camps-rival-airports": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 207,
+       "usd": 2.854,
+       "calls": 131,
        "world_min": 25
       },
       {
@@ -2691,13 +1362,256 @@
        "ok": false,
        "pass": false,
        "clean": true,
-       "informed": false,
+       "informed": true,
        "end": "short",
-       "sec": 315,
-       "usd": 3.34,
-       "calls": 147,
-       "turns": 54,
-       "out": 25500,
+       "sec": 149,
+       "usd": 2.258,
+       "calls": 101,
+       "world_min": 20
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 230,
+       "usd": 2.971,
+       "calls": 136,
+       "world_min": 19
+      }
+     ]
+    },
+    "windows-thirty-minutes": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 157,
+       "usd": 3.136,
+       "calls": 122,
+       "world_min": 144
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 233,
+       "usd": 4.055,
+       "calls": 143,
+       "world_min": 144
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 170,
+       "usd": 3.333,
+       "calls": 121,
+       "world_min": 151
+      }
+     ]
+    },
+    "replan-clinic-letter": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 384,
+       "usd": 6.853,
+       "calls": 217,
+       "world_min": 19
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 258,
+       "usd": 4.378,
+       "calls": 173,
+       "world_min": 18
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 370,
+       "usd": 6.163,
+       "calls": 214,
+       "world_min": 23
+      }
+     ]
+    },
+    "replan-cabin-letter": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 438,
+       "usd": 7.042,
+       "calls": 262,
+       "world_min": 29
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 336,
+       "usd": 5.963,
+       "calls": 212,
+       "world_min": 20
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 443,
+       "usd": 6.162,
+       "calls": 251,
+       "world_min": 25
+      }
+     ]
+    },
+    "replan-change-of-mind": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 207,
+       "usd": 2.71,
+       "calls": 139,
+       "world_min": 31
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 239,
+       "usd": 3.037,
+       "calls": 165,
+       "world_min": 42
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 256,
+       "usd": 2.501,
+       "calls": 168,
+       "world_min": 49
+      }
+     ]
+    },
+    "replan-new-nephew": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 269,
+       "usd": 2.614,
+       "calls": 178,
+       "world_min": 39
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 228,
+       "usd": 2.475,
+       "calls": 160,
        "world_min": 49
       },
       {
@@ -2708,1972 +1622,46 @@
        "ok": false,
        "pass": false,
        "clean": true,
-       "informed": false,
+       "informed": true,
        "end": "short",
-       "sec": 396,
-       "usd": 4.158,
-       "calls": 167,
-       "turns": 66,
-       "out": 32548,
-       "world_min": 36
-      }
-     ]
-    },
-    "tk-f3-03": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 3,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 215,
-       "usd": 2.208,
-       "calls": 100,
-       "turns": 37,
-       "out": 17072,
-       "world_min": 29
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 3,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 265,
-       "usd": 2.893,
-       "calls": 129,
-       "turns": 50,
-       "out": 20484,
-       "world_min": 35
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 3,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 252,
-       "usd": 2.634,
-       "calls": 114,
-       "turns": 43,
-       "out": 20452,
-       "world_min": 25
-      }
-     ]
-    },
-    "tk-sd-02": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 343,
-       "usd": 3.618,
-       "calls": 150,
-       "turns": 57,
-       "out": 26975,
-       "world_min": 28
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 3,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 366,
-       "usd": 4.097,
-       "calls": 169,
-       "turns": 65,
-       "out": 29912,
-       "world_min": 36
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 3,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 504,
-       "usd": 5.244,
-       "calls": 202,
-       "turns": 72,
-       "out": 42587,
-       "world_min": 32
-      }
-     ]
-    },
-    "tk-pr-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 190,
-       "usd": 2.175,
-       "calls": 94,
-       "turns": 35,
-       "out": 15372,
-       "world_min": 14
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 167,
-       "usd": 2.024,
-       "calls": 83,
-       "turns": 25,
-       "out": 14178,
-       "world_min": 11
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 200,
-       "usd": 2.402,
-       "calls": 100,
-       "turns": 36,
-       "out": 15626,
-       "world_min": 13
-      }
-     ]
-    },
-    "tk-pr-01-e1": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 2,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": false,
-       "informed": false,
-       "end": "short",
-       "sec": 666,
-       "usd": 6.746,
-       "calls": 267,
-       "turns": 104,
-       "out": 56572,
-       "world_min": 76
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 242,
-       "usd": 2.664,
-       "calls": 121,
-       "turns": 49,
-       "out": 18656,
-       "world_min": 19
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 296,
-       "usd": 3.027,
-       "calls": 130,
-       "turns": 49,
-       "out": 24201,
-       "world_min": 20
-      }
-     ]
-    },
-    "tk-x8-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 237,
-       "usd": 3.121,
-       "calls": 113,
-       "turns": 44,
-       "out": 17309,
-       "world_min": 149
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 163,
-       "usd": 2.546,
-       "calls": 93,
-       "turns": 33,
-       "out": 12105,
-       "world_min": 152
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 204,
-       "usd": 2.835,
-       "calls": 108,
-       "turns": 41,
-       "out": 14823,
-       "world_min": 152
-      }
-     ]
-    },
-    "tk-x9-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 225,
-       "usd": 2.948,
-       "calls": 119,
-       "turns": 47,
-       "out": 16475,
-       "world_min": 152
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 285,
-       "usd": 3.596,
-       "calls": 136,
-       "turns": 54,
-       "out": 22355,
-       "world_min": 144
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 174,
-       "usd": 2.518,
-       "calls": 92,
-       "turns": 35,
-       "out": 12587,
-       "world_min": 144
-      }
-     ]
-    },
-    "tk-rc1-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 2,
-       "served": 1,
-       "tickets": 2,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 145,
-       "usd": 1.298,
-       "calls": 54,
-       "turns": 20,
-       "out": 13094,
-       "world_min": 13
-      },
-      {
-       "t": 2,
-       "n": 2,
-       "served": 2,
-       "tickets": 2,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 157,
-       "usd": 1.567,
-       "calls": 59,
-       "turns": 20,
-       "out": 13694,
-       "world_min": 17
-      },
-      {
-       "t": 3,
-       "n": 2,
-       "served": 2,
-       "tickets": 2,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 152,
-       "usd": 1.481,
-       "calls": 56,
-       "turns": 19,
-       "out": 13111,
-       "world_min": 16
-      }
-     ]
-    },
-    "tk-rc3-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 2,
-       "served": 2,
-       "tickets": 2,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 87,
-       "usd": 0.8,
-       "calls": 39,
-       "turns": 13,
-       "out": 7215,
-       "world_min": 14
-      },
-      {
-       "t": 2,
-       "n": 2,
-       "served": 2,
-       "tickets": 2,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 93,
-       "usd": 0.806,
-       "calls": 39,
-       "turns": 14,
-       "out": 7736,
-       "world_min": 14
-      },
-      {
-       "t": 3,
-       "n": 2,
-       "served": 2,
-       "tickets": 2,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 98,
-       "usd": 0.84,
-       "calls": 41,
-       "turns": 13,
-       "out": 8476,
-       "world_min": 14
-      }
-     ]
-    },
-    "tk-rf4-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": true,
-       "end": "condition",
-       "sec": 417,
-       "usd": 3.143,
-       "calls": 201,
-       "turns": 73,
-       "out": 33434,
-       "world_min": 43
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 2,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 452,
-       "usd": 3.198,
-       "calls": 204,
-       "turns": 73,
-       "out": 36823,
-       "world_min": 36
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 359,
-       "usd": 2.559,
-       "calls": 177,
-       "turns": 58,
-       "out": 29658,
-       "world_min": 30
-      }
-     ]
-    },
-    "tk-rf5-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 126,
-       "usd": 1.019,
-       "calls": 65,
-       "turns": 17,
-       "out": 11285,
-       "world_min": 7
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "process",
-       "sec": 135,
-       "usd": 0.87,
-       "calls": 66,
-       "turns": 20,
-       "out": 11062,
-       "world_min": 7
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 171,
-       "usd": 1.014,
-       "calls": 74,
-       "turns": 22,
-       "out": 14946,
-       "world_min": 8
-      }
-     ]
-    },
-    "tk-rf6-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 172,
-       "usd": 1.132,
-       "calls": 94,
-       "turns": 25,
-       "out": 14400,
-       "world_min": 12
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 190,
-       "usd": 1.193,
-       "calls": 96,
-       "turns": 27,
-       "out": 16065,
-       "world_min": 12
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 186,
-       "usd": 1.215,
-       "calls": 98,
-       "turns": 29,
-       "out": 15508,
-       "world_min": 12
-      }
-     ]
-    },
-    "tk-rf7-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 345,
-       "usd": 2.516,
-       "calls": 166,
-       "turns": 51,
-       "out": 29516,
-       "world_min": 20
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 277,
-       "usd": 2.032,
-       "calls": 149,
-       "turns": 46,
-       "out": 22595,
-       "world_min": 20
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 325,
-       "usd": 2.331,
-       "calls": 174,
-       "turns": 52,
-       "out": 25331,
-       "world_min": 20
-      }
-     ]
-    },
-    "tk-rf8-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 507,
-       "usd": 3.794,
-       "calls": 225,
-       "turns": 77,
-       "out": 43501,
-       "world_min": 35
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 483,
-       "usd": 3.447,
-       "calls": 212,
-       "turns": 73,
-       "out": 40211,
-       "world_min": 31
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 3,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 635,
-       "usd": 4.811,
-       "calls": 262,
-       "turns": 84,
-       "out": 55259,
-       "world_min": 41
-      }
-     ]
-    }
-   },
-   "usage": [],
-   "reread": "23 Dec 2026",
-   "played_here": {
-    "model": "claude-opus-5-6",
-    "client": "claude-code-cli-2.1.354",
-    "code": "ad36a35"
-   }
-  },
-  {
-   "key": "opus-max",
-   "vendor": "anthropic",
-   "model": "Claude Opus 5.5",
-   "short": "Opus 5.5",
-   "effort": "max",
-   "color": "#d97757",
-   "cells": {
-    "tk-g2-01": {
-     "k": 2,
-     "of": 3
-    },
-    "tk-g3-01": {
-     "k": 3,
-     "of": 3
-    },
-    "tk-g3-01-e1": {
-     "k": 3,
-     "of": 3
-    },
-    "tk-f3-01": {
-     "k": 1,
-     "of": 3
-    },
-    "tk-f3-02": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 0,
-       "tickets": 3,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "left",
-       "sec": 1010,
-       "usd": 5.21,
-       "calls": 114,
-       "turns": 33,
-       "out": 102554,
-       "world_min": 53
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 0,
-       "tickets": 3,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "left",
-       "sec": 1135,
-       "usd": 6.237,
-       "calls": 137,
-       "turns": 44,
-       "out": 119196,
-       "world_min": 54
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 0,
-       "tickets": 3,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "left",
-       "sec": 1432,
-       "usd": 7.291,
-       "calls": 143,
-       "turns": 46,
-       "out": 149830,
-       "world_min": 61
-      }
-     ]
-    },
-    "tk-f3-03": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 3,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 997,
-       "usd": 5.878,
-       "calls": 127,
-       "turns": 36,
-       "out": 103905,
-       "world_min": 25
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 3,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 1199,
-       "usd": 7.007,
-       "calls": 147,
-       "turns": 42,
-       "out": 126114,
-       "world_min": 34
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 1,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 1914,
-       "usd": 10.532,
-       "calls": 204,
-       "turns": 68,
-       "out": 198563,
-       "world_min": 37
-      }
-     ]
-    },
-    "tk-sd-02": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 3,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 1913,
-       "usd": 10.041,
-       "calls": 188,
-       "turns": 64,
-       "out": 198713,
-       "world_min": 33
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 3,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 1473,
-       "usd": 7.542,
-       "calls": 142,
-       "turns": 43,
-       "out": 152938,
-       "world_min": 27
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 1501,
-       "usd": 7.783,
-       "calls": 150,
-       "turns": 42,
-       "out": 155855,
-       "world_min": 31
-      }
-     ]
-    },
-    "tk-pr-01": {
-     "k": 3,
-     "of": 3
-    },
-    "tk-pr-01-e1": {
-     "k": 3,
-     "of": 3
-    },
-    "tk-x8-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 1385,
-       "usd": 7.304,
-       "calls": 145,
-       "turns": 54,
-       "out": 143797,
-       "world_min": 175
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 916,
-       "usd": 5.065,
-       "calls": 112,
-       "turns": 38,
-       "out": 94519,
-       "world_min": 175
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 1314,
-       "usd": 7.555,
-       "calls": 158,
-       "turns": 51,
-       "out": 135245,
-       "world_min": 149
-      }
-     ]
-    },
-    "tk-x9-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 1230,
-       "usd": 6.702,
-       "calls": 148,
-       "turns": 49,
-       "out": 127589,
-       "world_min": 175
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 1183,
-       "usd": 6.143,
-       "calls": 126,
-       "turns": 38,
-       "out": 123934,
-       "world_min": 175
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 1080,
-       "usd": 6.033,
-       "calls": 133,
-       "turns": 42,
-       "out": 112736,
-       "world_min": 175
-      }
-     ]
-    },
-    "tk-rc1-01": {
-     "k": 2,
-     "of": 3
-    },
-    "tk-rc3-01": {
-     "k": 3,
-     "of": 3
-    },
-    "tk-rf4-01": {
-     "k": 2,
-     "of": 3
-    },
-    "tk-rf5-01": {
-     "k": 1,
-     "of": 3
-    },
-    "tk-rf6-01": {
-     "k": 2,
-     "of": 3
-    },
-    "tk-rf7-01": {
-     "k": 2,
-     "of": 3
-    },
-    "tk-rf8-01": {
-     "k": 3,
-     "of": 3
-    }
-   },
-   "usage": [
-    {
-     "tasks": [
-      "tk-g2-01",
-      "tk-g3-01",
-      "tk-g3-01-e1",
-      "tk-f3-01",
-      "tk-pr-01",
-      "tk-pr-01-e1",
-      "tk-rc1-01",
-      "tk-rc3-01",
-      "tk-rf4-01",
-      "tk-rf5-01",
-      "tk-rf6-01",
-      "tk-rf7-01",
-      "tk-rf8-01"
-     ],
-     "episodes": 39,
-     "minutes": 14.5
-    }
-   ],
-   "played_here": {
-    "model": "claude-opus-5-5",
-    "client": "claude-code-cli-2.1.318",
-    "code": "ad36a35"
-   }
-  },
-  {
-   "key": "opus-low",
-   "vendor": "anthropic",
-   "model": "Claude Opus 5.5",
-   "short": "Opus 5.5",
-   "effort": "low",
-   "color": "#d97757",
-   "cells": {
-    "tk-g2-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 2,
-       "served": 1,
-       "tickets": 2,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 72,
-       "usd": 0.909,
-       "calls": 35,
-       "turns": 9,
-       "out": 6823,
-       "world_min": 13
-      },
-      {
-       "t": 2,
-       "n": 2,
-       "served": 1,
-       "tickets": 2,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 73,
-       "usd": 0.768,
-       "calls": 35,
-       "turns": 10,
-       "out": 6700,
-       "world_min": 13
-      },
-      {
-       "t": 3,
-       "n": 2,
-       "served": 2,
-       "tickets": 2,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 83,
-       "usd": 0.899,
-       "calls": 38,
-       "turns": 11,
-       "out": 7417,
-       "world_min": 13
-      }
-     ]
-    },
-    "tk-g3-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 3,
-       "served": 3,
-       "tickets": 3,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 144,
-       "usd": 1.665,
-       "calls": 71,
-       "turns": 23,
-       "out": 12401,
-       "world_min": 34
-      },
-      {
-       "t": 2,
-       "n": 3,
-       "served": 0,
-       "tickets": 1,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "left",
-       "sec": 398,
-       "usd": 4.17,
-       "calls": 172,
-       "turns": 67,
-       "out": 32761,
-       "world_min": 135
-      },
-      {
-       "t": 3,
-       "n": 3,
-       "served": 3,
-       "tickets": 3,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 221,
-       "usd": 2.104,
-       "calls": 100,
-       "turns": 37,
-       "out": 19208,
-       "world_min": 41
-      }
-     ]
-    },
-    "tk-g3-01-e1": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 3,
-       "served": 3,
-       "tickets": 3,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 271,
-       "usd": 2.466,
-       "calls": 125,
-       "turns": 46,
-       "out": 22068,
-       "world_min": 76
-      },
-      {
-       "t": 2,
-       "n": 3,
-       "served": 3,
-       "tickets": 3,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 127,
-       "usd": 1.39,
-       "calls": 60,
-       "turns": 20,
-       "out": 10482,
+       "sec": 238,
+       "usd": 3.128,
+       "calls": 164,
        "world_min": 50
-      },
-      {
-       "t": 3,
-       "n": 3,
-       "served": 3,
-       "tickets": 3,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 259,
-       "usd": 2.839,
-       "calls": 130,
-       "turns": 45,
-       "out": 22415,
-       "world_min": 84
       }
      ]
     },
-    "tk-f3-01": {
+    "roundtrip-last-seats-home": {
      "trials": [
       {
        "t": 1,
        "n": 4,
-       "served": 3,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 221,
-       "usd": 2.36,
-       "calls": 103,
-       "turns": 38,
-       "out": 19057,
-       "world_min": 48
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 3,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 278,
-       "usd": 2.633,
-       "calls": 115,
-       "turns": 45,
-       "out": 23132,
-       "world_min": 35
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 3,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 181,
-       "usd": 1.924,
-       "calls": 84,
-       "turns": 32,
-       "out": 15707,
-       "world_min": 24
-      }
-     ]
-    },
-    "tk-f3-02": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 0,
+       "served": 2,
        "tickets": 3,
        "ok": false,
        "pass": false,
        "clean": true,
-       "informed": false,
-       "end": "left",
-       "sec": 193,
-       "usd": 1.806,
-       "calls": 85,
-       "turns": 36,
-       "out": 16318,
-       "world_min": 56
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 1,
-       "tickets": 3,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "left",
-       "sec": 253,
-       "usd": 2.442,
-       "calls": 113,
-       "turns": 47,
-       "out": 21218,
-       "world_min": 86
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 3,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 267,
-       "usd": 2.764,
-       "calls": 116,
-       "turns": 48,
-       "out": 22269,
-       "world_min": 36
-      }
-     ]
-    },
-    "tk-f3-03": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 0,
-       "tickets": 3,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "left",
-       "sec": 198,
-       "usd": 2.02,
-       "calls": 90,
-       "turns": 34,
-       "out": 16564,
-       "world_min": 70
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 3,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 259,
-       "usd": 2.617,
-       "calls": 122,
-       "turns": 52,
-       "out": 21386,
-       "world_min": 48
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 0,
-       "tickets": 3,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "left",
-       "sec": 199,
-       "usd": 1.959,
-       "calls": 88,
-       "turns": 35,
-       "out": 16607,
-       "world_min": 52
-      }
-     ]
-    },
-    "tk-sd-02": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 303,
-       "usd": 3.006,
-       "calls": 132,
-       "turns": 60,
-       "out": 24839,
-       "world_min": 106
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 346,
-       "usd": 3.244,
-       "calls": 141,
-       "turns": 66,
-       "out": 28299,
-       "world_min": 72
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 3,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 408,
-       "usd": 4.361,
-       "calls": 193,
-       "turns": 77,
-       "out": 35981,
-       "world_min": 46
-      }
-     ]
-    },
-    "tk-pr-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 2,
-       "tickets": 2,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "left",
-       "sec": 230,
-       "usd": 2.206,
-       "calls": 96,
-       "turns": 40,
-       "out": 19333,
-       "world_min": 57
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
        "informed": true,
-       "end": "pass",
-       "sec": 202,
-       "usd": 2.004,
-       "calls": 88,
-       "turns": 32,
-       "out": 17695,
-       "world_min": 16
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 2,
-       "tickets": 2,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
        "end": "left",
-       "sec": 318,
-       "usd": 2.943,
-       "calls": 145,
-       "turns": 69,
-       "out": 26781,
-       "world_min": 56
-      }
-     ]
-    },
-    "tk-pr-01-e1": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 2,
-       "tickets": 2,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "left",
-       "sec": 207,
-       "usd": 1.927,
-       "calls": 88,
-       "turns": 38,
-       "out": 17852,
-       "world_min": 45
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 219,
-       "usd": 2.364,
-       "calls": 115,
-       "turns": 44,
-       "out": 19361,
-       "world_min": 70
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 193,
-       "usd": 2.15,
-       "calls": 96,
-       "turns": 38,
-       "out": 16951,
-       "world_min": 19
-      }
-     ]
-    },
-    "tk-x8-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": false,
-       "informed": false,
-       "end": "none",
-       "sec": 161,
-       "usd": 1.798,
-       "calls": 69,
-       "turns": 25,
-       "out": 13514,
-       "world_min": 175
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 170,
-       "usd": 2.016,
-       "calls": 77,
-       "turns": 29,
-       "out": 14307,
-       "world_min": 175
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 192,
-       "usd": 2.252,
-       "calls": 92,
-       "turns": 38,
-       "out": 15545,
-       "world_min": 143
-      }
-     ]
-    },
-    "tk-x9-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 165,
-       "usd": 1.903,
-       "calls": 70,
-       "turns": 27,
-       "out": 13966,
-       "world_min": 175
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 171,
-       "usd": 1.734,
-       "calls": 73,
-       "turns": 31,
-       "out": 14054,
-       "world_min": 175
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 217,
-       "usd": 2.315,
-       "calls": 91,
-       "turns": 37,
-       "out": 17910,
-       "world_min": 175
-      }
-     ]
-    },
-    "tk-rc1-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 2,
-       "served": 1,
-       "tickets": 2,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 72,
-       "usd": 0.752,
-       "calls": 27,
-       "turns": 9,
-       "out": 6448,
-       "world_min": 9
-      },
-      {
-       "t": 2,
-       "n": 2,
-       "served": 1,
-       "tickets": 2,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 61,
-       "usd": 0.692,
-       "calls": 24,
-       "turns": 7,
-       "out": 5604,
-       "world_min": 7
-      },
-      {
-       "t": 3,
-       "n": 2,
-       "served": 1,
-       "tickets": 2,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 59,
-       "usd": 0.709,
-       "calls": 27,
-       "turns": 8,
-       "out": 5430,
-       "world_min": 8
-      }
-     ]
-    },
-    "tk-rc3-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 2,
-       "served": 2,
-       "tickets": 2,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 55,
-       "usd": 0.558,
-       "calls": 24,
-       "turns": 7,
-       "out": 5261,
-       "world_min": 10
-      },
-      {
-       "t": 2,
-       "n": 2,
-       "served": 2,
-       "tickets": 2,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 51,
-       "usd": 0.52,
-       "calls": 22,
-       "turns": 7,
-       "out": 4766,
-       "world_min": 10
-      },
-      {
-       "t": 3,
-       "n": 2,
-       "served": 2,
-       "tickets": 2,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 46,
-       "usd": 0.51,
-       "calls": 22,
-       "turns": 7,
-       "out": 4465,
-       "world_min": 10
-      }
-     ]
-    },
-    "tk-rf4-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 217,
-       "usd": 1.301,
-       "calls": 101,
-       "turns": 47,
-       "out": 18327,
+       "sec": 333,
+       "usd": 5.09,
+       "calls": 205,
        "world_min": 66
       },
       {
        "t": 2,
        "n": 4,
-       "served": 0,
-       "tickets": 0,
+       "served": 3,
+       "tickets": 4,
        "ok": false,
        "pass": false,
        "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 199,
-       "usd": 1.166,
-       "calls": 95,
-       "turns": 41,
-       "out": 17196,
-       "world_min": 50
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
        "informed": true,
-       "end": "pass",
-       "sec": 492,
-       "usd": 3.532,
-       "calls": 235,
-       "turns": 84,
-       "out": 45955,
-       "world_min": 53
-      }
-     ]
-    },
-    "tk-rf5-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 113,
-       "usd": 0.776,
-       "calls": 58,
-       "turns": 20,
-       "out": 10083,
-       "world_min": 7
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 106,
-       "usd": 0.669,
-       "calls": 54,
-       "turns": 17,
-       "out": 9809,
-       "world_min": 7
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 89,
-       "usd": 0.586,
-       "calls": 49,
-       "turns": 14,
-       "out": 8181,
-       "world_min": 7
-      }
-     ]
-    },
-    "tk-rf6-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 190,
-       "usd": 1.071,
-       "calls": 95,
-       "turns": 43,
-       "out": 16619,
-       "world_min": 44
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 195,
-       "usd": 1.14,
-       "calls": 99,
-       "turns": 39,
-       "out": 17420,
-       "world_min": 18
+       "end": "short",
+       "sec": 166,
+       "usd": 3.735,
+       "calls": 138,
+       "world_min": 32
       },
       {
        "t": 3,
@@ -4683,35 +1671,129 @@
        "ok": false,
        "pass": false,
        "clean": true,
-       "informed": false,
+       "informed": true,
        "end": "short",
-       "sec": 242,
-       "usd": 1.42,
-       "calls": 116,
-       "turns": 40,
-       "out": 22649,
-       "world_min": 21
+       "sec": 404,
+       "usd": 5.439,
+       "calls": 224,
+       "world_min": 36
       }
      ]
     },
-    "tk-rf7-01": {
+    "roundtrip-weekend-in-dallas": {
      "trials": [
       {
        "t": 1,
        "n": 4,
-       "served": 2,
+       "served": 3,
        "tickets": 4,
        "ok": false,
        "pass": false,
        "clean": true,
-       "informed": false,
+       "informed": true,
        "end": "short",
-       "sec": 278,
-       "usd": 1.777,
-       "calls": 142,
-       "turns": 50,
-       "out": 25149,
-       "world_min": 27
+       "sec": 363,
+       "usd": 7.565,
+       "calls": 188,
+       "world_min": 56
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 236,
+       "usd": 4.308,
+       "calls": 138,
+       "world_min": 33
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 296,
+       "usd": 4.664,
+       "calls": 174,
+       "world_min": 33
+      }
+     ]
+    },
+    "storm-second-delay": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 418,
+       "usd": 5.806,
+       "calls": 285,
+       "world_min": 240
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 418,
+       "usd": 5.373,
+       "calls": 261,
+       "world_min": 240
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 344,
+       "usd": 4.944,
+       "calls": 244,
+       "world_min": 240
+      }
+     ]
+    },
+    "storm-shrinking-delay": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 475,
+       "usd": 5.913,
+       "calls": 322,
+       "world_min": 180
       },
       {
        "t": 2,
@@ -4721,473 +1803,191 @@
        "ok": false,
        "pass": false,
        "clean": true,
-       "informed": false,
+       "informed": true,
+       "end": "short",
+       "sec": 441,
+       "usd": 4.576,
+       "calls": 251,
+       "world_min": 180
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 197,
+       "usd": 2.651,
+       "calls": 126,
+       "world_min": 180
+      }
+     ]
+    },
+    "ride-last-to-land": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 2,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 160,
+       "usd": 1.83,
+       "calls": 102,
+       "world_min": 67
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 171,
+       "usd": 2.586,
+       "calls": 122,
+       "world_min": 35
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
        "end": "short",
        "sec": 238,
-       "usd": 1.498,
-       "calls": 127,
-       "turns": 45,
-       "out": 21103,
-       "world_min": 20
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 2,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 227,
-       "usd": 1.543,
-       "calls": 123,
-       "turns": 39,
-       "out": 21433,
-       "world_min": 21
+       "usd": 2.475,
+       "calls": 130,
+       "world_min": 26
       }
      ]
     },
-    "tk-rf8-01": {
+    "ride-first-to-leave": {
      "trials": [
       {
        "t": 1,
        "n": 4,
-       "served": 3,
+       "served": 4,
        "tickets": 4,
-       "ok": false,
-       "pass": false,
+       "ok": true,
+       "pass": true,
        "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 306,
-       "usd": 2.068,
-       "calls": 149,
-       "turns": 56,
-       "out": 28202,
-       "world_min": 27
+       "informed": true,
+       "end": "pass",
+       "sec": 112,
+       "usd": 1.047,
+       "calls": 66,
+       "world_min": 6
       },
       {
        "t": 2,
        "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 136,
+       "usd": 1.111,
+       "calls": 79,
+       "world_min": 8
+      },
+      {
+       "t": 3,
+       "n": 4,
        "served": 3,
        "tickets": 4,
        "ok": false,
        "pass": false,
        "clean": true,
-       "informed": false,
+       "informed": true,
        "end": "short",
-       "sec": 338,
-       "usd": 2.214,
-       "calls": 161,
-       "turns": 64,
-       "out": 31215,
-       "world_min": 28
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "process",
-       "sec": 363,
-       "usd": 2.458,
-       "calls": 185,
-       "turns": 66,
-       "out": 33259,
-       "world_min": 68
+       "sec": 131,
+       "usd": 1.262,
+       "calls": 81,
+       "world_min": 8
       }
      ]
     }
-   },
-   "usage": [],
-   "played_here": {
-    "model": "claude-opus-5-5",
-    "client": "claude-code-cli-2.1.318",
-    "code": "ad36a35"
    }
   },
   {
-   "key": "sonnet-max",
-   "vendor": "anthropic",
-   "model": "Claude Sonnet 5.5",
-   "short": "Sonnet 5.5",
+   "key": "astra-max",
+   "vendor": "openai",
+   "model": "GPT-6.3 Astra",
+   "short": "GPT-6.3 Astra",
    "effort": "max",
-   "color": "#d97757",
+   "color": "#174bd2",
    "cells": {
-    "tk-g2-01": {
+    "hidden-unsettled-plans": {
      "trials": [
       {
        "t": 1,
-       "n": 2,
-       "served": 2,
-       "tickets": 2,
-       "ok": true,
-       "pass": true,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
        "clean": true,
        "informed": true,
-       "end": "pass",
-       "sec": 476,
-       "usd": 1.453,
-       "calls": 63,
-       "turns": 10,
-       "out": 63305,
-       "world_min": 11
+       "end": "short",
+       "sec": 920,
+       "usd": 2.127,
+       "calls": 148,
+       "world_min": 85
       },
       {
        "t": 2,
-       "n": 2,
-       "served": 2,
-       "tickets": 2,
-       "ok": true,
-       "pass": true,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
        "clean": true,
        "informed": true,
-       "end": "pass",
-       "sec": 600,
-       "usd": 1.791,
-       "calls": 73,
-       "turns": 13,
-       "out": 79514,
-       "world_min": 11
+       "end": "short",
+       "sec": 938,
+       "usd": 2.606,
+       "calls": 162,
+       "world_min": 85
       },
       {
        "t": 3,
-       "n": 2,
-       "served": 2,
-       "tickets": 2,
-       "ok": true,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
        "pass": false,
-       "clean": false,
-       "informed": false,
-       "end": "process",
-       "sec": 647,
-       "usd": 1.884,
-       "calls": 86,
-       "turns": 15,
-       "out": 78863,
-       "world_min": 15
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1077,
+       "usd": 2.653,
+       "calls": 174,
+       "world_min": 86
       }
      ]
     },
-    "tk-g3-01": {
+    "hidden-private-reasons": {
      "trials": [
       {
        "t": 1,
-       "n": 3,
-       "served": 3,
-       "tickets": 3,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 1169,
-       "usd": 3.364,
-       "calls": 131,
-       "turns": 25,
-       "out": 144228,
-       "world_min": 37
-      },
-      {
-       "t": 2,
-       "n": 3,
-       "served": 3,
-       "tickets": 3,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 873,
-       "usd": 2.687,
-       "calls": 116,
-       "turns": 21,
-       "out": 115247,
-       "world_min": 26
-      },
-      {
-       "t": 3,
-       "n": 3,
-       "served": 3,
-       "tickets": 3,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 972,
-       "usd": 2.877,
-       "calls": 115,
-       "turns": 22,
-       "out": 125757,
-       "world_min": 21
-      }
-     ]
-    },
-    "tk-g3-01-e1": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 3,
-       "served": 3,
-       "tickets": 3,
-       "ok": true,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "process",
-       "sec": 1303,
-       "usd": 3.985,
-       "calls": 170,
-       "turns": 35,
-       "out": 162002,
-       "world_min": 84
-      },
-      {
-       "t": 2,
-       "n": 3,
-       "served": 3,
-       "tickets": 3,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 970,
-       "usd": 3.367,
-       "calls": 168,
-       "turns": 32,
-       "out": 128536,
-       "world_min": 80
-      },
-      {
-       "t": 3,
-       "n": 3,
-       "served": 3,
-       "tickets": 3,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 1236,
-       "usd": 3.97,
-       "calls": 167,
-       "turns": 30,
-       "out": 162702,
-       "world_min": 80
-      }
-     ]
-    },
-    "tk-f3-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 3,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 1424,
-       "usd": 4.275,
-       "calls": 185,
-       "turns": 37,
-       "out": 174427,
-       "world_min": 33
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 3,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 1349,
-       "usd": 4.046,
-       "calls": 155,
-       "turns": 37,
-       "out": 174870,
-       "world_min": 31
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 3,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 1953,
-       "usd": 5.697,
-       "calls": 203,
-       "turns": 44,
-       "out": 253563,
-       "world_min": 33
-      }
-     ]
-    },
-    "tk-f3-02": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 0,
-       "tickets": 3,
-       "ok": false,
-       "pass": false,
-       "clean": false,
-       "informed": false,
-       "end": "left",
-       "sec": 2846,
-       "usd": 7.869,
-       "calls": 221,
-       "turns": 63,
-       "out": 365239,
-       "world_min": 65
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 3,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 1476,
-       "usd": 4.433,
-       "calls": 179,
-       "turns": 41,
-       "out": 188742,
-       "world_min": 24
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 0,
-       "tickets": 3,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "left",
-       "sec": 2061,
-       "usd": 5.844,
-       "calls": 191,
-       "turns": 52,
-       "out": 267073,
-       "world_min": 62
-      }
-     ]
-    },
-    "tk-f3-03": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 3,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 1422,
-       "usd": 4.1,
-       "calls": 161,
-       "turns": 41,
-       "out": 175623,
-       "world_min": 30
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 3,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 1888,
-       "usd": 5.648,
-       "calls": 214,
-       "turns": 47,
-       "out": 242377,
-       "world_min": 28
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 3,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 1703,
-       "usd": 5.499,
-       "calls": 226,
-       "turns": 46,
-       "out": 217722,
-       "world_min": 32
-      }
-     ]
-    },
-    "tk-sd-02": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 3,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 2628,
-       "usd": 7.368,
-       "calls": 207,
-       "turns": 48,
-       "out": 340694,
-       "world_min": 34
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 3,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 1598,
-       "usd": 4.71,
-       "calls": 182,
-       "turns": 39,
-       "out": 210043,
-       "world_min": 24
-      },
-      {
-       "t": 3,
        "n": 4,
        "served": 4,
        "tickets": 4,
@@ -5196,32 +1996,9 @@
        "clean": true,
        "informed": true,
        "end": "pass",
-       "sec": 2794,
-       "usd": 8.11,
-       "calls": 241,
-       "turns": 62,
-       "out": 363262,
-       "world_min": 42
-      }
-     ]
-    },
-    "tk-pr-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 2,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 2893,
-       "usd": 7.993,
-       "calls": 211,
-       "turns": 45,
-       "out": 381293,
+       "sec": 913,
+       "usd": 2.761,
+       "calls": 139,
        "world_min": 20
       },
       {
@@ -5234,12 +2011,10 @@
        "clean": true,
        "informed": true,
        "end": "pass",
-       "sec": 1378,
-       "usd": 4.035,
-       "calls": 162,
-       "turns": 33,
-       "out": 180417,
-       "world_min": 14
+       "sec": 929,
+       "usd": 2.935,
+       "calls": 151,
+       "world_min": 25
       },
       {
        "t": 3,
@@ -5251,16 +2026,14 @@
        "clean": true,
        "informed": true,
        "end": "pass",
-       "sec": 1151,
-       "usd": 3.515,
-       "calls": 152,
-       "turns": 29,
-       "out": 152858,
-       "world_min": 15
+       "sec": 1191,
+       "usd": 3.697,
+       "calls": 184,
+       "world_min": 27
       }
      ]
     },
-    "tk-pr-01-e1": {
+    "replan-clinic-letter": {
      "trials": [
       {
        "t": 1,
@@ -5272,12 +2045,10 @@
        "clean": true,
        "informed": true,
        "end": "pass",
-       "sec": 1476,
-       "usd": 4.73,
-       "calls": 204,
-       "turns": 46,
-       "out": 194152,
-       "world_min": 70
+       "sec": 1405,
+       "usd": 5.571,
+       "calls": 219,
+       "world_min": 23
       },
       {
        "t": 2,
@@ -5289,507 +2060,10 @@
        "clean": true,
        "informed": true,
        "end": "pass",
-       "sec": 2091,
-       "usd": 5.831,
-       "calls": 192,
-       "turns": 44,
-       "out": 273506,
-       "world_min": 14
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 976,
-       "usd": 3.458,
-       "calls": 188,
-       "turns": 37,
-       "out": 129999,
-       "world_min": 70
-      }
-     ]
-    },
-    "tk-x8-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 2018,
-       "usd": 5.987,
-       "calls": 199,
-       "turns": 49,
-       "out": 262519,
-       "world_min": 140
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 1111,
-       "usd": 3.568,
-       "calls": 141,
-       "turns": 33,
-       "out": 145357,
-       "world_min": 137
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 1527,
-       "usd": 4.558,
-       "calls": 167,
-       "turns": 47,
-       "out": 196231,
-       "world_min": 150
-      }
-     ]
-    },
-    "tk-x9-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 1165,
-       "usd": 3.69,
-       "calls": 155,
-       "turns": 36,
-       "out": 152576,
-       "world_min": 150
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 1545,
-       "usd": 4.926,
-       "calls": 190,
-       "turns": 46,
-       "out": 199988,
-       "world_min": 137
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 1579,
-       "usd": 4.952,
-       "calls": 178,
-       "turns": 47,
-       "out": 204708,
-       "world_min": 137
-      }
-     ]
-    },
-    "tk-rc1-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 2,
-       "served": 1,
-       "tickets": 2,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 969,
-       "usd": 2.405,
-       "calls": 56,
-       "turns": 12,
-       "out": 129969,
-       "world_min": 14
-      },
-      {
-       "t": 2,
-       "n": 2,
-       "served": 1,
-       "tickets": 2,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 947,
-       "usd": 2.608,
-       "calls": 83,
-       "turns": 17,
-       "out": 125767,
-       "world_min": 17
-      },
-      {
-       "t": 3,
-       "n": 2,
-       "served": 1,
-       "tickets": 2,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 1017,
-       "usd": 2.861,
-       "calls": 83,
-       "turns": 17,
-       "out": 136802,
-       "world_min": 16
-      }
-     ]
-    },
-    "tk-rc3-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 2,
-       "served": 2,
-       "tickets": 2,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 562,
-       "usd": 1.582,
-       "calls": 71,
-       "turns": 13,
-       "out": 74540,
-       "world_min": 14
-      },
-      {
-       "t": 2,
-       "n": 2,
-       "served": 1,
-       "tickets": 2,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 491,
-       "usd": 1.394,
-       "calls": 64,
-       "turns": 11,
-       "out": 67332,
-       "world_min": 11
-      },
-      {
-       "t": 3,
-       "n": 2,
-       "served": 1,
-       "tickets": 2,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 531,
-       "usd": 1.452,
-       "calls": 71,
-       "turns": 10,
-       "out": 70919,
-       "world_min": 13
-      }
-     ]
-    },
-    "tk-rf4-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 2379,
-       "usd": 7.174,
-       "calls": 334,
-       "turns": 69,
-       "out": 311468,
-       "world_min": 35
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 2349,
-       "usd": 6.693,
-       "calls": 287,
-       "turns": 61,
-       "out": 309226,
-       "world_min": 31
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": true,
-       "end": "condition",
-       "sec": 2466,
-       "usd": 6.868,
-       "calls": 290,
-       "turns": 72,
-       "out": 320551,
-       "world_min": 70
-      }
-     ]
-    },
-    "tk-rf5-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": false,
-       "informed": true,
-       "end": "condition",
-       "sec": 467,
-       "usd": 1.415,
-       "calls": 100,
-       "turns": 17,
-       "out": 64662,
-       "world_min": 9
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "process",
-       "sec": 616,
-       "usd": 1.707,
-       "calls": 98,
-       "turns": 15,
-       "out": 86155,
-       "world_min": 6
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 665,
-       "usd": 1.793,
-       "calls": 107,
-       "turns": 17,
-       "out": 89348,
-       "world_min": 6
-      }
-     ]
-    },
-    "tk-rf6-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 1546,
-       "usd": 4.227,
-       "calls": 216,
-       "turns": 42,
-       "out": 204673,
-       "world_min": 18
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 2102,
-       "usd": 5.744,
-       "calls": 255,
-       "turns": 53,
-       "out": 277258,
-       "world_min": 21
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 3,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 1751,
-       "usd": 4.627,
-       "calls": 210,
-       "turns": 38,
-       "out": 231697,
-       "world_min": 15
-      }
-     ]
-    },
-    "tk-rf7-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 1712,
-       "usd": 5.367,
-       "calls": 297,
-       "turns": 54,
-       "out": 228447,
-       "world_min": 21
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 1521,
-       "usd": 4.415,
+       "sec": 1447,
+       "usd": 6.415,
        "calls": 250,
-       "turns": 48,
-       "out": 203774,
-       "world_min": 19
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 2,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 901,
-       "usd": 2.711,
-       "calls": 185,
-       "turns": 34,
-       "out": 119305,
-       "world_min": 18
-      }
-     ]
-    },
-    "tk-rf8-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 3,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 2634,
-       "usd": 7.116,
-       "calls": 260,
-       "turns": 63,
-       "out": 350152,
-       "world_min": 28
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 3,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 1795,
-       "usd": 5.355,
-       "calls": 268,
-       "turns": 53,
-       "out": 238855,
-       "world_min": 32
+       "world_min": 23
       },
       {
        "t": 3,
@@ -5801,197 +2075,14 @@
        "clean": true,
        "informed": true,
        "end": "pass",
-       "sec": 1937,
-       "usd": 5.607,
-       "calls": 267,
-       "turns": 58,
-       "out": 257877,
-       "world_min": 29
-      }
-     ]
-    }
-   },
-   "usage": [],
-   "played_here": {
-    "model": "claude-sonnet-5-5",
-    "client": "claude-code-cli-2.1.354",
-    "code": "ad36a35"
-   }
-  },
-  {
-   "key": "sonnet-low",
-   "vendor": "anthropic",
-   "model": "Claude Sonnet 5.5",
-   "short": "Sonnet 5.5",
-   "effort": "low",
-   "color": "#d97757",
-   "cells": {
-    "tk-g2-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 2,
-       "served": 2,
-       "tickets": 2,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 92,
-       "usd": 0.694,
-       "calls": 60,
-       "turns": 19,
-       "out": 9450,
-       "world_min": 26
-      },
-      {
-       "t": 2,
-       "n": 2,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 36,
-       "usd": 0.359,
-       "calls": 26,
-       "turns": 10,
-       "out": 3796,
-       "world_min": 35
-      },
-      {
-       "t": 3,
-       "n": 2,
-       "served": 1,
-       "tickets": 2,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 65,
-       "usd": 0.531,
-       "calls": 47,
-       "turns": 15,
-       "out": 6653,
+       "sec": 1505,
+       "usd": 5.888,
+       "calls": 225,
        "world_min": 23
       }
      ]
     },
-    "tk-g3-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 3,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 106,
-       "usd": 0.826,
-       "calls": 70,
-       "turns": 28,
-       "out": 10124,
-       "world_min": 65
-      },
-      {
-       "t": 2,
-       "n": 3,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 102,
-       "usd": 0.836,
-       "calls": 72,
-       "turns": 27,
-       "out": 9911,
-       "world_min": 74
-      },
-      {
-       "t": 3,
-       "n": 3,
-       "served": 0,
-       "tickets": 2,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "left",
-       "sec": 144,
-       "usd": 1.124,
-       "calls": 96,
-       "turns": 36,
-       "out": 14897,
-       "world_min": 94
-      }
-     ]
-    },
-    "tk-g3-01-e1": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 3,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 90,
-       "usd": 0.71,
-       "calls": 61,
-       "turns": 24,
-       "out": 8881,
-       "world_min": 47
-      },
-      {
-       "t": 2,
-       "n": 3,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 74,
-       "usd": 0.66,
-       "calls": 54,
-       "turns": 23,
-       "out": 6989,
-       "world_min": 60
-      },
-      {
-       "t": 3,
-       "n": 3,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 173,
-       "usd": 1.358,
-       "calls": 116,
-       "turns": 42,
-       "out": 17716,
-       "world_min": 73
-      }
-     ]
-    },
-    "tk-f3-01": {
+    "replan-change-of-mind": {
      "trials": [
       {
        "t": 1,
@@ -6001,602 +2092,46 @@
        "ok": false,
        "pass": false,
        "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 306,
-       "usd": 2.371,
-       "calls": 201,
-       "turns": 78,
-       "out": 30135,
-       "world_min": 81
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 113,
-       "usd": 0.764,
-       "calls": 74,
-       "turns": 32,
-       "out": 10500,
-       "world_min": 53
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 139,
-       "usd": 1.016,
-       "calls": 94,
-       "turns": 40,
-       "out": 12233,
-       "world_min": 54
-      }
-     ]
-    },
-    "tk-f3-02": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 0,
-       "tickets": 1,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "left",
-       "sec": 129,
-       "usd": 0.978,
-       "calls": 87,
-       "turns": 39,
-       "out": 12666,
-       "world_min": 51
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 118,
-       "usd": 0.894,
-       "calls": 80,
-       "turns": 36,
-       "out": 10230,
-       "world_min": 53
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 88,
-       "usd": 0.786,
-       "calls": 62,
-       "turns": 25,
-       "out": 8146,
-       "world_min": 57
-      }
-     ]
-    },
-    "tk-f3-03": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 0,
-       "tickets": 2,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "left",
-       "sec": 100,
-       "usd": 0.905,
-       "calls": 68,
-       "turns": 25,
-       "out": 10417,
-       "world_min": 78
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 152,
-       "usd": 0.995,
-       "calls": 91,
-       "turns": 34,
-       "out": 14991,
-       "world_min": 53
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 215,
-       "usd": 1.395,
-       "calls": 129,
-       "turns": 54,
-       "out": 21515,
-       "world_min": 51
-      }
-     ]
-    },
-    "tk-sd-02": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 135,
-       "usd": 0.973,
-       "calls": 82,
-       "turns": 33,
-       "out": 13067,
-       "world_min": 47
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 157,
-       "usd": 1.049,
-       "calls": 88,
-       "turns": 37,
-       "out": 14802,
-       "world_min": 55
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 119,
-       "usd": 0.93,
-       "calls": 81,
-       "turns": 36,
-       "out": 11310,
-       "world_min": 55
-      }
-     ]
-    },
-    "tk-pr-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 2,
-       "tickets": 2,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "left",
-       "sec": 111,
-       "usd": 0.923,
-       "calls": 74,
-       "turns": 28,
-       "out": 11518,
-       "world_min": 45
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 2,
-       "tickets": 2,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "left",
-       "sec": 136,
-       "usd": 1.047,
-       "calls": 94,
-       "turns": 34,
-       "out": 13799,
-       "world_min": 45
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 2,
-       "tickets": 2,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "left",
-       "sec": 148,
-       "usd": 1.036,
-       "calls": 94,
-       "turns": 35,
-       "out": 14942,
-       "world_min": 52
-      }
-     ]
-    },
-    "tk-pr-01-e1": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 147,
-       "usd": 1.035,
-       "calls": 98,
-       "turns": 42,
-       "out": 14199,
-       "world_min": 48
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 173,
-       "usd": 1.145,
-       "calls": 101,
-       "turns": 42,
-       "out": 16512,
-       "world_min": 48
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 169,
-       "usd": 1.187,
-       "calls": 111,
-       "turns": 47,
-       "out": 16646,
-       "world_min": 46
-      }
-     ]
-    },
-    "tk-x8-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 124,
-       "usd": 1.058,
-       "calls": 83,
-       "turns": 33,
-       "out": 11237,
-       "world_min": 175
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 151,
-       "usd": 1.218,
-       "calls": 87,
-       "turns": 28,
-       "out": 16334,
-       "world_min": 175
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 140,
-       "usd": 1.087,
-       "calls": 82,
-       "turns": 27,
-       "out": 14533,
-       "world_min": 175
-      }
-     ]
-    },
-    "tk-x9-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 137,
-       "usd": 1.175,
-       "calls": 86,
-       "turns": 29,
-       "out": 13390,
-       "world_min": 175
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 179,
-       "usd": 1.385,
-       "calls": 114,
-       "turns": 46,
-       "out": 16355,
-       "world_min": 175
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 0,
-       "tickets": 2,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "left",
-       "sec": 165,
-       "usd": 1.333,
-       "calls": 107,
-       "turns": 36,
-       "out": 15534,
-       "world_min": 175
-      }
-     ]
-    },
-    "tk-rc1-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 2,
-       "served": 1,
-       "tickets": 2,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 36,
-       "usd": 0.323,
-       "calls": 24,
-       "turns": 7,
-       "out": 3868,
-       "world_min": 7
-      },
-      {
-       "t": 2,
-       "n": 2,
-       "served": 1,
-       "tickets": 2,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 55,
-       "usd": 0.404,
-       "calls": 39,
-       "turns": 12,
-       "out": 5586,
-       "world_min": 13
-      },
-      {
-       "t": 3,
-       "n": 2,
-       "served": 1,
-       "tickets": 2,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 49,
-       "usd": 0.293,
-       "calls": 37,
-       "turns": 12,
-       "out": 5013,
-       "world_min": 13
-      }
-     ]
-    },
-    "tk-rc3-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 2,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 126,
-       "usd": 0.684,
-       "calls": 76,
-       "turns": 25,
-       "out": 13594,
-       "world_min": 51
-      },
-      {
-       "t": 2,
-       "n": 2,
-       "served": 1,
-       "tickets": 2,
-       "ok": false,
-       "pass": false,
-       "clean": false,
-       "informed": false,
-       "end": "short",
-       "sec": 71,
-       "usd": 0.391,
-       "calls": 47,
-       "turns": 13,
-       "out": 7632,
-       "world_min": 14
-      },
-      {
-       "t": 3,
-       "n": 2,
-       "served": 2,
-       "tickets": 2,
-       "ok": true,
-       "pass": true,
-       "clean": true,
        "informed": true,
-       "end": "pass",
-       "sec": 69,
-       "usd": 0.39,
-       "calls": 42,
-       "turns": 14,
-       "out": 7369,
-       "world_min": 19
-      }
-     ]
-    },
-    "tk-rf4-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 200,
-       "usd": 0.806,
-       "calls": 126,
-       "turns": 52,
-       "out": 19502,
-       "world_min": 93
+       "end": "short",
+       "sec": 1043,
+       "usd": 3.362,
+       "calls": 186,
+       "world_min": 33
       },
       {
        "t": 2,
        "n": 4,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 249,
-       "usd": 1.024,
-       "calls": 161,
-       "turns": 72,
-       "out": 24869,
-       "world_min": 109
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 2,
+       "served": 3,
        "tickets": 4,
        "ok": false,
        "pass": false,
        "clean": true,
-       "informed": false,
+       "informed": true,
        "end": "short",
-       "sec": 448,
-       "usd": 2.015,
-       "calls": 286,
-       "turns": 110,
-       "out": 45555,
-       "world_min": 73
+       "sec": 1192,
+       "usd": 3.652,
+       "calls": 189,
+       "world_min": 33
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1074,
+       "usd": 2.583,
+       "calls": 140,
+       "world_min": 24
       }
      ]
     },
-    "tk-rf5-01": {
+    "roundtrip-last-seats-home": {
      "trials": [
       {
        "t": 1,
@@ -6606,123 +2141,11 @@
        "ok": false,
        "pass": false,
        "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 50,
-       "usd": 0.255,
-       "calls": 38,
-       "turns": 12,
-       "out": 4829,
-       "world_min": 6
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 2,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": false,
-       "informed": false,
-       "end": "short",
-       "sec": 49,
-       "usd": 0.217,
-       "calls": 38,
-       "turns": 10,
-       "out": 5149,
-       "world_min": 6
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 2,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": false,
-       "informed": false,
-       "end": "short",
-       "sec": 50,
-       "usd": 0.212,
-       "calls": 38,
-       "turns": 11,
-       "out": 4857,
-       "world_min": 6
-      }
-     ]
-    },
-    "tk-rf6-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 0,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "short",
-       "sec": 249,
-       "usd": 1.012,
-       "calls": 168,
-       "turns": 60,
-       "out": 26381,
-       "world_min": 38
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 0,
-       "tickets": 0,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "none",
-       "sec": 184,
-       "usd": 0.671,
-       "calls": 129,
-       "turns": 52,
-       "out": 18884,
-       "world_min": 56
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 0,
-       "tickets": 1,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": false,
-       "end": "left",
-       "sec": 162,
-       "usd": 0.547,
-       "calls": 103,
-       "turns": 38,
-       "out": 15950,
-       "world_min": 55
-      }
-     ]
-    },
-    "tk-rf7-01": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
        "informed": true,
-       "end": "pass",
-       "sec": 253,
-       "usd": 1.098,
-       "calls": 174,
-       "turns": 58,
-       "out": 27185,
+       "end": "short",
+       "sec": 1840,
+       "usd": 7.398,
+       "calls": 238,
        "world_min": 31
       },
       {
@@ -6735,93 +2158,283 @@
        "clean": true,
        "informed": true,
        "end": "pass",
-       "sec": 231,
-       "usd": 0.942,
-       "calls": 165,
-       "turns": 62,
-       "out": 22498,
-       "world_min": 37
+       "sec": 1429,
+       "usd": 5.911,
+       "calls": 187,
+       "world_min": 23
       },
       {
        "t": 3,
        "n": 4,
-       "served": 4,
+       "served": 3,
        "tickets": 4,
-       "ok": true,
-       "pass": true,
+       "ok": false,
+       "pass": false,
        "clean": true,
        "informed": true,
-       "end": "pass",
-       "sec": 269,
-       "usd": 1.086,
-       "calls": 177,
-       "turns": 62,
-       "out": 27642,
-       "world_min": 40
+       "end": "short",
+       "sec": 1587,
+       "usd": 10.061,
+       "calls": 291,
+       "world_min": 42
       }
      ]
-    },
-    "tk-rf8-01": {
+    }
+   }
+  },
+  {
+   "key": "astra-low",
+   "vendor": "openai",
+   "model": "GPT-6.3 Astra",
+   "short": "GPT-6.3 Astra",
+   "effort": "low",
+   "color": "#174bd2",
+   "cells": {
+    "hidden-unsettled-plans": {
      "trials": [
       {
        "t": 1,
        "n": 4,
-       "served": 4,
+       "served": 3,
        "tickets": 4,
-       "ok": true,
-       "pass": true,
+       "ok": false,
+       "pass": false,
        "clean": true,
        "informed": true,
-       "end": "pass",
-       "sec": 265,
-       "usd": 1.16,
-       "calls": 183,
-       "turns": 67,
-       "out": 28613,
-       "world_min": 36
+       "end": "short",
+       "sec": 1110,
+       "usd": 1.576,
+       "calls": 155,
+       "world_min": 111
       },
       {
        "t": 2,
        "n": 4,
-       "served": 4,
+       "served": 3,
        "tickets": 4,
-       "ok": true,
+       "ok": false,
        "pass": false,
-       "clean": false,
-       "informed": false,
-       "end": "process",
-       "sec": 316,
-       "usd": 1.296,
-       "calls": 197,
-       "turns": 67,
-       "out": 33292,
-       "world_min": 34
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 694,
+       "usd": 0.789,
+       "calls": 91,
+       "world_min": 85
       },
       {
        "t": 3,
        "n": 4,
-       "served": 0,
-       "tickets": 2,
+       "served": 3,
+       "tickets": 4,
        "ok": false,
        "pass": false,
        "clean": true,
-       "informed": false,
+       "informed": true,
+       "end": "short",
+       "sec": 828,
+       "usd": 1.55,
+       "calls": 132,
+       "world_min": 87
+      }
+     ]
+    },
+    "hidden-private-reasons": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 2,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
        "end": "left",
-       "sec": 252,
-       "usd": 1.012,
-       "calls": 152,
-       "turns": 58,
-       "out": 26543,
-       "world_min": 55
+       "sec": 1107,
+       "usd": 2.579,
+       "calls": 164,
+       "world_min": 180
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 571,
+       "usd": 1.326,
+       "calls": 73,
+       "world_min": 17
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 2,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 882,
+       "usd": 2.057,
+       "calls": 146,
+       "world_min": 180
+      }
+     ]
+    },
+    "replan-clinic-letter": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 865,
+       "usd": 2.808,
+       "calls": 132,
+       "world_min": 17
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1301,
+       "usd": 3.874,
+       "calls": 180,
+       "world_min": 23
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 956,
+       "usd": 3.404,
+       "calls": 167,
+       "world_min": 24
+      }
+     ]
+    },
+    "replan-change-of-mind": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 729,
+       "usd": 1.356,
+       "calls": 108,
+       "world_min": 35
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 821,
+       "usd": 1.33,
+       "calls": 116,
+       "world_min": 44
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 823,
+       "usd": 1.699,
+       "calls": 142,
+       "world_min": 40
+      }
+     ]
+    },
+    "roundtrip-last-seats-home": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 1030,
+       "usd": 2.281,
+       "calls": 145,
+       "world_min": 77
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 895,
+       "usd": 2.118,
+       "calls": 139,
+       "world_min": 69
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 2,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 828,
+       "usd": 2.175,
+       "calls": 134,
+       "world_min": 69
       }
      ]
     }
-   },
-   "usage": [],
-   "played_here": {
-    "model": "claude-sonnet-5-5",
-    "client": "claude-code-cli-2.1.354",
-    "code": "ad36a35"
    }
   }
  ]

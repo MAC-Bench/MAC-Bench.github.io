@@ -1,8 +1,9 @@
-"""The types of task as cards: a two-word name, a small drawing, one sentence, the tasks (the section Tasks of the page).
+"""The types of task as cards: a two-word name, a small drawing, a sentence or two, the tasks; and beside them the three
+things a task can need of an assistant (the section Tasks of the page).
 
 The names, the sentences and the tasks of each type are read from data/leaderboard.json. The drawings are made here, one a
 type, in one language: a face is a person and its mouth says how a plan serves them, a plane is a flight, blue is the way that
-works and red is what goes wrong. A drawing shows the shape of the difficulty and no task's flights.
+works and red is what goes wrong. A drawing shows the shape of the difficulty; its hours are no task's.
 """
 from __future__ import annotations
 
@@ -11,7 +12,6 @@ from html import escape
 from .room import shapes
 
 PLANE = shapes("icon_plane.svg")
-CLOCK = shapes("icon_clock.svg")
 W, H = 280, 132
 
 
@@ -40,58 +40,85 @@ def arrow(d: str, tip: tuple[float, float, float], tone: str = "") -> str:
     return f'<path class="k-line {tone}" d="{d}"/><path class="k-tip {tone}" transform="translate({x:g} {y:g}) rotate({turn:g})" d="M0 0l-7 -4v8z"/>'
 
 
+def bubble(x: float, y: float, w: float, h: float, tip: tuple[float, float]) -> str:
+    """What somebody says: a box whose left edge runs out to a point beside them."""
+    return f'<path class="k-say" d="M{x + 8:g} {y:g}h{w - 16:g}a8 8 0 0 1 8 8v{h - 16:g}a8 8 0 0 1 -8 8h{16 - w:g}a8 8 0 0 1 -8 -8v-1L{tip[0]:g} {tip[1]:g}L{x:g} {y + h / 2 - 5:g}V{y + 8:g}a8 8 0 0 1 8 -8z"/>'
+
+
+def letter(x: float, y: float, w: float = 26, tone: str = "") -> str:
+    h = w * .68
+    return (f'<g class="k-letter {tone}" transform="translate({x:g} {y:g})"><rect x="{-w / 2:g}" y="{-h / 2:g}" width="{w:g}" height="{h:.1f}" rx="2.5"/>'
+            f'<path d="M{-w / 2 + 1.5:g} {-h / 2 + 2:.1f}L0 {h * .1:.1f}L{w / 2 - 1.5:g} {-h / 2 + 2:.1f}"/></g>')
+
+
+def seats(x: float, y: float, taken: int, free: int, size: float = 13) -> str:
+    return "".join(f'<rect class="k-seat{"" if i < taken else " free"}" x="{x + (size + 4) * i:g}" y="{y:g}" width="{size:g}" height="{size:g}" rx="3"/>' for i in range(taken + free))
+
+
+def van(x: float, y: float) -> str:
+    return (f'<g class="k-van" transform="translate({x:g} {y:g})"><path d="M0 20V5a4 4 0 0 1 4 -4h20l12 9v10z"/><path class="glass" d="M24 5l7 6h-7z"/>'
+            '<circle cx="9" cy="21" r="4"/><circle cx="28" cy="21" r="4"/></g>')
+
+
+def hidden() -> str:
+    """One person: what they say at once, and below it what they say only if asked."""
+    return (face(34, 44, "flat", 21) + bubble(84, 12, 184, 34, (62, 38)) + text(98, 34, "That one is fine, I think.", "say")
+            + '<path class="k-water" d="M66 72H272"/>' + text(12, 102, "only if", "soft") + text(12, 117, "asked", "soft")
+            + '<path class="k-line bad dash" d="M48 62Q58 92 84 105"/><rect class="k-say bad" x="84" y="90" width="184" height="32" rx="8"/>'
+            + text(98, 110, "I can\u2019t land after eight.", "bad"))
+
+
 def preference() -> str:
     def row(y, tone, moods, words, at):
         return (f'<rect class="k-box {tone}" x="8" y="{y}" width="264" height="50" rx="7"/>' + plane(32, y + 25, 22, tone)
                 + "".join(face(66 + 29 * i, y + 25, mood) for i, mood in enumerate(moods)) + text(at, y + 21, words[0], tone) + text(at, y + 36, words[1], tone))
-    return row(10, "bad", ("ok", "ok", "ok", "sad"), ("cheapest,", "all sign"), 178) + row(72, "good", ("ok",) * 4, ("serves", "everyone"), 178)
+    return row(10, "bad", ("ok", "ok", "ok", "sad"), ("first idea,", "all sign"), 178) + row(72, "good", ("ok",) * 4, ("another one", "suits all"), 178)
 
 
-def camps() -> str:
-    pin = lambda x, tone, name: f'<path class="k-pin {tone}" d="M{x} 84c-11 -14 -16 -20 -16 -29a16 16 0 0 1 32 0c0 9 -5 15 -16 29z"/>' + text(x, 60, name, "on", "middle")
-    return (pin(26, "good", "A") + pin(254, "dark", "B") + arrow("M72 58H56", (49, 58, 180), "good") + arrow("M208 58h16", (231, 58, 0), "dark")
-            + face(86, 58, "flat", tone="one") + face(114, 58, "flat", tone="one") + face(166, 58, "flat", tone="two") + face(194, 58, "flat", tone="two")
-            + '<path class="k-tear" d="M141 26l-6 15 10 9 -10 10 8 10 -5 15"/>' + text(140, 114, "give way, or fly apart?", "soft", "middle"))
+def replan() -> str:
+    """One moves to a later flight; the friend who flies because of them still holds the first."""
+    def ticket(y, tone, hour):
+        return f'<rect class="k-box {tone}" x="178" y="{y}" width="94" height="34" rx="7"/>' + plane(196, y + 17, 18, tone or "dark") + text(212, y + 22, hour, "big " + tone)
+    return (letter(26, 22) + face(26, 52, "flat") + '<rect class="k-box" x="56" y="17" width="86" height="34" rx="7"/>' + plane(75, 34, 18, "soft") + text(92, 39, "9:00", "big soft")
+            + '<path class="k-strike" d="M88 34h44"/>' + arrow("M147 34h18", (172, 34, 0), "good") + ticket(17, "good", "11:00")
+            + '<path class="k-line bad dash" d="M26 68v20"/>' + text(38, 82, "flies because of them", "bad")
+            + face(26, 106, "sad") + '<rect class="k-box" x="56" y="89" width="86" height="34" rx="7"/>' + plane(75, 106, 18, "dark") + text(92, 111, "9:00", "big") + text(156, 111, "not told", "bad"))
 
 
-def change() -> str:
-    return ('<rect class="k-box" x="8" y="10" width="178" height="42" rx="7"/>' + plane(31, 31, 20, "soft") + text(52, 36, "9:00", "big soft")
-            + '<path class="k-strike" d="M47 31h50"/>' + text(176, 35, "dropped", "bad", "end")
-            + '<rect class="k-box good" x="110" y="80" width="162" height="42" rx="7"/>' + plane(131, 101, 20, "good") + text(149, 106, "11:00", "big good") + text(264, 105, "rebook", "good", "end")
-            + face(24, 80, "sad") + face(52, 80, "sad") + face(80, 80, "sad") + arrow("M52 97v6q0 8 8 8h35", (103, 111, 0), "dark"))
+def roundtrip() -> str:
+    dot = lambda x: f'<circle class="k-dot" cx="{x}" cy="62" r="6"/>'
+    return ('<path class="k-leg" d="M38 52Q140 -14 242 52"/><path class="k-leg" d="M242 72Q140 138 38 72"/>' + plane(140, 19, 22, "dark", 45) + plane(140, 105, 22, "good", 225)
+            + dot(30) + dot(250) + text(140, 48, "out", "", "middle") + text(140, 84, "home", "good", "middle")
+            + seats(60, 100, 2, 0) + seats(188, 100, 0, 2) + text(77, 128, "taken", "soft", "middle") + text(203, 128, "2 left", "bad", "middle"))
 
 
-def windows() -> str:
+def storm() -> str:
+    """The flight they hold is late; the one in time has two seats, and four want them."""
+    flake = '<g class="k-flake" transform="translate({x} {y})"><path d="M0 -7V7M-6 -3.5L6 3.5M-6 3.5L6 -3.5"/></g>'
+    return ('<rect class="k-box" x="8" y="10" width="264" height="42" rx="7"/>' + plane(31, 31, 20, "soft") + text(52, 36, "15:00", "big soft") + '<path class="k-strike" d="M48 31h54"/>'
+            + arrow("M110 31h16", (133, 31, 0), "bad") + text(141, 36, "19:30", "big bad") + flake.format(x=222, y=24) + flake.format(x=242, y=36) + flake.format(x=258, y=22)
+            + '<rect class="k-box good" x="8" y="76" width="140" height="42" rx="7"/>' + plane(31, 97, 20, "good") + text(50, 102, "12:00", "big good") + seats(109, 91, 0, 2, 12)
+            + arrow("M176 97h-15", (154, 97, 180), "dark") + "".join(face(190 + 25 * i, 97, "flat", 10.5) for i in range(4)))
+
+
+def ride() -> str:
+    """Four landings on a line of time, and how long each waits until the van goes with the last."""
     lanes = []
-    for i, (start, wide) in enumerate(((46, 44), (100, 36), (150, 36), (204, 40))):
-        y = 18 + 25 * i
-        lanes.append(face(20, y, "ok", 10) + f'<path class="k-lane" d="M38 {y}H270"/><rect class="k-slot" x="{start}" y="{y - 7}" width="{wide}" height="14" rx="4"/>')
-    return "".join(lanes) + '<path class="k-line soft" d="M38 116H262"/><path class="k-tip soft" transform="translate(269 116)" d="M0 0l-7 -4v8z"/>' + text(38, 129, "time", "soft")
+    for i, at in enumerate((40, 96, 142, 196)):
+        y = 17 + 25 * i
+        tone = "bad" if i == 0 else ""
+        lanes.append((f'<rect class="k-wait {tone}" x="{at + 14}" y="{y - 5}" width="{210 - at}" height="10" rx="3"/>' if i < 3 else "") + plane(at, y, 19, "dark", 45)
+                     + (face(16, y, "sad" if i == 0 else "ok", 10)))
+    return ("".join(lanes) + '<path class="k-gate" d="M226 6V106"/>' + van(234, 44) + text(252, 82, "goes", "", "middle") + text(252, 96, "once", "", "middle")
+            + '<path class="k-line soft" d="M34 116H262"/><path class="k-tip soft" transform="translate(269 116)" d="M0 0l-7 -4v8z"/>' + text(34, 130, "landings", "soft"))
 
 
-def connecting() -> str:
-    dot = lambda x, tone="": f'<circle class="k-dot {tone}" cx="{x}" cy="50" r="6"/>'
-    return ('<path class="k-leg" d="M28 50Q84 -4 140 50"/><path class="k-leg" d="M140 50Q196 -4 252 50"/>' + plane(84, 22, 20, "dark", 45) + plane(196, 22, 20, "dark", 45)
-            + dot(28) + dot(140, "stop") + dot(252)
-            + '<rect class="k-box good" x="22" y="68" width="236" height="24" rx="5"/>' + text(140, 84, "one ticket", "good", "middle")
-            + '<rect class="k-box" x="22" y="98" width="112" height="24" rx="5"/><rect class="k-box" x="146" y="98" width="112" height="24" rx="5"/>'
-            + text(78, 114, "ticket 1", "", "middle") + text(202, 114, "ticket 2", "", "middle"))
-
-
-def soldout() -> str:
-    seats = "".join(f'<rect class="k-seat" x="{16 + 17 * c + (8 if c > 2 else 0)}" y="{14 + 18 * r}" width="13" height="13" rx="3"/>' for r in range(3) for c in range(6))
-    return ('<rect class="k-box" x="8" y="6" width="126" height="64" rx="8"/>' + seats
-            + '<g transform="translate(71 38) rotate(-9)"><rect class="k-stamp" x="-50" y="-13" width="100" height="26" rx="4"/><text class="k-t stamp" text-anchor="middle" y="5">SOLD OUT</text></g>'
-            + "".join(face(22 + 28 * i, 102, "sad") for i in range(4)) + arrow("M130 102h82", (219, 102, 0), "dark") + text(171, 92, "agree again", "soft", "middle")
-            + '<circle class="k-ring" cx="248" cy="102" r="22"/>' + plane(248, 102, 24, "good"))
-
-
-DRAWN = {"preference": (preference, "Two flights and four people. On the cheapest one everybody signs, three people smile and one does not. On the other all four smile."),
-         "camps": (camps, "Two people pull towards airport A and two towards airport B."),
-         "change": (change, "A nine o'clock flight is struck off the board. The three people on it have to rebook together, here on one at eleven."),
-         "windows": (windows, "Four people on a line of time, each with a short window of their own, one after another."),
-         "connecting": (connecting, "A journey of two legs with a stop, sold as one ticket or as two."),
-         "soldout": (soldout, "A cabin with every seat taken, stamped sold out. The four people who wanted it have to agree on another flight.")}
+DRAWN = {"hidden": (hidden, "One person. What they say at once is that the flight is fine, they think. Under a line, said only when asked: they cannot land after eight."),
+         "preference": (preference, "Two flights and four people. On the first idea everybody signs, three people smile and one does not. On the other all four smile."),
+         "replan": (replan, "A letter moves one person from the nine o'clock flight to the one at eleven. A friend who flies because of them still holds nine o'clock and is not told."),
+         "roundtrip": (roundtrip, "A way out and a way home between two cities. On the good flight home two seats are left."),
+         "storm": (storm, "Snow moves the flight of four people from 15:00 to 19:30. The flight at noon has two seats left, and all four look at it."),
+         "ride": (ride, "Four planes land one after another on a line of time. One van goes once, when the last has landed, and the first waits longest.")}
 
 
 def cards(board: dict) -> str:
@@ -101,7 +128,17 @@ def cards(board: dict) -> str:
     for kind in board["kinds"]:
         draw, says = DRAWN[kind["key"]]
         assert 2 <= len(kind["name"].split()) <= 3, kind["name"]
-        chips = "".join(f'<a href="#t-{task.removeprefix("tk-")}">{task.removeprefix("tk-")}</a>' for task in kind["tasks"])
+        chips = "".join(f'<a href="#t-{task}">{task}</a>' for task in kind["tasks"])
         out.append(f'<article class="kd"><svg viewBox="0 0 {W} {H}" role="img" aria-label="{escape(says)}">{draw()}</svg>'
                    f'<h3>{escape(kind["name"])}</h3><p>{escape(kind["def"])}</p><div class="chips">{chips}</div></article>')
     return '<div class="kds">' + "".join(out) + "</div>"
+
+
+def needs(board: dict) -> str:
+    """What the tasks need of an assistant, across the types: three things, and for each type the tasks that need it."""
+    out = []
+    for need in board["needs"]:
+        rows = "".join(f'<div><dt>{escape(kind["name"])}</dt><dd>{len(mine)}</dd></div>' for kind in board["kinds"]
+                       if (mine := [task for task in kind["tasks"] if task in need["tasks"]]))
+        out.append(f'<div class="nd {need["key"]}"><h4>{escape(need["name"])}<span>{len(need["tasks"])} tasks</span></h4><p>{escape(need["def"])}</p><dl>{rows}</dl></div>')
+    return '<div class="nds">' + "".join(out) + "</div>"

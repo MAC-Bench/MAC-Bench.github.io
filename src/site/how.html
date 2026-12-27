@@ -52,8 +52,8 @@
         <li><b>Events from outside.</b> Seven kinds reach the flights from three sides: the
           schedule (a new time, a new number, a flight taken out), the day of travel (a delay, a cancellation, a gate) and
           other buyers (seats sold outside the room). The same seed gives the same events.</li>
-        <li><b>Constants.</b> Every number of the world sits in one registry of 114 constants, 30 sourced and 84 modelled, each
-          with its basis. A test fails on a number the registry does not hold.</li>
+        <li><b>Constants.</b> Every number of the world sits in one registry of 134 constants, 33 sourced, one calibrated and 100
+          modelled, each with its basis. A test fails on a number the registry does not hold.</li>
       </ul>
       <figure class="fig tu-fare" id="fare-fig">
         <div class="tu-fare-grid">
@@ -122,8 +122,9 @@
           <span data-n="max_steps">30</span> tool calls, an episode at most <span data-n="max_calls">400</span> for all
           assistants together.</li>
         <li><b>Any agent can take a seat.</b> A seat is a model and a tool loop over
-          <span data-n="assistant_tools">26</span> of the app's <span data-n="operations">30</span> operations: in process, over
-          HTTP, or through a Model Context Protocol server.</li>
+          <span data-n="assistant_tools">26</span> of the app's <span data-n="operations">30</span> operations, and the tools of
+          its owner's own apps (<a href="#persona">Person</a>): in process, over HTTP, or through a Model Context Protocol
+          server.</li>
         <li><b>Read again afterwards.</b> After the run the record is read for how the end was reached: what each card said
           against what was so at the yes, what an assistant said of anybody's ticket, a better way it found and never showed, a
           private fact passed on. A ticket holder was <b>informed</b> when no yes of theirs lost a friend the card had counted and

@@ -1,26 +1,25 @@
 #!/usr/bin/env python
-"""Write data/leaderboard.json: every trial of the set measured on the rebuilt environment, row by row.
+"""Write data/leaderboard.json: every trial of the set, row by row, read by one state of the scoring rules.
 
-    python tools/export_leaderboard.py --code <MAC-benchmark checkout> --runs opus-low=<folder> --runs opus-max=<folder> \\
-        --updated "21 Dec 2026"
+    PYTHONPATH=<code>/src python tools/export_leaderboard.py --code <MAC-benchmark checkout> --trials <trials.json> --updated "27 Dec 2026"
 
-A row of the board is a model at an effort. data/leaderboard_source.json names the rows, the kinds of task and what each
-task asks. A row's trials come from two places:
+A row of the board is a model at an effort. data/leaderboard_source.json is written by hand: the rows, the types of task,
+what the tasks need of an assistant, and a route and a line for each task. The list of trials names the folders that count,
+three for every task a row has played, and is kept with the runs and not here, for it holds paths:
 
-- episodes read from each trial's result file under a --runs folder (<folder>/<task>/trial_<n>/result.json
-  or, for Sol, <folder>/<task>/epoch_<n>/result.json with prices in <folder>/trials.csv);
-- counts reported by another operator of the benchmark, which the source file carries by task: how many of three trials
-  passed. Of such trials the source file may also carry what a group of tasks cost and took in all (`reported_usage`:
-  the tasks, their episodes, and the dollars or the minutes an episode, either of which may be left out).
+    {"<row>": {"<task>": ["<folder of a trial>", ...]}}
 
-For one row a task is one or the other, never both.
+A folder holds the trial's `result.json` and `record.json`. Rows were played on several states of the code, so nothing a
+result says of the ending is taken over: every record is read again by the code given with --code, and all rows are read by
+the same rules. What an episode took and what its tokens come to is taken from the result, or, where the result has no
+price, from the `trials.csv` two folders up.
 
-A row whose stored episodes were read again with a later state of the scoring rules says so in the source file (`reread`: the
-day), and the page marks it until every row is read by the same rules.
+--keep-existing keeps a row that the list leaves out as it stands in data/leaderboard.json, for somebody who has the
+records of some rows only. The rows then have been read at different times; say so on the page if the rules changed between.
 
 Of an episode only this leaves its record: how many people it had, how many held a ticket and how many were well served,
 whether the run reads clean and every yes was an informed one, how it ended, how long it took, what its tokens come to at
-list price, and how many calls it made. No flight, no name and no word of a conversation is written.
+list price, and how many calls it made. No flight, no name, no path and no word of a conversation is written.
 """
 from __future__ import annotations
 
@@ -28,25 +27,19 @@ import argparse
 import csv
 import json
 import re
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
 FLIGHT = re.compile(r"\b[A-Z0-9]{2}\d{2,4}-[A-Z]{6}\b|\b[A-Z]{2}\d{3,4}\b")
 
 
-def passed(end: dict, both: dict) -> bool:
-    """A trial passes when the ending passes as the task reads it (every person well served, and what the task asks
-    besides: a sell-out recovered from, an agreed order of purchases kept), the run reads clean and every yes was an
-    informed one. The record's own conjunction leaves the task's part out, so it is put back here."""
-    return bool(end["all_pass"] and both["all"])
-
-
-def ending(end: dict, both: dict) -> str:
+def ending(end: dict, passed: bool) -> str:
     """Where an episode ended, in six words: passed; the ending passes and the process reading fails; every person
     well served and what the task asks besides is not met; every person holds a ticket and someone is short; somebody
     is left without a ticket; nobody holds one."""
     people = len(end["people"])
-    if passed(end, both):
+    if passed:
         return "pass"
     if end["all_pass"]:
         return "process"
@@ -57,114 +50,80 @@ def ending(end: dict, both: dict) -> str:
     return "left" if end["ticketed"] else "none"
 
 
-def trial(result: dict) -> dict:
-    end, both = result["end"], result["completion"]
-    people = len(end["people"])
-    return {"t": result["trial"], "n": people, "served": end["passed"], "tickets": end["ticketed"], "ok": bool(end["all_pass"]),
-            "pass": passed(end, both), "clean": bool(result["reached"]["clean"]), "informed": both["informed"] == people,
-            "end": ending(end, both), "sec": result["real_seconds"], "usd": round(result["list_cost_usd"], 3),
-            "calls": result["calls"], "turns": result["turns"], "out": result["usage"].get("output_tokens", 0),
-            "world_min": result["world_minutes"]}
+def price(folder: Path, result: dict) -> float:
+    if result.get("list_cost_usd") is not None:
+        return result["list_cost_usd"]
+    with (folder.parent.parent / "trials.csv").open(encoding="utf-8-sig", newline="") as stream:
+        (row,) = [r for r in csv.DictReader(stream) if r["task"] == result["task"] and f"epoch_{r['epoch']}" == folder.name]
+    assert float(row["seconds"]) == result["real_seconds"], folder
+    return float(row["estimated_usd"])
 
 
-def sol_results(folder: Path, tasks: dict, trials: int):
-    """Use only archived epochs. Match each API-equivalent cost to the validated attempt that earned it."""
-    expected = {(task, epoch) for task in tasks for epoch in range(1, trials + 1)}
-    with (folder / "trials.csv").open(encoding="utf-8-sig", newline="") as stream:
-        for entry in csv.DictReader(stream):
-            task, epoch = entry["task"], int(entry["epoch"])
-            expected.remove((task, epoch))
-            path = folder / task / f"epoch_{epoch}"
-            result = json.loads((path / "result.json").read_text(encoding="utf-8"))
-            attempt = json.loads((path / "attempt.json").read_text(encoding="utf-8"))
-            assert attempt["valid"] and attempt["replay"] and not result["errors"], path
-            assert str(attempt["job"]) == entry["slurm_id"] and attempt["epoch"] == epoch, path
-            assert attempt["task_id"] == result["task"] == task, path
-            assert attempt["trial"] == result["trial"] == int(entry["trial"]) == epoch - 1, path
-            assert attempt["model"] == result["model"] == entry["model"] == "gpt-6.2-sol", path
-            assert attempt["effort"] == result["effort"] == entry["effort"], path
-            assert result["real_seconds"] == float(entry["seconds"]), path
-            yield dict(result, trial=epoch, list_cost_usd=float(entry["estimated_usd"]),
-                       turns=len(json.loads((path / "turns.json").read_text(encoding="utf-8"))),
-                       harness="codex-cli-" + attempt["cli"], code_state=attempt["commit"])
-    assert not expected, f"missing Sol trials: {expected}"
+def read(job: tuple[str, str, int]) -> dict:
+    """One trial, read by the rules of the code on the path."""
+    from macbench.app import integrity, tasks
+    task_file, where, number = job
+    folder = Path(where)
+    result = json.loads((folder / "result.json").read_text(encoding="utf-8"))
+    record = json.loads((folder / "record.json").read_text(encoding="utf-8"))
+    task = tasks.read(Path(task_file))
+    assert result["task"] == Path(task_file).stem and not result["errors"], folder
+    end, reached = task.end(record), task.reached(record)
+    both = integrity.completion(end, reached)
+    # A pass needs the ending as the task reads it, with what the task asks besides, and the process reading; the
+    # record's own conjunction leaves the task's part out, so it is put back here.
+    passed = bool(end["all_pass"] and both["all"])
+    return {"seat": (result["model"], result["effort"]),
+            "trial": {"t": number, "n": len(end["people"]), "served": end["passed"], "tickets": end["ticketed"], "ok": bool(end["all_pass"]), "pass": passed,
+                      "clean": bool(reached["clean"]), "informed": bool(reached["informed"]), "end": ending(end, passed), "sec": round(result["real_seconds"]),
+                      "usd": round(price(folder, result), 3), "calls": result["calls"], "world_min": result["world_minutes"]}}
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--code", required=True, help="a checkout of the code repository at the state the episodes were played on")
-    ap.add_argument("--runs", action="append", default=[], metavar="ROW=FOLDER", help="the episodes of one row")
-    ap.add_argument("--keep-existing", action="store_true", help="retain recorded trials of rows omitted from --runs")
+    ap.add_argument("--code", required=True, help="a checkout of the code repository whose rules read every trial")
+    ap.add_argument("--trials", required=True, help="the list of the trials that count")
+    ap.add_argument("--keep-existing", action="store_true", help="keep the rows the list leaves out as they stand")
+    ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--updated", required=True)
     args = ap.parse_args()
     source = json.loads((HERE / "data" / "leaderboard_source.json").read_text(encoding="utf-8"))
     ids = [task for kind in source["kinds"] for task in kind["tasks"]]
-    assert len(ids) == len(set(ids)) and set(ids) == set(source["tasks"]), "every task is of one kind and has its line"
-    runs = dict(item.split("=", 1) for item in args.runs)
-    assert set(runs) <= {row["key"] for row in source["rows"]}, "a --runs row the source file does not name"
+    assert len(ids) == len(set(ids)) and set(ids) == set(source["tasks"]), "every task is of one type and has its line"
+    assert sorted(task for need in source["needs"] for task in need["tasks"]) == sorted(ids), "every task needs one thing"
 
+    files = {task: Path(args.code) / "tasks" / "v2" / f"{task}.json" for task in ids}
     tasks = {}
     for kind in source["kinds"]:
         for task_id in kind["tasks"]:
-            file = json.loads((Path(args.code) / "tasks" / "app" / f"{task_id}.json").read_text(encoding="utf-8"))
-            tasks[task_id] = {"kind": kind["key"], "party": len(file["people"]), "watch": file["minutes"], **source["tasks"][task_id]}
+            stated = json.loads(files[task_id].read_text(encoding="utf-8"))
+            need = next(need["key"] for need in source["needs"] if task_id in need["tasks"])
+            tasks[task_id] = {"kind": kind["key"], "need": need, "party": len(stated["people"]), "watch": stated["minutes"], **source["tasks"][task_id]}
 
-    existing = {}
-    if args.keep_existing:
-        board = json.loads((HERE / "data" / "leaderboard.json").read_text(encoding="utf-8"))
-        assert board["tasks"] == tasks and board["trials"] == source["trials"], "the task set changed"
-        existing = {r["key"]: r for r in board["rows"] if "played_here" in r}
+    listed = json.loads(Path(args.trials).read_text(encoding="utf-8"))
+    assert set(listed) <= {row["key"] for row in source["rows"]}, "the list names a row the source file does not"
+    jobs = [(row, task, i + 1, folder) for row, played in listed.items() for task, folders in played.items() for i, folder in enumerate(folders)]
+    assert all(len(folders) == source["trials"] for played in listed.values() for folders in played.values()), "a task has all its trials or none"
+    assert len({folder for *_, folder in jobs}) == len(jobs), "a trial is counted once"
+    with ProcessPoolExecutor(args.workers) as pool:
+        found = list(pool.map(read, [(str(files[task]), folder, number) for _, task, number, folder in jobs]))
 
+    before = json.loads((HERE / "data" / "leaderboard.json").read_text(encoding="utf-8")) if args.keep_existing else {"rows": []}
     rows = []
     for row in source["rows"]:
-        cells, seats = {}, set()
-        if row["key"] in runs:
-            folder = Path(runs[row["key"]])
-            if row["model"] == "GPT-6.2 Sol":
-                results = sol_results(folder, tasks, source["trials"])
-            else:
-                results = (json.loads(f.read_text(encoding="utf-8")) for f in sorted(folder.glob("*/trial_*/result.json")))
-            for result in results:
-                if result["task"] not in tasks:
-                    continue
-                assert result["effort"] == row["effort"], (folder, result["effort"])
-                seats.add((result["model"], result["harness"], result["code_state"]))
-                cells.setdefault(result["task"], {"trials": []})["trials"].append(trial(result))
-            assert cells, f"no trials found in {folder}"
-        elif row["key"] in existing:
-            previous = existing[row["key"]]
-            assert all(previous[k] == row[k] for k in ("model", "effort")), row["key"]
-            cells = {t: c for t, c in previous["cells"].items() if "trials" in c}
-            meta = previous["played_here"]
-            seats.add((meta["model"], meta["client"], meta["code"]))
-        for cell in cells.values():
-            cell["trials"].sort(key=lambda t: t["t"])
-            assert len(cell["trials"]) == source["trials"], "a task played here has all its trials"
-        for task_id, passed in (row.get("reported") or {}).items():
-            assert task_id in tasks and task_id not in cells, f"{row['key']} {task_id}: played here and reported"
-            assert 0 <= passed <= source["trials"]
-            cells[task_id] = {"k": passed, "of": source["trials"]}
-        assert len(seats) <= 1, f"{row['key']}: one model, one client, one state of the code: {seats}"
-        played = [t for t in ids if t in cells]
+        mine = [(task, got) for (key, task, _, _), got in zip(jobs, found) if key == row["key"]]
+        if not mine:
+            assert args.keep_existing and before["tasks"] == tasks, f"{row['key']}: no trials are listed, and the task set is another"
+            rows.append(next(r for r in before["rows"] if r["key"] == row["key"]))
+            continue
+        seats = {got["seat"] for _, got in mine}
+        assert len(seats) == 1 and next(iter(seats))[1] == row["effort"], f"{row['key']}: one model at one effort: {seats}"
         out = {key: row[key] for key in ("key", "vendor", "model", "short", "effort", "color")}
-        out["cells"] = {t: cells[t] for t in played}
-        for group in row.get("reported_usage") or []:
-            assert all("k" in cells.get(t, {}) for t in group["tasks"]), f"{row['key']}: usage is reported for reported tasks"
-            assert group["episodes"] == len(group["tasks"]) * source["trials"], f"{row['key']}: every trial of the group is counted"
-        out["usage"] = row.get("reported_usage") or []
-        for key in ("effort_by_task", "cost_note", "reread"):
-            if key in row:
-                out[key] = row[key]
-        if seats:
-            model, harness, code = next(iter(seats))
-            out["played_here"] = {"model": model, "client": harness, "code": code}
+        out["cells"] = {task: {"trials": [got["trial"] for t, got in mine if t == task]} for task in ids if any(t == task for t, _ in mine)}
         rows.append(out)
-        passed = sum(sum(t["pass"] for t in c["trials"]) if "trials" in c else c["k"] for c in out["cells"].values())
-        here = sum("trials" in c for c in out["cells"].values())
-        print(f"{row['key']:10s} {len(played):2d} tasks ({here} played here, {len(played) - here} reported): "
-              f"{passed}/{len(played) * source['trials']} trials passed")
+        print(f"{row['key']:10s} {len(out['cells']):2d} tasks: {sum(got['trial']['pass'] for _, got in mine)}/{len(mine)} trials passed")
 
-    board = {"updated": args.updated, "trials": source["trials"], "kinds": source["kinds"], "tasks": tasks, "rows": rows}
+    board = {"updated": args.updated, "trials": source["trials"], "kinds": source["kinds"], "needs": source["needs"], "tasks": tasks, "rows": rows}
     text = json.dumps(board, ensure_ascii=False, indent=1)
     leak = FLIGHT.search(text) or re.search(r'"/|/home/|@', text)             # a flight, a path of this machine, an address
     assert not leak, f"something of a record or of this machine is in the board: {leak.group(0)}"
