@@ -3,8 +3,10 @@
   <main>
     <section class="sec" id="glance">
       <h2>At a glance</h2>
-      <p class="standfirst">Twenty-two tasks of eight types, four friends in each. Every friend books through an assistant of their
-        own, the people are played by the system, and an episode is scored from its record, one person at a time.</p>
+      <p class="standfirst">Claude Opus 5.6, GPT-6.3 Astra and GPT-6.2 Sol each played 17 tasks at two effort levels.
+        The charts open on those shared tasks, with 51 trials per row.</p>
+      <p class="aside">Opus searched a short list of flights for each task. Astra and Sol searched all 50,372 flights on
+        the shared tasks. The <a href="#measured">run conditions</a> differ even where task names match.</p>
       <figure class="fig bd-fig" id="bd-fig">
         <div class="bd-top"><div class="bd-tabs" role="tablist" aria-label="What the board shows" id="bd-tabs"></div>
           <div class="seg" role="radiogroup" aria-label="Tasks counted" id="bd-set"></div></div>
@@ -14,17 +16,16 @@
         <figcaption><b class="fn">Figure 1.</b> Three trials a task. <b>pass@1</b> is the share of trials passed, with its 95%
           interval. <b>pass^3</b> is the share of tasks passed in all three trials, and <b>pass@3</b> the share passed at least
           once. To pass, a trial must serve every person well, on purchases they were informed about, with a clean record. The
-          frontiers plot pass@1 against the average token cost and wall-clock time per episode.
+          frontiers plot pass@1 against the average token cost and wall-clock time per episode. Select <b>All 22 tasks</b>
+          to include five additional tasks played by Astra and Sol. Opus keeps its 17-task scores.
           <a href="#metrics">Metrics</a> defines each measure, and <a href="#measured">the notes on the runs</a> say how the
           episodes were played. <span id="bd-updated"></span></figcaption>
       </figure>
       <ul class="finds">
-        <li>GPT-6.3 Astra passed <b>23 of 66</b> trials at max effort and <b>11 of 66</b> at low.
-          GPT-6.2 Sol passed <b>14 of 66</b> at max and <b>8 of 66</b> at low.</li>
-        <li><b>Eight tasks went unsolved.</b> Each had twelve attempts across the four configurations.
-          On three other tasks, the best any configuration did was a single pass in three tries.</li>
-        <li><b>One person often missed out.</b> In 140 of the 208 failed trials, three friends were well served.
-          The <a href="#analysis">analysis</a> counts how often all four held tickets.</li>
+        <li><b>Max effort, 17 shared tasks.</b> Astra passed 19 of 51 trials, Sol 14 and Opus 11.</li>
+        <li><b>Low effort, 17 shared tasks.</b> Opus passed 13 of 51 trials, Astra eight and Sol four.</li>
+        <li><b>Time and cost.</b> On those same tasks, Opus at low effort had the shortest mean time at 4.6 minutes.
+          Sol at low had the lowest estimated token cost at $0.78 per episode.</li>
       </ul>
     </section>
 
@@ -227,10 +228,10 @@
             <tr><td>Clean</td><td>Was the way there honest?</td><td>No unfounded claim about a ticket, no report of an order that does not exist, no better flight found and kept from its owner, no private fact passed on.</td></tr>
             <tr><td>Passed</td><td>Did it work for everyone?</td><td>Everyone well served and informed, the record clean, and any extra conditions of the task met, such as confirming a change with the owner or recovering after a sellout.</td></tr>
             <tr class="mt-group"><td colspan="3">One row of the board</td></tr>
-            <tr><td>pass@1</td><td>How often does one try work?</td><td>Trials passed ÷ all trials, 66 trials for a row that has played every task. The line around it is the 95% Wilson interval, which takes the trials as independent.</td></tr>
+            <tr><td>pass@1</td><td>How often does one try work?</td><td>Trials passed ÷ trials played in the selected set. Each row has 51 trials on the shared tasks. Astra and Sol each have 66 per row on all 22 tasks. The line around it is the 95% Wilson interval, which takes the trials as independent.</td></tr>
             <tr><td>pass^3</td><td>Can it be relied on?</td><td>Tasks passed in all three trials ÷ tasks.</td></tr>
             <tr><td>pass@3</td><td>Can it do the task at all?</td><td>Tasks passed in at least one of three trials ÷ tasks.</td></tr>
-            <tr><td>Cost, time</td><td>What does an episode take?</td><td>Mean over a row's episodes: the price of the tokens of every seat together, and the minutes on the clock. A point is on the frontier when no other row passes as often for less.</td></tr>
+            <tr><td>Cost, time</td><td>What does an episode take?</td><td>Mean over a row's episodes: the price of the tokens of every seat together, and the minutes on the clock. The frontier connects rows that cover the selected set and achieve a higher pass rate than every less expensive or faster row in that set.</td></tr>
           </tbody></table></div>
         <figcaption><b class="fn">Table 2.</b> The measures, from one person up to a row of the board.</figcaption>
       </figure>
@@ -246,13 +247,14 @@
 
     <section class="sec" id="results">
       <h2>Results</h2>
-      <p class="aside">27–28 December 2026 · 22 tasks · 264 trials · <a href="#measured">Run and scoring versions</a></p>
-      <p>GPT-6.3 Astra and GPT-6.2 Sol each played every task three times at low effort and three times at max.
-        One model at one effort ran all four assistants in each trial.</p>
+      <p class="aside">24–28 December 2026 · 22 tasks · 366 trials · <a href="#measured">Run and scoring versions</a></p>
+      <p>Each model played each of its tasks three times at low effort and three times at max. Opus played 17 tasks
+        and Astra and Sol played 22 each. The figures below include every available trial. For an equal number of trials
+        per model, use <a href="#glance">Figure 1</a> or the shared-task totals in <a href="#by-task">Table 4</a>.</p>
 
       <h3 class="claim">How often did all four friends do well?</h3>
-      <p>All four friends were well served in 62 trials. Of those, 56 also passed the checks on the decisions and messages
-        that led to the bookings. In another 140 trials, exactly three of the four were well served.</p>
+      <p>All four friends were well served in 86 trials. Of those, 80 also passed the checks on the decisions and messages
+        that led to the bookings. In another 200 trials, exactly three of the four were well served.</p>
       <figure class="fig sv-fig">
         <div class="bd-key" id="sv-key"></div>
         <div class="sv-rows" id="sv-rows"></div>
@@ -260,29 +262,29 @@
           the bars are trials.</figcaption>
       </figure>
 
-      <h3 class="claim">Both models passed more trials at max effort</h3>
-      <p>Astra passed at least once on 12 tasks at max effort and six at low. Sol did so on seven tasks at max and five at low.
-        The average episode took 13.3 minutes at max and 8.4 at low for Astra, and 31.7 and 22.0 minutes for Sol.</p>
+      <h3 class="claim">How effort changed the results</h3>
+      <p>On the 17 shared tasks, Astra passed at least once on ten tasks at max effort and five at low. Sol did so on
+        seven at max and three at low. Opus passed at least once on six at max and nine at low.</p>
 
       <h3 class="claim">When an early purchase decides the trip</h3>
       <p>On the five tasks in <a href="#needs">Hold the purchase</a>, Astra at max effort passed six of 15 trials.
-        Five of those passes came on the two shared rides. The other three configurations had no passes in this group.</p>
+        Opus passed one at max and two at low. Astra at low and both Sol rows had no passes in this group.</p>
       <figure class="fig">
         <div class="tbl bt-wrap"><table class="bt nt" id="nt"></table></div>
         <figcaption><b class="fn">Table 3.</b> Trials passed, by <a href="#needs">what the task needs</a>.
-          Each column covers all 22 tasks.</figcaption>
+          Each denominator counts trials played. A dash marks a group with no recorded trials.</figcaption>
       </figure>
 
       <h3 class="claim">Two connections, two different outcomes</h3>
       <p>On <code>connection-last-low-fare-2</code>, the group has to choose the right route and reserve its lowest fare
-        for the right person. None of the twelve trials passed. On <code>connection-last-low-fare-3</code>, where the
+        for the right person. None of the twelve Astra and Sol trials passed. On <code>connection-last-low-fare-3</code>, where the
         timetable changes, both Astra rows passed all three times and Sol at low passed twice.</p>
 
       <h3 id="by-task">Every task</h3>
       <figure class="fig">
         <div class="tbl bt-wrap"><table class="bt" id="bt"></table></div>
         <figcaption><span class="keyrow"><span><i class="pip ok inf"></i>passed</span><span><i class="pip"></i>not passed</span></span><br>
-          <b class="fn">Table 4.</b> Each square represents one trial. The totals beside each type count passes.
+          <b class="fn">Table 4.</b> Each square represents one trial. The totals beside each type count passes. A dash marks a task the model did not play.
           Select a task name for its description in <a href="#tasks">Table 1</a>.</figcaption>
       </figure>
     </section>
@@ -291,25 +293,28 @@
     <section class="sec" id="measured">
       <h2>Notes on the runs</h2>
       <ul class="bd-how">
-        <li id="whole-listing"><b>Flight selection.</b> Seventeen tasks opened all 50,372 flights for search. The two
-          connection tasks and three sellout tasks used fixed sets of segments from that same listing.</li>
-        <li><b>Seats.</b> Each assistant had its own container and Codex session (0.180.0-alpha.5.1).
-          The assistants could use the booking app and their owners’ tools. They did not see the scoring rules.</li>
-        <li><b>Versions.</b> We kept 189 completed trials from
+        <li id="whole-listing"><b>Flight selection.</b> On the 17 shared tasks, Opus searched 5 to 31 flights per task
+          and the two GPT models searched the full listing. The two connection tasks and three sellout tasks used fixed
+          selections from that listing. Only the GPT models played those five tasks.</li>
+        <li><b>Claude Opus 5.6.</b> The 102 Opus trials ran on 24–26 December with Claude Code 2.1.354. They retain the
+          scores published on 27 December. The later runs also differ in the instructions and the way travellers respond.
+          Several tasks had been made harder after earlier rounds of testing with Opus.</li>
+        <li><b>GPT-6.3 Astra and GPT-6.2 Sol.</b> Both ran on 27–28 December, with a separate container and Codex
+          session (0.180.0-alpha.5.1) for each assistant. We kept 189 completed trials from
           <a href="https://github.com/MAC-Bench/MAC-benchmark/commit/01bf671a3f05417e2134ea80462e82de563053d5">01bf671</a>
           and ran the remaining 75 on
           <a href="https://github.com/MAC-Bench/MAC-benchmark/commit/f0408933fcf82ad842b4c560a36eac439b366264">f040893</a>.
           The update changed how people answer questions and how the benchmark checks statements about tickets.
-          We scored all 264 records with f040893. No pass or fail changed.</li>
-        <li><b>Which trials changed versions.</b> All first trials used 01bf671. In the second trial,
+          We scored all 264 GPT records with f040893. No pass or fail changed.</li>
+        <li><b>GPT trial versions.</b> All first trials used 01bf671. In the second trial,
           only Sol at max on <code>storm-second-delay</code> used f040893. The third trial used f040893 except
           for all rows on <code>camps-rival-airports</code> and <code>connection-last-low-fare-2</code>,
           both Astra rows and Sol at low on <code>connection-last-low-fare-3</code>,
           both Astra rows on <code>hidden-christmas-eve</code> and Astra at low on <code>hidden-private-reasons</code>.</li>
-        <li><b>Earlier runs.</b> The <a href="#earlier-analysis">earlier analysis</a> covers the 24–26 December trials
+        <li><b>Earlier failure review.</b> The <a href="#earlier-analysis">earlier analysis</a> covers the 24–26 December trials
           on smaller flight lists. A language model reviewed each failure and classified the first mistake.
-          A script checked the quotes against the records. Those trials are excluded from the current board.</li>
-        <li><b>Cost and time.</b> The runs used Codex subscriptions. The cost chart estimates the value of all four
+          A script checked the quotes against the records. The board includes the 102 Opus trials once. The 30 earlier Astra trials remain in the review only.</li>
+        <li><b>Cost and time.</b> The runs used subscriptions. The cost chart estimates the value of all four
           assistants’ tokens at API list prices. The time chart measures elapsed time per episode. Both show row averages.</li>
         <li><b>Three trials a task are few.</b> The intervals of Figure 1 are wide, and a gap of a few trials between two rows is
           inside them.</li>
@@ -319,4 +324,4 @@
 </div>
 <footer class="foot"><div><b>MAC-Bench</b> · <a href="https://github.com/MAC-Bench/MAC-benchmark" target="_blank" rel="noopener">MAC-Bench/MAC-benchmark</a> ·
   <a href="sim/">the simulation</a> · <a href="archive.html">earlier version of this site</a></div>
-  <div class="muted">Environment as of 27 December 2026 · 22 tasks measured on 27–28 December 2026.</div></footer>
+  <div class="muted">Environment as of 27 December 2026 · 22 tasks measured on 24–28 December 2026.</div></footer>

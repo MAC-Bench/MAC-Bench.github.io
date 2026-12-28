@@ -1,13 +1,13 @@
 {
- "trials": 264,
- "failed": 208,
- "clean": 246,
- "ticketed": 182,
- "one_short": 140,
+ "trials": 366,
+ "failed": 286,
+ "clean": 348,
+ "ticketed": 256,
+ "one_short": 200,
  "endings": {
-  "left": 25,
+  "left": 29,
   "none": 1,
   "process": 6,
-  "short": 176
+  "short": 250
  }
 }

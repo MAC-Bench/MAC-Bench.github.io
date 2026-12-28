@@ -17,7 +17,8 @@
   var WORD = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen',
     'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
   function word(n) { return WORD[n] || String(n); }
-  var SETS = { all: ALL, common: COMMON }, set = 'all', tab = 'pass';
+  var SETS = { all: ALL, common: COMMON }, compare = COMMON.length > 0 && COMMON.length < ALL.length;
+  var set = compare ? 'common' : 'all', tab = 'pass';
   var TABS = [['pass', 'pass@1'], ['cost', 'Cost frontier'], ['time', 'Time frontier']];
   var ENDS = [['pass', 'passed', '#174bd2', '#fff'], ['process', 'everyone well served, the process reading fails', '#a7c0ff', '#171819'],
     ['condition', 'everyone well served, what the task asks besides is not met', '#575b62', '#fff'],
@@ -74,7 +75,7 @@
   }
   function card(x) {
     var s = x.s, n = s.has.length;
-    return '<b>' + esc(name(x.r)) + '</b>' + (x.full ? '' : '<span class="sub">on ' + n + ' of the tasks</span>') + '<span>pass@1<em>' + pct(s.rate) + ' · ' + s.K + '/' + s.N + '</em></span>' +
+    return '<b>' + esc(name(x.r)) + '</b><span class="sub">' + n + ' tasks · ' + s.N + ' trials</span><span>pass@1<em>' + pct(s.rate) + ' · ' + s.K + '/' + s.N + '</em></span>' +
       '<span>95% interval<em>' + Math.round(100 * s.ci[0]) + ' to ' + Math.round(100 * s.ci[1]) + '%</em></span>' +
       '<span>pass^3<em>' + pct(s.all3 / n) + ' · ' + s.all3 + '/' + n + '</em></span><span>pass@3<em>' + pct(s.any / n) + ' · ' + s.any + '/' + n + '</em></span>' +
       '<span>cost / episode<em>' + money(s.usd) + '</em></span><span>time / episode<em>' + mins(s.sec) + ' min</em></span>';
@@ -87,7 +88,7 @@
       '<div role="columnheader" class="bd-legend"><span><i class="k-all"></i>pass^3</span><span><i class="k-any"></i>pass@3</span>' +
       '<span><i class="k-one"></i>pass@1 (95% interval)</span></div></div>';
     rows.forEach(function (x, i) {
-      if (!x.full && (!i || rows[i - 1].full)) h += '<div class="bd-part">Played ' + word(x.s.has.length) + ' of the ' + word(ids.length) + ' tasks. Compare these rows with the others under <button type="button" data-v="common">the ' + word(COMMON.length) + ' every row played</button>.</div>';
+      if (!x.full && (!i || rows[i - 1].full)) h += '<div class="bd-part">Partial coverage. ' + (compare ? '<button type="button" data-v="common">Compare on the ' + COMMON.length + ' shared tasks</button>.' : '') + '</div>';
       var r = x.r, s = x.s, n = s.has.length, one = 100 * s.rate, lo = 100 * s.ci[0], hi = 100 * s.ci[1], all = 100 * s.all3 / n, any = 100 * s.any / n;
       h += '<div class="bd-row" role="row" tabindex="0" data-i="' + i + '" aria-label="' + esc(name(r) + ': pass@1 ' + pct(s.rate) + ', pass^3 ' + pct(s.all3 / n) + ', pass@3 ' + pct(s.any / n)) + '">' +
         '<div class="bd-model" role="cell">' + mark(r, 17) + '<span>' + esc(r.model) +
@@ -114,9 +115,9 @@
   }
   function drawFront() {
     var box = byId('bd-front'), ids = SETS[set], cost = tab === 'cost', what = cost ? 'cost' : 'time', rows = rowsOf(ids);
-    var pts = rows.filter(function (x) { return x.full; }).map(function (x) { return { x: x, v: cost ? x.s.usd : x.s.sec / 60, p: x.s.rate }; });
-    var notes = rows.filter(function (x) { return !x.full; }).map(function (x) { return name(x.r); });       // a mean over some of the tasks is not set beside a mean over all
-    notes = notes.length ? 'Not drawn, for they played ' + word(COMMON.length) + ' of the tasks: ' + notes.join(', ') + '. They are under "The ' + word(COMMON.length) + ' every row played".' : '';
+    var pts = rows.map(function (x) { return { x: x, v: cost ? x.s.usd : x.s.sec / 60, p: x.s.rate }; });
+    var partial = rows.filter(function (x) { return !x.full; }).map(function (x) { return name(x.r) + ' (' + x.s.has.length + ' tasks)'; });
+    var notes = partial.length ? 'Dashed rings show ' + partial.join(' and ') + '. The frontier uses rows with all ' + ids.length + ' tasks.' : '';
     var W = Math.max(300, box.clientWidth || 760), tight = W < 520, H = tight ? 330 : 400, L = 44, R = 26, T = 30, Bm = 56;
     var vs = pts.map(function (p) { return p.v; }), pad = cost ? 1.6 : 1.2;
     var ticks = ticks125(Math.min.apply(null, vs) / pad, Math.max.apply(null, vs) * pad);
@@ -134,7 +135,8 @@
     });
     g += '<text class="fr-xt" x="' + (L + W - R) / 2 + '" y="' + (H - 8) + '">' + (cost ? 'Cost per episode (USD, log scale)' : 'Minutes per episode (log scale)') + '</text>';
     pts.sort(function (p, q) { return p.v - q.v; });
-    pts.forEach(function (p) { p.front = p.p > best + 1e-9; if (p.front) best = p.p; });      // cheaper than every row that passes as much; a row that passed nothing is on no frontier
+    // Show every measured point. Only rows covering the selected tasks can set the frontier.
+    pts.forEach(function (p) { p.front = p.x.full && p.p > best + 1e-9; if (p.front) best = p.p; });
     var line = pts.filter(function (p) { return p.front; }).map(function (p) { return X(p.v).toFixed(1) + ',' + Y(p.p).toFixed(1); });
     if (line.length > 1) g += '<polyline class="fr-line" points="' + line.join(' ') + '"/>';
     var last = pts.filter(function (p) { return p.front; }).pop(), segs = [];
@@ -183,7 +185,7 @@
         ? '<text class="fr-number" x="' + x.toFixed(1) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="middle">' + (i + 1) + '</text>'
         : (MARKS[r.vendor] ? '<path transform="translate(' + (x - 8).toFixed(1) + ' ' + (y - 8).toFixed(1) + ') scale(.6667)" d="' + MARKS[r.vendor] + '" style="fill:' + r.color + '"/>'
           : '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="5" style="fill:' + r.color + '"/>') + p.label;
-      g += '<g class="fr-pt' + (p.front ? '' : ' off') + '" tabindex="0" data-i="' + i + '" role="img" aria-label="' + esc(name(r) + ': pass@1 ' + pct(p.p) + ', ' +
+      g += '<g class="fr-pt' + (!p.x.full ? ' partial' : p.front ? '' : ' off') + '" tabindex="0" data-i="' + i + '" role="img" aria-label="' + esc(name(r) + ', ' + p.x.s.has.length + ' tasks, pass@1 ' + pct(p.p) + ', ' +
         (cost ? money(p.v) : p.v.toFixed(1) + ' minutes') + ' an episode') + '"><circle class="hit" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (tight ? 14 : 20) + '"/>' +
         '<circle class="ring" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + radius + '" style="stroke:' + r.color + '"/>' + point + '</g>';
     });
@@ -202,10 +204,10 @@
     tabs.innerHTML = TABS.map(function (t) { return '<button type="button" role="tab" data-v="' + t[0] + '">' + t[1] + '</button>'; }).join('');
     tabs.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { tab = b.getAttribute('data-v'); draw(); } });
   }
-  if (pick && COMMON.length === ALL.length) pick.hidden = true;                   // every row played every task: nothing to choose
+  if (pick && !compare) pick.hidden = true;
   else if (pick) {
-    pick.innerHTML = '<button type="button" role="radio" data-v="all">All ' + word(ALL.length) + ' tasks</button>' +
-      '<button type="button" role="radio" data-v="common">The ' + word(COMMON.length) + ' every row played</button>';
+    pick.innerHTML = '<button type="button" role="radio" data-v="common">Shared ' + COMMON.length + ' tasks</button>' +
+      '<button type="button" role="radio" data-v="all">All ' + ALL.length + ' tasks</button>';
     pick.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { set = b.getAttribute('data-v'); draw(); } });
   }
   function draw() {
@@ -307,7 +309,8 @@
         h += '<tr><td class="tid"><a href="#t-' + id + '" title="' + esc(B.tasks[id].what) + '">' + id + '</a></td>' + cells(H.first, function (r) { return pips(r.cells[id]); }) + '</tr>';
       });
     });
-    h += '<tr class="all"><td>All ' + word(ALL.length) + '</td>' + cells(H.first, function (r) { return sum(r, ALL); }) + '</tr></tbody>';
+    if (compare) h += '<tr class="all"><td>Shared ' + COMMON.length + ' tasks</td>' + cells(H.first, function (r) { return sum(r, COMMON); }) + '</tr>';
+    h += '<tr class="all"><td>All played</td>' + cells(H.first, function (r) { return sum(r, ALL); }) + '</tr></tbody>';
     bt.innerHTML = h;
   })();
 

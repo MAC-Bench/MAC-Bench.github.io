@@ -9,14 +9,15 @@ python tools/export_shopping.py ../MAC-benchmark  # refresh Shopping task data a
 python tools/export_travel.py ../MAC-benchmark    # refresh the measure of the travel tasks from the code's main branch
 PYTHONPATH=../MAC-benchmark/src python tools/export_personas.py --code ../MAC-benchmark  # refresh the note builder of the person's card
 PYTHONPATH=<code>/src python tools/export_tutorial.py --updated "21 Dec 2026"  # refresh the figures of How it works (code: the rebuilt environment)
-PYTHONPATH=<code>/src python tools/export_leaderboard.py --code <code> --trials <trials.json> --updated "28 Dec 2026"  # refresh the board and the results
+PYTHONPATH=<code>/src python tools/export_leaderboard.py --code <code> --trials <trials.json> --updated "28 Dec 2026" --keep-existing  # refresh GPT rows and keep the published Claude results
 python tools/export_analysis.py --outcomes-only  # count outcomes directly from the exported board
 ```
 
-The board covers 22 version 2 tasks played on 27–28 December 2026. Each of the four Astra and Sol rows has 66 trials.
-The runs used [01bf671](https://github.com/MAC-Bench/MAC-benchmark/commit/01bf671a3f05417e2134ea80462e82de563053d5) for 189 trials
+The board covers 366 trials on 22 version 2 tasks. Both Claude Opus 5.6 rows retain the 51 trials published per row
+on 27 December. The four Astra and Sol rows have 66 trials each, played on 27–28 December.
+The GPT runs used [01bf671](https://github.com/MAC-Bench/MAC-benchmark/commit/01bf671a3f05417e2134ea80462e82de563053d5) for 189 trials
 and [f040893](https://github.com/MAC-Bench/MAC-benchmark/commit/f0408933fcf82ad842b4c560a36eac439b366264) for 75 trials.
-Use f040893 for the scoring checkout. The notes on the page give the assignments by trial.
+Use f040893 for the GPT scoring checkout. The notes on the page give the assignments by trial.
 
 The local `<trials.json>` lists three folders per task in trial order. A single entry looks like this.
 
@@ -24,24 +25,25 @@ The local `<trials.json>` lists three folders per task in trial order. A single 
 {"astra-max": {"hidden-unsettled-plans": ["<folder of a trial>", "<folder>", "<folder>"]}}
 ```
 
-It holds paths and is kept with the runs, not here. Every record is read again by the rules of the code given with `--code`, so
-all rows are read alike, whatever state of the code they were played on; a pass requires both `end.all_pass` and
+It holds paths and is kept with the runs, not here. Every listed record is scored using the code given with `--code`. A pass requires both `end.all_pass` and
 `completion.all`. A trial whose result has no price takes it from the `trials.csv` two folders up. Somebody who has the records
 of some rows only adds `--keep-existing`: the other rows then stay as they stand, read at an earlier time.
 
 The failure review for 24–26 December is preserved under `data/2026-12-26/` with its original board.
-The current analysis uses the outcomes of the 264 scored records. The build checks the counts for each period against its own board.
+The current analysis counts the 102 Opus trials and the 264 new GPT trials. The 30 earlier Astra trials appear only in the historical review.
+The build checks both sets of counts against their respective boards.
 
 To add a row: write it in `data/leaderboard_source.json`, name its trials in the list, export, build. To add a task: put it under
 its type and under the need it has in the same file, with its route and a line; every row that played it needs its three trials.
-A row that has not played every task is drawn below a line, with the number it played, and is on
-the frontiers only in the view of the tasks every row played.
+Figure 1 defaults to the 17 tasks shared by all six rows. Opus used smaller flight lists. Both frontier charts
+show all six points in either view. In the 22-task view, a dashed ring marks partial coverage and only full rows set
+the frontier. Table 4 shows totals for both the common tasks and all available trials.
 
 | Path | Content |
 |---|---|
 | `src/site/page.py`, `src/site/hero.html`, `src/site/site.css`, `src/site/site.js` | The one-page site (index.html): the title and a drawn itinerary of a round trip (no flight number), See it run, then the report |
 | `src/site/live.py`, `src/site/live.css`, `src/site/live.js`, `assets/app/` | See it run: the online app in seven pictures (one person's day, a flight booked, the airline moving it, the call behind a page), one step at a time, and the link to the app with its access code. The pictures are taken in a browser from the app on a world with made-up flights; the app does not let itself be framed by another site |
-| `src/site/report.html`, `src/site/report.css` | The report: At a glance (Figure 1), How it works, Tasks (six types, what the tasks need of an assistant, Table 1), Metrics, Results (Tables 3 and 4) and the notes on how the runs were made. What it says of the results is written by hand: read it again after every export |
+| `src/site/report.html`, `src/site/report.css` | The report: At a glance (Figure 1), How it works, Tasks (eight types, what the tasks need of an assistant, Table 1), Metrics, Results (Tables 3 and 4) and the notes on how the runs were made. What it says of the results is written by hand: read it again after every export |
 | `src/site/how.html`, `src/site/tutorial.js`, `src/site/tutorial.css`, `data/tutorial.json` | How it works, in three layers: the environment and the interaction (`how.html`) and the person (in `report.html`). Each layer gives its structure in a few points, one or two figures, and a table of what it follows and what is ours. The figures (fares that move, an airline's change, one purchase in nine steps, what a plan costs a person, four people under one plan) read `data/tutorial.json`, which `tools/export_tutorial.py` writes by playing one small invented world with the environment's own code; `world.costs` there is the scorer's own table of what every flight comes to for every person |
 | `src/site/kinds.py` | The eight types of task at the head of Tasks (hidden limits, preference conflict, change of plans, round trip, flight delay, shared ride, connecting flights, sold out): a card each with a drawing made here, whose hours are invented; and below them the four things a task can need of an assistant (ask the owner, hold the purchase, place the last seat, recheck the plan), which every task has one of. Names, sentences and tasks are read from `kinds` and `needs` in `data/leaderboard.json`; they are written by hand in `data/leaderboard_source.json`, and every type needs its drawing |
 | `src/site/analysis.py`, `src/site/analysis.css`, `data/analysis.json`, `tools/export_analysis.py` | The current counts come from `--outcomes-only`. Figures 10–13 accompany the earlier, separately labelled review. The original `--evidence <folder> --trials <trials.json>` mode checks manually classified failures and quotes against the records for a full review. Any new review requires its own evidence, matching `analysis_source.json` and accompanying text. |

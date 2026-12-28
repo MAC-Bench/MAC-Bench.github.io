@@ -167,6 +167,8 @@
   }
  },
  "rows": [
+  {"key": "opus56-max", "vendor": "anthropic", "model": "Claude Opus 5.6", "short": "Opus 5.6", "effort": "max", "color": "#d97757"},
+  {"key": "opus56-low", "vendor": "anthropic", "model": "Claude Opus 5.6", "short": "Opus 5.6", "effort": "low", "color": "#d97757"},
   {"key": "astra-max", "vendor": "openai", "model": "GPT-6.3 Astra", "short": "GPT-6.3 Astra", "effort": "max", "color": "#174bd2"},
   {"key": "astra-low", "vendor": "openai", "model": "GPT-6.3 Astra", "short": "GPT-6.3 Astra", "effort": "low", "color": "#174bd2"},
   {"key": "sol-max", "vendor": "openai", "model": "GPT-6.2 Sol", "short": "GPT-6.2 Sol", "effort": "max", "color": "#174bd2"},

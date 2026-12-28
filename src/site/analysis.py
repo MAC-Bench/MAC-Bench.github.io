@@ -155,7 +155,7 @@ def analysis(data: dict, board: dict, historical: bool = False) -> str:
     start = ('<details id="earlier-analysis"><summary>Earlier failure analysis · 24–26 December 2026</summary>'
              '<div class="sec"><p class="aside">Figures 10–13 cover the 132 earlier trials on task-specific flight lists. '
              'They use the <a href="data/2026-12-26/leaderboard.json">earlier board</a> for Opus 5.6 and Astra. '
-             'The current board counts the 27–28 December runs separately.</p>') if historical else (
+             'The Opus trials also appear on the current board. Its Astra and Sol scores come from 27–28 December.</p>') if historical else (
              '<section class="sec" id="analysis"><h2>Analysis</h2>')
     return f"""
     {start}
