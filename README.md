@@ -9,15 +9,18 @@ python tools/export_shopping.py ../MAC-benchmark  # refresh Shopping task data a
 python tools/export_travel.py ../MAC-benchmark    # refresh the measure of the travel tasks from the code's main branch
 PYTHONPATH=../MAC-benchmark/src python tools/export_personas.py --code ../MAC-benchmark  # refresh the note builder of the person's card
 PYTHONPATH=<code>/src python tools/export_tutorial.py --updated "21 Dec 2026"  # refresh the figures of How it works (code: the rebuilt environment)
-PYTHONPATH=<code>/src python tools/export_leaderboard.py --code <code> --trials <trials.json> --updated "28 Dec 2026" --keep-existing  # refresh GPT rows and keep the published Claude results
+PYTHONPATH=<code>/src python tools/export_leaderboard.py --code <code> --trials <trials.json> --updated "28 Dec 2026" --keep-existing  # refresh the rows listed and keep the others as published
 python tools/export_analysis.py --outcomes-only  # count outcomes directly from the exported board
 ```
 
-The board covers 366 trials on 22 version 2 tasks. Both Claude Opus 5.6 rows retain the 51 trials published per row
-on 27 December. The four Astra and Sol rows have 66 trials each, played on 27–28 December.
+The board covers 381 trials on 22 version 2 tasks. Claude Opus 5.6 at max effort and the four Astra and Sol rows have 66
+trials each, played on 27–28 December. Opus at low effort retains the 51 trials published on 27 December, played on short flight
+lists: its row carries a `note`, stands apart on the page and does not set a frontier.
+The Opus runs at max used [58a0aae](https://github.com/MAC-Bench/MAC-benchmark/commit/58a0aae4ca7ad912697432e27c8fa55ab7551a9e) for the 51 trials
+on the full listing and a state between it and f040893 for the 15 on fixed selections.
 The GPT runs used [01bf671](https://github.com/MAC-Bench/MAC-benchmark/commit/01bf671a3f05417e2134ea80462e82de563053d5) for 189 trials
 and [f040893](https://github.com/MAC-Bench/MAC-benchmark/commit/f0408933fcf82ad842b4c560a36eac439b366264) for 75 trials.
-Use f040893 for the GPT scoring checkout. The notes on the page give the assignments by trial.
+Use f040893 to score every row played on 27–28 December. The notes on the page give the assignments by trial.
 
 The local `<trials.json>` lists three folders per task in trial order. A single entry looks like this.
 
@@ -30,14 +33,14 @@ It holds paths and is kept with the runs, not here. Every listed record is score
 of some rows only adds `--keep-existing`: the other rows then stay as they stand, read at an earlier time.
 
 The failure review for 24–26 December is preserved under `data/2026-12-26/` with its original board.
-The current analysis counts the 102 Opus trials and the 264 new GPT trials. The 30 earlier Astra trials appear only in the historical review.
+The current analysis counts all 381 trials of the board. Of the trials in the historical review, the board holds only the 51 of Opus at low effort.
 The build checks both sets of counts against their respective boards.
 
 To add a row: write it in `data/leaderboard_source.json`, name its trials in the list, export, build. To add a task: put it under
 its type and under the need it has in the same file, with its route and a line; every row that played it needs its three trials.
-Figure 1 defaults to the 17 tasks shared by all six rows. Opus used smaller flight lists. Both frontier charts
-show all six points in either view. In the 22-task view, a dashed ring marks partial coverage and only full rows set
-the frontier. Table 4 shows totals for both the common tasks and all available trials.
+Figure 1 opens on all 22 tasks and can be switched to the 17 that every row played. A row that has not played every task, or has a
+`note` in the source file, stands last under its own heading and gets a dashed ring in the frontier charts. Table 4 shows totals
+for the shared tasks and for all available trials.
 
 | Path | Content |
 |---|---|

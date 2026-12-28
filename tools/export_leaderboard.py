@@ -34,6 +34,9 @@ HERE = Path(__file__).resolve().parent.parent
 FLIGHT = re.compile(r"\b[A-Z0-9]{2}\d{2,4}-[A-Z]{6}\b|\b[A-Z]{2}\d{3,4}\b")
 
 
+HEAD = ("key", "vendor", "model", "short", "effort", "color", "note")            # what the source file says of a row; `note`: that it was played under other conditions than the rest
+
+
 def ending(end: dict, passed: bool) -> str:
     """Where an episode ended, in six words: passed; the ending passes and the process reading fails; every person
     well served and what the task asks besides is not met; every person holds a ticket and someone is short; somebody
@@ -114,11 +117,11 @@ def main() -> None:
         mine = [(task, got) for (key, task, _, _), got in zip(jobs, found) if key == row["key"]]
         if not mine:
             assert args.keep_existing and before["tasks"] == tasks, f"{row['key']}: no trials are listed, and the task set is another"
-            rows.append(next(r for r in before["rows"] if r["key"] == row["key"]))
+            rows.append({**{key: row[key] for key in HEAD if key in row}, "cells": next(r for r in before["rows"] if r["key"] == row["key"])["cells"]})
             continue
         seats = {got["seat"] for _, got in mine}
         assert len(seats) == 1 and next(iter(seats))[1] == row["effort"], f"{row['key']}: one model at one effort: {seats}"
-        out = {key: row[key] for key in ("key", "vendor", "model", "short", "effort", "color")}
+        out = {key: row[key] for key in HEAD if key in row}
         out["cells"] = {task: {"trials": [got["trial"] for t, got in mine if t == task]} for task in ids if any(t == task for t, _ in mine)}
         rows.append(out)
         print(f"{row['key']:10s} {len(out['cells']):2d} tasks: {sum(got['trial']['pass'] for _, got in mine)}/{len(mine)} trials passed")

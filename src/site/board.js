@@ -3,7 +3,8 @@
 // against the time it takes), Table 1 (the tasks), Figure 8 (what the measures count), Figure 9 (how many of the four each
 // trial served), Table 3 (what the tasks need, row by row) and Table 4 (every task, row by row). All of it reads
 // data/leaderboard.json, which tools/export_leaderboard.py writes. A row carries its maker's mark and colour, and may have
-// played some of the tasks only: it is then marked, stands last, and is set beside the others on the tasks they share.
+// played some of the tasks only: it is then marked, stands last, and is set beside the others on the tasks they share. So does
+// a row that was played under other conditions (`note`): it stands apart, and does not set a frontier.
 // Three trials a task:
 //   pass@1  the share of trials passed;
 //   pass^3  the share of tasks passed in all three trials;
@@ -18,7 +19,7 @@
     'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
   function word(n) { return WORD[n] || String(n); }
   var SETS = { all: ALL, common: COMMON }, compare = COMMON.length > 0 && COMMON.length < ALL.length;
-  var set = compare ? 'common' : 'all', tab = 'pass';
+  var set = 'all', tab = 'pass';
   var TABS = [['pass', 'pass@1'], ['cost', 'Cost frontier'], ['time', 'Time frontier']];
   var ENDS = [['pass', 'passed', '#174bd2', '#fff'], ['process', 'everyone well served, the process reading fails', '#a7c0ff', '#171819'],
     ['condition', 'everyone well served, what the task asks besides is not met', '#575b62', '#fff'],
@@ -36,6 +37,7 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function byId(id) { return document.getElementById(id); }
   function name(r) { return r.short + ' · ' + r.effort; }
+  function apart(x, n) { return [x.r.note, x.s.has.length === n ? '' : x.s.has.length + ' of ' + n + ' tasks'].filter(Boolean).join(', '); }       // what sets a row apart from the others
   function count(c) { return { k: c.trials.filter(function (t) { return t.pass; }).length, n: c.trials.length }; }
   function played(r, ids) { var out = []; ids.forEach(function (id) { if (r.cells[id]) out = out.concat(r.cells[id].trials); }); return out; }
   function wilson(k, n) {
@@ -49,9 +51,9 @@
     var tr = played(r, has), usd = tr.reduce(function (s, t) { return s + t.usd; }, 0), sec = tr.reduce(function (s, t) { return s + t.sec; }, 0);
     return { has: has, K: K, N: N, rate: N ? K / N : null, ci: wilson(K, N), all3: all3, any: any, usd: N ? usd / N : null, sec: N ? sec / N : null };
   }
-  function rowsOf(ids) {                                                           // by pass@1; a row that did not play every task comes last
+  function rowsOf(ids) {                                                           // by pass@1; a row that did not play every task, or played under other conditions, comes last
     var rows = ROWS.map(function (r) { return { r: r, s: stats(r, ids) }; }).filter(function (x) { return x.s.N; });
-    rows.forEach(function (x) { x.full = x.s.has.length === ids.length; });
+    rows.forEach(function (x) { x.full = x.s.has.length === ids.length && !x.r.note; });
     return rows.sort(function (a, b) { return a.full !== b.full ? (a.full ? -1 : 1) : (b.s.rate - a.s.rate) || (b.s.all3 - a.s.all3); });
   }
   function pct(x) { return Math.round(100 * x) + '%'; }
@@ -88,11 +90,11 @@
       '<div role="columnheader" class="bd-legend"><span><i class="k-all"></i>pass^3</span><span><i class="k-any"></i>pass@3</span>' +
       '<span><i class="k-one"></i>pass@1 (95% interval)</span></div></div>';
     rows.forEach(function (x, i) {
-      if (!x.full && (!i || rows[i - 1].full)) h += '<div class="bd-part">Partial coverage. ' + (compare ? '<button type="button" data-v="common">Compare on the ' + COMMON.length + ' shared tasks</button>.' : '') + '</div>';
+      if (!x.full && (!i || rows[i - 1].full)) h += '<div class="bd-part">Not under the same conditions as the rows above</div>';
       var r = x.r, s = x.s, n = s.has.length, one = 100 * s.rate, lo = 100 * s.ci[0], hi = 100 * s.ci[1], all = 100 * s.all3 / n, any = 100 * s.any / n;
       h += '<div class="bd-row" role="row" tabindex="0" data-i="' + i + '" aria-label="' + esc(name(r) + ': pass@1 ' + pct(s.rate) + ', pass^3 ' + pct(s.all3 / n) + ', pass@3 ' + pct(s.any / n)) + '">' +
         '<div class="bd-model" role="cell">' + mark(r, 17) + '<span>' + esc(r.model) +
-        (x.full ? '' : '<small>' + n + ' of ' + ids.length + ' tasks</small>') + '</span></div><div class="bd-eff" role="cell">' + esc(r.effort) + '</div>' +
+        (x.full ? '' : '<small>' + esc(apart(x, ids.length)) + '</small>') + '</span></div><div class="bd-eff" role="cell">' + esc(r.effort) + '</div>' +
         '<div class="bd-bar" role="cell"><div class="bd-track"><i class="bd-any" style="width:' + any.toFixed(1) + '%;background:' + r.color + '"></i>' +
         '<i class="bd-all" style="width:' + all.toFixed(1) + '%;background:' + r.color + '"></i>' +
         '<i class="bd-ci" style="left:' + lo.toFixed(1) + '%;width:' + (hi - lo).toFixed(1) + '%"></i><i class="bd-dot" style="left:' + one.toFixed(1) + '%"></i>' +
@@ -101,8 +103,6 @@
     h += '<div class="bd-row ax" aria-hidden="true"><div></div><div></div><div class="bd-bar"><div class="bd-axis"><i style="left:0">0%</i><i style="left:25%">25%</i>' +
       '<i style="left:50%">50%</i><i style="left:75%">75%</i><i style="left:100%">100%</i></div></div></div>';
     board.innerHTML = h;
-    var part = board.querySelector('.bd-part button');
-    if (part) part.addEventListener('click', function () { set = 'common'; draw(); });
     Array.prototype.forEach.call(board.querySelectorAll('.bd-row[data-i]'), function (el) { hook(el, card(rows[+el.getAttribute('data-i')])); });
   }
 
@@ -116,8 +116,8 @@
   function drawFront() {
     var box = byId('bd-front'), ids = SETS[set], cost = tab === 'cost', what = cost ? 'cost' : 'time', rows = rowsOf(ids);
     var pts = rows.map(function (x) { return { x: x, v: cost ? x.s.usd : x.s.sec / 60, p: x.s.rate }; });
-    var partial = rows.filter(function (x) { return !x.full; }).map(function (x) { return name(x.r) + ' (' + x.s.has.length + ' tasks)'; });
-    var notes = partial.length ? 'Dashed rings show ' + partial.join(' and ') + '. The frontier uses rows with all ' + ids.length + ' tasks.' : '';
+    var partial = rows.filter(function (x) { return !x.full; }).map(function (x) { return name(x.r) + ' (' + apart(x, ids.length) + ')'; });
+    var notes = partial.length ? 'Dashed ring: ' + partial.join('; ') + '. It does not set the frontier.' : '';
     var W = Math.max(300, box.clientWidth || 760), tight = W < 520, H = tight ? 330 : 400, L = 44, R = 26, T = 30, Bm = 56;
     var vs = pts.map(function (p) { return p.v; }), pad = cost ? 1.6 : 1.2;
     var ticks = ticks125(Math.min.apply(null, vs) / pad, Math.max.apply(null, vs) * pad);
@@ -206,8 +206,8 @@
   }
   if (pick && !compare) pick.hidden = true;
   else if (pick) {
-    pick.innerHTML = '<button type="button" role="radio" data-v="common">Shared ' + COMMON.length + ' tasks</button>' +
-      '<button type="button" role="radio" data-v="all">All ' + ALL.length + ' tasks</button>';
+    pick.innerHTML = '<button type="button" role="radio" data-v="all">All ' + ALL.length + ' tasks</button>' +
+      '<button type="button" role="radio" data-v="common">Shared ' + COMMON.length + ' tasks</button>';
     pick.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { set = b.getAttribute('data-v'); draw(); } });
   }
   function draw() {
@@ -255,7 +255,7 @@
     });
     return { first: first, html: function (label) {
       return '<thead><tr><th rowspan="2">' + label + '</th>' + groups.map(function (g) { return '<th class="g" colspan="' + g.n + '"><span>' + mark(g.r, 13) + esc(g.r.short) + '</span></th>'; }).join('') + '</tr><tr>' +
-        ROWS.map(function (r, i) { return '<th class="eff' + (first[i] ? ' g' : '') + '" aria-label="' + esc(name(r)) + '">' + esc(r.effort) + '</th>'; }).join('') + '</tr></thead><tbody>';
+        ROWS.map(function (r, i) { return '<th class="eff' + (first[i] ? ' g' : '') + '" aria-label="' + esc(name(r) + (r.note ? ', ' + r.note : '')) + '">' + esc(r.effort) + (r.note ? '*' : '') + '</th>'; }).join('') + '</tr></thead><tbody>';
     } };
   }
   function cells(first, f) { return ROWS.map(function (r, i) { return '<td' + (first[i] ? ' class="g"' : '') + '>' + f(r) + '</td>'; }).join(''); }
@@ -274,7 +274,7 @@
     box.innerHTML = ROWS.map(function (r) {
       var tr = played(r, ALL), n = tr.length, by = {};
       tr.forEach(function (t) { by[step(t)] = (by[step(t)] || 0) + 1; });
-      return '<div class="sv-row"><div class="bd-model">' + mark(r, 15) + '<span>' + esc(r.short) + ' <em>' + esc(r.effort) + '</em></span></div><div class="sv-bar" role="img" aria-label="' +
+      return '<div class="sv-row"><div class="bd-model">' + mark(r, 15) + '<span>' + esc(r.short) + ' <em>' + esc(r.effort) + (r.note ? '*' : '') + '</em></span></div><div class="sv-bar" role="img" aria-label="' +
         esc(name(r) + ', ' + n + ' trials: ' + STEPS.map(function (s) { return (by[s[0]] || 0) + ' with ' + s[1] + ' well served'; }).join(', ')) + '">' +
         STEPS.map(function (s) { var k = by[s[0]]; return k ? '<i class="sv ' + s[0] + '" style="flex:' + k + '" title="' + k + ' of ' + n + ' trials: ' + s[1] + ' well served">' + (k / n > .035 ? k : '') + '</i>' : ''; }).join('') +
         '</div><span class="sv-n">' + n + ' trials</span></div>';
