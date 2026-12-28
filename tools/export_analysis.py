@@ -2,6 +2,10 @@
 """Write data/analysis.json: why the failed trials of the board failed, counted, and when the ticket was bought that settled each.
 
     python tools/export_analysis.py --evidence <folder> --trials <trials.json>
+    python tools/export_analysis.py --outcomes-only
+
+Use --outcomes-only for a new board until its failures have been reviewed. The totals come directly from the
+scored trials. No cause, quote or timing is inferred from an outcome.
 
 data/analysis_source.json is written by hand: the four ways to fail, and the pairs of quotes that show each of them once in a
 trial that failed and once in one that passed. The evidence is kept with the runs and not here, for it quotes the records:
@@ -62,12 +66,34 @@ def stands(folder: str, quote: dict, person: bool = False) -> bool:
     return False
 
 
+def outcomes(board: dict) -> dict:
+    trials = [t for row in board["rows"] for cell in row["cells"].values() for t in cell["trials"]]
+    failed = [t for t in trials if not t["pass"]]
+    return {
+        "trials": len(trials), "failed": len(failed), "clean": sum(t["clean"] for t in trials),
+        "ticketed": sum(t["tickets"] == t["n"] for t in failed),
+        "one_short": sum(t["n"] - t["served"] == 1 for t in failed),
+        "endings": dict(sorted(Counter(t["end"] for t in failed).items())),
+    }
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--evidence", required=True, type=Path)
-    ap.add_argument("--trials", required=True, type=Path)
+    ap.add_argument("--outcomes-only", action="store_true")
+    ap.add_argument("--evidence", type=Path)
+    ap.add_argument("--trials", type=Path)
     args = ap.parse_args()
-    source, board, folders = load(HERE / "data" / "analysis_source.json"), load(HERE / "data" / "leaderboard.json"), load(args.trials)
+    board = load(HERE / "data" / "leaderboard.json")
+    if args.outcomes_only:
+        if args.evidence or args.trials:
+            ap.error("--outcomes-only takes no evidence or trials")
+        summary = outcomes(board)
+        (HERE / "data" / "analysis.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
+        print(f"data/analysis.json: {summary['failed']} of {summary['trials']} trials failed")
+        return
+    if not args.evidence or not args.trials:
+        ap.error("provide both --evidence and --trials, or --outcomes-only")
+    source, folders = load(HERE / "data" / "analysis_source.json"), load(args.trials)
     codes, settle, asked, ends = (load(args.evidence / f"{name}.json") for name in ("codes", "settle", "asked", "ends"))
 
     of = lambda trial: (trial["row"], trial["task"], trial["n"])

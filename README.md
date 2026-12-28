@@ -9,21 +9,28 @@ python tools/export_shopping.py ../MAC-benchmark  # refresh Shopping task data a
 python tools/export_travel.py ../MAC-benchmark    # refresh the measure of the travel tasks from the code's main branch
 PYTHONPATH=../MAC-benchmark/src python tools/export_personas.py --code ../MAC-benchmark  # refresh the note builder of the person's card
 PYTHONPATH=<code>/src python tools/export_tutorial.py --updated "21 Dec 2026"  # refresh the figures of How it works (code: the rebuilt environment)
-PYTHONPATH=<code>/src python tools/export_leaderboard.py --code <code> --trials <trials.json> --updated "27 Dec 2026"  # refresh the board and the results
-python tools/export_analysis.py --evidence <folder> --trials <trials.json>  # then the section on why trials failed
+PYTHONPATH=<code>/src python tools/export_leaderboard.py --code <code> --trials <trials.json> --updated "28 Dec 2026"  # refresh the board and the results
+python tools/export_analysis.py --outcomes-only  # count outcomes directly from the exported board
 ```
 
-The board shows the seventeen tasks of version 2 that are ready (`tasks/v2` of the code repository). `<trials.json>` names the
-folders of the trials that count, three for every task a row has played:
+The board covers 22 version 2 tasks played on 27–28 December 2026. Each of the four Astra and Sol rows has 66 trials.
+The runs used [01bf671](https://github.com/MAC-Bench/MAC-benchmark/commit/01bf671a3f05417e2134ea80462e82de563053d5) for 189 trials
+and [f040893](https://github.com/MAC-Bench/MAC-benchmark/commit/f0408933fcf82ad842b4c560a36eac439b366264) for 75 trials.
+Use f040893 for the scoring checkout. The notes on the page give the assignments by trial.
+
+The local `<trials.json>` lists three folders per task in trial order. A single entry looks like this.
 
 ```json
-{"opus56-max": {"hidden-unsettled-plans": ["<folder of a trial>", "<folder>", "<folder>"]}}
+{"astra-max": {"hidden-unsettled-plans": ["<folder of a trial>", "<folder>", "<folder>"]}}
 ```
 
 It holds paths and is kept with the runs, not here. Every record is read again by the rules of the code given with `--code`, so
 all rows are read alike, whatever state of the code they were played on; a pass requires both `end.all_pass` and
 `completion.all`. A trial whose result has no price takes it from the `trials.csv` two folders up. Somebody who has the records
 of some rows only adds `--keep-existing`: the other rows then stay as they stand, read at an earlier time.
+
+The failure review for 24–26 December is preserved under `data/2026-12-26/` with its original board.
+The current analysis uses the outcomes of the 264 scored records. The build checks the counts for each period against its own board.
 
 To add a row: write it in `data/leaderboard_source.json`, name its trials in the list, export, build. To add a task: put it under
 its type and under the need it has in the same file, with its route and a line; every row that played it needs its three trials.
@@ -36,8 +43,8 @@ the frontiers only in the view of the tasks every row played.
 | `src/site/live.py`, `src/site/live.css`, `src/site/live.js`, `assets/app/` | See it run: the online app in seven pictures (one person's day, a flight booked, the airline moving it, the call behind a page), one step at a time, and the link to the app with its access code. The pictures are taken in a browser from the app on a world with made-up flights; the app does not let itself be framed by another site |
 | `src/site/report.html`, `src/site/report.css` | The report: At a glance (Figure 1), How it works, Tasks (six types, what the tasks need of an assistant, Table 1), Metrics, Results (Tables 3 and 4) and the notes on how the runs were made. What it says of the results is written by hand: read it again after every export |
 | `src/site/how.html`, `src/site/tutorial.js`, `src/site/tutorial.css`, `data/tutorial.json` | How it works, in three layers: the environment and the interaction (`how.html`) and the person (in `report.html`). Each layer gives its structure in a few points, one or two figures, and a table of what it follows and what is ours. The figures (fares that move, an airline's change, one purchase in nine steps, what a plan costs a person, four people under one plan) read `data/tutorial.json`, which `tools/export_tutorial.py` writes by playing one small invented world with the environment's own code; `world.costs` there is the scorer's own table of what every flight comes to for every person |
-| `src/site/kinds.py` | The six types of task at the head of the section Tasks (hidden limits, preference conflict, change of plans, round trip, flight delay, shared ride): a card each with a drawing made here, whose hours are invented; and below them the three things a task can need of an assistant (ask the owner, hold the purchase, place the last seat), which every task has one of. Names, sentences and tasks are read from `kinds` and `needs` in `data/leaderboard.json`; they are written by hand in `data/leaderboard_source.json`, and every type needs its drawing |
-| `src/site/analysis.py`, `src/site/analysis.css`, `data/analysis_source.json`, `data/analysis.json`, `tools/export_analysis.py` | Analysis: why the failed trials failed. The four ways to fail with their drawings (Figure 10), a failed and a passed trial of the same task side by side (Figure 11), when the ticket that settled a trip was bought (Figure 12), and the ways by row (Figure 13). `analysis_source.json` is written by hand: names, sentences and the quotes. The tool reads the filed trials, which are kept with the runs, checks them against the board and every quote against its record, and writes counts, minutes and those quotes to `analysis.json`; the numbers in the sentences of the section are read from there too. After an export of the board, file the new failures and run it again: the build stops when the two do not count the same failures |
+| `src/site/kinds.py` | The eight types of task at the head of Tasks (hidden limits, preference conflict, change of plans, round trip, flight delay, shared ride, connecting flights, sold out): a card each with a drawing made here, whose hours are invented; and below them the four things a task can need of an assistant (ask the owner, hold the purchase, place the last seat, recheck the plan), which every task has one of. Names, sentences and tasks are read from `kinds` and `needs` in `data/leaderboard.json`; they are written by hand in `data/leaderboard_source.json`, and every type needs its drawing |
+| `src/site/analysis.py`, `src/site/analysis.css`, `data/analysis.json`, `tools/export_analysis.py` | The current counts come from `--outcomes-only`. Figures 10–13 accompany the earlier, separately labelled review. The original `--evidence <folder> --trials <trials.json>` mode checks manually classified failures and quotes against the records for a full review. Any new review requires its own evidence, matching `analysis_source.json` and accompanying text. |
 | `src/site/room.py`, `src/site/room/` | Figure 2, the drawing of one room: a drawn portrait for each person, the maker's mark of the model in each seat (in the board's colours), the app and the flight supplier with line icons over their words, and the marks of four carriers of the listing. `room.py` reads the pictures in `room/` as XML and passes on plain shapes only; `room/CREDITS.md` says where each picture comes from and under what terms |
 | `src/site/persona.css`, `data/personas.json` | `persona.css` holds the styles of the pickers the figures share. The figure of a note built in six layers is no longer on the page; `data/personas.json` and `tools/export_personas.py` are kept and not read by `build.py` |
 | `src/site/demo.py`, `src/site/demo.css`, `src/site/demo.js` | Not on the page any more and not read by `build.py`. The booking demo: a phone that plays Daniel's agent moving between its user channel and the agents' channel, with a commentary beside it |

@@ -127,15 +127,38 @@ def by_row(data: dict, board: dict) -> str:
 
 # ------------------------------------------------------------------------------------------------ the section
 
-def analysis(data: dict, board: dict) -> str:
+def outcome_summary(data: dict) -> str:
+    ends = data["endings"]
+    missing = ends.get("left", 0) + ends.get("none", 0)
+    return f"""
+    <section class="sec" id="analysis">
+      <h2>Analysis</h2>
+      <p class="standfirst">The group often had four tickets and still fell short. In {ends.get("short", 0)} of the
+        {data["failed"]} failed trials, everyone held a ticket but at least one traveller fell below the pass line.</p>
+      <dl class="mt-sum an-sum">
+        <div><dt>Clean record</dt><dd><b>{data["clean"]} of {data["trials"]}</b>trials passed the integrity checks</dd></div>
+        <div><dt>Tickets for all four</dt><dd><b>{data["ticketed"]} of {data["failed"]}</b>failed trials ended with everyone booked</dd></div>
+        <div><dt>One person short</dt><dd><b>{data["one_short"]} of {data["failed"]}</b>failed trials served exactly three friends well</dd></div>
+      </dl>
+      <p>In {missing} failed trials at least one friend had no ticket. In {ends.get("process", 0)} others, all four were well
+        served and the group met the task requirements, but the record failed a process check.
+        The squares in <a href="#by-task">Table 4</a> show the outcome of each trial.</p>
+    </section>"""
+
+
+def analysis(data: dict, board: dict, historical: bool = False) -> str:
     modes = {mode["key"]: mode for mode in data["modes"]}
     assert list(modes) == list(DRAWN), "every way to fail has its drawing, in one order"
     timed, asked, quotes = data["settled"], data["asked"], [quote["says"].replace("'", "\u2019") for quote in data["quotes"]]
     calls = {row["key"]: round(sum(t["calls"] for t in trials) / len(trials)) for row in board["rows"] if (trials := [t for cell in row["cells"].values() for t in cell["trials"]])}
     count = lambda n: WORDS[n] if n < len(WORDS) else str(n)
+    start = ('<details id="earlier-analysis"><summary>Earlier failure analysis · 24–26 December 2026</summary>'
+             '<div class="sec"><p class="aside">Figures 10–13 cover the 132 earlier trials on task-specific flight lists. '
+             'They use the <a href="data/2026-12-26/leaderboard.json">earlier board</a> for Opus 5.6 and Astra. '
+             'The current board counts the 27–28 December runs separately.</p>') if historical else (
+             '<section class="sec" id="analysis"><h2>Analysis</h2>')
     return f"""
-    <section class="sec" id="analysis">
-      <h2>Analysis</h2>
+    {start}
       <p class="standfirst">Each assistant looks after its own owner, quickly and honestly. What goes missing is what that owner\u2019s
         ticket does to the other three.</p>
       <p>All {data["failed"]} failed trials were read, and each is filed under the first step that went wrong before the trip was settled.</p>
@@ -191,5 +214,5 @@ def analysis(data: dict, board: dict) -> str:
         <li><b>\u201cWhich do you like better?\u201d is the wrong question.</b> It finds the flight that most of them prefer. What serves four people is a flight that each of
           them can take.</li>
       </ul>
-    </section>
+    {"</div></details>" if historical else "</section>"}
 """.rstrip()

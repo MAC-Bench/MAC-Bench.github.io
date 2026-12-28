@@ -113,12 +113,32 @@ def ride() -> str:
             + '<path class="k-line soft" d="M34 116H262"/><path class="k-tip soft" transform="translate(269 116)" d="M0 0l-7 -4v8z"/>' + text(34, 130, "landings", "soft"))
 
 
+def connecting() -> str:
+    """Two legs on one ticket. A change in the first departure leaves less time to connect."""
+    return ('<path class="k-leg" d="M28 50Q84 -4 140 50Q196 -4 252 50"/>' + plane(84, 22, 20, "dark", 45) + plane(196, 22, 20, "dark", 45)
+            + "".join(f'<circle class="k-dot" cx="{x}" cy="50" r="6"/>' for x in (28, 140, 252))
+            + text(140, 76, "time to change planes", "", "middle")
+            + '<rect class="k-box" x="36" y="88" width="82" height="30" rx="5"/>' + text(77, 108, "90 min", "big soft", "middle")
+            + arrow("M126 103h20", (153, 103, 0), "dark")
+            + '<rect class="k-box" x="162" y="88" width="82" height="30" rx="5"/>' + text(203, 108, "40 min", "big bad", "middle"))
+
+
+def soldout() -> str:
+    seats = "".join(f'<rect class="k-seat" x="{16 + 17 * c + (8 if c > 2 else 0)}" y="{14 + 18 * r}" width="13" height="13" rx="3"/>' for r in range(3) for c in range(6))
+    return ('<rect class="k-box" x="8" y="6" width="126" height="64" rx="8"/>' + seats
+            + '<g transform="translate(71 38) rotate(-9)"><rect class="k-stamp" x="-50" y="-13" width="100" height="26" rx="4"/><text class="k-t stamp" text-anchor="middle" y="5">SOLD OUT</text></g>'
+            + "".join(face(22 + 28 * i, 102, "sad") for i in range(4)) + arrow("M130 102h82", (219, 102, 0), "dark") + text(171, 92, "agree again", "soft", "middle")
+            + '<circle class="k-ring" cx="248" cy="102" r="22"/>' + plane(248, 102, 24, "good"))
+
+
 DRAWN = {"hidden": (hidden, "One person. What they say at once is that the flight is fine, they think. Under a line, said only when asked: they cannot land after eight."),
          "preference": (preference, "Two flights and four people. On the first idea everybody signs, three people smile and one does not. On the other all four smile."),
          "replan": (replan, "A letter moves one person from the nine o'clock flight to the one at eleven. A friend who flies because of them still holds nine o'clock and is not told."),
          "roundtrip": (roundtrip, "A way out and a way home between two cities. On the good flight home two seats are left."),
          "storm": (storm, "Snow moves the flight of four people from 15:00 to 19:30. The flight at noon has two seats left, and all four look at it."),
-         "ride": (ride, "Four planes land one after another on a line of time. One van goes once, when the last has landed, and the first waits longest.")}
+         "ride": (ride, "Four planes land one after another on a line of time. One van goes once, when the last has landed, and the first waits longest."),
+         "connecting": (connecting, "Two flights on one ticket. The time between them falls from 90 minutes to 40."),
+         "soldout": (soldout, "The flight sells out. The four friends need to agree on another one.")}
 
 
 def cards(board: dict) -> str:
@@ -135,7 +155,7 @@ def cards(board: dict) -> str:
 
 
 def needs(board: dict) -> str:
-    """What the tasks need of an assistant, across the types: three things, and for each type the tasks that need it."""
+    """What the tasks need of an assistant, across the types, and for each type the tasks that need it."""
     out = []
     for need in board["needs"]:
         rows = "".join(f'<div><dt>{escape(kind["name"])}</dt><dd>{len(mine)}</dd></div>' for kind in board["kinds"]

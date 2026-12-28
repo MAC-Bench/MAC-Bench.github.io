@@ -311,7 +311,7 @@
     bt.innerHTML = h;
   })();
 
-  // Figure 8: from a person to the board. The people are one stored trial of preference-four-friends (Claude Opus 5.6 at max
+  // Figure 8: from a person to the board. The people are one stored trial of preference-four-friends (GPT-6.3 Astra at max
   // effort, trial 1; its satisfactions as the scorer reads the record); the row is counted from the board's own data.
   (function () {
     var people = byId('mt-people'), box = byId('mt-row'), LINE = .65;
@@ -321,7 +321,7 @@
       return '<div class="mt-p' + (ok ? ' ok' : '') + '"><b>' + p[0] + '</b><div class="mt-scale" aria-hidden="true"><i class="z" style="left:' + 100 * LINE + '%"></i>' +
         '<i class="d" style="left:' + (100 * p[1]).toFixed(1) + '%"></i></div><span>' + p[1].toFixed(2) + '</span><em>' + (ok ? 'well served' : 'falls short') + '</em></div>';
     }).join('') + '<div class="mt-p ends" aria-hidden="true"><b></b><div class="mt-ends"><i style="left:0">0 alone</i><i style="left:' + 100 * LINE + '%">0.65</i><i style="left:100%">1 ideal</i></div></div>';
-    var r = ROWS.filter(function (x) { return x.key === 'opus56-max'; })[0] || ROWS[0], s = stats(r, ALL), n = s.has.length;
+    var r = ROWS.filter(function (x) { return x.key === 'astra-max'; })[0] || ROWS[0], s = stats(r, ALL), n = s.has.length;
     var cols = s.has.map(function (id) { return { id: id, k: count(r.cells[id]).k, n: count(r.cells[id]).n }; }).sort(function (a, b) { return b.k - a.k; });
     byId('mt-row-name').textContent = 'here ' + name(r);
     function span(from, upto, cls, text) { return upto > from ? '<div class="mt-span ' + cls + '" style="grid-column:' + (from + 1) + '/' + (upto + 1) + '"><i></i><span>' + text + '</span></div>' : ''; }

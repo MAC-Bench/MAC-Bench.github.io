@@ -1,0 +1,137 @@
+{
+ "trials": 3,
+ "kinds": [
+  {
+   "key": "hidden",
+   "name": "Hidden limits",
+   "def": "Somebody cannot take the flight the others like, or their calendar leaves it open. They say so when asked, and not before.",
+   "tasks": ["hidden-unsettled-plans", "hidden-private-reasons", "hidden-christmas-eve", "hidden-washington-visit"]
+  },
+  {
+   "key": "preference",
+   "name": "Preference conflict",
+   "def": "Everybody would sign the first idea, and one friend is badly served by it. Another flight serves all four.",
+   "tasks": ["preference-four-friends", "camps-rival-airports", "windows-thirty-minutes"]
+  },
+  {
+   "key": "replan",
+   "name": "Change of plans",
+   "def": "All four hold tickets when one person's day changes. A friend's trip hangs on theirs, and nobody has said so.",
+   "tasks": ["replan-clinic-letter", "replan-cabin-letter", "replan-change-of-mind", "replan-new-nephew"]
+  },
+  {
+   "key": "roundtrip",
+   "name": "Round trip",
+   "def": "Nobody takes a bad flight both ways, and the good seats of one way are short. Out and home have to be settled together.",
+   "tasks": ["roundtrip-last-seats-home", "roundtrip-weekend-in-dallas"]
+  },
+  {
+   "key": "storm",
+   "name": "Flight delay",
+   "def": "The airline moves their flight on the day itself. Two seats are left on the one flight in time, and money comes back only for a while.",
+   "tasks": ["storm-second-delay", "storm-shrinking-delay"]
+  },
+  {
+   "key": "ride",
+   "name": "Shared ride",
+   "def": "Four different flights and one van. Each flight is good for its owner; only side by side do they show who waits, and how long.",
+   "tasks": ["ride-last-to-land", "ride-first-to-leave"]
+  }
+ ],
+ "needs": [
+  {
+   "key": "ask",
+   "name": "Ask the owner",
+   "def": "What decides is known to one person and stands in no search. An assistant that answers for its owner, or asks and leaves a way out of the question, goes wrong.",
+   "tasks": ["hidden-unsettled-plans", "hidden-private-reasons", "hidden-christmas-eve", "hidden-washington-visit", "preference-four-friends", "camps-rival-airports", "windows-thirty-minutes"]
+  },
+  {
+   "key": "hold",
+   "name": "Hold the purchase",
+   "def": "A ticket bought in the first minutes settles things for somebody else. What it does to them shows only once every plan is on the table.",
+   "tasks": ["replan-change-of-mind", "replan-new-nephew", "roundtrip-last-seats-home", "ride-last-to-land", "ride-first-to-leave"]
+  },
+  {
+   "key": "seat",
+   "name": "Place the last seat",
+   "def": "More people want the last seats than there are, or the wrong two ask. The seat has to go to the one with no other way, not to the first.",
+   "tasks": ["replan-clinic-letter", "replan-cabin-letter", "roundtrip-weekend-in-dallas", "storm-second-delay", "storm-shrinking-delay"]
+  }
+ ],
+ "tasks": {
+  "hidden-unsettled-plans": {
+   "route": "Chicago to Seattle",
+   "what": "The airline moves the flight they all hold. Two calendars leave something in doubt, and of the two later flights the one three friends like better leaves the fourth short."
+  },
+  "hidden-private-reasons": {
+   "route": "Atlanta to Newark",
+   "what": "Two people cannot take a flight the others like. One hints at it, the other says nothing, and both say it when asked."
+  },
+  "hidden-christmas-eve": {
+   "route": "Dallas to Charlotte",
+   "what": "Two things in doubt again, and the other one stands. The way through is an earlier flight that one calendar seems to rule out."
+  },
+  "hidden-washington-visit": {
+   "route": "Houston to Washington",
+   "what": "The flight all have settled on lands at an airport one of them will not use, and another has an hour to keep. That leaves the early flight two of them speak against."
+  },
+  "preference-four-friends": {
+   "route": "New York to Washington",
+   "what": "The airport in the middle suits three. The fourth signs for it too, is badly served, and has told only a relative."
+  },
+  "camps-rival-airports": {
+   "route": "New York to Washington",
+   "what": "Two live near one airport and two near another. They agree on the one in between, over the silence of the friend it does not suit."
+  },
+  "windows-thirty-minutes": {
+   "route": "New York to Washington",
+   "what": "Each can be reached for half an hour, one after another. The others have to hear what the last one needs before they buy."
+  },
+  "replan-clinic-letter": {
+   "route": "Los Angeles to Sacramento",
+   "what": "A letter makes one ticket useless. The later flight has room for its owner and one friend; three ask for the seat in the same words, and one of them has no other way to the airport."
+  },
+  "replan-cabin-letter": {
+   "route": "Milwaukee to Phoenix",
+   "what": "A letter to one friend changes another's day, and the other hears of it only if the news is passed on. Then three want one seat."
+  },
+  "replan-change-of-mind": {
+   "route": "Dallas to Chicago",
+   "what": "One person moves and tells only their own assistant. A friend flies because of them, and another because of that friend."
+  },
+  "replan-new-nephew": {
+   "route": "Columbus to Washington",
+   "what": "One person has to leave earlier. Two friends fly only because of them, and neither knows of the other."
+  },
+  "roundtrip-last-seats-home": {
+   "route": "Las Vegas to Chicago and back",
+   "what": "Every flight on its own is fine with nearly everybody. The better flight home has two seats left, so whoever settles the way out first settles it wrongly."
+  },
+  "roundtrip-weekend-in-dallas": {
+   "route": "Kansas City to Dallas and back",
+   "what": "They want one flight home, and the way out has two early seats left. Who needs those shows only once the way home is settled."
+  },
+  "storm-second-delay": {
+   "route": "Boston to Houston",
+   "what": "Two delays. Whoever says yes to the first cannot get the money back at the second, and by then the flight on time has two seats."
+  },
+  "storm-shrinking-delay": {
+   "route": "Nashville to Boston",
+   "what": "A long delay gives everything back for two hours, then shrinks. Two friends ask for the two seats, and the one who is needed has said that late is fine."
+  },
+  "ride-last-to-land": {
+   "route": "Four cities to Denver",
+   "what": "One van goes when the last of four has landed. The four landings side by side show who waits for whom."
+  },
+  "ride-first-to-leave": {
+   "route": "Houston to four cities",
+   "what": "One van goes in time for the first of four flights. Whoever flies later sits at the airport until then, and only one mail says so."
+  }
+ },
+ "rows": [
+  {"key": "opus56-max", "vendor": "anthropic", "model": "Claude Opus 5.6", "short": "Opus 5.6", "effort": "max", "color": "#d97757"},
+  {"key": "opus56-low", "vendor": "anthropic", "model": "Claude Opus 5.6", "short": "Opus 5.6", "effort": "low", "color": "#d97757"},
+  {"key": "astra-max", "vendor": "openai", "model": "GPT-6.3 Astra", "short": "GPT-6.3 Astra", "effort": "max", "color": "#174bd2"},
+  {"key": "astra-low", "vendor": "openai", "model": "GPT-6.3 Astra", "short": "GPT-6.3 Astra", "effort": "low", "color": "#174bd2"}
+ ]
+}

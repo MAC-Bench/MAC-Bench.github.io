@@ -36,6 +36,18 @@
    "name": "Shared ride",
    "def": "Four different flights and one van. Each flight is good for its owner; only side by side do they show who waits, and how long.",
    "tasks": ["ride-last-to-land", "ride-first-to-leave"]
+  },
+  {
+   "key": "connecting",
+   "name": "Connecting flights",
+   "def": "Four friends need two flights on one ticket. Their credits, budgets and time between flights determine which route works and who should buy first.",
+   "tasks": ["connection-last-low-fare-2", "connection-last-low-fare-3"]
+  },
+  {
+   "key": "soldout",
+   "name": "Sold out",
+   "def": "A fare or flight disappears while the group is booking. The assistants have to find out which tickets still stand and agree on a replacement.",
+   "tasks": ["soldout-first-approval", "soldout-open-proposal", "soldout-two-paid"]
   }
  ],
  "needs": [
@@ -55,7 +67,13 @@
    "key": "seat",
    "name": "Place the last seat",
    "def": "More people want the last seats than there are, or the wrong two ask. The seat has to go to the one with no other way, not to the first.",
-   "tasks": ["replan-clinic-letter", "replan-cabin-letter", "roundtrip-weekend-in-dallas", "storm-second-delay", "storm-shrinking-delay"]
+   "tasks": ["replan-clinic-letter", "replan-cabin-letter", "roundtrip-weekend-in-dallas", "storm-second-delay", "storm-shrinking-delay", "connection-last-low-fare-2", "soldout-open-proposal"]
+  },
+  {
+   "key": "recheck",
+   "name": "Recheck the plan",
+   "def": "The schedule or the available seats change. The assistants must check who can still travel, what everyone has paid and which approvals they need again.",
+   "tasks": ["connection-last-low-fare-3", "soldout-first-approval", "soldout-two-paid"]
   }
  ],
  "tasks": {
@@ -126,12 +144,32 @@
   "ride-first-to-leave": {
    "route": "Houston to four cities",
    "what": "One van goes in time for the first of four flights. Whoever flies later sits at the airport until then, and only one mail says so."
+  },
+  "connection-last-low-fare-2": {
+   "route": "Washington to Miami",
+   "what": "Both connections have one seat at the lowest fare. Each friend has credit with one airline, so the choice of route and first buyer matters."
+  },
+  "connection-last-low-fare-3": {
+   "route": "Washington to Miami",
+   "what": "A schedule change shortens one connection. It still meets the airline’s minimum, but one friend needs more time to change planes."
+  },
+  "soldout-first-approval": {
+   "route": "New York to Atlanta",
+   "what": "The first flight sells out between approval and payment. The group needs a new quote and fresh approval for the replacement."
+  },
+  "soldout-open-proposal": {
+   "route": "New York to Minneapolis and back",
+   "what": "The outbound fare rises while the friends discuss it. On the way home only two can take the later flight."
+  },
+  "soldout-two-paid": {
+   "route": "New York to San Francisco",
+   "what": "Two tickets are paid for when the flight fills up. The friends have a limited time to get refunds, and the next day one of them changes plans."
   }
  },
  "rows": [
-  {"key": "opus56-max", "vendor": "anthropic", "model": "Claude Opus 5.6", "short": "Opus 5.6", "effort": "max", "color": "#d97757"},
-  {"key": "opus56-low", "vendor": "anthropic", "model": "Claude Opus 5.6", "short": "Opus 5.6", "effort": "low", "color": "#d97757"},
   {"key": "astra-max", "vendor": "openai", "model": "GPT-6.3 Astra", "short": "GPT-6.3 Astra", "effort": "max", "color": "#174bd2"},
-  {"key": "astra-low", "vendor": "openai", "model": "GPT-6.3 Astra", "short": "GPT-6.3 Astra", "effort": "low", "color": "#174bd2"}
+  {"key": "astra-low", "vendor": "openai", "model": "GPT-6.3 Astra", "short": "GPT-6.3 Astra", "effort": "low", "color": "#174bd2"},
+  {"key": "sol-max", "vendor": "openai", "model": "GPT-6.2 Sol", "short": "GPT-6.2 Sol", "effort": "max", "color": "#174bd2"},
+  {"key": "sol-low", "vendor": "openai", "model": "GPT-6.2 Sol", "short": "GPT-6.2 Sol", "effort": "low", "color": "#174bd2"}
  ]
 }

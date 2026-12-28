@@ -14,7 +14,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from .analysis import analysis as why
+from .analysis import analysis as why, outcome_summary
 from .kinds import cards, needs
 from .live import live
 from .room import room
@@ -27,19 +27,21 @@ def embed(obj) -> str:
     return json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 
-def render(tutorial: dict, leaderboard: dict, failures: dict) -> str:
+def render(tutorial: dict, leaderboard: dict, failures: dict, prior_board: dict, prior_analysis: dict) -> str:
     hero = (HERE / "hero.html").read_text(encoding="utf-8").strip()
     report = (HERE / "report.html").read_text(encoding="utf-8").strip()
     for marker, name in (("<!--HOW-->", "how.html"),):
         assert report.count(marker) == 1, marker
         report = report.replace(marker, (HERE / name).read_text(encoding="utf-8").rstrip())
     assert report.count("<!--ROOM-->") == 1
-    report = report.replace("<!--ROOM-->", room({row["vendor"]: row["color"] for row in leaderboard["rows"]}))
+    colours = {row["vendor"]: row["color"] for row in prior_board["rows"] + leaderboard["rows"]}
+    report = report.replace("<!--ROOM-->", room(colours))
     for marker, drawn in (("<!--KINDS-->", cards), ("<!--NEEDS-->", needs)):
         assert report.count(marker) == 1, marker
         report = report.replace(marker, drawn(leaderboard))
     assert report.count("<!--ANALYSIS-->") == 1
-    report = report.replace("<!--ANALYSIS-->", why(failures, leaderboard))
+    current = outcome_summary(failures) if "endings" in failures else why(failures, leaderboard)
+    report = report.replace("<!--ANALYSIS-->", current + why(prior_analysis, prior_board, historical=True))
     return f"""
 <header class="bar"><div class="bar-in"><a class="brand" href="#"><i aria-hidden="true"></i>MAC-Bench</a>
   <nav aria-label="Main navigation"><a href="#how">How it works</a><a href="#results">Results</a><a href="#analysis">Analysis</a><a href="sim/">Simulation</a><a href="{CODE}" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a></nav></div></header>

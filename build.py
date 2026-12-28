@@ -148,13 +148,22 @@ def site() -> None:
     """index.html: the one-page site (src/site/), from data/leaderboard.json (the board and the results), data/tutorial.json
     (the figures of the three layers) and data/analysis.json (why trials failed)."""
     from src.site.page import render
+    from tools.export_analysis import outcomes
     tutorial = json.loads((HERE / "data" / "tutorial.json").read_text(encoding="utf-8"))
     board = json.loads((HERE / "data" / "leaderboard.json").read_text(encoding="utf-8"))
     kinds = [task for kind in board["kinds"] for task in kind["tasks"]]
     assert sorted(kinds) == sorted(board["tasks"]) and all(set(row["cells"]) <= set(kinds) for row in board["rows"]), "the board is of one set"
     failures = json.loads((HERE / "data" / "analysis.json").read_text(encoding="utf-8"))
-    assert failures["failed"] == sum(not t["pass"] for row in board["rows"] for cell in row["cells"].values() for t in cell["trials"]), "the analysis is of this board: run tools/export_analysis.py"
-    body = render(tutorial, board, failures)
+    earlier = HERE / "data" / "2026-12-26"
+    prior_board = json.loads((earlier / "leaderboard.json").read_text(encoding="utf-8"))
+    prior_analysis = json.loads((earlier / "analysis.json").read_text(encoding="utf-8"))
+    for results, analysis in ((board, failures), (prior_board, prior_analysis)):
+        counts = outcomes(results)
+        for key in ("trials", "failed", "clean", "ticketed", "one_short"):
+            assert counts[key] == analysis[key], f"{key} disagrees with the board of {results['updated']}"
+        if "endings" in analysis:
+            assert analysis["endings"] == counts["endings"], "run tools/export_analysis.py --outcomes-only"
+    body = render(tutorial, board, failures, prior_board, prior_analysis)
     check = Balance()
     check.feed(body)
     assert not check.errors and not check.stack, (check.errors[:3], check.stack)

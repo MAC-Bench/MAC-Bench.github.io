@@ -5,6 +5,9 @@
 .md.unasked::before { background: var(--accent); } .md.seat::before { background: var(--accent-light); } .md.favourite::before { background: var(--tone-c); }
 .bd-key .md { font-weight: 400; font-size: 13.5px; }
 .an-sum { margin: 4px 0 0; gap: 14px 38px; }
+#earlier-analysis { margin-bottom: 32px; }
+#earlier-analysis summary { font-weight: 600; cursor: pointer; color: var(--accent); }
+#earlier-analysis .sec { border: 0; padding-bottom: 0; }
 .an-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); } .an-sum div { align-content: start; } .an-sum dd b { font-size: 24px; }
 @media (max-width: 600px) { .an-sum { grid-template-columns: minmax(0, 1fr); } }
 
