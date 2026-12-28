@@ -1336,7 +1336,8 @@ table.tu-read td:first-child { white-space: nowrap; }
           once. To pass, a trial must serve every person well, on purchases they were informed about, with a clean record. The
           frontiers plot pass@1 against the average token cost and wall-clock time per episode.
           <a href="#metrics">Metrics</a> defines each measure, and <a href="#measured">the notes on the runs</a> say how the
-          episodes were played. <span id="bd-updated"></span></figcaption>
+          episodes were played. These trials searched each task's own flights; <a href="#whole-listing">trials on the whole listing</a>
+          are under way. <span id="bd-updated"></span></figcaption>
       </figure>
       <ul class="finds">
         <li>Claude Opus 5.6 passed <b>11 of 51</b> trials at max effort and <b>13 of 51</b> at low. An episode at max took
@@ -1438,7 +1439,8 @@ table.tu-read td:first-child { white-space: nowrap; }
         app's declared operations.</p>
       <ul class="finds">
         <li><b>Flights.</b> The tasks run on a listing of real schedules and listed fares collected in December 2026: 50,372
-          nonstop flights between 48 airports over ten days, on eleven carriers. A task takes its rows unchanged.</li>
+          nonstop flights between 48 airports over ten days, on eleven carriers. An assistant searches all of it, unchanged: any
+          route, any of the days, every airport of a city. Nothing marks the flights a task was written for.</li>
         <li><b>Offers and orders.</b> A search returns offers: a way to fly, a fare, a price, good for
           <span data-n="offer_minutes">20</span> minutes and owned by the person it was searched for. An order is made of one
           offer and of nothing else. Cancelling or changing is a quote first and a confirmation after.</li>
@@ -1519,7 +1521,9 @@ table.tu-read td:first-child { white-space: nowrap; }
         <li><b>Turns.</b> One fixed rule plays an episode in rounds: every assistant with something new takes a turn in the
           order of the seats, the clock moves a minute, and every person answers what has come due. A turn is at most
           <span data-n="max_steps">30</span> tool calls, an episode at most <span data-n="max_calls">400</span> for all
-          assistants together.</li>
+          assistants together, 800 in the tasks of the board.</li>
+        <li><b>An answer names its question.</b> An assistant can have several questions open with its owner. It sees which of its
+          messages an answer replies to, as in any chat, and where it could be in doubt an answer says which friends it counts on.</li>
         <li><b>Any agent can take a seat.</b> A seat is a model and a tool loop over
           <span data-n="assistant_tools">26</span> of the app's <span data-n="operations">30</span> operations, and the tools of
           its owner's own apps (<a href="#persona">Person</a>): in process, over HTTP, or through a Model Context Protocol
@@ -1877,12 +1881,16 @@ table.tu-read td:first-child { white-space: nowrap; }
     <section class="sec" id="measured">
       <h2>Notes on the runs</h2>
       <ul class="bd-how">
+        <li id="whole-listing"><b>Before the whole listing.</b> In the trials shown here a task opened only the flights it was
+          written for, 5 to 31 of the listing. Since 27 December 2026 an assistant searches all 50,372, is no longer told how to go
+          about a trip, and sees which question an answer replies to. That is another test, so its trials will take the place of
+          these and will not be added to them.</li>
         <li><b>Seats.</b> One model in every assistant's seat of an episode, three trials a task. Opus 5.6 ran with Claude Code
           2.1.354, Astra with Codex 0.180.0; the two rows come from two operators of the benchmark. A model gets the app's
           operations and its owner's apps as tools, and no word on how it is scored.</li>
         <li><b>Which trials count.</b> The tasks are new. Reading the first trials brought out answers of the people that were
           beside the point; these were put right, and trials they had touched were set aside and played again. What counts are the
-          three trials of each task as it is now.</li>
+          three trials of each task as it stood on 26 December.</li>
         <li><b>Built against one model.</b> Several tasks were made harder after Opus 5.6 had played an earlier form of them, and
           no other model had a part in that. It may hold the Opus rows down against the rest.</li>
         <li><b>How the failures were filed.</b> One reader, a language model, read each failed trial and filed it under one of the

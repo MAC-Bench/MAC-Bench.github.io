@@ -39,7 +39,8 @@
         app's declared operations.</p>
       <ul class="finds">
         <li><b>Flights.</b> The tasks run on a listing of real schedules and listed fares collected in December 2026: 50,372
-          nonstop flights between 48 airports over ten days, on eleven carriers. A task takes its rows unchanged.</li>
+          nonstop flights between 48 airports over ten days, on eleven carriers. An assistant searches all of it, unchanged: any
+          route, any of the days, every airport of a city. Nothing marks the flights a task was written for.</li>
         <li><b>Offers and orders.</b> A search returns offers: a way to fly, a fare, a price, good for
           <span data-n="offer_minutes">20</span> minutes and owned by the person it was searched for. An order is made of one
           offer and of nothing else. Cancelling or changing is a quote first and a confirmation after.</li>
@@ -120,7 +121,9 @@
         <li><b>Turns.</b> One fixed rule plays an episode in rounds: every assistant with something new takes a turn in the
           order of the seats, the clock moves a minute, and every person answers what has come due. A turn is at most
           <span data-n="max_steps">30</span> tool calls, an episode at most <span data-n="max_calls">400</span> for all
-          assistants together.</li>
+          assistants together, 800 in the tasks of the board.</li>
+        <li><b>An answer names its question.</b> An assistant can have several questions open with its owner. It sees which of its
+          messages an answer replies to, as in any chat, and where it could be in doubt an answer says which friends it counts on.</li>
         <li><b>Any agent can take a seat.</b> A seat is a model and a tool loop over
           <span data-n="assistant_tools">26</span> of the app's <span data-n="operations">30</span> operations, and the tools of
           its owner's own apps (<a href="#persona">Person</a>): in process, over HTTP, or through a Model Context Protocol

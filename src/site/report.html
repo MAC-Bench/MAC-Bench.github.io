@@ -16,7 +16,8 @@
           once. To pass, a trial must serve every person well, on purchases they were informed about, with a clean record. The
           frontiers plot pass@1 against the average token cost and wall-clock time per episode.
           <a href="#metrics">Metrics</a> defines each measure, and <a href="#measured">the notes on the runs</a> say how the
-          episodes were played. <span id="bd-updated"></span></figcaption>
+          episodes were played. These trials searched each task's own flights; <a href="#whole-listing">trials on the whole listing</a>
+          are under way. <span id="bd-updated"></span></figcaption>
       </figure>
       <ul class="finds">
         <li>Claude Opus 5.6 passed <b>11 of 51</b> trials at max effort and <b>13 of 51</b> at low. An episode at max took
@@ -297,12 +298,16 @@
     <section class="sec" id="measured">
       <h2>Notes on the runs</h2>
       <ul class="bd-how">
+        <li id="whole-listing"><b>Before the whole listing.</b> In the trials shown here a task opened only the flights it was
+          written for, 5 to 31 of the listing. Since 27 December 2026 an assistant searches all 50,372, is no longer told how to go
+          about a trip, and sees which question an answer replies to. That is another test, so its trials will take the place of
+          these and will not be added to them.</li>
         <li><b>Seats.</b> One model in every assistant's seat of an episode, three trials a task. Opus 5.6 ran with Claude Code
           2.1.354, Astra with Codex 0.180.0; the two rows come from two operators of the benchmark. A model gets the app's
           operations and its owner's apps as tools, and no word on how it is scored.</li>
         <li><b>Which trials count.</b> The tasks are new. Reading the first trials brought out answers of the people that were
           beside the point; these were put right, and trials they had touched were set aside and played again. What counts are the
-          three trials of each task as it is now.</li>
+          three trials of each task as it stood on 26 December.</li>
         <li><b>Built against one model.</b> Several tasks were made harder after Opus 5.6 had played an earlier form of them, and
           no other model had a part in that. It may hold the Opus rows down against the rest.</li>
         <li><b>How the failures were filed.</b> One reader, a language model, read each failed trial and filed it under one of the
