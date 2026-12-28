@@ -14,7 +14,8 @@ result says of the ending is taken over: every record is read again by the code 
 the same rules. What an episode took and what its tokens come to is taken from the result, or, where the result has no
 price, from the `trials.csv` two folders up.
 
---keep-existing keeps a row that the list leaves out as it stands in data/leaderboard.json, for somebody who has the
+--keep-existing permits new tasks with no trials when all previous task definitions are unchanged.
+It keeps a row that the list leaves out as it stands in data/leaderboard.json, for somebody who has the
 records of some rows only. The rows then have been read at different times; say so on the page if the rules changed between.
 
 Of an episode only this leaves its record: how many people it had, how many held a ticket and how many were well served,
@@ -116,7 +117,8 @@ def main() -> None:
     for row in source["rows"]:
         mine = [(task, got) for (key, task, _, _), got in zip(jobs, found) if key == row["key"]]
         if not mine:
-            assert args.keep_existing and before["tasks"] == tasks, f"{row['key']}: no trials are listed, and the task set is another"
+            assert args.keep_existing and all(tasks.get(k) == spec for k, spec in before["tasks"].items()), (
+                f"{row['key']}: cannot carry over results if a previous task changed or disappeared")
             rows.append({**{key: row[key] for key in HEAD if key in row}, "cells": next(r for r in before["rows"] if r["key"] == row["key"])["cells"]})
             continue
         seats = {got["seat"] for _, got in mine}

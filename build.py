@@ -179,7 +179,8 @@ def site() -> None:
             f"<style>\n{css}\n</style>\n</head>\n<body>\n{body}\n"
             f"<script>\n{js}\n</script>\n</body>\n</html>\n")
     (HERE / "index.html").write_text(page, encoding="utf-8")
-    print(f"index.html {len(page.encode('utf-8'))} bytes; the board: {len(board['rows'])} rows on {len(kinds)} tasks")
+    measured = {task for row in board["rows"] for task in row["cells"]}
+    print(f"index.html {len(page.encode('utf-8'))} bytes, {len(kinds)} tasks, {len(board['rows'])} rows on {len(measured)} measured tasks")
 
 
 if __name__ == "__main__":

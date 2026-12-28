@@ -13,7 +13,9 @@
   var src = document.getElementById('board-data');
   if (!src) return;
   var B = JSON.parse(src.textContent), ROWS = B.rows, ALL = [];
-  B.kinds.forEach(function (k) { ALL = ALL.concat(k.tasks); });
+  // Table 1 lists the full catalogue. Only tasks with published trials enter comparisons.
+  function measured(id) { return ROWS.some(function (r) { return r.cells[id]; }); }
+  B.kinds.forEach(function (k) { ALL = ALL.concat(k.tasks.filter(measured)); });
   var COMMON = ALL.filter(function (id) { return ROWS.every(function (r) { return r.cells[id]; }); });
   var WORD = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen',
     'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
@@ -241,7 +243,8 @@
       th += '<tr class="cat-row"><td colspan="4"><b>' + esc(k.name) + ' · ' + k.tasks.length + '</b></td></tr>';
       k.tasks.forEach(function (id) {
         var t = B.tasks[id];
-        th += '<tr id="t-' + id + '"><td class="tid">' + id + '</td><td>' + esc(t.route) + '</td><td><span class="need ' + t.need + '">' + esc(NEED[t.need].name) + '</span></td><td>' + esc(t.what) + '</td></tr>';
+        var note = measured(id) ? '' : '<small>' + t.party + ' travellers · No score yet</small>';
+        th += '<tr id="t-' + id + '"><td class="tid">' + id + note + '</td><td>' + esc(t.route) + '</td><td><span class="need ' + t.need + '">' + esc(NEED[t.need].name) + '</span></td><td>' + esc(t.what) + '</td></tr>';
       });
     });
     tt.innerHTML = th + '</tbody>';
@@ -287,7 +290,9 @@
     if (!nt) return;
     var H = heads();
     nt.innerHTML = H.html('What a task needs') + B.needs.map(function (n) {
-      return '<tr><td><span class="need ' + n.key + '">' + esc(n.name) + '</span><small>' + word(n.tasks.length) + ' tasks</small></td>' + cells(H.first, function (r) { return sum(r, n.tasks); }) + '</tr>';
+      var ids = n.tasks.filter(measured);
+      if (!ids.length) return '';
+      return '<tr><td><span class="need ' + n.key + '">' + esc(n.name) + '</span><small>' + word(ids.length) + ' tasks</small></td>' + cells(H.first, function (r) { return sum(r, ids); }) + '</tr>';
     }).join('') + '</tbody>';
   })();
 
@@ -304,8 +309,10 @@
     }
     var H = heads(), h = H.html('Task');
     B.kinds.forEach(function (k) {
-      h += '<tr class="cat-row"><td>' + esc(k.name) + '</td>' + cells(H.first, function (r) { return sum(r, k.tasks); }) + '</tr>';
-      k.tasks.forEach(function (id) {
+      var ids = k.tasks.filter(measured);
+      if (!ids.length) return;
+      h += '<tr class="cat-row"><td>' + esc(k.name) + '</td>' + cells(H.first, function (r) { return sum(r, ids); }) + '</tr>';
+      ids.forEach(function (id) {
         h += '<tr><td class="tid"><a href="#t-' + id + '" title="' + esc(B.tasks[id].what) + '">' + id + '</a></td>' + cells(H.first, function (r) { return pips(r.cells[id]); }) + '</tr>';
       });
     });

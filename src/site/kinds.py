@@ -1,4 +1,4 @@
-"""The types of task as cards: a two-word name, a small drawing, a sentence or two, the tasks; and beside them the three
+"""The types of task as cards: a two-word name, a small drawing, a sentence or two, the tasks; and beside them the four
 things a task can need of an assistant (the section Tasks of the page).
 
 The names, the sentences and the tasks of each type are read from data/leaderboard.json. The drawings are made here, one a
@@ -58,6 +58,28 @@ def seats(x: float, y: float, taken: int, free: int, size: float = 13) -> str:
 def van(x: float, y: float) -> str:
     return (f'<g class="k-van" transform="translate({x:g} {y:g})"><path d="M0 20V5a4 4 0 0 1 4 -4h20l12 9v10z"/><path class="glass" d="M24 5l7 6h-7z"/>'
             '<circle cx="9" cy="21" r="4"/><circle cx="28" cy="21" r="4"/></g>')
+
+
+def split() -> str:
+    """The two travellers in the middle want to move together."""
+    return (face(52, 28) + face(123, 28, "flat") + face(157, 28, "flat") + face(215, 28) + face(245, 28)
+            + '<rect class="k-line dark" x="100" y="7" width="80" height="42" rx="21"/>'
+            + arrow("M52 45v29", (52, 80, 90), "good") + arrow("M230 45v29", (230, 80, 90), "good")
+            + arrow("M123 50Q122 65 98 76", (93, 79, 150), "dash")
+            + arrow("M157 50Q158 65 182 76", (187, 79, 30), "dash")
+            + '<rect class="k-box good" x="8" y="85" width="121" height="39" rx="7"/>'
+            + '<rect class="k-box good" x="151" y="85" width="121" height="39" rx="7"/>'
+            + plane(30, 104, 20, "good") + text(50, 109, "Morning", "good")
+            + plane(172, 104, 20, "good") + text(190, 109, "Afternoon", "good"))
+
+
+def order() -> str:
+    """Four successive purchases, with one fare increase."""
+    return (text(100, 25, "$308.99", "big good", "middle") + text(237, 25, "$375.21", "big bad", "middle")
+            + '<path class="k-line good" d="M11 45v-8h178v8"/><path class="k-line bad" d="M208 45v-8h58v8"/>'
+            + "".join(face(x, 71, "flat" if i == 3 else "ok", 16) + text(x, 113, label, "say", "middle")
+                      for i, (x, label) in enumerate(zip((36, 100, 164, 237), ("1st", "2nd", "3rd", "4th"))))
+            + "".join(arrow(f"M{x} 71h16", (x + 22, 71, 0)) for x in (57, 121, 189)))
 
 
 def hidden() -> str:
@@ -131,7 +153,9 @@ def soldout() -> str:
             + '<circle class="k-ring" cx="248" cy="102" r="22"/>' + plane(248, 102, 24, "good"))
 
 
-DRAWN = {"hidden": (hidden, "One person. What they say at once is that the flight is fine, they think. Under a line, said only when asked: they cannot land after eight."),
+DRAWN = {"split": (split, "Five friends split between morning and afternoon flights. Two want to choose together."),
+         "order": (order, "The first three tickets cost $308.99 each. The fourth costs $375.21."),
+         "hidden": (hidden, "One person. What they say at once is that the flight is fine, they think. Under a line, said only when asked: they cannot land after eight."),
          "preference": (preference, "Two flights and four people. On the first idea everybody signs, three people smile and one does not. On the other all four smile."),
          "replan": (replan, "A letter moves one person from the nine o'clock flight to the one at eleven. A friend who flies because of them still holds nine o'clock and is not told."),
          "roundtrip": (roundtrip, "A way out and a way home between two cities. On the good flight home two seats are left."),

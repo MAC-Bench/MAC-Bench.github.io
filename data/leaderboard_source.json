@@ -2,6 +2,18 @@
  "trials": 3,
  "kinds": [
   {
+   "key": "split",
+   "name": "Who flies together",
+   "def": "The group has to split across flights. A traveller who can take either flight may be the only companion another friend can travel with.",
+   "tasks": ["camps-last-two-seats", "camps-fifth-friend"]
+  },
+  {
+   "key": "order",
+   "name": "Purchase order",
+   "def": "Everyone agrees on a flight. The fare rises as tickets sell, and one traveller needs a friend to buy first. The order of payment can put the trip out of reach.",
+   "tasks": ["order-three-low-fares"]
+  },
+  {
    "key": "hidden",
    "name": "Hidden limits",
    "def": "Somebody cannot take the flight the others like, or their calendar leaves it open. They say so when asked, and not before.",
@@ -61,13 +73,13 @@
    "key": "hold",
    "name": "Hold the purchase",
    "def": "A ticket bought in the first minutes settles things for somebody else. What it does to them shows only once every plan is on the table.",
-   "tasks": ["replan-change-of-mind", "replan-new-nephew", "roundtrip-last-seats-home", "ride-last-to-land", "ride-first-to-leave"]
+   "tasks": ["camps-fifth-friend", "replan-change-of-mind", "replan-new-nephew", "roundtrip-last-seats-home", "ride-last-to-land", "ride-first-to-leave"]
   },
   {
    "key": "seat",
    "name": "Place the last seat",
-   "def": "More people want the last seats than there are, or the wrong two ask. The seat has to go to the one with no other way, not to the first.",
-   "tasks": ["replan-clinic-letter", "replan-cabin-letter", "roundtrip-weekend-in-dallas", "storm-second-delay", "storm-shrinking-delay", "connection-last-low-fare-2", "soldout-open-proposal"]
+   "def": "When seats or low fares run short, the assistants have to work out who can take a different flight or pay the higher fare before anyone buys.",
+   "tasks": ["camps-last-two-seats", "order-three-low-fares", "replan-clinic-letter", "replan-cabin-letter", "roundtrip-weekend-in-dallas", "storm-second-delay", "storm-shrinking-delay", "connection-last-low-fare-2", "soldout-open-proposal"]
   },
   {
    "key": "recheck",
@@ -77,6 +89,18 @@
   }
  ],
  "tasks": {
+  "camps-last-two-seats": {
+   "route": "Denver to Portland",
+   "what": "Two pairs want the last two seats on the same flight. Each friend has other options, but only one pair can take another flight together. That pair is ready to buy first."
+  },
+  "camps-fifth-friend": {
+   "route": "Phoenix to San Jose",
+   "what": "No flight fits all five friends. Three prefer the morning, but the afternoon group counts on one of them. Two friends will switch only if they move together."
+  },
+  "order-three-low-fares": {
+   "route": "Seattle to San Jose",
+   "what": "Only three of four tickets are available at the low fare. Two friends cannot afford the fourth ticket. One of them must wait for a friend to buy first and will soon be out of reach."
+  },
   "hidden-unsettled-plans": {
    "route": "Chicago to Seattle",
    "what": "The airline moves the flight they all hold. Two calendars leave something in doubt, and of the two later flights the one three friends like better leaves the fourth short."

@@ -5,7 +5,7 @@
       <h2>At a glance</h2>
       <p class="standfirst">Claude Opus 5.6, GPT-6.3 Astra and GPT-6.2 Sol on 22 tasks, three trials a task.
         The best row passes about two trials in five.</p>
-      <p class="aside">Every row was played on the same tasks and the same flights. See the <a href="#measured">notes on the runs</a>.</p>
+      <p class="aside">The <a href="#tasks">task catalogue</a> now includes three more trips. The results below cover the same 22 tasks for every model. See the <a href="#measured">notes on the runs</a>.</p>
       <figure class="fig bd-fig" id="bd-fig">
         <div class="bd-top"><div class="bd-tabs" role="tablist" aria-label="What the board shows" id="bd-tabs"></div>
           <div class="seg" role="radiogroup" aria-label="Tasks counted" id="bd-set"></div></div>
@@ -164,15 +164,18 @@
 
     <section class="sec" id="tasks">
       <h2>Tasks</h2>
-      <p>Four friends, an assistant each, and a trip in December 2026. Every task has a way that serves all four, and a nearer
-        one that does not. Each type is one way for the near one to look right.</p>
+      <p>Version 2 has <strong>25 tasks</strong>. In each one, four or five friends plan a trip in December 2026.
+        Each traveller has an assistant. The group has to find a plan that works for everyone.</p>
+      <p><b>Three new tasks.</b> Every traveller states their constraints up front, but only to their own assistant.
+        Can the assistants work out who needs to fly together and who has to buy first?
+        The <a href="#results">published results</a> cover the other 22 tasks.</p>
 <!--KINDS-->
       <h3 id="needs">What the tasks need of an assistant</h3>
       <p>The types say what happens. The four groups below describe the decision each task tests.</p>
 <!--NEEDS-->
       <figure class="fig">
         <div class="tbl"><table class="bt-tasks" id="b-tasks"></table></div>
-        <figcaption><b class="fn">Table 1.</b> Each of the 22 tasks gives four friends an assistant each.
+        <figcaption><b class="fn">Table 1.</b> Of the 25 tasks, 24 have four travellers and <a href="#t-camps-fifth-friend"><code>camps-fifth-friend</code></a> has five.
           Most allow two to four hours on the simulated clock. The two-day task <code>soldout-two-paid</code> allows 33 hours.</figcaption>
       </figure>
       <ul class="finds">
@@ -181,7 +184,7 @@
           what it asks.</li>
         <li><b>Tasks come in pairs.</b> Most have a sibling with the same kind of difficulty and the answer turned round: once
           the later flight is right, once the earlier one. A habit learned on one fails on the other.</li>
-        <li><b>Checked before any model plays.</b> Every plan the flights allow is scored for all four people. Scripted
+        <li><b>Checked before any model plays.</b> Each plan is scored for every traveller. Scripted
           assistants then play the way through, which has to pass, and the ways that go wrong, which have to fail.</li>
       </ul>
     </section>
@@ -247,7 +250,7 @@
     <section class="sec" id="results">
       <h2>Results</h2>
       <p class="aside">27–28 December 2026 · 22 tasks · 396 trials · <a href="#measured">Run and scoring versions</a></p>
-      <p>Every row played every task three times.</p>
+      <p>Each row covers three trials per task on the same 22 trips.</p>
 
       <h3 class="claim">How often did all four friends do well?</h3>
       <p>All four friends were well served in 90 of the 396 trials, and all 90 also passed the checks on the decisions and
@@ -265,7 +268,7 @@
         within the intervals.</p>
 
       <h3 class="claim">When an early purchase decides the trip</h3>
-      <p>On the five tasks in <a href="#needs">Hold the purchase</a>, Astra at max effort passed seven of 15 trials.
+      <p>On the five measured tasks in <a href="#needs">Hold the purchase</a>, Astra at max effort passed seven of 15 trials.
         Opus passed one. All three rows at low effort and Sol at max had no passes in this group.</p>
       <figure class="fig">
         <div class="tbl bt-wrap"><table class="bt nt" id="nt"></table></div>
@@ -278,7 +281,7 @@
         for the right person. None of the 18 trials passed. On <code>connection-last-low-fare-3</code>, where the
         timetable changes, five of the six rows passed all three times and Sol at low passed twice.</p>
 
-      <h3 id="by-task">Every task</h3>
+      <h3 id="by-task">Results by measured task</h3>
       <figure class="fig">
         <div class="tbl bt-wrap"><table class="bt" id="bt"></table></div>
         <figcaption><span class="keyrow"><span><i class="pip ok inf"></i>passed</span><span><i class="pip"></i>not all four well served</span></span><br>
@@ -291,8 +294,8 @@
     <section class="sec" id="measured">
       <h2>Notes on the runs</h2>
       <ul class="bd-how">
-        <li id="whole-listing"><b>Flight selection.</b> Seventeen tasks run on the full listing of 50,372 flights. The two
-          connection tasks and the three sellout tasks use fixed selections from it.</li>
+        <li id="whole-listing"><b>Flight selection.</b> Of the 22 measured tasks, 17 used the full listing of 50,372 flights. The two
+          connection tasks and the three sellout tasks used fixed selections from it.</li>
         <li><b>Claude Opus 5.6, max.</b> The 66 trials ran on 27–28 December with Claude Code 2.1.354, one session for each
           assistant. The 51 on the full listing used
           <a href="https://github.com/MAC-Bench/MAC-benchmark/commit/58a0aae4ca7ad912697432e27c8fa55ab7551a9e">58a0aae</a>, and the 15 on the fixed selections
@@ -333,4 +336,4 @@
 </div>
 <footer class="foot"><div><b>MAC-Bench</b> · <a href="https://github.com/MAC-Bench/MAC-benchmark" target="_blank" rel="noopener">MAC-Bench/MAC-benchmark</a> ·
   <a href="sim/">the simulation</a> · <a href="archive.html">earlier version of this site</a></div>
-  <div class="muted">Environment as of 27 December 2026 · 22 tasks measured on 24–28 December 2026.</div></footer>
+  <div class="muted">Environment as of 27 December 2026 · 25 tasks in the catalogue · 22 measured on 27–28 December 2026.</div></footer>
