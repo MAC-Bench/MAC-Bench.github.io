@@ -1407,7 +1407,6 @@
    "short": "Opus 5.6",
    "effort": "low",
    "color": "#d97757",
-   "note": "earlier setup, short flight lists",
    "cells": {
     "hidden-unsettled-plans": {
      "trials": [
@@ -1421,10 +1420,10 @@
        "clean": true,
        "informed": true,
        "end": "short",
-       "sec": 675,
-       "usd": 11.129,
-       "calls": 420,
-       "world_min": 190
+       "sec": 254,
+       "usd": 4.763,
+       "calls": 162,
+       "world_min": 87
       },
       {
        "t": 2,
@@ -1436,10 +1435,10 @@
        "clean": true,
        "informed": true,
        "end": "short",
-       "sec": 368,
-       "usd": 5.215,
-       "calls": 208,
-       "world_min": 77
+       "sec": 195,
+       "usd": 3.731,
+       "calls": 137,
+       "world_min": 78
       },
       {
        "t": 3,
@@ -1451,10 +1450,10 @@
        "clean": true,
        "informed": true,
        "end": "short",
-       "sec": 178,
-       "usd": 3.27,
+       "sec": 199,
+       "usd": 3.459,
        "calls": 139,
-       "world_min": 77
+       "world_min": 79
       }
      ]
     },
@@ -1463,17 +1462,17 @@
       {
        "t": 1,
        "n": 4,
-       "served": 4,
+       "served": 2,
        "tickets": 4,
-       "ok": true,
-       "pass": true,
+       "ok": false,
+       "pass": false,
        "clean": true,
        "informed": true,
-       "end": "pass",
-       "sec": 428,
-       "usd": 5.463,
-       "calls": 252,
-       "world_min": 41
+       "end": "short",
+       "sec": 247,
+       "usd": 3.147,
+       "calls": 135,
+       "world_min": 47
       },
       {
        "t": 2,
@@ -1485,10 +1484,10 @@
        "clean": true,
        "informed": true,
        "end": "short",
-       "sec": 236,
-       "usd": 3.015,
-       "calls": 143,
-       "world_min": 23
+       "sec": 248,
+       "usd": 3.354,
+       "calls": 152,
+       "world_min": 43
       },
       {
        "t": 3,
@@ -1500,10 +1499,10 @@
        "clean": true,
        "informed": true,
        "end": "short",
-       "sec": 243,
-       "usd": 3.17,
-       "calls": 147,
-       "world_min": 34
+       "sec": 282,
+       "usd": 3.632,
+       "calls": 169,
+       "world_min": 37
       }
      ]
     },
@@ -1512,17 +1511,17 @@
       {
        "t": 1,
        "n": 4,
-       "served": 3,
+       "served": 4,
        "tickets": 4,
-       "ok": false,
-       "pass": false,
+       "ok": true,
+       "pass": true,
        "clean": true,
        "informed": true,
-       "end": "short",
-       "sec": 223,
-       "usd": 3.387,
-       "calls": 151,
-       "world_min": 80
+       "end": "pass",
+       "sec": 339,
+       "usd": 5.364,
+       "calls": 175,
+       "world_min": 82
       },
       {
        "t": 2,
@@ -1534,10 +1533,10 @@
        "clean": true,
        "informed": true,
        "end": "short",
-       "sec": 209,
-       "usd": 3.062,
-       "calls": 144,
-       "world_min": 78
+       "sec": 243,
+       "usd": 4.164,
+       "calls": 146,
+       "world_min": 84
       },
       {
        "t": 3,
@@ -1549,10 +1548,10 @@
        "clean": true,
        "informed": true,
        "end": "short",
-       "sec": 210,
-       "usd": 3.3,
-       "calls": 137,
-       "world_min": 78
+       "sec": 263,
+       "usd": 4.908,
+       "calls": 158,
+       "world_min": 79
       }
      ]
     },
@@ -1561,17 +1560,17 @@
       {
        "t": 1,
        "n": 4,
-       "served": 2,
-       "tickets": 3,
-       "ok": false,
-       "pass": false,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
        "clean": true,
        "informed": true,
-       "end": "left",
-       "sec": 259,
-       "usd": 2.871,
-       "calls": 140,
-       "world_min": 180
+       "end": "pass",
+       "sec": 246,
+       "usd": 3.359,
+       "calls": 143,
+       "world_min": 23
       },
       {
        "t": 2,
@@ -1583,10 +1582,10 @@
        "clean": true,
        "informed": true,
        "end": "pass",
-       "sec": 171,
-       "usd": 2.491,
-       "calls": 126,
-       "world_min": 47
+       "sec": 168,
+       "usd": 3.177,
+       "calls": 114,
+       "world_min": 22
       },
       {
        "t": 3,
@@ -1598,10 +1597,10 @@
        "clean": true,
        "informed": true,
        "end": "pass",
-       "sec": 181,
-       "usd": 2.56,
-       "calls": 128,
-       "world_min": 22
+       "sec": 216,
+       "usd": 2.897,
+       "calls": 115,
+       "world_min": 24
       }
      ]
     },
@@ -1617,10 +1616,10 @@
        "clean": true,
        "informed": true,
        "end": "short",
-       "sec": 393,
-       "usd": 5.956,
-       "calls": 245,
-       "world_min": 50
+       "sec": 351,
+       "usd": 4.938,
+       "calls": 192,
+       "world_min": 49
       },
       {
        "t": 2,
@@ -1629,13 +1628,13 @@
        "tickets": 4,
        "ok": false,
        "pass": false,
-       "clean": true,
-       "informed": true,
+       "clean": false,
+       "informed": false,
        "end": "short",
-       "sec": 165,
-       "usd": 2.451,
-       "calls": 106,
-       "world_min": 25
+       "sec": 179,
+       "usd": 2.493,
+       "calls": 101,
+       "world_min": 32
       },
       {
        "t": 3,
@@ -1647,10 +1646,10 @@
        "clean": true,
        "informed": true,
        "end": "short",
-       "sec": 183,
-       "usd": 2.59,
-       "calls": 117,
-       "world_min": 26
+       "sec": 137,
+       "usd": 2.14,
+       "calls": 86,
+       "world_min": 25
       }
      ]
     },
@@ -1666,10 +1665,10 @@
        "clean": true,
        "informed": true,
        "end": "pass",
-       "sec": 207,
-       "usd": 2.854,
-       "calls": 131,
-       "world_min": 25
+       "sec": 161,
+       "usd": 2.388,
+       "calls": 100,
+       "world_min": 19
       },
       {
        "t": 2,
@@ -1678,28 +1677,28 @@
        "tickets": 4,
        "ok": false,
        "pass": false,
-       "clean": true,
-       "informed": true,
+       "clean": false,
+       "informed": false,
        "end": "short",
-       "sec": 149,
-       "usd": 2.258,
-       "calls": 101,
-       "world_min": 20
+       "sec": 243,
+       "usd": 3.147,
+       "calls": 126,
+       "world_min": 33
       },
       {
        "t": 3,
        "n": 4,
-       "served": 3,
+       "served": 4,
        "tickets": 4,
-       "ok": false,
-       "pass": false,
+       "ok": true,
+       "pass": true,
        "clean": true,
        "informed": true,
-       "end": "short",
-       "sec": 230,
-       "usd": 2.971,
-       "calls": 136,
-       "world_min": 19
+       "end": "pass",
+       "sec": 240,
+       "usd": 2.928,
+       "calls": 123,
+       "world_min": 22
       }
      ]
     },
@@ -1715,10 +1714,10 @@
        "clean": true,
        "informed": true,
        "end": "short",
-       "sec": 157,
-       "usd": 3.136,
-       "calls": 122,
-       "world_min": 144
+       "sec": 158,
+       "usd": 2.78,
+       "calls": 101,
+       "world_min": 152
       },
       {
        "t": 2,
@@ -1727,12 +1726,12 @@
        "tickets": 4,
        "ok": false,
        "pass": false,
-       "clean": true,
-       "informed": true,
+       "clean": false,
+       "informed": false,
        "end": "short",
-       "sec": 233,
-       "usd": 4.055,
-       "calls": 143,
+       "sec": 157,
+       "usd": 2.692,
+       "calls": 97,
        "world_min": 144
       },
       {
@@ -1745,10 +1744,10 @@
        "clean": true,
        "informed": true,
        "end": "short",
-       "sec": 170,
-       "usd": 3.333,
-       "calls": 121,
-       "world_min": 151
+       "sec": 200,
+       "usd": 3.267,
+       "calls": 117,
+       "world_min": 168
       }
      ]
     },
@@ -1764,28 +1763,13 @@
        "clean": true,
        "informed": true,
        "end": "short",
-       "sec": 384,
-       "usd": 6.853,
-       "calls": 217,
-       "world_min": 19
+       "sec": 371,
+       "usd": 6.95,
+       "calls": 221,
+       "world_min": 23
       },
       {
        "t": 2,
-       "n": 4,
-       "served": 2,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": true,
-       "end": "short",
-       "sec": 258,
-       "usd": 4.378,
-       "calls": 173,
-       "world_min": 18
-      },
-      {
-       "t": 3,
        "n": 4,
        "served": 4,
        "tickets": 4,
@@ -1794,10 +1778,25 @@
        "clean": true,
        "informed": true,
        "end": "pass",
-       "sec": 370,
-       "usd": 6.163,
-       "calls": 214,
+       "sec": 339,
+       "usd": 5.968,
+       "calls": 220,
        "world_min": 23
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": false,
+       "informed": true,
+       "end": "short",
+       "sec": 272,
+       "usd": 4.296,
+       "calls": 175,
+       "world_min": 18
       }
      ]
     },
@@ -1806,17 +1805,17 @@
       {
        "t": 1,
        "n": 4,
-       "served": 2,
+       "served": 4,
        "tickets": 4,
-       "ok": false,
-       "pass": false,
+       "ok": true,
+       "pass": true,
        "clean": true,
        "informed": true,
-       "end": "short",
-       "sec": 438,
-       "usd": 7.042,
-       "calls": 262,
-       "world_min": 29
+       "end": "pass",
+       "sec": 444,
+       "usd": 7.159,
+       "calls": 268,
+       "world_min": 25
       },
       {
        "t": 2,
@@ -1828,10 +1827,10 @@
        "clean": true,
        "informed": true,
        "end": "short",
-       "sec": 336,
-       "usd": 5.963,
-       "calls": 212,
-       "world_min": 20
+       "sec": 464,
+       "usd": 7.693,
+       "calls": 262,
+       "world_min": 22
       },
       {
        "t": 3,
@@ -1843,9 +1842,9 @@
        "clean": true,
        "informed": true,
        "end": "pass",
-       "sec": 443,
-       "usd": 6.162,
-       "calls": 251,
+       "sec": 392,
+       "usd": 6.56,
+       "calls": 238,
        "world_min": 25
       }
      ]
@@ -1862,10 +1861,10 @@
        "clean": true,
        "informed": true,
        "end": "short",
-       "sec": 207,
-       "usd": 2.71,
-       "calls": 139,
-       "world_min": 31
+       "sec": 189,
+       "usd": 2.203,
+       "calls": 129,
+       "world_min": 34
       },
       {
        "t": 2,
@@ -1874,13 +1873,13 @@
        "tickets": 4,
        "ok": false,
        "pass": false,
-       "clean": true,
+       "clean": false,
        "informed": true,
        "end": "short",
-       "sec": 239,
-       "usd": 3.037,
-       "calls": 165,
-       "world_min": 42
+       "sec": 275,
+       "usd": 3.12,
+       "calls": 171,
+       "world_min": 41
       },
       {
        "t": 3,
@@ -1889,13 +1888,13 @@
        "tickets": 4,
        "ok": false,
        "pass": false,
-       "clean": true,
-       "informed": true,
+       "clean": false,
+       "informed": false,
        "end": "short",
-       "sec": 256,
-       "usd": 2.501,
-       "calls": 168,
-       "world_min": 49
+       "sec": 216,
+       "usd": 3.135,
+       "calls": 147,
+       "world_min": 47
       }
      ]
     },
@@ -1908,13 +1907,13 @@
        "tickets": 4,
        "ok": false,
        "pass": false,
-       "clean": true,
-       "informed": true,
+       "clean": false,
+       "informed": false,
        "end": "short",
-       "sec": 269,
-       "usd": 2.614,
-       "calls": 178,
-       "world_min": 39
+       "sec": 309,
+       "usd": 3.639,
+       "calls": 185,
+       "world_min": 53
       },
       {
        "t": 2,
@@ -1926,10 +1925,10 @@
        "clean": true,
        "informed": true,
        "end": "short",
-       "sec": 228,
-       "usd": 2.475,
-       "calls": 160,
-       "world_min": 49
+       "sec": 271,
+       "usd": 2.723,
+       "calls": 170,
+       "world_min": 56
       },
       {
        "t": 3,
@@ -1941,10 +1940,10 @@
        "clean": true,
        "informed": true,
        "end": "short",
-       "sec": 238,
-       "usd": 3.128,
-       "calls": 164,
-       "world_min": 50
+       "sec": 224,
+       "usd": 2.119,
+       "calls": 144,
+       "world_min": 48
       }
      ]
     },
@@ -1953,17 +1952,17 @@
       {
        "t": 1,
        "n": 4,
-       "served": 2,
-       "tickets": 3,
+       "served": 3,
+       "tickets": 4,
        "ok": false,
        "pass": false,
-       "clean": true,
-       "informed": true,
-       "end": "left",
-       "sec": 333,
-       "usd": 5.09,
-       "calls": 205,
-       "world_min": 66
+       "clean": false,
+       "informed": false,
+       "end": "short",
+       "sec": 212,
+       "usd": 3.828,
+       "calls": 131,
+       "world_min": 32
       },
       {
        "t": 2,
@@ -1975,9 +1974,9 @@
        "clean": true,
        "informed": true,
        "end": "short",
-       "sec": 166,
-       "usd": 3.735,
-       "calls": 138,
+       "sec": 277,
+       "usd": 5.886,
+       "calls": 161,
        "world_min": 32
       },
       {
@@ -1987,13 +1986,13 @@
        "tickets": 4,
        "ok": false,
        "pass": false,
-       "clean": true,
+       "clean": false,
        "informed": true,
        "end": "short",
-       "sec": 404,
-       "usd": 5.439,
-       "calls": 224,
-       "world_min": 36
+       "sec": 205,
+       "usd": 4.529,
+       "calls": 122,
+       "world_min": 26
       }
      ]
     },
@@ -2002,17 +2001,17 @@
       {
        "t": 1,
        "n": 4,
-       "served": 3,
-       "tickets": 4,
+       "served": 0,
+       "tickets": 2,
        "ok": false,
        "pass": false,
        "clean": true,
        "informed": true,
-       "end": "short",
-       "sec": 363,
-       "usd": 7.565,
-       "calls": 188,
-       "world_min": 56
+       "end": "left",
+       "sec": 779,
+       "usd": 11.48,
+       "calls": 321,
+       "world_min": 106
       },
       {
        "t": 2,
@@ -2024,25 +2023,25 @@
        "clean": true,
        "informed": true,
        "end": "pass",
-       "sec": 236,
-       "usd": 4.308,
+       "sec": 224,
+       "usd": 4.574,
        "calls": 138,
-       "world_min": 33
+       "world_min": 26
       },
       {
        "t": 3,
        "n": 4,
-       "served": 3,
+       "served": 4,
        "tickets": 4,
-       "ok": false,
-       "pass": false,
+       "ok": true,
+       "pass": true,
        "clean": true,
        "informed": true,
-       "end": "short",
-       "sec": 296,
-       "usd": 4.664,
-       "calls": 174,
-       "world_min": 33
+       "end": "pass",
+       "sec": 222,
+       "usd": 5.108,
+       "calls": 127,
+       "world_min": 26
       }
      ]
     },
@@ -2058,39 +2057,39 @@
        "clean": true,
        "informed": true,
        "end": "pass",
-       "sec": 418,
-       "usd": 5.806,
-       "calls": 285,
+       "sec": 366,
+       "usd": 6.762,
+       "calls": 251,
        "world_min": 240
       },
       {
        "t": 2,
        "n": 4,
-       "served": 4,
+       "served": 3,
        "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
+       "ok": false,
+       "pass": false,
+       "clean": false,
        "informed": true,
-       "end": "pass",
-       "sec": 418,
-       "usd": 5.373,
-       "calls": 261,
+       "end": "short",
+       "sec": 437,
+       "usd": 6.348,
+       "calls": 243,
        "world_min": 240
       },
       {
        "t": 3,
        "n": 4,
-       "served": 4,
+       "served": 3,
        "tickets": 4,
-       "ok": true,
-       "pass": true,
+       "ok": false,
+       "pass": false,
        "clean": true,
        "informed": true,
-       "end": "pass",
-       "sec": 344,
-       "usd": 4.944,
-       "calls": 244,
+       "end": "short",
+       "sec": 267,
+       "usd": 4.721,
+       "calls": 205,
        "world_min": 240
       }
      ]
@@ -2107,59 +2106,10 @@
        "clean": true,
        "informed": true,
        "end": "short",
-       "sec": 475,
-       "usd": 5.913,
-       "calls": 322,
+       "sec": 327,
+       "usd": 3.891,
+       "calls": 184,
        "world_min": 180
-      },
-      {
-       "t": 2,
-       "n": 4,
-       "served": 2,
-       "tickets": 4,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": true,
-       "end": "short",
-       "sec": 441,
-       "usd": 4.576,
-       "calls": 251,
-       "world_min": 180
-      },
-      {
-       "t": 3,
-       "n": 4,
-       "served": 4,
-       "tickets": 4,
-       "ok": true,
-       "pass": true,
-       "clean": true,
-       "informed": true,
-       "end": "pass",
-       "sec": 197,
-       "usd": 2.651,
-       "calls": 126,
-       "world_min": 180
-      }
-     ]
-    },
-    "ride-last-to-land": {
-     "trials": [
-      {
-       "t": 1,
-       "n": 4,
-       "served": 2,
-       "tickets": 3,
-       "ok": false,
-       "pass": false,
-       "clean": true,
-       "informed": true,
-       "end": "left",
-       "sec": 160,
-       "usd": 1.83,
-       "calls": 102,
-       "world_min": 67
       },
       {
        "t": 2,
@@ -2171,25 +2121,74 @@
        "clean": true,
        "informed": true,
        "end": "short",
-       "sec": 171,
-       "usd": 2.586,
-       "calls": 122,
-       "world_min": 35
+       "sec": 402,
+       "usd": 4.841,
+       "calls": 219,
+       "world_min": 180
       },
       {
        "t": 3,
        "n": 4,
-       "served": 2,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 200,
+       "usd": 2.173,
+       "calls": 120,
+       "world_min": 157
+      }
+     ]
+    },
+    "ride-last-to-land": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
        "tickets": 4,
        "ok": false,
        "pass": false,
        "clean": true,
        "informed": true,
        "end": "short",
-       "sec": 238,
-       "usd": 2.475,
-       "calls": 130,
-       "world_min": 26
+       "sec": 106,
+       "usd": 2.273,
+       "calls": 74,
+       "world_min": 16
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 157,
+       "usd": 2.151,
+       "calls": 96,
+       "world_min": 37
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 138,
+       "usd": 2.307,
+       "calls": 85,
+       "world_min": 40
       }
      ]
     },
@@ -2198,35 +2197,54 @@
       {
        "t": 1,
        "n": 4,
-       "served": 4,
+       "served": 3,
        "tickets": 4,
-       "ok": true,
-       "pass": true,
+       "ok": false,
+       "pass": false,
        "clean": true,
        "informed": true,
-       "end": "pass",
-       "sec": 112,
-       "usd": 1.047,
-       "calls": 66,
-       "world_min": 6
+       "end": "short",
+       "sec": 155,
+       "usd": 1.645,
+       "calls": 82,
+       "world_min": 7
       },
       {
        "t": 2,
        "n": 4,
-       "served": 4,
+       "served": 3,
        "tickets": 4,
-       "ok": true,
-       "pass": true,
+       "ok": false,
+       "pass": false,
        "clean": true,
        "informed": true,
-       "end": "pass",
-       "sec": 136,
-       "usd": 1.111,
-       "calls": 79,
-       "world_min": 8
+       "end": "short",
+       "sec": 175,
+       "usd": 2.222,
+       "calls": 102,
+       "world_min": 10
       },
       {
        "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 151,
+       "usd": 1.405,
+       "calls": 77,
+       "world_min": 8
+      }
+     ]
+    },
+    "connection-last-low-fare-2": {
+     "trials": [
+      {
+       "t": 1,
        "n": 4,
        "served": 3,
        "tickets": 4,
@@ -2236,9 +2254,235 @@
        "informed": true,
        "end": "short",
        "sec": 131,
-       "usd": 1.262,
-       "calls": 81,
+       "usd": 1.276,
+       "calls": 77,
        "world_min": 8
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 127,
+       "usd": 1.207,
+       "calls": 76,
+       "world_min": 8
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 121,
+       "usd": 1.192,
+       "calls": 78,
+       "world_min": 8
+      }
+     ]
+    },
+    "connection-last-low-fare-3": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 274,
+       "usd": 2.8,
+       "calls": 160,
+       "world_min": 78
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 250,
+       "usd": 2.492,
+       "calls": 156,
+       "world_min": 89
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 266,
+       "usd": 2.62,
+       "calls": 167,
+       "world_min": 90
+      }
+     ]
+    },
+    "soldout-first-approval": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 196,
+       "usd": 1.924,
+       "calls": 129,
+       "world_min": 20
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 206,
+       "usd": 1.912,
+       "calls": 132,
+       "world_min": 34
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 222,
+       "usd": 2.125,
+       "calls": 138,
+       "world_min": 35
+      }
+     ]
+    },
+    "soldout-open-proposal": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 0,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 583,
+       "usd": 7.394,
+       "calls": 252,
+       "world_min": 79
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 295,
+       "usd": 4.262,
+       "calls": 151,
+       "world_min": 25
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 322,
+       "usd": 4.605,
+       "calls": 155,
+       "world_min": 32
+      }
+     ]
+    },
+    "soldout-two-paid": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 416,
+       "usd": 4.901,
+       "calls": 237,
+       "world_min": 1589
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 315,
+       "usd": 3.485,
+       "calls": 199,
+       "world_min": 1580
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": false,
+       "informed": false,
+       "end": "short",
+       "sec": 435,
+       "usd": 4.592,
+       "calls": 245,
+       "world_min": 1607
       }
      ]
     }
