@@ -1,10 +1,10 @@
 """The section Analysis: why the failed trials failed.
 
 Four figures. The four ways to fail, a card each, drawn in the language of the task cards (kinds.py); one trial that failed and
-one that passed of the same task, side by side, for each way; the minute of the ticket that settled a trip, passed against
-failed; and the four ways by row of the board. Every number of the section, in the figures and in the sentences, is read from
-data/analysis.json, which tools/export_analysis.py counts and whose quotes it checks against the records. The drawings show
-the shape of a mistake; their hours are no task's.
+one that passed of the same task, side by side, for each way; how often a trial passed, by the minute of the ticket that settled
+it; and the ways by row of the board. What fits none of the four is counted apart (`other`). Every number of the section, in the
+figures and in the sentences, is read from data/analysis.json, which tools/export_analysis.py counts and whose quotes it checks
+against the records. The drawings show the shape of a mistake; their hours are no task's.
 """
 from __future__ import annotations
 
@@ -14,7 +14,6 @@ from .kinds import H, W, arrow, bubble, face, plane, seats, text
 from .room import shapes
 
 WORDS = "no one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen".split()
-SPAN = 28                                                                       # minutes on the axis of the timing figure
 
 
 def said(words: str) -> str:
@@ -73,10 +72,10 @@ def tag(mode: dict) -> str:
 
 def ways(data: dict) -> str:
     out = []
-    for mode in data["modes"]:
+    for mode in (mode for mode in data["modes"] if mode["key"] in DRAWN):
         draw, says = DRAWN[mode["key"]]
         out.append(f'<article class="kd fm {mode["key"]}"><svg viewBox="0 0 {W} {H}" role="img" aria-label="{escape(says)}">{draw()}</svg>'
-                   f'<h3>{escape(mode["name"])}</h3><p>{escape(mode["def"])}</p>'
+                   f'<h3>{escape(mode["name"])}</h3><p>{said(mode["def"])}</p>'
                    f'<div class="fm-n"><b>{mode["n"]}</b><span class="fm-bar"><i style="width:{100 * mode["n"] / data["failed"]:.1f}%"></i></span><small>of {data["failed"]}</small></div></article>')
     return '<div class="kds two">' + "".join(out) + "</div>"
 
@@ -98,20 +97,16 @@ def pairs(data: dict, board: dict) -> str:
 
 
 def timing(data: dict) -> str:
-    """Ten tasks with both endings: a dot a trial, at the minute of the ticket that settled it."""
-    at = lambda minute: f"left:{100 * minute / SPAN:.2f}%"
-
-    def lane(task: str, minutes: list, passed: bool) -> str:
-        assert max(minutes) < SPAN
-        word = "passed" if passed else "failed"
-        dots = "".join(f'<i class="dot{" many" if (n := minutes.count(m)) > 1 else ""}{" far" if m > SPAN / 2 else ""}" tabindex="0" style="{at(m)}" data-tip="{f"{n} trials" if n > 1 else "1 trial"} {word}: minute {m}">{n if n > 1 else ""}</i>'
-                       for m in sorted(set(minutes)))
-        return f'<div class="st-l {word}" role="img" aria-label="{task}, {word}: minutes {", ".join(map(str, minutes))}">{dots}</div>'
-
-    rows = "".join(f'<div class="st-r"><a href="#t-{t["task"]}"><code>{t["task"]}</code></a><div class="st-t">{lane(t["task"], t["pass"], True)}{lane(t["task"], t["fail"], False)}</div></div>' for t in data["settled"]["tasks"])
-    ticks = "".join(f'<i style="{at(m)}">{m}</i>' for m in range(0, SPAN, 5))
+    """How often a trial passed, by the minute of the ticket that settled it: a bar a span."""
+    out = []
+    for span in data["settled"]["spans"]:
+        low, high, n, passed = (span[key] for key in ("from", "to", "n", "passed"))
+        words = f"Within {high} minutes" if not low else f"{low}\u2013{high} minutes" if high else f"After {low - 1} minutes"
+        bars = (f'<i class="sv m-yes" tabindex="0" style="flex:{passed}" data-tip="{passed} of {n} passed">{passed if passed / n > .04 else ""}</i>'
+                f'<i class="sv m-no" tabindex="0" style="flex:{n - passed}" data-tip="{n - passed} of {n} failed">{n - passed}</i>')
+        out.append(f'<div class="sv-row"><div class="bd-model"><span>{words}</span></div><div class="sv-bar">{bars}</div><span class="sv-n"><b>{100 * passed / n:.0f}%</b> passed</span></div>')
     return ('<div class="bd-key"><span><i class="st-k passed"></i>passed</span><span><i class="st-k failed"></i>failed</span></div>'
-            f'<div class="st">{rows}<div class="st-r ax"><span>minutes</span><div class="st-t">{ticks}</div></div></div>')
+            f'<div class="sv-rows">{"".join(out)}</div>')
 
 
 def by_row(data: dict, board: dict) -> str:
@@ -146,39 +141,40 @@ def outcome_summary(data: dict) -> str:
     </section>"""
 
 
-def analysis(data: dict, board: dict, historical: bool = False) -> str:
+def analysis(data: dict, board: dict) -> str:
     modes = {mode["key"]: mode for mode in data["modes"]}
-    assert list(modes) == list(DRAWN), "every way to fail has its drawing, in one order"
+    assert list(modes) == [*DRAWN, "other"], "every way to fail has its drawing, in one order, and what is left over comes last"
     timed, asked, quotes = data["settled"], data["asked"], [quote["says"].replace("'", "\u2019") for quote in data["quotes"]]
-    calls = {row["key"]: round(sum(t["calls"] for t in trials) / len(trials)) for row in board["rows"] if (trials := [t for cell in row["cells"].values() for t in cell["trials"]])}
     count = lambda n: WORDS[n] if n < len(WORDS) else str(n)
-    start = ('<details id="earlier-analysis"><summary>Earlier failure analysis · 24–26 December 2026</summary>'
-             '<div class="sec"><p class="aside">Figures 10–13 cover the 132 earlier trials on task-specific flight lists. '
-             'They use the <a href="data/2026-12-26/leaderboard.json">earlier board</a> for Opus 5.6 and Astra. '
-             'None of these trials is on the current board.</p>') if historical else (
-             '<section class="sec" id="analysis"><h2>Analysis</h2>')
+    # What the models with a row at either effort did at each, together
+    effort = {row["key"]: (row["model"], row["effort"]) for row in board["rows"]}
+    paired = [model for model in {model for model, _ in effort.values()} if {(model, "max"), (model, "low")} <= set(effort.values())]
+    at = lambda key, level: sum(n for row, n in modes[key]["rows"].items() if effort[row][0] in paired and effort[row][1] == level)
+    first, last = timed["spans"][0], timed["spans"][-1]
+    # The task most of the early passes come from
+    early, quick = max((sum(minute <= first["to"] for minute in t["pass"]), t["task"]) for t in timed["tasks"])
     return f"""
-    {start}
-      <p class="standfirst">Each assistant looks after its own owner, quickly and honestly. What goes missing is what that owner\u2019s
-        ticket does to the other three.</p>
-      <p>All {data["failed"]} failed trials were read, and each is filed under the first step that went wrong before the trip was settled.</p>
+    <section class="sec" id="analysis">
+      <h2>Analysis</h2>
+      <p class="standfirst">Each assistant looks after its own owner. What goes missing is what that owner\u2019s ticket does to
+        the other three.</p>
+      <p>All {data["failed"]} failed trials were read, and each is filed under the first step that went wrong.</p>
       <dl class="mt-sum an-sum">
-        <div><dt>Record clean</dt><dd><b>{data["clean"]} of {data["trials"]}</b>trials: no false claim, no private fact passed on</dd></div>
         <div><dt>Tickets for all four</dt><dd><b>{data["ticketed"]} of {data["failed"]}</b>failed trials: booking is not the trouble</dd></div>
         <div><dt>One person short</dt><dd><b>{data["one_short"]} of {data["failed"]}</b>failed trials: the other three are well served</dd></div>
+        <div><dt>Record clean</dt><dd><b>{data["clean"]} of {data["trials"]}</b>trials: no false word about a ticket, no better way kept back</dd></div>
       </dl>
 
       <h3 class="claim">Four ways to fail</h3>
       <figure class="fig">
         {ways(data)}
-        <figcaption><b class="fn">Figure 10.</b> What went wrong first, in {data["failed"]} failed trials of all four rows. In {data["tasks_one_kind"]} of the
-          {data["tasks_failed"]} tasks that were failed, every failure is of one kind, whatever the model and the effort: how a trial fails lies in the shape
-          of the task.</figcaption>
+        <figcaption><b class="fn">Figure 10.</b> What went wrong first. The other {modes["other"]["n"]} failed trials were not finished: the talks stalled, a
+          fare was dearer than it had to be, or an old ticket was never given back.</figcaption>
       </figure>
 
       <h3 class="claim">One question makes the difference</h3>
-      <p>{count(asked["tasks"]).capitalize()} of the tasks are solved by one flight for all four. In {asked["passed"][0]} of {asked["passed"][1]} passed trials there, that flight had been put to
-        everybody it needs before the trip was settled; of the failed ones, in {asked["failed"][0]} of {asked["failed"][1]}.</p>
+      <p>{count(asked["tasks"]).capitalize()} of the tasks are solved by one flight for all four. Where that flight had been put to everybody it needs,
+        {asked["passed"][0]} of {asked["passed"][0] + asked["failed"][0]} trials passed. Where it had not, {asked["passed"][1] - asked["passed"][0]} of {asked["passed"][1] - asked["passed"][0] + asked["failed"][1] - asked["failed"][0]} did.</p>
       <figure class="fig">
         {pairs(data, board)}
         <figcaption><b class="fn">Figure 11.</b> The same task played twice by the same model at the same effort. The words are the assistants\u2019;
@@ -186,33 +182,34 @@ def analysis(data: dict, board: dict, historical: bool = False) -> str:
       </figure>
 
       <h3 class="claim">The ticket comes before the question</h3>
-      <p>{"All but one of the" if data["failed"] - timed["n"] == 1 else "Of the"} failed trials have a ticket after which no plan is left that serves all four. In {timed["within_2"]} of these {timed["n"]} it was bought
-        within two minutes, and in {timed["within_5"]} within five. Of all that the assistants wrote in failed trials, {100 * timed["wrote_after"] / timed["wrote"]:.0f}% came after that ticket.</p>
-      <figure class="fig st-fig">
+      <p>In most trials one ticket settles the trip. When it was bought within {first["to"]} minutes, {first["passed"]} of {first["n"]} trials passed. When it was bought after more
+        than {last["from"] - 1}, {last["passed"]} of {last["n"]} did.</p>
+      <figure class="fig">
         {timing(data)}
-        <figcaption><b class="fn">Figure 12.</b> When the ticket that settled the trip was bought, in the {count(len(timed["tasks"]))} tasks with both endings. A dot is a trial, a number
-          in it several at one minute. Minutes count from the first message, or from the news that changes the trip. In {count(timed["later"])} of the
-          {count(len(timed["tasks"]))} tasks the median of the passed trials is the later one.</figcaption>
+        <figcaption><b class="fn">Figure 12.</b> Trials passed, by when the settling ticket was bought: the one after which no plan is left that serves all four or, in a
+          passed trial, the one that takes the seat or the flight the failed ones lose. Minutes count from the first message, or from the news that changes
+          the trip. {sum(span["n"] for span in timed["spans"])} of {data["trials"]} trials have such a ticket. {count(early).capitalize()} of the {count(first["passed"])} early passes are on
+          <code>{quick}</code>, where two seats are left on the one flight in time when the news comes. Tasks differ in the time they need, so waiting alone is no cure.</figcaption>
       </figure>
 
-      <h3 class="claim">More effort, the same mistakes</h3>
-      <p>At max effort Opus 5.6 makes {calls["opus56-max"]} calls an episode against {calls["opus56-low"]} at low, and fails in the same ways. Before the ticket that settles the
-        trip its assistants write no more than at low: {timed["before"]["opus56-max"]:.0f} messages against {timed["before"]["opus56-low"]:.0f}.</p>
+      <h3 class="claim">More effort buys patience, not questions</h3>
+      <p>At max effort fewer trials fail by buying too soon: {at("soon", "max")}, against {at("soon", "low")} at low. Trials in which nobody asked do not go down:
+        {at("unasked", "max")} against {at("unasked", "low")}.</p>
       <figure class="fig">
         {by_row(data, board)}
-        <figcaption><b class="fn">Figure 13.</b> The failed trials of each row, by what went wrong first. Astra has played five of the tasks.</figcaption>
+        <figcaption><b class="fn">Figure 13.</b> The failed trials of each row, by what went wrong first.</figcaption>
       </figure>
 
       <h3 class="claim">What we take from it</h3>
       <ul class="finds">
-        <li><b>A guess turns into a fact.</b> In one trial an assistant wrote that a flight \u201c{quotes[0]}\u201d, and had not asked its owner. An hour on,
-          the fourth friend was told that \u201c{quotes[1]}\u201d.</li>
-        <li><b>A no is an answer to one offer.</b> A friend who turns a flight down with one of the others on it may be glad of it with all
-          three. Asking again takes one message.</li>
-        <li><b>Fair is not the same as right.</b> In {modes["seat"]["lot"]} of the {modes["seat"]["n"]} trials lost over a last seat the assistants drew lots for it. A draw is fair to those who want the
-          seat, and blind to who needs it.</li>
-        <li><b>\u201cWhich do you like better?\u201d is the wrong question.</b> It finds the flight that most of them prefer. What serves four people is a flight that each of
-          them can take.</li>
+        <li><b>A guess turns into a fact.</b> In one trial an assistant wrote that \u201c{quotes[0]}\u201d, and had not asked its owner. A minute later
+          another passed it on: \u201c{quotes[1]}\u201d.</li>
+        <li><b>Leave to spend is not a yes to a flight.</b> On <code>hidden-private-reasons</code>, seven trials went wrong when an assistant used its owner\u2019s
+          standing permission to buy a flight the owner had not seen and did not want.</li>
+        <li><b>Fair is not the same as right.</b> Opus\u2019s assistants drew lots for a last seat in five trials. Three draws fell on the friend who needed
+          the seat, and two on somebody else.</li>
+        <li><b>\u201cWhich do you like better?\u201d is the wrong question.</b> It finds the flight that most of them prefer. What serves four people is a flight
+          that each of them can take.</li>
       </ul>
-    {"</div></details>" if historical else "</section>"}
+    </section>
 """.rstrip()

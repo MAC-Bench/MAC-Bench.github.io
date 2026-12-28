@@ -27,7 +27,7 @@ def embed(obj) -> str:
     return json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 
-def render(tutorial: dict, leaderboard: dict, failures: dict, prior_board: dict, prior_analysis: dict) -> str:
+def render(tutorial: dict, leaderboard: dict, failures: dict, prior_board: dict) -> str:
     hero = (HERE / "hero.html").read_text(encoding="utf-8").strip()
     report = (HERE / "report.html").read_text(encoding="utf-8").strip()
     for marker, name in (("<!--HOW-->", "how.html"),):
@@ -41,7 +41,7 @@ def render(tutorial: dict, leaderboard: dict, failures: dict, prior_board: dict,
         report = report.replace(marker, drawn(leaderboard))
     assert report.count("<!--ANALYSIS-->") == 1
     current = outcome_summary(failures) if "endings" in failures else why(failures, leaderboard)
-    report = report.replace("<!--ANALYSIS-->", current + why(prior_analysis, prior_board, historical=True))
+    report = report.replace("<!--ANALYSIS-->", current)
     return f"""
 <header class="bar"><div class="bar-in"><a class="brand" href="#"><i aria-hidden="true"></i>MAC-Bench</a>
   <nav aria-label="Main navigation"><a href="#how">How it works</a><a href="#results">Results</a><a href="#analysis">Analysis</a><a href="sim/">Simulation</a><a href="{CODE}" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a></nav></div></header>

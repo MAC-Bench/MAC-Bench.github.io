@@ -7,8 +7,8 @@
 Use --outcomes-only for a new board until its failures have been reviewed. The totals come directly from the
 scored trials. No cause, quote or timing is inferred from an outcome.
 
-data/analysis_source.json is written by hand: the four ways to fail, and the pairs of quotes that show each of them once in a
-trial that failed and once in one that passed. The evidence is kept with the runs and not here, for it quotes the records:
+data/analysis_source.json is written by hand: the four ways to fail and what is left over (`other`), and the pairs of quotes that
+show each of the four once in a trial that failed and once in one that passed. The evidence is kept with the runs and not here, for it quotes the records:
 
     codes.json    every failed trial filed under one way, with the words that show it
     settle.json   for every trial the ticket that settled it: how many minutes after the first message, or after the news that
@@ -35,6 +35,7 @@ from statistics import median
 
 HERE = Path(__file__).resolve().parent.parent
 FLIGHT = re.compile(r"\b[A-Z0-9]{2}\d{2,4}-[A-Z]{6}\b|\b[A-Z]{2} ?\d{3,4}\b")
+MINUTES = ((0, 2), (3, 5), (6, 10), (11, None))                                 # the spans the ticket that settles a trip is counted in
 CUT = re.compile(r"\[[^\]]*\]")
 
 
@@ -101,9 +102,9 @@ def main() -> None:
     failed = {key for key, trial in trials.items() if not trial["pass"]}
     assert Counter(map(of, codes)) == Counter(failed), "every failed trial is filed once, and no other"
     assert {of(t): t["passed"] for t in settle} == {key: trial["pass"] for key, trial in trials.items()}, "the evidence and the board agree on every trial"
-    assert {of(t) for t in ends} == set(trials) and all(sum(p[2] for p in t["people"].values()) == trials[of(t)]["served"] for t in ends)
+    assert {of(t) for t in ends} == set(trials) and all(len(t["served"]) == trials[of(t)]["served"] for t in ends), "and on who was well served"
     keys = [mode["key"] for mode in source["modes"]]
-    assert {t["mode"] for t in codes} == set(keys) == {pair["mode"] for pair in source["pairs"]} and len(source["pairs"]) == len(keys)
+    assert {t["mode"] for t in codes} <= set(keys) and [pair["mode"] for pair in source["pairs"]] == [key for key in keys if key != "other"], "a pair for each of the four ways"
 
     for pair in source["pairs"]:
         for side, passed in (("fail", False), ("pass", True)):
@@ -122,6 +123,8 @@ def main() -> None:
     late = after(None, False)
     # The tasks with both endings, as the board lists them
     both = [{"task": task, "pass": after(task, True), "fail": after(task, False)} for kind in board["kinds"] for task in kind["tasks"] if after(task, True) and after(task, False)]
+    spans = [{"from": low, "to": high, "n": len(found), "passed": sum(found)} for low, high in MINUTES
+             if (found := [t["passed"] for t in settle if t["after"] is not None and low <= t["after"] <= (high if high is not None else t["after"])])]
     wrote = {row["key"]: [t for t in settle if t["row"] == row["key"] and not t["passed"] and t["after"] is not None] for row in board["rows"]}
     out = {
         "trials": len(trials), "failed": len(failed), "clean": sum(t["clean"] for t in trials.values()),
@@ -129,7 +132,7 @@ def main() -> None:
         "modes": modes, "tasks_failed": sum(bool(k) for k in kinds.values()), "tasks_one_kind": sum(len(k) == 1 for k in kinds.values()),
         "pairs": source["pairs"], "quotes": source["quotes"],
         "asked": {"tasks": len(asked["tasks"]), "passed": asked["passed"], "failed": asked["failed"]},
-        "settled": {"n": len(late), "within_2": sum(m <= 2 for m in late), "within_5": sum(m <= 5 for m in late), "tasks": both,
+        "settled": {"n": len(late), "within_2": sum(m <= 2 for m in late), "within_5": sum(m <= 5 for m in late), "tasks": both, "spans": spans, "none": sorted({t["task"] for t in settle if t["after"] is None and not any(u["after"] is not None for u in settle if u["task"] == t["task"])}),
                     "later": sum(median(t["pass"]) > median(t["fail"]) for t in both),
                     "wrote": sum(t["said"] for v in wrote.values() for t in v), "wrote_after": sum(t["said_after"] for v in wrote.values() for t in v),
                     "before": {row: round(sum(t["said"] - t["said_after"] for t in v) / len(v), 1) for row, v in wrote.items()}},

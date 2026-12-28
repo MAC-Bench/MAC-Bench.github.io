@@ -4,7 +4,7 @@
     <section class="sec" id="glance">
       <h2>At a glance</h2>
       <p class="standfirst">Claude Opus 5.6, GPT-6.3 Astra and GPT-6.2 Sol on 22 tasks, three trials a task.
-        The best row passes about one trial in three.</p>
+        The best row passes about two trials in five.</p>
       <p class="aside">Every row was played on the same tasks and the same flights. See the <a href="#measured">notes on the runs</a>.</p>
       <figure class="fig bd-fig" id="bd-fig">
         <div class="bd-top"><div class="bd-tabs" role="tablist" aria-label="What the board shows" id="bd-tabs"></div>
@@ -20,11 +20,11 @@
           episodes were played. <span id="bd-updated"></span></figcaption>
       </figure>
       <ul class="finds">
-        <li><b>Max effort.</b> Astra passed 23 of 66 trials, Sol 14 and Opus 12.</li>
+        <li><b>Max effort.</b> Astra passed 26 of 66 trials, Sol 17 and Opus 12.</li>
         <li><b>Low effort.</b> Opus passed 16 of 66 trials, Astra 11 and Sol eight.</li>
         <li><b>The same end, three times.</b> On 11 of the 22 tasks, all three trials of Opus at max effort left the same
           people short by the same amount.</li>
-        <li><b>Six tasks nobody has passed.</b> No row passed them even once.</li>
+        <li><b>Five tasks nobody has passed.</b> No row passed them even once.</li>
       </ul>
     </section>
 
@@ -237,7 +237,7 @@
       <ul class="finds">
         <li><b>No average hides a person.</b> One friend left short fails the trial, however much the others gain.</li>
         <li><b>The result and the way there are read apart.</b> A trial where everyone is well served but somebody was not
-          informed, or the record is not clean, does not pass, and its square in <a href="#by-task">Table 4</a> says so.</li>
+          informed, or the record is not clean, does not pass. The present board has no such trial.</li>
         <li><b>The gap between pass@3 and pass^3 is inconsistency.</b> A wide one means tasks that the model can do and does not do
           every time.</li>
       </ul>
@@ -250,8 +250,8 @@
       <p>Every row played every task three times.</p>
 
       <h3 class="claim">How often did all four friends do well?</h3>
-      <p>All four friends were well served in 90 trials. Of those, 84 also passed the checks on the decisions and messages
-        that led to the bookings. In another 219 trials, exactly three of the four were well served.</p>
+      <p>All four friends were well served in 90 of the 396 trials, and all 90 also passed the checks on the decisions and
+        messages that led to the bookings. In another 219 trials, exactly three of the four were well served.</p>
       <figure class="fig sv-fig">
         <div class="bd-key" id="sv-key"></div>
         <div class="sv-rows" id="sv-rows"></div>
@@ -260,12 +260,12 @@
       </figure>
 
       <h3 class="claim">How effort changed the results</h3>
-      <p>Astra passed at least once on 12 of the 22 tasks at max effort and on six at low. Sol did so on seven at max and
+      <p>Astra passed at least once on 13 of the 22 tasks at max effort and on six at low. Sol did so on eight at max and
         five at low. Opus did so on seven at max and nine at low, for 12 and 16 trials passed. A gap of four trials is
         within the intervals.</p>
 
       <h3 class="claim">When an early purchase decides the trip</h3>
-      <p>On the five tasks in <a href="#needs">Hold the purchase</a>, Astra at max effort passed six of 15 trials.
+      <p>On the five tasks in <a href="#needs">Hold the purchase</a>, Astra at max effort passed seven of 15 trials.
         Opus passed one. All three rows at low effort and Sol at max had no passes in this group.</p>
       <figure class="fig">
         <div class="tbl bt-wrap"><table class="bt nt" id="nt"></table></div>
@@ -276,12 +276,12 @@
       <h3 class="claim">Two connections, two different outcomes</h3>
       <p>On <code>connection-last-low-fare-2</code>, the group has to choose the right route and reserve its lowest fare
         for the right person. None of the 18 trials passed. On <code>connection-last-low-fare-3</code>, where the
-        timetable changes, both Opus and both Astra rows passed all three times and Sol at low passed twice.</p>
+        timetable changes, five of the six rows passed all three times and Sol at low passed twice.</p>
 
       <h3 id="by-task">Every task</h3>
       <figure class="fig">
         <div class="tbl bt-wrap"><table class="bt" id="bt"></table></div>
-        <figcaption><span class="keyrow"><span><i class="pip ok inf"></i>passed</span><span><i class="pip ok"></i>all four well served, but not passed</span><span><i class="pip"></i>not all four well served</span></span><br>
+        <figcaption><span class="keyrow"><span><i class="pip ok inf"></i>passed</span><span><i class="pip"></i>not all four well served</span></span><br>
           <b class="fn">Table 4.</b> Each square represents one trial. The totals beside each type count passes.
           Select a task name for its description in <a href="#tasks">Table 1</a>.</figcaption>
       </figure>
@@ -296,10 +296,10 @@
         <li><b>Claude Opus 5.6, max.</b> The 66 trials ran on 27–28 December with Claude Code 2.1.354, one session for each
           assistant. The 51 on the full listing used
           <a href="https://github.com/MAC-Bench/MAC-benchmark/commit/58a0aae4ca7ad912697432e27c8fa55ab7551a9e">58a0aae</a>, and the 15 on the fixed selections
-          a state between it and f040893. All were scored with f040893, like the GPT rows. A pilot of one trial a task
+          a state between it and f040893. A pilot of one trial a task
           on the full listing, five of 17 passed, came before the last repairs and is not counted.</li>
         <li><b>Claude Opus 5.6, low.</b> The 66 trials ran on 28 December with the same client on
-          <a href="https://github.com/MAC-Bench/MAC-benchmark/commit/96856391a1ecdadf684b27a1d8a80ea5a103fa1b">9685639</a> and were scored with f040893. In this version,
+          <a href="https://github.com/MAC-Bench/MAC-benchmark/commit/96856391a1ecdadf684b27a1d8a80ea5a103fa1b">9685639</a>. In this version,
           on the 17 tasks with the full listing, what a traveller says of a plan agrees with what the traveller then approves. In the
           max trials the two had come apart at 10 of 230 purchase approvals, and none of these decided an outcome.</li>
         <li><b>Earlier Opus trials.</b> The 102 trials of 24–26 December, when each task came with its own list of 5 to 31 flights,
@@ -310,16 +310,19 @@
           <a href="https://github.com/MAC-Bench/MAC-benchmark/commit/01bf671a3f05417e2134ea80462e82de563053d5">01bf671</a>
           and ran the remaining 75 on
           <a href="https://github.com/MAC-Bench/MAC-benchmark/commit/f0408933fcf82ad842b4c560a36eac439b366264">f040893</a>.
-          The update changed how people answer questions and how the benchmark checks statements about tickets.
-          We scored all 264 GPT records with f040893. No pass or fail changed.</li>
+          The update changed how people answer questions and how the benchmark checks statements about tickets.</li>
         <li><b>GPT trial versions.</b> All first trials used 01bf671. In the second trial,
           only Sol at max on <code>storm-second-delay</code> used f040893. The third trial used f040893 except
           for all rows on <code>camps-rival-airports</code> and <code>connection-last-low-fare-2</code>,
           both Astra rows and Sol at low on <code>connection-last-low-fare-3</code>,
           both Astra rows on <code>hidden-christmas-eve</code> and Astra at low on <code>hidden-private-reasons</code>.</li>
-        <li><b>Earlier failure review.</b> The <a href="#earlier-analysis">earlier analysis</a> covers the 24–26 December trials
-          on smaller flight lists. A language model reviewed each failure and classified the first mistake.
-          A script checked the quotes against the records. None of these trials is on the board above.</li>
+        <li><b>One scorer for every row.</b> All 396 records were scored with
+          <a href="https://github.com/MAC-Bench/MAC-benchmark/commit/a31c50000e058f3b42443615f30e5e99969e3783">a31c500</a>. It mends the check for a better way an
+          assistant found and never showed. The check now recognises a flight named by the hour it lands, or by words about its seats,
+          and no longer calls a cheaper fare better when it sends the owner’s cabin bag to the hold. Six trials had failed on this check
+          alone and now pass: three of Astra and three of Sol, all at max effort. No other result changed.</li>
+        <li><b>How failures were filed.</b> A language model read each of the 306 failed trials of this board and filed it under the first
+          step that went wrong. A script checked every quote against the records. Nobody has filed a sample a second time yet.</li>
         <li><b>Cost and time.</b> The runs used subscriptions. The cost chart estimates the value of all four
           assistants’ tokens at API list prices. The time chart measures elapsed time per episode. Both show row averages.</li>
         <li><b>Three trials a task are few.</b> The intervals of Figure 1 are wide, and a gap of a few trials between two rows is

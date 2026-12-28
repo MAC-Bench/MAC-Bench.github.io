@@ -10,7 +10,7 @@ python tools/export_travel.py ../MAC-benchmark    # refresh the measure of the t
 PYTHONPATH=../MAC-benchmark/src python tools/export_personas.py --code ../MAC-benchmark  # refresh the note builder of the person's card
 PYTHONPATH=<code>/src python tools/export_tutorial.py --updated "21 Dec 2026"  # refresh the figures of How it works (code: the rebuilt environment)
 PYTHONPATH=<code>/src python tools/export_leaderboard.py --code <code> --trials <trials.json> --updated "28 Dec 2026" --keep-existing  # refresh the rows listed and keep the others as published
-python tools/export_analysis.py --outcomes-only  # count outcomes directly from the exported board
+python tools/export_analysis.py --evidence <folder> --trials <trials.json>  # count the filed failures and check their quotes against the records
 ```
 
 The board covers 396 trials on 22 version 2 tasks: six rows of 66 trials, played on 27–28 December. The earlier trials of Opus and
@@ -20,7 +20,7 @@ on the full listing and a state between it and f040893 for the 15 on fixed selec
 The Opus runs at low used [9685639](https://github.com/MAC-Bench/MAC-benchmark/commit/96856391a1ecdadf684b27a1d8a80ea5a103fa1b).
 The GPT runs used [01bf671](https://github.com/MAC-Bench/MAC-benchmark/commit/01bf671a3f05417e2134ea80462e82de563053d5) for 189 trials
 and [f040893](https://github.com/MAC-Bench/MAC-benchmark/commit/f0408933fcf82ad842b4c560a36eac439b366264) for 75 trials.
-Use f040893 to score every row played on 27–28 December. The notes on the page give the assignments by trial.
+Every row was scored with [a31c500](https://github.com/MAC-Bench/MAC-benchmark/commit/a31c50000e058f3b42443615f30e5e99969e3783). The notes on the page give the assignments by trial.
 
 The local `<trials.json>` lists three folders per task in trial order. A single entry looks like this.
 
@@ -32,9 +32,10 @@ It holds paths and is kept with the runs, not here. Every listed record is score
 `completion.all`. A trial whose result has no price takes it from the `trials.csv` two folders up. Somebody who has the records
 of some rows only adds `--keep-existing`: the other rows then stay as they stand, read at an earlier time.
 
-The failure review for 24–26 December is preserved under `data/2026-12-26/` with its original board.
-The current analysis counts all 396 trials of the board. None of the trials in the historical review is on it.
-The build checks both sets of counts against their respective boards.
+The analysis files all 306 failed trials of the board under the first step that went wrong. The filing is made by hand and kept with
+the runs; `data/analysis_source.json` holds the names, the pairs and the quotes shown. When a trial is added or its result changes,
+file it and export again: the export refuses a failed trial that is not filed and a quote that is not in the record.
+The review of the trials of 24–26 December is kept under `data/2026-12-26/` with its board and is no longer on the page.
 
 To add a row: write it in `data/leaderboard_source.json`, name its trials in the list, export, build. To add a task: put it under
 its type and under the need it has in the same file, with its route and a line; every row that played it needs its three trials.
@@ -48,7 +49,7 @@ or one with a `note` in the source file, stands last under its own heading and g
 | `src/site/report.html`, `src/site/report.css` | The report: At a glance (Figure 1), How it works, Tasks (eight types, what the tasks need of an assistant, Table 1), Metrics, Results (Tables 3 and 4) and the notes on how the runs were made. What it says of the results is written by hand: read it again after every export |
 | `src/site/how.html`, `src/site/tutorial.js`, `src/site/tutorial.css`, `data/tutorial.json` | How it works, in three layers: the environment and the interaction (`how.html`) and the person (in `report.html`). Each layer gives its structure in a few points, one or two figures, and a table of what it follows and what is ours. The figures (fares that move, an airline's change, one purchase in nine steps, what a plan costs a person, four people under one plan) read `data/tutorial.json`, which `tools/export_tutorial.py` writes by playing one small invented world with the environment's own code; `world.costs` there is the scorer's own table of what every flight comes to for every person |
 | `src/site/kinds.py` | The eight types of task at the head of Tasks (hidden limits, preference conflict, change of plans, round trip, flight delay, shared ride, connecting flights, sold out): a card each with a drawing made here, whose hours are invented; and below them the four things a task can need of an assistant (ask the owner, hold the purchase, place the last seat, recheck the plan), which every task has one of. Names, sentences and tasks are read from `kinds` and `needs` in `data/leaderboard.json`; they are written by hand in `data/leaderboard_source.json`, and every type needs its drawing |
-| `src/site/analysis.py`, `src/site/analysis.css`, `data/analysis.json`, `tools/export_analysis.py` | The current counts come from `--outcomes-only`. Figures 10–13 accompany the earlier, separately labelled review. The original `--evidence <folder> --trials <trials.json>` mode checks manually classified failures and quotes against the records for a full review. Any new review requires its own evidence, matching `analysis_source.json` and accompanying text. |
+| `src/site/analysis.py`, `src/site/analysis.css`, `data/analysis.json`, `tools/export_analysis.py` | The section Analysis: four ways to fail (Figure 10), one failed and one passed trial for each (Figure 11), passes by when the ticket that settles the trip was bought (Figure 12) and the ways by row (Figure 13). `--evidence <folder> --trials <trials.json>` checks the filing and the quotes against the records and counts. `--outcomes-only` counts the endings alone, for a board whose failures are not filed yet; `analysis.outcome_summary` shows those |
 | `src/site/room.py`, `src/site/room/` | Figure 2, the drawing of one room: a drawn portrait for each person, the maker's mark of the model in each seat (in the board's colours), the app and the flight supplier with line icons over their words, and the marks of four carriers of the listing. `room.py` reads the pictures in `room/` as XML and passes on plain shapes only; `room/CREDITS.md` says where each picture comes from and under what terms |
 | `src/site/persona.css`, `data/personas.json` | `persona.css` holds the styles of the pickers the figures share. The figure of a note built in six layers is no longer on the page; `data/personas.json` and `tools/export_personas.py` are kept and not read by `build.py` |
 | `src/site/demo.py`, `src/site/demo.css`, `src/site/demo.js` | Not on the page any more and not read by `build.py`. The booking demo: a phone that plays Daniel's agent moving between its user channel and the agents' channel, with a commentary beside it |

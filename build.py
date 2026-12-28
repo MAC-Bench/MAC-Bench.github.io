@@ -163,7 +163,7 @@ def site() -> None:
             assert counts[key] == analysis[key], f"{key} disagrees with the board of {results['updated']}"
         if "endings" in analysis:
             assert analysis["endings"] == counts["endings"], "run tools/export_analysis.py --outcomes-only"
-    body = render(tutorial, board, failures, prior_board, prior_analysis)
+    body = render(tutorial, board, failures, prior_board)
     check = Balance()
     check.feed(body)
     assert not check.errors and not check.stack, (check.errors[:3], check.stack)
