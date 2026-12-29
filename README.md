@@ -15,7 +15,8 @@ python tools/export_analysis.py --evidence <folder> --trials <trials.json>  # co
 
 The [V2 catalogue](https://github.com/MAC-Bench/MAC-benchmark/tree/a31c50000e058f3b42443615f30e5e99969e3783/tasks/v2) has 25 tasks.
 Table 1 includes all 25. The board covers 396 trials on 22 tasks, with six rows of 66 trials played on 27–28 December.
-The three additions, `camps-last-two-seats`, `camps-fifth-friend` and `order-three-low-fares`, have no published trials on this board. They do not enter the charts, results tables or failure analysis. The earlier trials of Opus and
+The three additions, `camps-last-two-seats`, `camps-fifth-friend` and `order-three-low-fares`, have been played by Opus only (18 trials, three a task at max and at low). Tables 3 and 4 have them.
+The figures and the failure analysis compare the rows on the 22 tasks that all of them have played. The earlier trials of Opus and
 Astra, on short flight lists, are in `data/2026-12-26/` and are not counted.
 The Opus runs at max used [58a0aae](https://github.com/MAC-Bench/MAC-benchmark/commit/58a0aae4ca7ad912697432e27c8fa55ab7551a9e) for the 51 trials
 on the full listing and a state between it and f040893 for the 15 on fixed selections.
@@ -43,8 +44,9 @@ To add a row: write it in `data/leaderboard_source.json`, name its trials in the
 its type and under the need it has in the same file, with its route and a line; every row that played it needs its three trials.
 For a catalogue-only addition, pass an empty JSON object as the trials file, use `--keep-existing` and keep the board date unchanged.
 The exporter checks that previous task entries are intact. A task enters the results once a row has trials for it.
-When coverage differs across rows, Figure 1 can be switched to the tasks that every row played, and Table 4 has a total for them. Such a row,
-or one with a `note` in the source file, stands last under its own heading and gets a dashed ring in the frontier charts.
+When coverage differs across rows, Tables 3 and 4 show every trial, with a dash where a row has none, and the figures and the analysis count the
+tasks that every row has played. Once every row has its three trials of a task, it enters them, and its failed trials have to be filed for the analysis.
+A row with a `note` in the source file stands last under its own heading and gets a dashed ring in the frontier charts.
 
 | Path | Content |
 |---|---|

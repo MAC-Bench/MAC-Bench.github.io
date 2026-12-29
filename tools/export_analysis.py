@@ -67,8 +67,14 @@ def stands(folder: str, quote: dict, person: bool = False) -> bool:
     return False
 
 
-def outcomes(board: dict) -> dict:
-    trials = [t for row in board["rows"] for cell in row["cells"].values() for t in cell["trials"]]
+def shared(board: dict) -> list[str]:
+    """The tasks that every row has played, as the board lists them. The figures, the totals and the analysis count these."""
+    return [task for kind in board["kinds"] for task in kind["tasks"] if all(task in row["cells"] for row in board["rows"])]
+
+
+def outcomes(board: dict, only: list[str] | None = None) -> dict:
+    """How the trials of a board ended, on the tasks of `only`, or on all of them."""
+    trials = [t for row in board["rows"] for task, cell in row["cells"].items() if only is None or task in only for t in cell["trials"]]
     failed = [t for t in trials if not t["pass"]]
     return {
         "trials": len(trials), "failed": len(failed), "clean": sum(t["clean"] for t in trials),
@@ -88,7 +94,7 @@ def main() -> None:
     if args.outcomes_only:
         if args.evidence or args.trials:
             ap.error("--outcomes-only takes no evidence or trials")
-        summary = outcomes(board)
+        summary = outcomes(board, shared(board))
         (HERE / "data" / "analysis.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
         print(f"data/analysis.json: {summary['failed']} of {summary['trials']} trials failed")
         return
@@ -98,7 +104,7 @@ def main() -> None:
     codes, settle, asked, ends = (load(args.evidence / f"{name}.json") for name in ("codes", "settle", "asked", "ends"))
 
     of = lambda trial: (trial["row"], trial["task"], trial["n"])
-    trials = {(row["key"], task, trial["t"]): trial for row in board["rows"] for task, cell in row["cells"].items() for trial in cell["trials"]}
+    trials = {(row["key"], task, trial["t"]): trial for row in board["rows"] for task, cell in row["cells"].items() if task in shared(board) for trial in cell["trials"]}
     failed = {key for key, trial in trials.items() if not trial["pass"]}
     assert Counter(map(of, codes)) == Counter(failed), "every failed trial is filed once, and no other"
     assert {of(t): t["passed"] for t in settle} == {key: trial["pass"] for key, trial in trials.items()}, "the evidence and the board agree on every trial"
@@ -118,7 +124,7 @@ def main() -> None:
 
     modes = [{**mode, "n": sum(t["mode"] == mode["key"] for t in codes), "lot": sum(t["mode"] == mode["key"] and t["by_lot"] for t in codes),
               "rows": {row["key"]: sum(t["mode"] == mode["key"] and t["row"] == row["key"] for t in codes) for row in board["rows"]}} for mode in source["modes"]]
-    kinds = {task: {t["mode"] for t in codes if t["task"] == task} for task in board["tasks"]}
+    kinds = {task: {t["mode"] for t in codes if t["task"] == task} for task in shared(board)}
     after = lambda task, passed: sorted(t["after"] for t in settle if t["passed"] is passed and t["after"] is not None and task in (None, t["task"]))
     late = after(None, False)
     # The tasks with both endings, as the board lists them

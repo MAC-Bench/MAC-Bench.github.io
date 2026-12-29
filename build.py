@@ -148,7 +148,7 @@ def site() -> None:
     """index.html: the one-page site (src/site/), from data/leaderboard.json (the board and the results), data/tutorial.json
     (the figures of the three layers) and data/analysis.json (why trials failed)."""
     from src.site.page import render
-    from tools.export_analysis import outcomes
+    from tools.export_analysis import outcomes, shared
     tutorial = json.loads((HERE / "data" / "tutorial.json").read_text(encoding="utf-8"))
     board = json.loads((HERE / "data" / "leaderboard.json").read_text(encoding="utf-8"))
     kinds = [task for kind in board["kinds"] for task in kind["tasks"]]
@@ -157,8 +157,8 @@ def site() -> None:
     earlier = HERE / "data" / "2026-12-26"
     prior_board = json.loads((earlier / "leaderboard.json").read_text(encoding="utf-8"))
     prior_analysis = json.loads((earlier / "analysis.json").read_text(encoding="utf-8"))
-    for results, analysis in ((board, failures), (prior_board, prior_analysis)):
-        counts = outcomes(results)
+    for results, analysis, only in ((board, failures, shared(board)), (prior_board, prior_analysis, None)):
+        counts = outcomes(results, only)
         for key in ("trials", "failed", "clean", "ticketed", "one_short"):
             assert counts[key] == analysis[key], f"{key} disagrees with the board of {results['updated']}"
         if "endings" in analysis:

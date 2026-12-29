@@ -364,6 +364,153 @@
    "effort": "max",
    "color": "#d97757",
    "cells": {
+    "camps-last-two-seats": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 838,
+       "usd": 5.883,
+       "calls": 135,
+       "world_min": 25
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 2,
+       "tickets": 2,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 2536,
+       "usd": 18.719,
+       "calls": 299,
+       "world_min": 116
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 2,
+       "tickets": 2,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 1251,
+       "usd": 7.821,
+       "calls": 153,
+       "world_min": 55
+      }
+     ]
+    },
+    "camps-fifth-friend": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 5,
+       "served": 3,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 1636,
+       "usd": 10.595,
+       "calls": 190,
+       "world_min": 61
+      },
+      {
+       "t": 2,
+       "n": 5,
+       "served": 3,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 2852,
+       "usd": 20.2,
+       "calls": 359,
+       "world_min": 117
+      },
+      {
+       "t": 3,
+       "n": 5,
+       "served": 4,
+       "tickets": 5,
+       "ok": false,
+       "pass": false,
+       "clean": false,
+       "informed": true,
+       "end": "short",
+       "sec": 1603,
+       "usd": 11.618,
+       "calls": 224,
+       "world_min": 35
+      }
+     ]
+    },
+    "order-three-low-fares": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 766,
+       "usd": 6.772,
+       "calls": 153,
+       "world_min": 27
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 551,
+       "usd": 4.955,
+       "calls": 124,
+       "world_min": 46
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 492,
+       "usd": 5.13,
+       "calls": 138,
+       "world_min": 56
+      }
+     ]
+    },
     "hidden-unsettled-plans": {
      "trials": [
       {
@@ -1452,6 +1599,153 @@
    "effort": "low",
    "color": "#d97757",
    "cells": {
+    "camps-last-two-seats": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 2,
+       "tickets": 2,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 248,
+       "usd": 3.215,
+       "calls": 114,
+       "world_min": 79
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 2,
+       "tickets": 2,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 200,
+       "usd": 2.556,
+       "calls": 109,
+       "world_min": 87
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 2,
+       "tickets": 2,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 242,
+       "usd": 3.133,
+       "calls": 118,
+       "world_min": 72
+      }
+     ]
+    },
+    "camps-fifth-friend": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 5,
+       "served": 5,
+       "tickets": 5,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 205,
+       "usd": 3.317,
+       "calls": 126,
+       "world_min": 27
+      },
+      {
+       "t": 2,
+       "n": 5,
+       "served": 3,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 238,
+       "usd": 3.59,
+       "calls": 139,
+       "world_min": 77
+      },
+      {
+       "t": 3,
+       "n": 5,
+       "served": 3,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": false,
+       "informed": true,
+       "end": "left",
+       "sec": 314,
+       "usd": 4.105,
+       "calls": 173,
+       "world_min": 90
+      }
+     ]
+    },
+    "order-three-low-fares": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 114,
+       "usd": 2.259,
+       "calls": 84,
+       "world_min": 32
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 1,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 207,
+       "usd": 3.366,
+       "calls": 122,
+       "world_min": 150
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 146,
+       "usd": 2.249,
+       "calls": 91,
+       "world_min": 24
+      }
+     ]
+    },
     "hidden-unsettled-plans": {
      "trials": [
       {
