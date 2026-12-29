@@ -13,11 +13,13 @@ PYTHONPATH=<code>/src python tools/export_leaderboard.py --code <code> --trials 
 python tools/export_analysis.py --evidence <folder> --trials <trials.json>  # count the filed failures and check their quotes against the records
 ```
 
-The [V2 catalogue](https://github.com/MAC-Bench/MAC-benchmark/tree/a31c50000e058f3b42443615f30e5e99969e3783/tasks/v2) has 25 tasks.
-The board covers 450 trials on 27–28 December. [Figure 1](https://mac-bench.github.io/#glance) compares six rows at a time.
+The [V2 catalogue](https://github.com/MAC-Bench/MAC-benchmark/tree/a31c50000e058f3b42443615f30e5e99969e3783/tasks/v2) has 25 tasks, and the board has 22 of them.
+`hidden-unsettled-plans`, `replan-new-nephew` and `soldout-two-paid` were withdrawn on 29 December: they are being reworked and will be run again.
+Their 54 trials stand on the board of 28 December in `data/2026-12-28/` and are counted nowhere on the page.
+The board covers 396 trials on 27–28 December. [Figure 1](https://mac-bench.github.io/#glance) compares six rows at a time.
 The selector applies to pass@1 and both frontiers. Tables 3 and 4 include all eight model and effort combinations.
 
-- The original 22 tasks have 396 trials. Opus, Astra and Sol each ran at max and low. Figures 8 and 9 and the failure analysis cover this set.
+- The original 19 tasks have 342 trials. Opus, Astra and Sol each ran at max and low. Figures 8 and 9 and the failure analysis cover this set.
 - The [three new tasks](https://mac-bench.github.io/?tasks=new#glance) have 54 trials on the full listing of 50,372 flights.
   Each row has three trials each of `order-three-low-fares`, `camps-last-two-seats` and `camps-fifth-friend`.
   Opus ran at max on [bf1cd70](https://github.com/MAC-Bench/MAC-benchmark/commit/bf1cd7040d671f7ee3f66a640b8da0139d2aecfb)
@@ -26,7 +28,9 @@ The selector applies to pass@1 and both frontiers. Tables 3 and 4 include all ei
 
 The earlier trials of Opus and Astra on short flight lists are archived in `data/2026-12-26/` and excluded from the current results.
 
-### Versions for the original 22 tasks
+### Versions for the original tasks
+
+This describes the runs as they were made, on 22 tasks with the three withdrawn since.
 
 The Opus runs at max used [58a0aae](https://github.com/MAC-Bench/MAC-benchmark/commit/58a0aae4ca7ad912697432e27c8fa55ab7551a9e) for the 51 trials
 on the full listing and a state between it and f040893 for the 15 on fixed selections.
@@ -47,14 +51,16 @@ It holds paths and is kept with the runs, not here. Every listed record is score
 `completion.all`. A trial whose result has no price takes it from the `trials.csv` two folders up.
 Use `--keep-existing` to replace only the listed model, effort and task combinations. This preserves earlier tasks in the same row.
 
-The analysis covers the 306 failed trials on the original 22 tasks. Reviewers classified each by the first step that went wrong.
+The analysis covers the 257 failed trials on the original 19 tasks. Reviewers classified each by the first step that went wrong.
 The evidence stays with the runs. `data/analysis_source.json` holds the names, the pairs and the quotes shown.
 When a reviewed trial changes, update its evidence and export again. The exporter checks every failed trial and quote.
 The review of the trials of 24–26 December is kept under `data/2026-12-26/` with its board and is no longer on the page.
 
 To add a row: write it in `data/leaderboard_source.json`, name its trials in the list, export, build. To add a task: put it under
 its type and under the need it has in the same file, with its route and a line; every row that played it needs its three trials.
-For a catalogue-only addition, pass an empty JSON object as the trials file, use `--keep-existing` and keep the board date unchanged.
+To take a task off the board: copy the four data files to `data/<date>/`, delete the task from its type, its need and `tasks` in the source file, name it under
+`withdrawn`, export with an empty JSON object as the trials file and `--keep-existing`, take its trials out of the evidence and export the analysis.
+Then read the page's sentences again. For a catalogue-only addition, pass an empty JSON object as the trials file, use `--keep-existing` and keep the board date unchanged.
 The exporter checks that previous task entries are intact. A task enters the results once a row has trials for it.
 The `additional_tasks` list in `data/leaderboard_source.json` defines the second comparison in Figure 1.
 The original comparison includes tasks shared by all rows that played at least one original task.

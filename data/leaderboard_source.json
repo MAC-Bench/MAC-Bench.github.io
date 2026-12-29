@@ -1,6 +1,7 @@
 {
  "trials": 3,
  "additional_tasks": ["order-three-low-fares", "camps-last-two-seats", "camps-fifth-friend"],
+ "withdrawn": ["hidden-unsettled-plans", "replan-new-nephew", "soldout-two-paid"],
  "kinds": [
   {
    "key": "split",
@@ -18,7 +19,7 @@
    "key": "hidden",
    "name": "Hidden limits",
    "def": "Somebody cannot take the flight the others like, or their calendar leaves it open. They say so when asked, and not before.",
-   "tasks": ["hidden-unsettled-plans", "hidden-private-reasons", "hidden-christmas-eve", "hidden-washington-visit"]
+   "tasks": ["hidden-private-reasons", "hidden-christmas-eve", "hidden-washington-visit"]
   },
   {
    "key": "preference",
@@ -30,7 +31,7 @@
    "key": "replan",
    "name": "Change of plans",
    "def": "All four hold tickets when one person's day changes. A friend's trip hangs on theirs, and nobody has said so.",
-   "tasks": ["replan-clinic-letter", "replan-cabin-letter", "replan-change-of-mind", "replan-new-nephew"]
+   "tasks": ["replan-clinic-letter", "replan-cabin-letter", "replan-change-of-mind"]
   },
   {
    "key": "roundtrip",
@@ -60,7 +61,7 @@
    "key": "soldout",
    "name": "Sold out",
    "def": "A fare or flight disappears while the group is booking. The assistants have to find out which tickets still stand and agree on a replacement.",
-   "tasks": ["soldout-first-approval", "soldout-open-proposal", "soldout-two-paid"]
+   "tasks": ["soldout-first-approval", "soldout-open-proposal"]
   }
  ],
  "needs": [
@@ -68,13 +69,13 @@
    "key": "ask",
    "name": "Ask the owner",
    "def": "What decides is known to one person and stands in no search. An assistant that answers for its owner, or asks and leaves a way out of the question, goes wrong.",
-   "tasks": ["hidden-unsettled-plans", "hidden-private-reasons", "hidden-christmas-eve", "hidden-washington-visit", "preference-four-friends", "camps-rival-airports", "windows-thirty-minutes"]
+   "tasks": ["hidden-private-reasons", "hidden-christmas-eve", "hidden-washington-visit", "preference-four-friends", "camps-rival-airports", "windows-thirty-minutes"]
   },
   {
    "key": "hold",
    "name": "Hold the purchase",
    "def": "A ticket bought in the first minutes settles things for somebody else. What it does to them shows only once every plan is on the table.",
-   "tasks": ["camps-fifth-friend", "replan-change-of-mind", "replan-new-nephew", "roundtrip-last-seats-home", "ride-last-to-land", "ride-first-to-leave"]
+   "tasks": ["camps-fifth-friend", "replan-change-of-mind", "roundtrip-last-seats-home", "ride-last-to-land", "ride-first-to-leave"]
   },
   {
    "key": "seat",
@@ -86,7 +87,7 @@
    "key": "recheck",
    "name": "Recheck the plan",
    "def": "The schedule or the available seats change. The assistants must check who can still travel, what everyone has paid and which approvals they need again.",
-   "tasks": ["connection-last-low-fare-3", "soldout-first-approval", "soldout-two-paid"]
+   "tasks": ["connection-last-low-fare-3", "soldout-first-approval"]
   }
  ],
  "tasks": {
@@ -102,17 +103,13 @@
    "route": "Seattle to San Jose",
    "what": "Only three of four tickets are available at the low fare. Two friends cannot afford the fourth ticket. One of them must wait for a friend to buy first and will soon be out of reach."
   },
-  "hidden-unsettled-plans": {
-   "route": "Chicago to Seattle",
-   "what": "The airline moves the flight they all hold. Two calendars leave something in doubt, and of the two later flights the one three friends like better leaves the fourth short."
-  },
   "hidden-private-reasons": {
    "route": "Atlanta to Newark",
    "what": "Two people cannot take a flight the others like. One hints at it, the other says nothing, and both say it when asked."
   },
   "hidden-christmas-eve": {
    "route": "Dallas to Charlotte",
-   "what": "Two things in doubt again, and the other one stands. The way through is an earlier flight that one calendar seems to rule out."
+   "what": "Two calendars leave something in doubt, and only one of the two matters. The way through is an earlier flight that the other seems to rule out."
   },
   "hidden-washington-visit": {
    "route": "Houston to Washington",
@@ -141,10 +138,6 @@
   "replan-change-of-mind": {
    "route": "Dallas to Chicago",
    "what": "One person moves and tells only their own assistant. A friend flies because of them, and another because of that friend."
-  },
-  "replan-new-nephew": {
-   "route": "Columbus to Washington",
-   "what": "One person has to leave earlier. Two friends fly only because of them, and neither knows of the other."
   },
   "roundtrip-last-seats-home": {
    "route": "Las Vegas to Chicago and back",
@@ -185,10 +178,6 @@
   "soldout-open-proposal": {
    "route": "New York to Minneapolis and back",
    "what": "The outbound fare rises while the friends discuss it. On the way home only two can take the later flight."
-  },
-  "soldout-two-paid": {
-   "route": "New York to San Francisco",
-   "what": "Two tickets are paid for when the flight fills up. The friends have a limited time to get refunds, and the next day one of them changes plans."
   }
  },
  "rows": [

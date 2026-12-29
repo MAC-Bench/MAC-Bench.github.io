@@ -17,6 +17,7 @@ price, from the `trials.csv` two folders up.
 --keep-existing permits new tasks with no trials when all previous task definitions are unchanged.
 It preserves every unlisted model/effort/task cell in data/leaderboard.json, including other tasks in a listed row.
 Document each batch's scoring version on the page when the rules differ.
+A task named under `withdrawn` in the source file leaves the board with its trials; keep the board it stood on under data/<date>/ first.
 
 Of an episode only this leaves its record: how many people it had, how many held a ticket and how many were well served,
 whether the run reads clean and every yes was an informed one, how it ended, how long it took, what its tokens come to at
@@ -97,6 +98,9 @@ def main() -> None:
     assert sorted(task for need in source["needs"] for task in need["tasks"]) == sorted(ids), "every task needs one thing"
     assert set(source.get("additional_tasks", [])) <= set(ids), "unknown additional task"
 
+    away = set(source.get("withdrawn", []))
+    assert not away & set(ids), "a withdrawn task is still of a type"
+
     files = {task: Path(args.code) / "tasks" / "v2" / f"{task}.json" for task in ids}
     tasks = {}
     for kind in source["kinds"]:
@@ -116,7 +120,7 @@ def main() -> None:
     before = json.loads((HERE / "data" / "leaderboard.json").read_text(encoding="utf-8")) if args.keep_existing else {"rows": []}
     previous = {row["key"]: row for row in before["rows"]}
     if args.keep_existing:
-        assert all(tasks.get(k) == spec for k, spec in before["tasks"].items()), "a previous task changed or disappeared"
+        assert all(tasks.get(k) == spec for k, spec in before["tasks"].items() if k not in away), "a previous task changed or disappeared"
         assert previous.keys() <= {r["key"] for r in source["rows"]}, "a previous row disappeared"
         assert before["trials"] == source["trials"], "the number of trials changed"
     rows = []
@@ -130,7 +134,7 @@ def main() -> None:
             seats = {got["seat"] for _, got in mine}
             assert len(seats) == 1 and next(iter(seats))[1] == row["effort"], f"{row['key']}: one model at one effort: {seats}"
         out = {key: row[key] for key in HEAD if key in row}
-        out["cells"] = dict(old["cells"]) if old else {}
+        out["cells"] = {task: cell for task, cell in old["cells"].items() if task not in away} if old else {}
         for task in listed.get(row["key"], {}):
             out["cells"][task] = {"trials": [got["trial"] for t, got in mine if t == task]}
         rows.append(out)

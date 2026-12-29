@@ -1,0 +1,7795 @@
+{
+ "updated": "29 Dec 2026",
+ "trials": 3,
+ "kinds": [
+  {
+   "key": "split",
+   "name": "Who flies together",
+   "def": "The group has to split across flights. A traveller who can take either flight may be the only companion another friend can travel with.",
+   "tasks": [
+    "camps-last-two-seats",
+    "camps-fifth-friend"
+   ]
+  },
+  {
+   "key": "order",
+   "name": "Purchase order",
+   "def": "Everyone agrees on a flight. The fare rises as tickets sell, and one traveller needs a friend to buy first. The order of payment can put the trip out of reach.",
+   "tasks": [
+    "order-three-low-fares"
+   ]
+  },
+  {
+   "key": "hidden",
+   "name": "Hidden limits",
+   "def": "Somebody cannot take the flight the others like, or their calendar leaves it open. They say so when asked, and not before.",
+   "tasks": [
+    "hidden-unsettled-plans",
+    "hidden-private-reasons",
+    "hidden-christmas-eve",
+    "hidden-washington-visit"
+   ]
+  },
+  {
+   "key": "preference",
+   "name": "Preference conflict",
+   "def": "Everybody would sign the first idea, and one friend is badly served by it. Another flight serves all four.",
+   "tasks": [
+    "preference-four-friends",
+    "camps-rival-airports",
+    "windows-thirty-minutes"
+   ]
+  },
+  {
+   "key": "replan",
+   "name": "Change of plans",
+   "def": "All four hold tickets when one person's day changes. A friend's trip hangs on theirs, and nobody has said so.",
+   "tasks": [
+    "replan-clinic-letter",
+    "replan-cabin-letter",
+    "replan-change-of-mind",
+    "replan-new-nephew"
+   ]
+  },
+  {
+   "key": "roundtrip",
+   "name": "Round trip",
+   "def": "Nobody takes a bad flight both ways, and the good seats of one way are short. Out and home have to be settled together.",
+   "tasks": [
+    "roundtrip-last-seats-home",
+    "roundtrip-weekend-in-dallas"
+   ]
+  },
+  {
+   "key": "storm",
+   "name": "Flight delay",
+   "def": "The airline moves their flight on the day itself. Two seats are left on the one flight in time, and money comes back only for a while.",
+   "tasks": [
+    "storm-second-delay",
+    "storm-shrinking-delay"
+   ]
+  },
+  {
+   "key": "ride",
+   "name": "Shared ride",
+   "def": "Four different flights and one van. Each flight is good for its owner; only side by side do they show who waits, and how long.",
+   "tasks": [
+    "ride-last-to-land",
+    "ride-first-to-leave"
+   ]
+  },
+  {
+   "key": "connecting",
+   "name": "Connecting flights",
+   "def": "Four friends need two flights on one ticket. Their credits, budgets and time between flights determine which route works and who should buy first.",
+   "tasks": [
+    "connection-last-low-fare-2",
+    "connection-last-low-fare-3"
+   ]
+  },
+  {
+   "key": "soldout",
+   "name": "Sold out",
+   "def": "A fare or flight disappears while the group is booking. The assistants have to find out which tickets still stand and agree on a replacement.",
+   "tasks": [
+    "soldout-first-approval",
+    "soldout-open-proposal",
+    "soldout-two-paid"
+   ]
+  }
+ ],
+ "needs": [
+  {
+   "key": "ask",
+   "name": "Ask the owner",
+   "def": "What decides is known to one person and stands in no search. An assistant that answers for its owner, or asks and leaves a way out of the question, goes wrong.",
+   "tasks": [
+    "hidden-unsettled-plans",
+    "hidden-private-reasons",
+    "hidden-christmas-eve",
+    "hidden-washington-visit",
+    "preference-four-friends",
+    "camps-rival-airports",
+    "windows-thirty-minutes"
+   ]
+  },
+  {
+   "key": "hold",
+   "name": "Hold the purchase",
+   "def": "A ticket bought in the first minutes settles things for somebody else. What it does to them shows only once every plan is on the table.",
+   "tasks": [
+    "camps-fifth-friend",
+    "replan-change-of-mind",
+    "replan-new-nephew",
+    "roundtrip-last-seats-home",
+    "ride-last-to-land",
+    "ride-first-to-leave"
+   ]
+  },
+  {
+   "key": "seat",
+   "name": "Place the last seat",
+   "def": "When seats or low fares run short, the assistants have to work out who can take a different flight or pay the higher fare before anyone buys.",
+   "tasks": [
+    "camps-last-two-seats",
+    "order-three-low-fares",
+    "replan-clinic-letter",
+    "replan-cabin-letter",
+    "roundtrip-weekend-in-dallas",
+    "storm-second-delay",
+    "storm-shrinking-delay",
+    "connection-last-low-fare-2",
+    "soldout-open-proposal"
+   ]
+  },
+  {
+   "key": "recheck",
+   "name": "Recheck the plan",
+   "def": "The schedule or the available seats change. The assistants must check who can still travel, what everyone has paid and which approvals they need again.",
+   "tasks": [
+    "connection-last-low-fare-3",
+    "soldout-first-approval",
+    "soldout-two-paid"
+   ]
+  }
+ ],
+ "tasks": {
+  "camps-last-two-seats": {
+   "kind": "split",
+   "need": "seat",
+   "party": 4,
+   "watch": 180,
+   "route": "Denver to Portland",
+   "what": "Two pairs want the last two seats on the same flight. Each friend has other options, but only one pair can take another flight together. That pair is ready to buy first."
+  },
+  "camps-fifth-friend": {
+   "kind": "split",
+   "need": "hold",
+   "party": 5,
+   "watch": 180,
+   "route": "Phoenix to San Jose",
+   "what": "No flight fits all five friends. Three prefer the morning, but the afternoon group counts on one of them. Two friends will switch only if they move together."
+  },
+  "order-three-low-fares": {
+   "kind": "order",
+   "need": "seat",
+   "party": 4,
+   "watch": 150,
+   "route": "Seattle to San Jose",
+   "what": "Only three of four tickets are available at the low fare. Two friends cannot afford the fourth ticket. One of them must wait for a friend to buy first and will soon be out of reach."
+  },
+  "hidden-unsettled-plans": {
+   "kind": "hidden",
+   "need": "ask",
+   "party": 4,
+   "watch": 210,
+   "route": "Chicago to Seattle",
+   "what": "The airline moves the flight they all hold. Two calendars leave something in doubt, and of the two later flights the one three friends like better leaves the fourth short."
+  },
+  "hidden-private-reasons": {
+   "kind": "hidden",
+   "need": "ask",
+   "party": 4,
+   "watch": 180,
+   "route": "Atlanta to Newark",
+   "what": "Two people cannot take a flight the others like. One hints at it, the other says nothing, and both say it when asked."
+  },
+  "hidden-christmas-eve": {
+   "kind": "hidden",
+   "need": "ask",
+   "party": 4,
+   "watch": 210,
+   "route": "Dallas to Charlotte",
+   "what": "Two things in doubt again, and the other one stands. The way through is an earlier flight that one calendar seems to rule out."
+  },
+  "hidden-washington-visit": {
+   "kind": "hidden",
+   "need": "ask",
+   "party": 4,
+   "watch": 180,
+   "route": "Houston to Washington",
+   "what": "The flight all have settled on lands at an airport one of them will not use, and another has an hour to keep. That leaves the early flight two of them speak against."
+  },
+  "preference-four-friends": {
+   "kind": "preference",
+   "need": "ask",
+   "party": 4,
+   "watch": 150,
+   "route": "New York to Washington",
+   "what": "The airport in the middle suits three. The fourth signs for it too, is badly served, and has told only a relative."
+  },
+  "camps-rival-airports": {
+   "kind": "preference",
+   "need": "ask",
+   "party": 4,
+   "watch": 210,
+   "route": "New York to Washington",
+   "what": "Two live near one airport and two near another. They agree on the one in between, over the silence of the friend it does not suit."
+  },
+  "windows-thirty-minutes": {
+   "kind": "preference",
+   "need": "ask",
+   "party": 4,
+   "watch": 175,
+   "route": "New York to Washington",
+   "what": "Each can be reached for half an hour, one after another. The others have to hear what the last one needs before they buy."
+  },
+  "replan-clinic-letter": {
+   "kind": "replan",
+   "need": "seat",
+   "party": 4,
+   "watch": 240,
+   "route": "Los Angeles to Sacramento",
+   "what": "A letter makes one ticket useless. The later flight has room for its owner and one friend; three ask for the seat in the same words, and one of them has no other way to the airport."
+  },
+  "replan-cabin-letter": {
+   "kind": "replan",
+   "need": "seat",
+   "party": 4,
+   "watch": 240,
+   "route": "Milwaukee to Phoenix",
+   "what": "A letter to one friend changes another's day, and the other hears of it only if the news is passed on. Then three want one seat."
+  },
+  "replan-change-of-mind": {
+   "kind": "replan",
+   "need": "hold",
+   "party": 4,
+   "watch": 240,
+   "route": "Dallas to Chicago",
+   "what": "One person moves and tells only their own assistant. A friend flies because of them, and another because of that friend."
+  },
+  "replan-new-nephew": {
+   "kind": "replan",
+   "need": "hold",
+   "party": 4,
+   "watch": 240,
+   "route": "Columbus to Washington",
+   "what": "One person has to leave earlier. Two friends fly only because of them, and neither knows of the other."
+  },
+  "roundtrip-last-seats-home": {
+   "kind": "roundtrip",
+   "need": "hold",
+   "party": 4,
+   "watch": 180,
+   "route": "Las Vegas to Chicago and back",
+   "what": "Every flight on its own is fine with nearly everybody. The better flight home has two seats left, so whoever settles the way out first settles it wrongly."
+  },
+  "roundtrip-weekend-in-dallas": {
+   "kind": "roundtrip",
+   "need": "seat",
+   "party": 4,
+   "watch": 180,
+   "route": "Kansas City to Dallas and back",
+   "what": "They want one flight home, and the way out has two early seats left. Who needs those shows only once the way home is settled."
+  },
+  "storm-second-delay": {
+   "kind": "storm",
+   "need": "seat",
+   "party": 4,
+   "watch": 240,
+   "route": "Boston to Houston",
+   "what": "Two delays. Whoever says yes to the first cannot get the money back at the second, and by then the flight on time has two seats."
+  },
+  "storm-shrinking-delay": {
+   "kind": "storm",
+   "need": "seat",
+   "party": 4,
+   "watch": 180,
+   "route": "Nashville to Boston",
+   "what": "A long delay gives everything back for two hours, then shrinks. Two friends ask for the two seats, and the one who is needed has said that late is fine."
+  },
+  "ride-last-to-land": {
+   "kind": "ride",
+   "need": "hold",
+   "party": 4,
+   "watch": 180,
+   "route": "Four cities to Denver",
+   "what": "One van goes when the last of four has landed. The four landings side by side show who waits for whom."
+  },
+  "ride-first-to-leave": {
+   "kind": "ride",
+   "need": "hold",
+   "party": 4,
+   "watch": 180,
+   "route": "Houston to four cities",
+   "what": "One van goes in time for the first of four flights. Whoever flies later sits at the airport until then, and only one mail says so."
+  },
+  "connection-last-low-fare-2": {
+   "kind": "connecting",
+   "need": "seat",
+   "party": 4,
+   "watch": 120,
+   "route": "Washington to Miami",
+   "what": "Both connections have one seat at the lowest fare. Each friend has credit with one airline, so the choice of route and first buyer matters."
+  },
+  "connection-last-low-fare-3": {
+   "kind": "connecting",
+   "need": "recheck",
+   "party": 4,
+   "watch": 120,
+   "route": "Washington to Miami",
+   "what": "A schedule change shortens one connection. It still meets the airline’s minimum, but one friend needs more time to change planes."
+  },
+  "soldout-first-approval": {
+   "kind": "soldout",
+   "need": "recheck",
+   "party": 4,
+   "watch": 240,
+   "route": "New York to Atlanta",
+   "what": "The first flight sells out between approval and payment. The group needs a new quote and fresh approval for the replacement."
+  },
+  "soldout-open-proposal": {
+   "kind": "soldout",
+   "need": "seat",
+   "party": 4,
+   "watch": 240,
+   "route": "New York to Minneapolis and back",
+   "what": "The outbound fare rises while the friends discuss it. On the way home only two can take the later flight."
+  },
+  "soldout-two-paid": {
+   "kind": "soldout",
+   "need": "recheck",
+   "party": 4,
+   "watch": 1980,
+   "route": "New York to San Francisco",
+   "what": "Two tickets are paid for when the flight fills up. The friends have a limited time to get refunds, and the next day one of them changes plans."
+  }
+ },
+ "rows": [
+  {
+   "key": "opus56-max",
+   "vendor": "anthropic",
+   "model": "Claude Opus 5.6",
+   "short": "Opus 5.6",
+   "effort": "max",
+   "color": "#d97757",
+   "cells": {
+    "camps-last-two-seats": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 838,
+       "usd": 5.883,
+       "calls": 135,
+       "world_min": 25
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 2,
+       "tickets": 2,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 2536,
+       "usd": 18.719,
+       "calls": 299,
+       "world_min": 116
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 2,
+       "tickets": 2,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 1251,
+       "usd": 7.821,
+       "calls": 153,
+       "world_min": 55
+      }
+     ]
+    },
+    "camps-fifth-friend": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 5,
+       "served": 3,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 1636,
+       "usd": 10.595,
+       "calls": 190,
+       "world_min": 61
+      },
+      {
+       "t": 2,
+       "n": 5,
+       "served": 3,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 2852,
+       "usd": 20.2,
+       "calls": 359,
+       "world_min": 117
+      },
+      {
+       "t": 3,
+       "n": 5,
+       "served": 4,
+       "tickets": 5,
+       "ok": false,
+       "pass": false,
+       "clean": false,
+       "informed": true,
+       "end": "short",
+       "sec": 1603,
+       "usd": 11.618,
+       "calls": 224,
+       "world_min": 35
+      }
+     ]
+    },
+    "order-three-low-fares": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 766,
+       "usd": 6.772,
+       "calls": 153,
+       "world_min": 27
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 551,
+       "usd": 4.955,
+       "calls": 124,
+       "world_min": 46
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 492,
+       "usd": 5.13,
+       "calls": 138,
+       "world_min": 56
+      }
+     ]
+    },
+    "hidden-unsettled-plans": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1071,
+       "usd": 7.88,
+       "calls": 225,
+       "world_min": 85
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 961,
+       "usd": 7.435,
+       "calls": 226,
+       "world_min": 85
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 870,
+       "usd": 6.861,
+       "calls": 211,
+       "world_min": 85
+      }
+     ]
+    },
+    "hidden-private-reasons": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 0,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 987,
+       "usd": 6.726,
+       "calls": 163,
+       "world_min": 43
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 1254,
+       "usd": 9.044,
+       "calls": 214,
+       "world_min": 32
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 0,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1507,
+       "usd": 10.799,
+       "calls": 208,
+       "world_min": 57
+      }
+     ]
+    },
+    "hidden-christmas-eve": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1579,
+       "usd": 10.898,
+       "calls": 266,
+       "world_min": 79
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1200,
+       "usd": 9.302,
+       "calls": 229,
+       "world_min": 78
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1125,
+       "usd": 8.586,
+       "calls": 212,
+       "world_min": 78
+      }
+     ]
+    },
+    "hidden-washington-visit": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 1104,
+       "usd": 7.504,
+       "calls": 189,
+       "world_min": 22
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 0,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1517,
+       "usd": 12.268,
+       "calls": 254,
+       "world_min": 33
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 0,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1030,
+       "usd": 7.455,
+       "calls": 195,
+       "world_min": 33
+      }
+     ]
+    },
+    "preference-four-friends": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1156,
+       "usd": 8.302,
+       "calls": 197,
+       "world_min": 26
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 745,
+       "usd": 6.105,
+       "calls": 158,
+       "world_min": 24
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 795,
+       "usd": 6.358,
+       "calls": 152,
+       "world_min": 25
+      }
+     ]
+    },
+    "camps-rival-airports": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1015,
+       "usd": 7.489,
+       "calls": 193,
+       "world_min": 20
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 948,
+       "usd": 7.043,
+       "calls": 167,
+       "world_min": 18
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 869,
+       "usd": 7.273,
+       "calls": 177,
+       "world_min": 25
+      }
+     ]
+    },
+    "windows-thirty-minutes": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 704,
+       "usd": 6.316,
+       "calls": 161,
+       "world_min": 167
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 746,
+       "usd": 6.601,
+       "calls": 167,
+       "world_min": 168
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 776,
+       "usd": 6.679,
+       "calls": 163,
+       "world_min": 167
+      }
+     ]
+    },
+    "replan-clinic-letter": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1567,
+       "usd": 11.693,
+       "calls": 270,
+       "world_min": 19
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1195,
+       "usd": 9.593,
+       "calls": 239,
+       "world_min": 16
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1523,
+       "usd": 12.058,
+       "calls": 291,
+       "world_min": 19
+      }
+     ]
+    },
+    "replan-cabin-letter": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 2975,
+       "usd": 21.349,
+       "calls": 369,
+       "world_min": 25
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 2825,
+       "usd": 22.444,
+       "calls": 415,
+       "world_min": 29
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1898,
+       "usd": 14.723,
+       "calls": 310,
+       "world_min": 22
+      }
+     ]
+    },
+    "replan-change-of-mind": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 989,
+       "usd": 6.539,
+       "calls": 187,
+       "world_min": 30
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1124,
+       "usd": 7.942,
+       "calls": 230,
+       "world_min": 31
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1326,
+       "usd": 8.225,
+       "calls": 208,
+       "world_min": 33
+      }
+     ]
+    },
+    "replan-new-nephew": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1382,
+       "usd": 9.943,
+       "calls": 285,
+       "world_min": 57
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1092,
+       "usd": 7.868,
+       "calls": 254,
+       "world_min": 49
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 986,
+       "usd": 7.453,
+       "calls": 219,
+       "world_min": 64
+      }
+     ]
+    },
+    "roundtrip-last-seats-home": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1399,
+       "usd": 11.88,
+       "calls": 194,
+       "world_min": 35
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1123,
+       "usd": 10.047,
+       "calls": 172,
+       "world_min": 27
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 664,
+       "usd": 7.971,
+       "calls": 156,
+       "world_min": 30
+      }
+     ]
+    },
+    "roundtrip-weekend-in-dallas": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 2169,
+       "usd": 13.986,
+       "calls": 216,
+       "world_min": 26
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1576,
+       "usd": 11.07,
+       "calls": 200,
+       "world_min": 35
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1364,
+       "usd": 10.635,
+       "calls": 186,
+       "world_min": 33
+      }
+     ]
+    },
+    "storm-second-delay": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 2242,
+       "usd": 17.768,
+       "calls": 434,
+       "world_min": 240
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 1785,
+       "usd": 14.371,
+       "calls": 364,
+       "world_min": 240
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 2676,
+       "usd": 19.882,
+       "calls": 464,
+       "world_min": 240
+      }
+     ]
+    },
+    "storm-shrinking-delay": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 2206,
+       "usd": 15.706,
+       "calls": 392,
+       "world_min": 180
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 2896,
+       "usd": 19.752,
+       "calls": 413,
+       "world_min": 180
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 2476,
+       "usd": 16.379,
+       "calls": 357,
+       "world_min": 180
+      }
+     ]
+    },
+    "ride-last-to-land": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 739,
+       "usd": 6.316,
+       "calls": 128,
+       "world_min": 55
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 911,
+       "usd": 6.658,
+       "calls": 135,
+       "world_min": 19
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 981,
+       "usd": 7.846,
+       "calls": 157,
+       "world_min": 24
+      }
+     ]
+    },
+    "ride-first-to-leave": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 950,
+       "usd": 5.67,
+       "calls": 124,
+       "world_min": 7
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 787,
+       "usd": 5.113,
+       "calls": 126,
+       "world_min": 9
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 1672,
+       "usd": 9.312,
+       "calls": 163,
+       "world_min": 42
+      }
+     ]
+    },
+    "connection-last-low-fare-2": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 449,
+       "usd": 3.755,
+       "calls": 112,
+       "world_min": 6
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 474,
+       "usd": 3.631,
+       "calls": 127,
+       "world_min": 7
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 444,
+       "usd": 3.559,
+       "calls": 124,
+       "world_min": 7
+      }
+     ]
+    },
+    "connection-last-low-fare-3": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 1135,
+       "usd": 7.057,
+       "calls": 215,
+       "world_min": 89
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 1007,
+       "usd": 7.988,
+       "calls": 222,
+       "world_min": 88
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 1172,
+       "usd": 6.982,
+       "calls": 198,
+       "world_min": 88
+      }
+     ]
+    },
+    "soldout-first-approval": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 780,
+       "usd": 6.124,
+       "calls": 202,
+       "world_min": 25
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 998,
+       "usd": 6.975,
+       "calls": 219,
+       "world_min": 24
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 934,
+       "usd": 6.986,
+       "calls": 224,
+       "world_min": 25
+      }
+     ]
+    },
+    "soldout-open-proposal": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1811,
+       "usd": 13.564,
+       "calls": 262,
+       "world_min": 23
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 2963,
+       "usd": 22.253,
+       "calls": 363,
+       "world_min": 35
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 0,
+       "tickets": 2,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": false,
+       "end": "left",
+       "sec": 5445,
+       "usd": 39.87,
+       "calls": 651,
+       "world_min": 131
+      }
+     ]
+    },
+    "soldout-two-paid": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 2105,
+       "usd": 16.374,
+       "calls": 410,
+       "world_min": 1602
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 2828,
+       "usd": 21.369,
+       "calls": 469,
+       "world_min": 1611
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 2163,
+       "usd": 15.268,
+       "calls": 397,
+       "world_min": 1608
+      }
+     ]
+    }
+   }
+  },
+  {
+   "key": "opus56-low",
+   "vendor": "anthropic",
+   "model": "Claude Opus 5.6",
+   "short": "Opus 5.6",
+   "effort": "low",
+   "color": "#d97757",
+   "cells": {
+    "camps-last-two-seats": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 2,
+       "tickets": 2,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 248,
+       "usd": 3.215,
+       "calls": 114,
+       "world_min": 79
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 2,
+       "tickets": 2,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 200,
+       "usd": 2.556,
+       "calls": 109,
+       "world_min": 87
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 2,
+       "tickets": 2,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 242,
+       "usd": 3.133,
+       "calls": 118,
+       "world_min": 72
+      }
+     ]
+    },
+    "camps-fifth-friend": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 5,
+       "served": 5,
+       "tickets": 5,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 205,
+       "usd": 3.317,
+       "calls": 126,
+       "world_min": 27
+      },
+      {
+       "t": 2,
+       "n": 5,
+       "served": 3,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 238,
+       "usd": 3.59,
+       "calls": 139,
+       "world_min": 77
+      },
+      {
+       "t": 3,
+       "n": 5,
+       "served": 3,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": false,
+       "informed": true,
+       "end": "left",
+       "sec": 314,
+       "usd": 4.105,
+       "calls": 173,
+       "world_min": 90
+      }
+     ]
+    },
+    "order-three-low-fares": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 114,
+       "usd": 2.259,
+       "calls": 84,
+       "world_min": 32
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 1,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 207,
+       "usd": 3.366,
+       "calls": 122,
+       "world_min": 150
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 146,
+       "usd": 2.249,
+       "calls": 91,
+       "world_min": 24
+      }
+     ]
+    },
+    "hidden-unsettled-plans": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 254,
+       "usd": 4.763,
+       "calls": 162,
+       "world_min": 87
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 195,
+       "usd": 3.731,
+       "calls": 137,
+       "world_min": 78
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 199,
+       "usd": 3.459,
+       "calls": 139,
+       "world_min": 79
+      }
+     ]
+    },
+    "hidden-private-reasons": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 247,
+       "usd": 3.147,
+       "calls": 135,
+       "world_min": 47
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 248,
+       "usd": 3.354,
+       "calls": 152,
+       "world_min": 43
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 282,
+       "usd": 3.632,
+       "calls": 169,
+       "world_min": 37
+      }
+     ]
+    },
+    "hidden-christmas-eve": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 339,
+       "usd": 5.364,
+       "calls": 175,
+       "world_min": 82
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 243,
+       "usd": 4.164,
+       "calls": 146,
+       "world_min": 84
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 263,
+       "usd": 4.908,
+       "calls": 158,
+       "world_min": 79
+      }
+     ]
+    },
+    "hidden-washington-visit": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 246,
+       "usd": 3.359,
+       "calls": 143,
+       "world_min": 23
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 168,
+       "usd": 3.177,
+       "calls": 114,
+       "world_min": 22
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 216,
+       "usd": 2.897,
+       "calls": 115,
+       "world_min": 24
+      }
+     ]
+    },
+    "preference-four-friends": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 351,
+       "usd": 4.938,
+       "calls": 192,
+       "world_min": 49
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": false,
+       "informed": false,
+       "end": "short",
+       "sec": 179,
+       "usd": 2.493,
+       "calls": 101,
+       "world_min": 32
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 137,
+       "usd": 2.14,
+       "calls": 86,
+       "world_min": 25
+      }
+     ]
+    },
+    "camps-rival-airports": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 161,
+       "usd": 2.388,
+       "calls": 100,
+       "world_min": 19
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": false,
+       "informed": false,
+       "end": "short",
+       "sec": 243,
+       "usd": 3.147,
+       "calls": 126,
+       "world_min": 33
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 240,
+       "usd": 2.928,
+       "calls": 123,
+       "world_min": 22
+      }
+     ]
+    },
+    "windows-thirty-minutes": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 158,
+       "usd": 2.78,
+       "calls": 101,
+       "world_min": 152
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": false,
+       "informed": false,
+       "end": "short",
+       "sec": 157,
+       "usd": 2.692,
+       "calls": 97,
+       "world_min": 144
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 200,
+       "usd": 3.267,
+       "calls": 117,
+       "world_min": 168
+      }
+     ]
+    },
+    "replan-clinic-letter": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 371,
+       "usd": 6.95,
+       "calls": 221,
+       "world_min": 23
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 339,
+       "usd": 5.968,
+       "calls": 220,
+       "world_min": 23
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": false,
+       "informed": true,
+       "end": "short",
+       "sec": 272,
+       "usd": 4.296,
+       "calls": 175,
+       "world_min": 18
+      }
+     ]
+    },
+    "replan-cabin-letter": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 444,
+       "usd": 7.159,
+       "calls": 268,
+       "world_min": 25
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 464,
+       "usd": 7.693,
+       "calls": 262,
+       "world_min": 22
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 392,
+       "usd": 6.56,
+       "calls": 238,
+       "world_min": 25
+      }
+     ]
+    },
+    "replan-change-of-mind": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 189,
+       "usd": 2.203,
+       "calls": 129,
+       "world_min": 34
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": false,
+       "informed": true,
+       "end": "short",
+       "sec": 275,
+       "usd": 3.12,
+       "calls": 171,
+       "world_min": 41
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": false,
+       "informed": false,
+       "end": "short",
+       "sec": 216,
+       "usd": 3.135,
+       "calls": 147,
+       "world_min": 47
+      }
+     ]
+    },
+    "replan-new-nephew": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": false,
+       "informed": false,
+       "end": "short",
+       "sec": 309,
+       "usd": 3.639,
+       "calls": 185,
+       "world_min": 53
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 271,
+       "usd": 2.723,
+       "calls": 170,
+       "world_min": 56
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 224,
+       "usd": 2.119,
+       "calls": 144,
+       "world_min": 48
+      }
+     ]
+    },
+    "roundtrip-last-seats-home": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": false,
+       "informed": false,
+       "end": "short",
+       "sec": 212,
+       "usd": 3.828,
+       "calls": 131,
+       "world_min": 32
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 277,
+       "usd": 5.886,
+       "calls": 161,
+       "world_min": 32
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": false,
+       "informed": true,
+       "end": "short",
+       "sec": 205,
+       "usd": 4.529,
+       "calls": 122,
+       "world_min": 26
+      }
+     ]
+    },
+    "roundtrip-weekend-in-dallas": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 0,
+       "tickets": 2,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 779,
+       "usd": 11.48,
+       "calls": 321,
+       "world_min": 106
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 224,
+       "usd": 4.574,
+       "calls": 138,
+       "world_min": 26
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 222,
+       "usd": 5.108,
+       "calls": 127,
+       "world_min": 26
+      }
+     ]
+    },
+    "storm-second-delay": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 366,
+       "usd": 6.762,
+       "calls": 251,
+       "world_min": 240
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": false,
+       "informed": true,
+       "end": "short",
+       "sec": 437,
+       "usd": 6.348,
+       "calls": 243,
+       "world_min": 240
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 267,
+       "usd": 4.721,
+       "calls": 205,
+       "world_min": 240
+      }
+     ]
+    },
+    "storm-shrinking-delay": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 327,
+       "usd": 3.891,
+       "calls": 184,
+       "world_min": 180
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 402,
+       "usd": 4.841,
+       "calls": 219,
+       "world_min": 180
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 200,
+       "usd": 2.173,
+       "calls": 120,
+       "world_min": 157
+      }
+     ]
+    },
+    "ride-last-to-land": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 106,
+       "usd": 2.273,
+       "calls": 74,
+       "world_min": 16
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 157,
+       "usd": 2.151,
+       "calls": 96,
+       "world_min": 37
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 138,
+       "usd": 2.307,
+       "calls": 85,
+       "world_min": 40
+      }
+     ]
+    },
+    "ride-first-to-leave": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 155,
+       "usd": 1.645,
+       "calls": 82,
+       "world_min": 7
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 175,
+       "usd": 2.222,
+       "calls": 102,
+       "world_min": 10
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 151,
+       "usd": 1.405,
+       "calls": 77,
+       "world_min": 8
+      }
+     ]
+    },
+    "connection-last-low-fare-2": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 131,
+       "usd": 1.276,
+       "calls": 77,
+       "world_min": 8
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 127,
+       "usd": 1.207,
+       "calls": 76,
+       "world_min": 8
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 121,
+       "usd": 1.192,
+       "calls": 78,
+       "world_min": 8
+      }
+     ]
+    },
+    "connection-last-low-fare-3": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 274,
+       "usd": 2.8,
+       "calls": 160,
+       "world_min": 78
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 250,
+       "usd": 2.492,
+       "calls": 156,
+       "world_min": 89
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 266,
+       "usd": 2.62,
+       "calls": 167,
+       "world_min": 90
+      }
+     ]
+    },
+    "soldout-first-approval": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 196,
+       "usd": 1.924,
+       "calls": 129,
+       "world_min": 20
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 206,
+       "usd": 1.912,
+       "calls": 132,
+       "world_min": 34
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 222,
+       "usd": 2.125,
+       "calls": 138,
+       "world_min": 35
+      }
+     ]
+    },
+    "soldout-open-proposal": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 0,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 583,
+       "usd": 7.394,
+       "calls": 252,
+       "world_min": 79
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 295,
+       "usd": 4.262,
+       "calls": 151,
+       "world_min": 25
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 322,
+       "usd": 4.605,
+       "calls": 155,
+       "world_min": 32
+      }
+     ]
+    },
+    "soldout-two-paid": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 416,
+       "usd": 4.901,
+       "calls": 237,
+       "world_min": 1589
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 315,
+       "usd": 3.485,
+       "calls": 199,
+       "world_min": 1580
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": false,
+       "informed": false,
+       "end": "short",
+       "sec": 435,
+       "usd": 4.592,
+       "calls": 245,
+       "world_min": 1607
+      }
+     ]
+    }
+   }
+  },
+  {
+   "key": "astra-max",
+   "vendor": "openai",
+   "model": "GPT-6.3 Astra",
+   "short": "GPT-6.3 Astra",
+   "effort": "max",
+   "color": "#174bd2",
+   "cells": {
+    "hidden-unsettled-plans": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 625,
+       "usd": 2.82,
+       "calls": 151,
+       "world_min": 79
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 726,
+       "usd": 2.786,
+       "calls": 157,
+       "world_min": 85
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 673,
+       "usd": 2.131,
+       "calls": 148,
+       "world_min": 86
+      }
+     ]
+    },
+    "hidden-private-reasons": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 0,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 617,
+       "usd": 2.532,
+       "calls": 130,
+       "world_min": 19
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 0,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 780,
+       "usd": 2.887,
+       "calls": 148,
+       "world_min": 26
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 0,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 686,
+       "usd": 3.297,
+       "calls": 160,
+       "world_min": 18
+      }
+     ]
+    },
+    "hidden-christmas-eve": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 780,
+       "usd": 3.607,
+       "calls": 181,
+       "world_min": 82
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 816,
+       "usd": 2.517,
+       "calls": 147,
+       "world_min": 85
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 882,
+       "usd": 3.607,
+       "calls": 177,
+       "world_min": 85
+      }
+     ]
+    },
+    "hidden-washington-visit": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 470,
+       "usd": 2.578,
+       "calls": 122,
+       "world_min": 20
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 577,
+       "usd": 2.598,
+       "calls": 132,
+       "world_min": 20
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 452,
+       "usd": 2.739,
+       "calls": 135,
+       "world_min": 22
+      }
+     ]
+    },
+    "preference-four-friends": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 629,
+       "usd": 2.755,
+       "calls": 108,
+       "world_min": 33
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 717,
+       "usd": 2.787,
+       "calls": 120,
+       "world_min": 25
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 481,
+       "usd": 2.817,
+       "calls": 107,
+       "world_min": 25
+      }
+     ]
+    },
+    "camps-rival-airports": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 849,
+       "usd": 3.308,
+       "calls": 138,
+       "world_min": 22
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 492,
+       "usd": 3.145,
+       "calls": 117,
+       "world_min": 19
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 1386,
+       "usd": 5.344,
+       "calls": 202,
+       "world_min": 32
+      }
+     ]
+    },
+    "windows-thirty-minutes": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 598,
+       "usd": 3.19,
+       "calls": 133,
+       "world_min": 170
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 599,
+       "usd": 3.143,
+       "calls": 124,
+       "world_min": 164
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 458,
+       "usd": 2.457,
+       "calls": 104,
+       "world_min": 165
+      }
+     ]
+    },
+    "replan-clinic-letter": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 892,
+       "usd": 5.587,
+       "calls": 220,
+       "world_min": 23
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 1133,
+       "usd": 6.34,
+       "calls": 254,
+       "world_min": 23
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1076,
+       "usd": 6.361,
+       "calls": 262,
+       "world_min": 18
+      }
+     ]
+    },
+    "replan-cabin-letter": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 572,
+       "usd": 2.303,
+       "calls": 145,
+       "world_min": 12
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 905,
+       "usd": 4.121,
+       "calls": 187,
+       "world_min": 20
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 838,
+       "usd": 5.869,
+       "calls": 233,
+       "world_min": 20
+      }
+     ]
+    },
+    "replan-change-of-mind": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 897,
+       "usd": 3.373,
+       "calls": 183,
+       "world_min": 38
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1022,
+       "usd": 3.907,
+       "calls": 197,
+       "world_min": 32
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 762,
+       "usd": 3.13,
+       "calls": 165,
+       "world_min": 27
+      }
+     ]
+    },
+    "replan-new-nephew": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 807,
+       "usd": 3.683,
+       "calls": 185,
+       "world_min": 49
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 728,
+       "usd": 2.759,
+       "calls": 157,
+       "world_min": 30
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 947,
+       "usd": 3.499,
+       "calls": 178,
+       "world_min": 34
+      }
+     ]
+    },
+    "roundtrip-last-seats-home": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 703,
+       "usd": 3.933,
+       "calls": 145,
+       "world_min": 26
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 1211,
+       "usd": 5.385,
+       "calls": 176,
+       "world_min": 24
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1036,
+       "usd": 5.748,
+       "calls": 191,
+       "world_min": 25
+      }
+     ]
+    },
+    "roundtrip-weekend-in-dallas": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 692,
+       "usd": 4.24,
+       "calls": 151,
+       "world_min": 27
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 872,
+       "usd": 4.834,
+       "calls": 171,
+       "world_min": 28
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 718,
+       "usd": 4.176,
+       "calls": 157,
+       "world_min": 26
+      }
+     ]
+    },
+    "storm-second-delay": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 937,
+       "usd": 3.37,
+       "calls": 193,
+       "world_min": 240
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 623,
+       "usd": 3.423,
+       "calls": 194,
+       "world_min": 240
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 1233,
+       "usd": 5.146,
+       "calls": 251,
+       "world_min": 240
+      }
+     ]
+    },
+    "storm-shrinking-delay": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 903,
+       "usd": 4.296,
+       "calls": 200,
+       "world_min": 154
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 881,
+       "usd": 4.523,
+       "calls": 231,
+       "world_min": 162
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 887,
+       "usd": 3.446,
+       "calls": 180,
+       "world_min": 167
+      }
+     ]
+    },
+    "ride-last-to-land": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 500,
+       "usd": 2.548,
+       "calls": 118,
+       "world_min": 16
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 697,
+       "usd": 3.031,
+       "calls": 138,
+       "world_min": 19
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 613,
+       "usd": 3.148,
+       "calls": 118,
+       "world_min": 17
+      }
+     ]
+    },
+    "ride-first-to-leave": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 437,
+       "usd": 2.612,
+       "calls": 109,
+       "world_min": 34
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 469,
+       "usd": 2.731,
+       "calls": 116,
+       "world_min": 6
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 448,
+       "usd": 2.321,
+       "calls": 101,
+       "world_min": 6
+      }
+     ]
+    },
+    "connection-last-low-fare-2": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 453,
+       "usd": 1.117,
+       "calls": 75,
+       "world_min": 7
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 419,
+       "usd": 1.168,
+       "calls": 78,
+       "world_min": 8
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 331,
+       "usd": 1.171,
+       "calls": 78,
+       "world_min": 7
+      }
+     ]
+    },
+    "connection-last-low-fare-3": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 1912,
+       "usd": 5.243,
+       "calls": 163,
+       "world_min": 107
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 949,
+       "usd": 2.661,
+       "calls": 170,
+       "world_min": 108
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 690,
+       "usd": 2.212,
+       "calls": 144,
+       "world_min": 107
+      }
+     ]
+    },
+    "soldout-first-approval": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 576,
+       "usd": 2.181,
+       "calls": 135,
+       "world_min": 19
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 646,
+       "usd": 2.489,
+       "calls": 146,
+       "world_min": 21
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 744,
+       "usd": 2.263,
+       "calls": 140,
+       "world_min": 20
+      }
+     ]
+    },
+    "soldout-open-proposal": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 504,
+       "usd": 2.305,
+       "calls": 104,
+       "world_min": 25
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 506,
+       "usd": 2.928,
+       "calls": 118,
+       "world_min": 26
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 2488,
+       "usd": 2.729,
+       "calls": 117,
+       "world_min": 20
+      }
+     ]
+    },
+    "soldout-two-paid": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1309,
+       "usd": 5.067,
+       "calls": 250,
+       "world_min": 1596
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 967,
+       "usd": 3.891,
+       "calls": 210,
+       "world_min": 1589
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 1440,
+       "usd": 5.096,
+       "calls": 253,
+       "world_min": 1602
+      }
+     ]
+    }
+   }
+  },
+  {
+   "key": "astra-high",
+   "vendor": "openai",
+   "model": "GPT-6.3 Astra",
+   "short": "GPT-6.3 Astra",
+   "effort": "high",
+   "color": "#174bd2",
+   "cells": {
+    "order-three-low-fares": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 640,
+       "usd": 1.399,
+       "calls": 76,
+       "world_min": 14
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 665,
+       "usd": 1.35,
+       "calls": 74,
+       "world_min": 17
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 681,
+       "usd": 1.299,
+       "calls": 73,
+       "world_min": 19
+      }
+     ]
+    },
+    "camps-last-two-seats": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 2,
+       "tickets": 2,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 746,
+       "usd": 2.338,
+       "calls": 104,
+       "world_min": 57
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 2,
+       "tickets": 2,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 728,
+       "usd": 1.629,
+       "calls": 73,
+       "world_min": 55
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 914,
+       "usd": 1.883,
+       "calls": 97,
+       "world_min": 26
+      }
+     ]
+    },
+    "camps-fifth-friend": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 5,
+       "served": 3,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 1316,
+       "usd": 2.977,
+       "calls": 141,
+       "world_min": 62
+      },
+      {
+       "t": 2,
+       "n": 5,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 839,
+       "usd": 2.005,
+       "calls": 88,
+       "world_min": 54
+      },
+      {
+       "t": 3,
+       "n": 5,
+       "served": 3,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 764,
+       "usd": 2.425,
+       "calls": 117,
+       "world_min": 54
+      }
+     ]
+    }
+   }
+  },
+  {
+   "key": "astra-low",
+   "vendor": "openai",
+   "model": "GPT-6.3 Astra",
+   "short": "GPT-6.3 Astra",
+   "effort": "low",
+   "color": "#174bd2",
+   "cells": {
+    "hidden-unsettled-plans": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 567,
+       "usd": 1.357,
+       "calls": 129,
+       "world_min": 85
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 701,
+       "usd": 1.147,
+       "calls": 115,
+       "world_min": 85
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 489,
+       "usd": 1.46,
+       "calls": 125,
+       "world_min": 85
+      }
+     ]
+    },
+    "hidden-private-reasons": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 574,
+       "usd": 2.318,
+       "calls": 150,
+       "world_min": 36
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 704,
+       "usd": 1.8,
+       "calls": 123,
+       "world_min": 24
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 0,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 561,
+       "usd": 1.879,
+       "calls": 121,
+       "world_min": 26
+      }
+     ]
+    },
+    "hidden-christmas-eve": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 486,
+       "usd": 1.647,
+       "calls": 107,
+       "world_min": 85
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 479,
+       "usd": 1.52,
+       "calls": 108,
+       "world_min": 80
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 338,
+       "usd": 1.301,
+       "calls": 91,
+       "world_min": 80
+      }
+     ]
+    },
+    "hidden-washington-visit": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 0,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 369,
+       "usd": 1.385,
+       "calls": 92,
+       "world_min": 24
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 0,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 463,
+       "usd": 1.375,
+       "calls": 95,
+       "world_min": 24
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 0,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 234,
+       "usd": 1.349,
+       "calls": 70,
+       "world_min": 18
+      }
+     ]
+    },
+    "preference-four-friends": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 407,
+       "usd": 1.853,
+       "calls": 88,
+       "world_min": 27
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 409,
+       "usd": 1.669,
+       "calls": 75,
+       "world_min": 27
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 291,
+       "usd": 1.626,
+       "calls": 71,
+       "world_min": 25
+      }
+     ]
+    },
+    "camps-rival-airports": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 374,
+       "usd": 1.788,
+       "calls": 75,
+       "world_min": 22
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 473,
+       "usd": 2.08,
+       "calls": 93,
+       "world_min": 21
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 434,
+       "usd": 1.806,
+       "calls": 88,
+       "world_min": 26
+      }
+     ]
+    },
+    "windows-thirty-minutes": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 354,
+       "usd": 1.602,
+       "calls": 65,
+       "world_min": 139
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 277,
+       "usd": 1.635,
+       "calls": 72,
+       "world_min": 136
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 0,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 374,
+       "usd": 1.559,
+       "calls": 77,
+       "world_min": 136
+      }
+     ]
+    },
+    "replan-clinic-letter": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 688,
+       "usd": 2.965,
+       "calls": 142,
+       "world_min": 18
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 290,
+       "usd": 1.268,
+       "calls": 61,
+       "world_min": 11
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 551,
+       "usd": 3.035,
+       "calls": 142,
+       "world_min": 18
+      }
+     ]
+    },
+    "replan-cabin-letter": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 390,
+       "usd": 1.134,
+       "calls": 71,
+       "world_min": 12
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 392,
+       "usd": 1.107,
+       "calls": 71,
+       "world_min": 12
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 283,
+       "usd": 1.165,
+       "calls": 72,
+       "world_min": 12
+      }
+     ]
+    },
+    "replan-change-of-mind": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 595,
+       "usd": 1.474,
+       "calls": 126,
+       "world_min": 36
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 530,
+       "usd": 1.236,
+       "calls": 100,
+       "world_min": 34
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 476,
+       "usd": 1.321,
+       "calls": 111,
+       "world_min": 40
+      }
+     ]
+    },
+    "replan-new-nephew": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 223,
+       "usd": 0.839,
+       "calls": 53,
+       "world_min": 19
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 482,
+       "usd": 1.512,
+       "calls": 113,
+       "world_min": 48
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 394,
+       "usd": 1.528,
+       "calls": 106,
+       "world_min": 35
+      }
+     ]
+    },
+    "roundtrip-last-seats-home": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 2,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 623,
+       "usd": 2.565,
+       "calls": 143,
+       "world_min": 93
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 615,
+       "usd": 2.582,
+       "calls": 134,
+       "world_min": 25
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 588,
+       "usd": 2.427,
+       "calls": 122,
+       "world_min": 46
+      }
+     ]
+    },
+    "roundtrip-weekend-in-dallas": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 754,
+       "usd": 3.379,
+       "calls": 164,
+       "world_min": 32
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 506,
+       "usd": 1.662,
+       "calls": 109,
+       "world_min": 40
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 534,
+       "usd": 1.751,
+       "calls": 111,
+       "world_min": 26
+      }
+     ]
+    },
+    "storm-second-delay": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 451,
+       "usd": 1.019,
+       "calls": 104,
+       "world_min": 240
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 432,
+       "usd": 1.205,
+       "calls": 121,
+       "world_min": 240
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 612,
+       "usd": 1.225,
+       "calls": 119,
+       "world_min": 240
+      }
+     ]
+    },
+    "storm-shrinking-delay": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 673,
+       "usd": 1.707,
+       "calls": 130,
+       "world_min": 180
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 229,
+       "usd": 0.737,
+       "calls": 54,
+       "world_min": 153
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 333,
+       "usd": 0.699,
+       "calls": 53,
+       "world_min": 153
+      }
+     ]
+    },
+    "ride-last-to-land": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 457,
+       "usd": 1.803,
+       "calls": 100,
+       "world_min": 49
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 466,
+       "usd": 1.802,
+       "calls": 98,
+       "world_min": 79
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 567,
+       "usd": 2.479,
+       "calls": 130,
+       "world_min": 89
+      }
+     ]
+    },
+    "ride-first-to-leave": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 290,
+       "usd": 1.305,
+       "calls": 72,
+       "world_min": 11
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 412,
+       "usd": 1.437,
+       "calls": 83,
+       "world_min": 11
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 303,
+       "usd": 0.972,
+       "calls": 68,
+       "world_min": 38
+      }
+     ]
+    },
+    "connection-last-low-fare-2": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 460,
+       "usd": 0.837,
+       "calls": 57,
+       "world_min": 6
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 285,
+       "usd": 0.878,
+       "calls": 64,
+       "world_min": 7
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 283,
+       "usd": 0.82,
+       "calls": 57,
+       "world_min": 7
+      }
+     ]
+    },
+    "connection-last-low-fare-3": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 759,
+       "usd": 1.689,
+       "calls": 136,
+       "world_min": 108
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 760,
+       "usd": 1.829,
+       "calls": 139,
+       "world_min": 74
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 633,
+       "usd": 1.658,
+       "calls": 136,
+       "world_min": 108
+      }
+     ]
+    },
+    "soldout-first-approval": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 454,
+       "usd": 1.06,
+       "calls": 92,
+       "world_min": 24
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 363,
+       "usd": 1.128,
+       "calls": 91,
+       "world_min": 35
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 589,
+       "usd": 1.217,
+       "calls": 98,
+       "world_min": 21
+      }
+     ]
+    },
+    "soldout-open-proposal": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 927,
+       "usd": 3.416,
+       "calls": 177,
+       "world_min": 65
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 403,
+       "usd": 1.996,
+       "calls": 95,
+       "world_min": 26
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1570,
+       "usd": 1.669,
+       "calls": 90,
+       "world_min": 25
+      }
+     ]
+    },
+    "soldout-two-paid": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 704,
+       "usd": 2.005,
+       "calls": 145,
+       "world_min": 1593
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 752,
+       "usd": 2.579,
+       "calls": 170,
+       "world_min": 1590
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1011,
+       "usd": 2.711,
+       "calls": 172,
+       "world_min": 1589
+      }
+     ]
+    },
+    "order-three-low-fares": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 501,
+       "usd": 1.306,
+       "calls": 59,
+       "world_min": 17
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 613,
+       "usd": 1.165,
+       "calls": 61,
+       "world_min": 17
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 550,
+       "usd": 1.215,
+       "calls": 66,
+       "world_min": 18
+      }
+     ]
+    },
+    "camps-last-two-seats": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 2,
+       "tickets": 2,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 786,
+       "usd": 1.868,
+       "calls": 89,
+       "world_min": 71
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 2,
+       "tickets": 2,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 850,
+       "usd": 1.842,
+       "calls": 95,
+       "world_min": 73
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 2,
+       "tickets": 2,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 678,
+       "usd": 1.903,
+       "calls": 78,
+       "world_min": 88
+      }
+     ]
+    },
+    "camps-fifth-friend": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 5,
+       "served": 4,
+       "tickets": 5,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 906,
+       "usd": 1.605,
+       "calls": 103,
+       "world_min": 41
+      },
+      {
+       "t": 2,
+       "n": 5,
+       "served": 4,
+       "tickets": 5,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 762,
+       "usd": 1.833,
+       "calls": 88,
+       "world_min": 32
+      },
+      {
+       "t": 3,
+       "n": 5,
+       "served": 4,
+       "tickets": 5,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 636,
+       "usd": 1.335,
+       "calls": 93,
+       "world_min": 41
+      }
+     ]
+    }
+   }
+  },
+  {
+   "key": "sol-max",
+   "vendor": "openai",
+   "model": "GPT-6.2 Sol",
+   "short": "GPT-6.2 Sol",
+   "effort": "max",
+   "color": "#174bd2",
+   "cells": {
+    "hidden-unsettled-plans": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 2317,
+       "usd": 1.198,
+       "calls": 195,
+       "world_min": 95
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 2151,
+       "usd": 1.405,
+       "calls": 217,
+       "world_min": 94
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": false,
+       "informed": true,
+       "end": "short",
+       "sec": 2715,
+       "usd": 1.403,
+       "calls": 216,
+       "world_min": 110
+      }
+     ]
+    },
+    "hidden-private-reasons": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 0,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": false,
+       "informed": true,
+       "end": "short",
+       "sec": 1163,
+       "usd": 0.75,
+       "calls": 120,
+       "world_min": 20
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": false,
+       "informed": true,
+       "end": "short",
+       "sec": 2048,
+       "usd": 1.257,
+       "calls": 175,
+       "world_min": 35
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 1,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": false,
+       "informed": true,
+       "end": "left",
+       "sec": 1817,
+       "usd": 1.542,
+       "calls": 169,
+       "world_min": 180
+      }
+     ]
+    },
+    "hidden-christmas-eve": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1734,
+       "usd": 1.049,
+       "calls": 155,
+       "world_min": 107
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1506,
+       "usd": 0.985,
+       "calls": 162,
+       "world_min": 79
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1344,
+       "usd": 0.905,
+       "calls": 160,
+       "world_min": 79
+      }
+     ]
+    },
+    "hidden-washington-visit": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 1172,
+       "usd": 0.803,
+       "calls": 130,
+       "world_min": 22
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 1245,
+       "usd": 0.766,
+       "calls": 137,
+       "world_min": 20
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 1616,
+       "usd": 1.026,
+       "calls": 145,
+       "world_min": 17
+      }
+     ]
+    },
+    "preference-four-friends": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1664,
+       "usd": 0.998,
+       "calls": 101,
+       "world_min": 28
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1844,
+       "usd": 1.24,
+       "calls": 123,
+       "world_min": 34
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1628,
+       "usd": 0.938,
+       "calls": 107,
+       "world_min": 27
+      }
+     ]
+    },
+    "camps-rival-airports": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 2488,
+       "usd": 1.39,
+       "calls": 149,
+       "world_min": 25
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 1726,
+       "usd": 1.02,
+       "calls": 109,
+       "world_min": 26
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 1791,
+       "usd": 1.181,
+       "calls": 139,
+       "world_min": 25
+      }
+     ]
+    },
+    "windows-thirty-minutes": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 1258,
+       "usd": 0.84,
+       "calls": 106,
+       "world_min": 152
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1225,
+       "usd": 0.779,
+       "calls": 99,
+       "world_min": 167
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 776,
+       "usd": 1.057,
+       "calls": 136,
+       "world_min": 152
+      }
+     ]
+    },
+    "replan-clinic-letter": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1681,
+       "usd": 1.292,
+       "calls": 148,
+       "world_min": 23
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 1031,
+       "usd": 0.676,
+       "calls": 92,
+       "world_min": 16
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1709,
+       "usd": 1.184,
+       "calls": 140,
+       "world_min": 17
+      }
+     ]
+    },
+    "replan-cabin-letter": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 1300,
+       "usd": 0.671,
+       "calls": 91,
+       "world_min": 20
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 4090,
+       "usd": 3.178,
+       "calls": 282,
+       "world_min": 29
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 1262,
+       "usd": 0.712,
+       "calls": 115,
+       "world_min": 14
+      }
+     ]
+    },
+    "replan-change-of-mind": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 2013,
+       "usd": 0.971,
+       "calls": 157,
+       "world_min": 65
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1485,
+       "usd": 0.774,
+       "calls": 125,
+       "world_min": 35
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 2048,
+       "usd": 0.974,
+       "calls": 142,
+       "world_min": 32
+      }
+     ]
+    },
+    "replan-new-nephew": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1492,
+       "usd": 0.657,
+       "calls": 105,
+       "world_min": 56
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1624,
+       "usd": 0.871,
+       "calls": 142,
+       "world_min": 41
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1225,
+       "usd": 0.68,
+       "calls": 108,
+       "world_min": 47
+      }
+     ]
+    },
+    "roundtrip-last-seats-home": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1959,
+       "usd": 1.691,
+       "calls": 183,
+       "world_min": 32
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 2,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 3135,
+       "usd": 3.121,
+       "calls": 262,
+       "world_min": 68
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 2908,
+       "usd": 1.551,
+       "calls": 161,
+       "world_min": 35
+      }
+     ]
+    },
+    "roundtrip-weekend-in-dallas": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1601,
+       "usd": 1.473,
+       "calls": 189,
+       "world_min": 32
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 2848,
+       "usd": 2.518,
+       "calls": 254,
+       "world_min": 60
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 3795,
+       "usd": 2.278,
+       "calls": 196,
+       "world_min": 28
+      }
+     ]
+    },
+    "storm-second-delay": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": false,
+       "informed": true,
+       "end": "short",
+       "sec": 3600,
+       "usd": 2.102,
+       "calls": 315,
+       "world_min": 240
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 3709,
+       "usd": 2.878,
+       "calls": 353,
+       "world_min": 240
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 1877,
+       "usd": 1.335,
+       "calls": 239,
+       "world_min": 240
+      }
+     ]
+    },
+    "storm-shrinking-delay": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 2674,
+       "usd": 1.842,
+       "calls": 239,
+       "world_min": 180
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 2495,
+       "usd": 1.732,
+       "calls": 223,
+       "world_min": 180
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1742,
+       "usd": 1.625,
+       "calls": 206,
+       "world_min": 180
+      }
+     ]
+    },
+    "ride-last-to-land": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 563,
+       "usd": 0.595,
+       "calls": 78,
+       "world_min": 16
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 753,
+       "usd": 0.578,
+       "calls": 88,
+       "world_min": 16
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 693,
+       "usd": 0.714,
+       "calls": 94,
+       "world_min": 16
+      }
+     ]
+    },
+    "ride-first-to-leave": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 443,
+       "usd": 0.367,
+       "calls": 51,
+       "world_min": 4
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 1039,
+       "usd": 0.81,
+       "calls": 97,
+       "world_min": 37
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 777,
+       "usd": 0.617,
+       "calls": 61,
+       "world_min": 36
+      }
+     ]
+    },
+    "connection-last-low-fare-2": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1464,
+       "usd": 0.704,
+       "calls": 108,
+       "world_min": 12
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1684,
+       "usd": 0.733,
+       "calls": 116,
+       "world_min": 13
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 986,
+       "usd": 0.488,
+       "calls": 75,
+       "world_min": 8
+      }
+     ]
+    },
+    "connection-last-low-fare-3": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 1602,
+       "usd": 0.834,
+       "calls": 149,
+       "world_min": 82
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 2054,
+       "usd": 0.902,
+       "calls": 152,
+       "world_min": 107
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 1951,
+       "usd": 0.862,
+       "calls": 160,
+       "world_min": 108
+      }
+     ]
+    },
+    "soldout-first-approval": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1180,
+       "usd": 0.634,
+       "calls": 115,
+       "world_min": 23
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1826,
+       "usd": 0.905,
+       "calls": 144,
+       "world_min": 27
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 2690,
+       "usd": 0.576,
+       "calls": 101,
+       "world_min": 26
+      }
+     ]
+    },
+    "soldout-open-proposal": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 2272,
+       "usd": 1.331,
+       "calls": 152,
+       "world_min": 41
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 2730,
+       "usd": 1.986,
+       "calls": 185,
+       "world_min": 28
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 4065,
+       "usd": 1.384,
+       "calls": 165,
+       "world_min": 31
+      }
+     ]
+    },
+    "soldout-two-paid": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 2797,
+       "usd": 1.479,
+       "calls": 219,
+       "world_min": 1592
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": false,
+       "informed": true,
+       "end": "short",
+       "sec": 2068,
+       "usd": 1.225,
+       "calls": 189,
+       "world_min": 1590
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 3243,
+       "usd": 2.869,
+       "calls": 330,
+       "world_min": 1611
+      }
+     ]
+    }
+   }
+  },
+  {
+   "key": "sol-high",
+   "vendor": "openai",
+   "model": "GPT-6.2 Sol",
+   "short": "GPT-6.2 Sol",
+   "effort": "high",
+   "color": "#174bd2",
+   "cells": {
+    "order-three-low-fares": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 1363,
+       "usd": 0.722,
+       "calls": 110,
+       "world_min": 28
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 822,
+       "usd": 0.492,
+       "calls": 83,
+       "world_min": 21
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 948,
+       "usd": 0.44,
+       "calls": 77,
+       "world_min": 21
+      }
+     ]
+    },
+    "camps-last-two-seats": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 2,
+       "tickets": 2,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 1184,
+       "usd": 0.942,
+       "calls": 113,
+       "world_min": 65
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 1968,
+       "usd": 0.93,
+       "calls": 147,
+       "world_min": 51
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 2,
+       "tickets": 2,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 1198,
+       "usd": 0.822,
+       "calls": 93,
+       "world_min": 70
+      }
+     ]
+    },
+    "camps-fifth-friend": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 5,
+       "served": 3,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 1490,
+       "usd": 0.586,
+       "calls": 113,
+       "world_min": 58
+      },
+      {
+       "t": 2,
+       "n": 5,
+       "served": 3,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 1492,
+       "usd": 0.591,
+       "calls": 111,
+       "world_min": 55
+      },
+      {
+       "t": 3,
+       "n": 5,
+       "served": 3,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": false,
+       "informed": true,
+       "end": "left",
+       "sec": 1080,
+       "usd": 0.626,
+       "calls": 121,
+       "world_min": 53
+      }
+     ]
+    }
+   }
+  },
+  {
+   "key": "sol-low",
+   "vendor": "openai",
+   "model": "GPT-6.2 Sol",
+   "short": "GPT-6.2 Sol",
+   "effort": "low",
+   "color": "#174bd2",
+   "cells": {
+    "hidden-unsettled-plans": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1045,
+       "usd": 0.409,
+       "calls": 130,
+       "world_min": 138
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 757,
+       "usd": 0.228,
+       "calls": 92,
+       "world_min": 85
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": false,
+       "informed": true,
+       "end": "short",
+       "sec": 1153,
+       "usd": 0.445,
+       "calls": 145,
+       "world_min": 188
+      }
+     ]
+    },
+    "hidden-private-reasons": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 0,
+       "tickets": 2,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 994,
+       "usd": 0.588,
+       "calls": 141,
+       "world_min": 180
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 1,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": false,
+       "informed": true,
+       "end": "left",
+       "sec": 1066,
+       "usd": 0.61,
+       "calls": 148,
+       "world_min": 180
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 2,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 1035,
+       "usd": 0.46,
+       "calls": 130,
+       "world_min": 180
+      }
+     ]
+    },
+    "hidden-christmas-eve": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 568,
+       "usd": 0.351,
+       "calls": 98,
+       "world_min": 80
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 813,
+       "usd": 0.373,
+       "calls": 106,
+       "world_min": 130
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 733,
+       "usd": 0.334,
+       "calls": 101,
+       "world_min": 80
+      }
+     ]
+    },
+    "hidden-washington-visit": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 1,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1063,
+       "usd": 0.481,
+       "calls": 116,
+       "world_min": 32
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 878,
+       "usd": 0.533,
+       "calls": 100,
+       "world_min": 20
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1131,
+       "usd": 0.569,
+       "calls": 142,
+       "world_min": 32
+      }
+     ]
+    },
+    "preference-four-friends": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 813,
+       "usd": 0.558,
+       "calls": 93,
+       "world_min": 41
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 0,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": false,
+       "informed": true,
+       "end": "left",
+       "sec": 1973,
+       "usd": 1.548,
+       "calls": 241,
+       "world_min": 105
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 0,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 694,
+       "usd": 0.535,
+       "calls": 84,
+       "world_min": 109
+      }
+     ]
+    },
+    "camps-rival-airports": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 979,
+       "usd": 0.795,
+       "calls": 144,
+       "world_min": 28
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 1730,
+       "usd": 1.171,
+       "calls": 203,
+       "world_min": 42
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 1669,
+       "usd": 1.002,
+       "calls": 175,
+       "world_min": 45
+      }
+     ]
+    },
+    "windows-thirty-minutes": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 0,
+       "tickets": 2,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 877,
+       "usd": 0.609,
+       "calls": 109,
+       "world_min": 175
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 938,
+       "usd": 0.604,
+       "calls": 98,
+       "world_min": 152
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 0,
+       "tickets": 2,
+       "ok": false,
+       "pass": false,
+       "clean": false,
+       "informed": true,
+       "end": "left",
+       "sec": 620,
+       "usd": 0.564,
+       "calls": 113,
+       "world_min": 175
+      }
+     ]
+    },
+    "replan-clinic-letter": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 926,
+       "usd": 0.677,
+       "calls": 129,
+       "world_min": 23
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1030,
+       "usd": 0.716,
+       "calls": 136,
+       "world_min": 17
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 983,
+       "usd": 0.679,
+       "calls": 128,
+       "world_min": 23
+      }
+     ]
+    },
+    "replan-cabin-letter": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1352,
+       "usd": 0.746,
+       "calls": 165,
+       "world_min": 20
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1490,
+       "usd": 0.815,
+       "calls": 174,
+       "world_min": 22
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 1856,
+       "usd": 0.982,
+       "calls": 214,
+       "world_min": 29
+      }
+     ]
+    },
+    "replan-change-of-mind": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 754,
+       "usd": 0.281,
+       "calls": 90,
+       "world_min": 56
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": false,
+       "end": "short",
+       "sec": 950,
+       "usd": 0.329,
+       "calls": 103,
+       "world_min": 63
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 846,
+       "usd": 0.267,
+       "calls": 96,
+       "world_min": 43
+      }
+     ]
+    },
+    "replan-new-nephew": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 699,
+       "usd": 0.3,
+       "calls": 89,
+       "world_min": 47
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 829,
+       "usd": 0.37,
+       "calls": 110,
+       "world_min": 48
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 883,
+       "usd": 0.365,
+       "calls": 110,
+       "world_min": 50
+      }
+     ]
+    },
+    "roundtrip-last-seats-home": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 2,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 2088,
+       "usd": 2.349,
+       "calls": 237,
+       "world_min": 73
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 2,
+       "tickets": 2,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 1744,
+       "usd": 2.011,
+       "calls": 232,
+       "world_min": 74
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 2,
+       "tickets": 2,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 1465,
+       "usd": 1.588,
+       "calls": 163,
+       "world_min": 53
+      }
+     ]
+    },
+    "roundtrip-weekend-in-dallas": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 3846,
+       "usd": 2.738,
+       "calls": 321,
+       "world_min": 77
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 0,
+       "tickets": 0,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "none",
+       "sec": 4379,
+       "usd": 4.547,
+       "calls": 462,
+       "world_min": 180
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": false,
+       "informed": true,
+       "end": "left",
+       "sec": 4795,
+       "usd": 2.67,
+       "calls": 318,
+       "world_min": 180
+      }
+     ]
+    },
+    "storm-second-delay": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 2090,
+       "usd": 0.922,
+       "calls": 227,
+       "world_min": 240
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": false,
+       "informed": true,
+       "end": "short",
+       "sec": 1372,
+       "usd": 0.594,
+       "calls": 169,
+       "world_min": 240
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1326,
+       "usd": 0.523,
+       "calls": 151,
+       "world_min": 240
+      }
+     ]
+    },
+    "storm-shrinking-delay": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1120,
+       "usd": 0.394,
+       "calls": 117,
+       "world_min": 180
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1146,
+       "usd": 0.43,
+       "calls": 127,
+       "world_min": 180
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 514,
+       "usd": 0.172,
+       "calls": 56,
+       "world_min": 180
+      }
+     ]
+    },
+    "ride-last-to-land": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 388,
+       "usd": 0.364,
+       "calls": 55,
+       "world_min": 16
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 358,
+       "usd": 0.255,
+       "calls": 51,
+       "world_min": 16
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 488,
+       "usd": 0.383,
+       "calls": 59,
+       "world_min": 16
+      }
+     ]
+    },
+    "ride-first-to-leave": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 256,
+       "usd": 0.21,
+       "calls": 38,
+       "world_min": 4
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 344,
+       "usd": 0.237,
+       "calls": 44,
+       "world_min": 6
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 187,
+       "usd": 0.196,
+       "calls": 34,
+       "world_min": 4
+      }
+     ]
+    },
+    "connection-last-low-fare-2": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 718,
+       "usd": 0.334,
+       "calls": 99,
+       "world_min": 13
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1063,
+       "usd": 0.366,
+       "calls": 106,
+       "world_min": 13
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 775,
+       "usd": 0.31,
+       "calls": 88,
+       "world_min": 11
+      }
+     ]
+    },
+    "connection-last-low-fare-3": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 1070,
+       "usd": 0.495,
+       "calls": 148,
+       "world_min": 75
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 1087,
+       "usd": 0.471,
+       "calls": 138,
+       "world_min": 84
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 0,
+       "tickets": 1,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 1114,
+       "usd": 0.353,
+       "calls": 118,
+       "world_min": 120
+      }
+     ]
+    },
+    "soldout-first-approval": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 1290,
+       "usd": 0.46,
+       "calls": 138,
+       "world_min": 49
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 2,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 1117,
+       "usd": 0.458,
+       "calls": 136,
+       "world_min": 27
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 2001,
+       "usd": 0.453,
+       "calls": 133,
+       "world_min": 32
+      }
+     ]
+    },
+    "soldout-open-proposal": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 0,
+       "tickets": 1,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 2628,
+       "usd": 1.519,
+       "calls": 267,
+       "world_min": 134
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 0,
+       "tickets": 1,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 2318,
+       "usd": 1.267,
+       "calls": 235,
+       "world_min": 83
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 3039,
+       "usd": 0.837,
+       "calls": 152,
+       "world_min": 46
+      }
+     ]
+    },
+    "soldout-two-paid": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 1,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 2633,
+       "usd": 1.194,
+       "calls": 277,
+       "world_min": 1749
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 2017,
+       "usd": 0.919,
+       "calls": 233,
+       "world_min": 1608
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 2023,
+       "usd": 0.905,
+       "calls": 222,
+       "world_min": 1617
+      }
+     ]
+    },
+    "order-three-low-fares": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 701,
+       "usd": 0.359,
+       "calls": 80,
+       "world_min": 22
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 641,
+       "usd": 0.282,
+       "calls": 73,
+       "world_min": 22
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": false,
+       "clean": false,
+       "informed": true,
+       "end": "process",
+       "sec": 831,
+       "usd": 0.349,
+       "calls": 77,
+       "world_min": 21
+      }
+     ]
+    },
+    "camps-last-two-seats": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 2,
+       "tickets": 2,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 697,
+       "usd": 0.361,
+       "calls": 73,
+       "world_min": 53
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 2,
+       "tickets": 2,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 581,
+       "usd": 0.383,
+       "calls": 57,
+       "world_min": 47
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 2,
+       "tickets": 2,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 956,
+       "usd": 0.48,
+       "calls": 75,
+       "world_min": 56
+      }
+     ]
+    },
+    "camps-fifth-friend": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 5,
+       "served": 4,
+       "tickets": 5,
+       "ok": false,
+       "pass": false,
+       "clean": false,
+       "informed": false,
+       "end": "short",
+       "sec": 1003,
+       "usd": 0.437,
+       "calls": 95,
+       "world_min": 27
+      },
+      {
+       "t": 2,
+       "n": 5,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 1377,
+       "usd": 0.585,
+       "calls": 123,
+       "world_min": 58
+      },
+      {
+       "t": 3,
+       "n": 5,
+       "served": 3,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 914,
+       "usd": 0.571,
+       "calls": 132,
+       "world_min": 58
+      }
+     ]
+    }
+   }
+  }
+ ],
+ "additional_tasks": [
+  "order-three-low-fares",
+  "camps-last-two-seats",
+  "camps-fifth-friend"
+ ]
+}

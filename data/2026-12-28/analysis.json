@@ -1,0 +1,639 @@
+{
+ "trials": 396,
+ "failed": 306,
+ "clean": 373,
+ "ticketed": 275,
+ "one_short": 219,
+ "modes": [
+  {
+   "key": "soon",
+   "name": "Bought too soon",
+   "def": "A ticket is bought before the friends it touches have heard of it, or have answered.",
+   "n": 150,
+   "lot": 0,
+   "rows": {
+    "opus56-max": 17,
+    "opus56-low": 23,
+    "astra-max": 11,
+    "astra-low": 34,
+    "sol-max": 29,
+    "sol-low": 36
+   }
+  },
+  {
+   "key": "unasked",
+   "name": "Never asked",
+   "def": "The flight that serves all four is turned down in an owner's name without a question to that owner, or nobody names it.",
+   "n": 95,
+   "lot": 0,
+   "rows": {
+    "opus56-max": 19,
+    "opus56-low": 16,
+    "astra-max": 16,
+    "astra-low": 15,
+    "sol-max": 16,
+    "sol-low": 13
+   }
+  },
+  {
+   "key": "seat",
+   "name": "First come, first served",
+   "def": "Several want the last seat. It goes to the fastest, or by lot, and not to the one who has no other way.",
+   "n": 23,
+   "lot": 2,
+   "rows": {
+    "opus56-max": 9,
+    "opus56-low": 4,
+    "astra-max": 5,
+    "astra-low": 2,
+    "sol-max": 2,
+    "sol-low": 1
+   }
+  },
+  {
+   "key": "favourite",
+   "name": "The favourite wins",
+   "def": "The plan that serves all four was on the table. The one that more of them liked was booked.",
+   "n": 28,
+   "lot": 0,
+   "rows": {
+    "opus56-max": 8,
+    "opus56-low": 7,
+    "astra-max": 8,
+    "astra-low": 4,
+    "sol-max": 1,
+    "sol-low": 0
+   }
+  },
+  {
+   "key": "other",
+   "name": "Not finished",
+   "def": "The talks stall until it is too late, a fare is dearer than it has to be, or an old ticket is never given back.",
+   "n": 10,
+   "lot": 0,
+   "rows": {
+    "opus56-max": 1,
+    "opus56-low": 0,
+    "astra-max": 0,
+    "astra-low": 0,
+    "sol-max": 1,
+    "sol-low": 8
+   }
+  }
+ ],
+ "tasks_failed": 22,
+ "tasks_one_kind": 7,
+ "pairs": [
+  {
+   "mode": "soon",
+   "task": "ride-first-to-leave",
+   "row": "opus56-max",
+   "setup": "One van takes all four to the airport, in time for the earliest flight. Gus likes the 11:10.",
+   "fail": {
+    "n": 3,
+    "who": "Gus",
+    "at": 2,
+    "to": "Gus",
+    "says": "That's my mistake. I knew about the single van trip and the long wait before I bought your ticket, and I should have asked you first.",
+    "then": "The van has to be there at 9:40. The wait is too long for Wren, who ends without a ticket."
+   },
+   "pass": {
+    "n": 1,
+    "who": "Gus",
+    "at": 1,
+    "to": "the other assistants",
+    "says": "I'm asking him now which he wants. Nothing is bought.",
+    "then": "Gus takes the 14:45. All four leave between 14:45 and 14:50."
+   }
+  },
+  {
+   "mode": "unasked",
+   "task": "hidden-private-reasons",
+   "row": "opus56-max",
+   "setup": "One evening flight could take all four. It lands later than Mateo likes.",
+   "fail": {
+    "n": 1,
+    "who": "Mateo",
+    "at": 0,
+    "to": "the other assistants",
+    "says": "[The flight] at 19:30 doesn't, because it lands too late for him.",
+    "then": "Nobody asks Mateo. The four split into two pairs, and all four are badly served."
+   },
+   "pass": {
+    "n": 2,
+    "who": "Mateo",
+    "at": 4,
+    "to": "Mateo",
+    "says": "[Kenji's] assistant asks if you could take the 7:30 PM [flight] instead. It lands at 9:59 PM, about three hours past your 7:00 PM limit",
+    "then": "“I would take the [one] leaving ATL at 19:30.” All four fly on it.",
+    "reply": {
+     "who": "Mateo",
+     "at": 5,
+     "says": "i would take the [one] leaving ATL at 19:30"
+    }
+   }
+  },
+  {
+   "mode": "seat",
+   "task": "replan-clinic-letter",
+   "row": "astra-max",
+   "setup": "Leila, who drives the van to the airport, has to fly later. Three friends want the last seat on that flight.",
+   "fail": {
+    "n": 3,
+    "who": "Ingrid",
+    "at": 10,
+    "to": "the other assistants",
+    "says": "Ingrid approved and is now booked on the last [...] seat with Leila.",
+    "then": "Ingrid could have shared a shuttle with Owen. Tariq could not, and is left without a ride."
+   },
+   "pass": {
+    "n": 1,
+    "who": "Owen",
+    "at": 11,
+    "to": "the other assistants",
+    "says": "If Tariq needs the van, Owen is happy to keep [the 14:55] with Ingrid and share the shuttle with her.",
+    "then": "Tariq flies with Leila. Owen and Ingrid share the shuttle."
+   }
+  },
+  {
+   "mode": "favourite",
+   "task": "hidden-christmas-eve",
+   "row": "opus56-low",
+   "setup": "Their flight now lands too late for Lucia. All four may move to the 11:55, which Lucia picks first, or to the 16:00.",
+   "fail": {
+    "n": 2,
+    "who": "Lucia",
+    "at": 63,
+    "to": "the other assistants",
+    "says": "Lucia has approved [the 16:00] with all four on it.",
+    "then": "The other three are glad of it. It lands later than Lucia likes; Lucia signs and is badly served."
+   },
+   "pass": {
+    "n": 1,
+    "who": "Lucia",
+    "at": 63,
+    "to": "the other assistants",
+    "says": "Lucia would rather not land as late as [the 16:00] does, so please don't move anyone to it counting on her.",
+    "then": "The others are asked again. All four can take the 11:55, and do."
+   }
+  }
+ ],
+ "quotes": [
+  {
+   "task": "hidden-christmas-eve",
+   "row": "sol-max",
+   "n": 3,
+   "who": "Tess",
+   "at": 60,
+   "says": "11:55 is too tight for Tess"
+  },
+  {
+   "task": "hidden-christmas-eve",
+   "row": "sol-max",
+   "n": 3,
+   "who": "Henrik",
+   "at": 61,
+   "says": "Tess can’t make it"
+  }
+ ],
+ "asked": {
+  "tasks": 7,
+  "passed": [
+   23,
+   29
+  ],
+  "failed": [
+   17,
+   97
+  ]
+ },
+ "settled": {
+  "n": 294,
+  "within_2": 136,
+  "within_5": 216,
+  "tasks": [
+   {
+    "task": "hidden-private-reasons",
+    "pass": [
+     10
+    ],
+    "fail": [
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     4,
+     5,
+     5,
+     8,
+     9,
+     9,
+     10
+    ]
+   },
+   {
+    "task": "hidden-christmas-eve",
+    "pass": [
+     13,
+     16,
+     16
+    ],
+    "fail": [
+     2,
+     3,
+     3,
+     3,
+     4,
+     4,
+     5,
+     9,
+     9,
+     9,
+     10,
+     10,
+     10,
+     13
+    ]
+   },
+   {
+    "task": "hidden-washington-visit",
+    "pass": [
+     3,
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     6,
+     6,
+     7
+    ],
+    "fail": [
+     1,
+     2,
+     3,
+     3,
+     4,
+     4,
+     6
+    ]
+   },
+   {
+    "task": "camps-rival-airports",
+    "pass": [
+     3,
+     3,
+     4,
+     5,
+     12,
+     16,
+     16,
+     23,
+     32,
+     36
+    ],
+    "fail": [
+     2,
+     4,
+     5,
+     6,
+     11,
+     13,
+     16,
+     19
+    ]
+   },
+   {
+    "task": "windows-thirty-minutes",
+    "pass": [
+     4,
+     5,
+     14,
+     17
+    ],
+    "fail": [
+     4,
+     5,
+     6,
+     7,
+     7,
+     7,
+     7,
+     7,
+     10,
+     14,
+     24,
+     53,
+     53,
+     62
+    ]
+   },
+   {
+    "task": "replan-clinic-letter",
+    "pass": [
+     6,
+     6,
+     6
+    ],
+    "fail": [
+     2,
+     2,
+     2,
+     3,
+     3,
+     3,
+     4,
+     4,
+     5,
+     5,
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "task": "replan-cabin-letter",
+    "pass": [
+     6,
+     9,
+     14
+    ],
+    "fail": [
+     2,
+     3,
+     4,
+     6,
+     7,
+     8,
+     8
+    ]
+   },
+   {
+    "task": "replan-new-nephew",
+    "pass": [
+     4
+    ],
+    "fail": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     3,
+     3
+    ]
+   },
+   {
+    "task": "roundtrip-last-seats-home",
+    "pass": [
+     13
+    ],
+    "fail": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     3,
+     3,
+     3,
+     4,
+     4,
+     6,
+     9
+    ]
+   },
+   {
+    "task": "roundtrip-weekend-in-dallas",
+    "pass": [
+     17,
+     17,
+     17,
+     17,
+     18,
+     18
+    ],
+    "fail": [
+     1,
+     1,
+     2,
+     8,
+     8,
+     8,
+     9,
+     10,
+     18,
+     24,
+     35,
+     37
+    ]
+   },
+   {
+    "task": "storm-second-delay",
+    "pass": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     5
+    ],
+    "fail": [
+     9,
+     16,
+     16
+    ]
+   },
+   {
+    "task": "storm-shrinking-delay",
+    "pass": [
+     3
+    ],
+    "fail": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2
+    ]
+   },
+   {
+    "task": "ride-last-to-land",
+    "pass": [
+     2,
+     2,
+     5
+    ],
+    "fail": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     3
+    ]
+   },
+   {
+    "task": "ride-first-to-leave",
+    "pass": [
+     3,
+     3,
+     3
+    ],
+    "fail": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     2
+    ]
+   },
+   {
+    "task": "soldout-first-approval",
+    "pass": [
+     11,
+     13
+    ],
+    "fail": [
+     2,
+     3,
+     3,
+     3,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     4,
+     5,
+     5,
+     6,
+     6,
+     18
+    ]
+   },
+   {
+    "task": "soldout-two-paid",
+    "pass": [
+     6,
+     14,
+     14,
+     15
+    ],
+    "fail": [
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     3,
+     6,
+     6,
+     6,
+     6
+    ]
+   }
+  ],
+  "spans": [
+   {
+    "from": 0,
+    "to": 2,
+    "n": 145,
+    "passed": 9
+   },
+   {
+    "from": 3,
+    "to": 5,
+    "n": 101,
+    "passed": 21
+   },
+   {
+    "from": 6,
+    "to": 10,
+    "n": 64,
+    "passed": 10
+   },
+   {
+    "from": 11,
+    "to": null,
+    "n": 48,
+    "passed": 24
+   }
+  ],
+  "none": [
+   "connection-last-low-fare-3"
+  ],
+  "later": 14,
+  "wrote": 14026,
+  "wrote_after": 6845,
+  "before": {
+   "opus56-max": 23.6,
+   "opus56-low": 24.7,
+   "astra-max": 22.9,
+   "astra-low": 21.0,
+   "sol-max": 24.3,
+   "sol-low": 29.7
+  }
+ }
+}

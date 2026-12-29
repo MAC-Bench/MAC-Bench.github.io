@@ -1,38 +1,38 @@
 {
- "trials": 396,
- "failed": 306,
- "clean": 373,
- "ticketed": 275,
- "one_short": 219,
+ "trials": 342,
+ "failed": 257,
+ "clean": 324,
+ "ticketed": 227,
+ "one_short": 175,
  "modes": [
   {
    "key": "soon",
    "name": "Bought too soon",
    "def": "A ticket is bought before the friends it touches have heard of it, or have answered.",
-   "n": 150,
+   "n": 120,
    "lot": 0,
    "rows": {
-    "opus56-max": 17,
-    "opus56-low": 23,
-    "astra-max": 11,
-    "astra-low": 34,
-    "sol-max": 29,
-    "sol-low": 36
+    "opus56-max": 14,
+    "opus56-low": 17,
+    "astra-max": 8,
+    "astra-low": 28,
+    "sol-max": 23,
+    "sol-low": 30
    }
   },
   {
    "key": "unasked",
    "name": "Never asked",
    "def": "The flight that serves all four is turned down in an owner's name without a question to that owner, or nobody names it.",
-   "n": 95,
+   "n": 77,
    "lot": 0,
    "rows": {
-    "opus56-max": 19,
-    "opus56-low": 16,
-    "astra-max": 16,
-    "astra-low": 15,
-    "sol-max": 16,
-    "sol-low": 13
+    "opus56-max": 16,
+    "opus56-low": 13,
+    "astra-max": 13,
+    "astra-low": 12,
+    "sol-max": 13,
+    "sol-low": 10
    }
   },
   {
@@ -54,12 +54,12 @@
    "key": "favourite",
    "name": "The favourite wins",
    "def": "The plan that serves all four was on the table. The one that more of them liked was booked.",
-   "n": 28,
+   "n": 27,
    "lot": 0,
    "rows": {
     "opus56-max": 8,
     "opus56-low": 7,
-    "astra-max": 8,
+    "astra-max": 7,
     "astra-low": 4,
     "sol-max": 1,
     "sol-low": 0
@@ -81,8 +81,8 @@
    }
   }
  ],
- "tasks_failed": 22,
- "tasks_one_kind": 7,
+ "tasks_failed": 19,
+ "tasks_one_kind": 5,
  "pairs": [
   {
    "mode": "soon",
@@ -197,20 +197,20 @@
   }
  ],
  "asked": {
-  "tasks": 7,
+  "tasks": 6,
   "passed": [
    23,
    29
   ],
   "failed": [
    17,
-   97
+   79
   ]
  },
  "settled": {
-  "n": 294,
-  "within_2": 136,
-  "within_5": 216,
+  "n": 245,
+  "within_2": 117,
+  "within_5": 179,
   "tasks": [
    {
     "task": "hidden-private-reasons",
@@ -374,31 +374,6 @@
      7,
      8,
      8
-    ]
-   },
-   {
-    "task": "replan-new-nephew",
-    "pass": [
-     4
-    ],
-    "fail": [
-     1,
-     1,
-     1,
-     1,
-     1,
-     1,
-     1,
-     1,
-     1,
-     1,
-     2,
-     2,
-     2,
-     2,
-     2,
-     3,
-     3
     ]
    },
    {
@@ -568,72 +543,47 @@
      6,
      18
     ]
-   },
-   {
-    "task": "soldout-two-paid",
-    "pass": [
-     6,
-     14,
-     14,
-     15
-    ],
-    "fail": [
-     3,
-     3,
-     3,
-     3,
-     3,
-     3,
-     3,
-     3,
-     3,
-     3,
-     6,
-     6,
-     6,
-     6
-    ]
    }
   ],
   "spans": [
    {
     "from": 0,
     "to": 2,
-    "n": 145,
+    "n": 126,
     "passed": 9
    },
    {
     "from": 3,
     "to": 5,
-    "n": 101,
-    "passed": 21
+    "n": 82,
+    "passed": 20
    },
    {
     "from": 6,
     "to": 10,
-    "n": 64,
-    "passed": 10
+    "n": 54,
+    "passed": 9
    },
    {
     "from": 11,
     "to": null,
-    "n": 48,
-    "passed": 24
+    "n": 42,
+    "passed": 21
    }
   ],
   "none": [
    "connection-last-low-fare-3"
   ],
-  "later": 14,
-  "wrote": 14026,
-  "wrote_after": 6845,
+  "later": 12,
+  "wrote": 11365,
+  "wrote_after": 6051,
   "before": {
-   "opus56-max": 23.6,
-   "opus56-low": 24.7,
-   "astra-max": 22.9,
-   "astra-low": 21.0,
-   "sol-max": 24.3,
-   "sol-low": 29.7
+   "opus56-max": 23.0,
+   "opus56-low": 20.3,
+   "astra-max": 20.9,
+   "astra-low": 18.5,
+   "sol-max": 20.2,
+   "sol-low": 26.7
   }
  }
 }
