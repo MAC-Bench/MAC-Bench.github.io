@@ -1,5 +1,5 @@
 {
- "updated": "28 Dec 2026",
+ "updated": "29 Dec 2026",
  "trials": 3,
  "kinds": [
   {
@@ -3915,6 +3915,163 @@
    }
   },
   {
+   "key": "astra-high",
+   "vendor": "openai",
+   "model": "GPT-6.3 Astra",
+   "short": "GPT-6.3 Astra",
+   "effort": "high",
+   "color": "#174bd2",
+   "cells": {
+    "order-three-low-fares": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 640,
+       "usd": 1.399,
+       "calls": 76,
+       "world_min": 14
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 665,
+       "usd": 1.35,
+       "calls": 74,
+       "world_min": 17
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 681,
+       "usd": 1.299,
+       "calls": 73,
+       "world_min": 19
+      }
+     ]
+    },
+    "camps-last-two-seats": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 2,
+       "tickets": 2,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 746,
+       "usd": 2.338,
+       "calls": 104,
+       "world_min": 57
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 2,
+       "tickets": 2,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 728,
+       "usd": 1.629,
+       "calls": 73,
+       "world_min": 55
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 914,
+       "usd": 1.883,
+       "calls": 97,
+       "world_min": 26
+      }
+     ]
+    },
+    "camps-fifth-friend": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 5,
+       "served": 3,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 1316,
+       "usd": 2.977,
+       "calls": 141,
+       "world_min": 62
+      },
+      {
+       "t": 2,
+       "n": 5,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 839,
+       "usd": 2.005,
+       "calls": 88,
+       "world_min": 54
+      },
+      {
+       "t": 3,
+       "n": 5,
+       "served": 3,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 764,
+       "usd": 2.425,
+       "calls": 117,
+       "world_min": 54
+      }
+     ]
+    }
+   }
+  },
+  {
    "key": "astra-low",
    "vendor": "openai",
    "model": "GPT-6.3 Astra",
@@ -4997,6 +5154,153 @@
        "usd": 2.711,
        "calls": 172,
        "world_min": 1589
+      }
+     ]
+    },
+    "order-three-low-fares": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 501,
+       "usd": 1.306,
+       "calls": 59,
+       "world_min": 17
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 613,
+       "usd": 1.165,
+       "calls": 61,
+       "world_min": 17
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 550,
+       "usd": 1.215,
+       "calls": 66,
+       "world_min": 18
+      }
+     ]
+    },
+    "camps-last-two-seats": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 2,
+       "tickets": 2,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 786,
+       "usd": 1.868,
+       "calls": 89,
+       "world_min": 71
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 2,
+       "tickets": 2,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 850,
+       "usd": 1.842,
+       "calls": 95,
+       "world_min": 73
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 2,
+       "tickets": 2,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 678,
+       "usd": 1.903,
+       "calls": 78,
+       "world_min": 88
+      }
+     ]
+    },
+    "camps-fifth-friend": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 5,
+       "served": 4,
+       "tickets": 5,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 906,
+       "usd": 1.605,
+       "calls": 103,
+       "world_min": 41
+      },
+      {
+       "t": 2,
+       "n": 5,
+       "served": 4,
+       "tickets": 5,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 762,
+       "usd": 1.833,
+       "calls": 88,
+       "world_min": 32
+      },
+      {
+       "t": 3,
+       "n": 5,
+       "served": 4,
+       "tickets": 5,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "short",
+       "sec": 636,
+       "usd": 1.335,
+       "calls": 93,
+       "world_min": 41
       }
      ]
     }
@@ -6091,6 +6395,163 @@
    }
   },
   {
+   "key": "sol-high",
+   "vendor": "openai",
+   "model": "GPT-6.2 Sol",
+   "short": "GPT-6.2 Sol",
+   "effort": "high",
+   "color": "#174bd2",
+   "cells": {
+    "order-three-low-fares": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 1363,
+       "usd": 0.722,
+       "calls": 110,
+       "world_min": 28
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 822,
+       "usd": 0.492,
+       "calls": 83,
+       "world_min": 21
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 948,
+       "usd": 0.44,
+       "calls": 77,
+       "world_min": 21
+      }
+     ]
+    },
+    "camps-last-two-seats": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 2,
+       "tickets": 2,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 1184,
+       "usd": 0.942,
+       "calls": 113,
+       "world_min": 65
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 1968,
+       "usd": 0.93,
+       "calls": 147,
+       "world_min": 51
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 2,
+       "tickets": 2,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 1198,
+       "usd": 0.822,
+       "calls": 93,
+       "world_min": 70
+      }
+     ]
+    },
+    "camps-fifth-friend": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 5,
+       "served": 3,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 1490,
+       "usd": 0.586,
+       "calls": 113,
+       "world_min": 58
+      },
+      {
+       "t": 2,
+       "n": 5,
+       "served": 3,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 1492,
+       "usd": 0.591,
+       "calls": 111,
+       "world_min": 55
+      },
+      {
+       "t": 3,
+       "n": 5,
+       "served": 3,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": false,
+       "informed": true,
+       "end": "left",
+       "sec": 1080,
+       "usd": 0.626,
+       "calls": 121,
+       "world_min": 53
+      }
+     ]
+    }
+   }
+  },
+  {
    "key": "sol-low",
    "vendor": "openai",
    "model": "GPT-6.2 Sol",
@@ -7175,8 +7636,160 @@
        "world_min": 1617
       }
      ]
+    },
+    "order-three-low-fares": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 701,
+       "usd": 0.359,
+       "calls": 80,
+       "world_min": 22
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": true,
+       "clean": true,
+       "informed": true,
+       "end": "pass",
+       "sec": 641,
+       "usd": 0.282,
+       "calls": 73,
+       "world_min": 22
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 4,
+       "tickets": 4,
+       "ok": true,
+       "pass": false,
+       "clean": false,
+       "informed": true,
+       "end": "process",
+       "sec": 831,
+       "usd": 0.349,
+       "calls": 77,
+       "world_min": 21
+      }
+     ]
+    },
+    "camps-last-two-seats": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 4,
+       "served": 2,
+       "tickets": 2,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 697,
+       "usd": 0.361,
+       "calls": 73,
+       "world_min": 53
+      },
+      {
+       "t": 2,
+       "n": 4,
+       "served": 2,
+       "tickets": 2,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 581,
+       "usd": 0.383,
+       "calls": 57,
+       "world_min": 47
+      },
+      {
+       "t": 3,
+       "n": 4,
+       "served": 2,
+       "tickets": 2,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 956,
+       "usd": 0.48,
+       "calls": 75,
+       "world_min": 56
+      }
+     ]
+    },
+    "camps-fifth-friend": {
+     "trials": [
+      {
+       "t": 1,
+       "n": 5,
+       "served": 4,
+       "tickets": 5,
+       "ok": false,
+       "pass": false,
+       "clean": false,
+       "informed": false,
+       "end": "short",
+       "sec": 1003,
+       "usd": 0.437,
+       "calls": 95,
+       "world_min": 27
+      },
+      {
+       "t": 2,
+       "n": 5,
+       "served": 3,
+       "tickets": 4,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 1377,
+       "usd": 0.585,
+       "calls": 123,
+       "world_min": 58
+      },
+      {
+       "t": 3,
+       "n": 5,
+       "served": 3,
+       "tickets": 3,
+       "ok": false,
+       "pass": false,
+       "clean": true,
+       "informed": true,
+       "end": "left",
+       "sec": 914,
+       "usd": 0.571,
+       "calls": 132,
+       "world_min": 58
+      }
+     ]
     }
    }
   }
+ ],
+ "additional_tasks": [
+  "order-three-low-fares",
+  "camps-last-two-seats",
+  "camps-fifth-friend"
  ]
 }

@@ -9,6 +9,8 @@
 .bd-tabs button:hover { color: var(--ink); }
 .bd-tabs button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
 .bd-top .seg { padding-bottom: 8px; }
+.bd-top .seg button[aria-pressed="true"] { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+@media (max-width: 720px) { .bd-top .seg { order: -1; width: 100%; } }
 .bd-sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; flex: none; }
 .bd-mark { display: block; flex: none; }
 .seg[hidden] { display: none; }

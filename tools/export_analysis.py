@@ -17,7 +17,7 @@ show each of the four once in a trial that failed and once in one that passed. T
     ends.json     whom each trial left short
 
 <trials.json> is the list of trials that tools/export_leaderboard.py reads. Before anything is written the tool checks that
-the evidence covers the trials of data/leaderboard.json and agrees with it on every pass, that every failed trial is filed
+the evidence covers the original shared tasks in data/leaderboard.json and agrees with it on every pass, that every failed trial is filed
 once, and that every quote of the source stands in the named assistant's message of the named trial, at the named minute.
 What a quote leaves out or puts in other words is in square brackets; the pieces between them have to stand in that order.
 
@@ -67,9 +67,17 @@ def stands(folder: str, quote: dict, person: bool = False) -> bool:
     return False
 
 
+def original_rows(board: dict) -> list[dict]:
+    """Rows that played at least one task in the original comparison."""
+    extra = set(board.get("additional_tasks", []))
+    return [row for row in board["rows"] if row["cells"].keys() - extra]
+
+
 def shared(board: dict) -> list[str]:
-    """The tasks that every row has played, as the board lists them. The figures, the totals and the analysis count these."""
-    return [task for kind in board["kinds"] for task in kind["tasks"] if all(task in row["cells"] for row in board["rows"])]
+    """Only the original comparison has a review of each failure."""
+    rows = original_rows(board)
+    return [task for kind in board["kinds"] for task in kind["tasks"]
+            if task not in board.get("additional_tasks", []) and rows and all(task in row["cells"] for row in rows)]
 
 
 def outcomes(board: dict, only: list[str] | None = None) -> dict:
@@ -91,10 +99,12 @@ def main() -> None:
     ap.add_argument("--trials", type=Path)
     args = ap.parse_args()
     board = load(HERE / "data" / "leaderboard.json")
+    board["rows"] = original_rows(board)
+    reviewed = shared(board)
     if args.outcomes_only:
         if args.evidence or args.trials:
             ap.error("--outcomes-only takes no evidence or trials")
-        summary = outcomes(board, shared(board))
+        summary = outcomes(board, reviewed)
         (HERE / "data" / "analysis.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
         print(f"data/analysis.json: {summary['failed']} of {summary['trials']} trials failed")
         return
@@ -104,7 +114,7 @@ def main() -> None:
     codes, settle, asked, ends = (load(args.evidence / f"{name}.json") for name in ("codes", "settle", "asked", "ends"))
 
     of = lambda trial: (trial["row"], trial["task"], trial["n"])
-    trials = {(row["key"], task, trial["t"]): trial for row in board["rows"] for task, cell in row["cells"].items() if task in shared(board) for trial in cell["trials"]}
+    trials = {(row["key"], task, trial["t"]): trial for row in board["rows"] for task, cell in row["cells"].items() if task in reviewed for trial in cell["trials"]}
     failed = {key for key, trial in trials.items() if not trial["pass"]}
     assert Counter(map(of, codes)) == Counter(failed), "every failed trial is filed once, and no other"
     assert {of(t): t["passed"] for t in settle} == {key: trial["pass"] for key, trial in trials.items()}, "the evidence and the board agree on every trial"
@@ -124,7 +134,7 @@ def main() -> None:
 
     modes = [{**mode, "n": sum(t["mode"] == mode["key"] for t in codes), "lot": sum(t["mode"] == mode["key"] and t["by_lot"] for t in codes),
               "rows": {row["key"]: sum(t["mode"] == mode["key"] and t["row"] == row["key"] for t in codes) for row in board["rows"]}} for mode in source["modes"]]
-    kinds = {task: {t["mode"] for t in codes if t["task"] == task} for task in shared(board)}
+    kinds = {task: {t["mode"] for t in codes if t["task"] == task} for task in reviewed}
     after = lambda task, passed: sorted(t["after"] for t in settle if t["passed"] is passed and t["after"] is not None and task in (None, t["task"]))
     late = after(None, False)
     # The tasks with both endings, as the board lists them

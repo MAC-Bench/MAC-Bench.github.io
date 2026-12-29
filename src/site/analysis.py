@@ -142,6 +142,7 @@ def outcome_summary(data: dict) -> str:
 
 
 def analysis(data: dict, board: dict) -> str:
+    board = {**board, "rows": [row for row in board["rows"] if row["key"] in data["modes"][0]["rows"]]}
     modes = {mode["key"]: mode for mode in data["modes"]}
     assert list(modes) == [*DRAWN, "other"], "every way to fail has its drawing, in one order, and what is left over comes last"
     timed, asked, quotes = data["settled"], data["asked"], [quote["says"].replace("'", "\u2019") for quote in data["quotes"]]
@@ -158,7 +159,7 @@ def analysis(data: dict, board: dict) -> str:
       <h2>Analysis</h2>
       <p class="standfirst">Each assistant looks after its own owner. What goes missing is what that owner\u2019s ticket does to
         the other three.</p>
-      <p>All {data["failed"]} failed trials were read, and each is filed under the first step that went wrong.</p>
+      <p>We reviewed all {data["failed"]} failed trials on the original 22 tasks and filed each under the first step that went wrong.</p>
       <dl class="mt-sum an-sum">
         <div><dt>Tickets for all four</dt><dd><b>{data["ticketed"]} of {data["failed"]}</b>failed trials: booking is not the trouble</dd></div>
         <div><dt>One person short</dt><dd><b>{data["one_short"]} of {data["failed"]}</b>failed trials: the other three are well served</dd></div>

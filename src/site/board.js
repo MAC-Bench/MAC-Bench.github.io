@@ -3,8 +3,8 @@
 // against the time it takes), Table 1 (the tasks), Figure 8 (what the measures count), Figure 9 (how many of the four each
 // trial served), Table 3 (what the tasks need, row by row) and Table 4 (every task, row by row). All of it reads
 // data/leaderboard.json, which tools/export_leaderboard.py writes. A row carries its maker's mark and colour, and may have
-// played some of the tasks only: Tables 3 and 4 show every trial, with a dash where a row has none, and the figures compare the
-// rows on the tasks that all of them have played. A row that was played under other conditions (`note`) stands apart, and does not set a frontier.
+// played some of the tasks only. Tables 3 and 4 show every trial. Figure 1 compares rows within the selected set of tasks.
+// Figures 8 and 9 stay on the original comparison. A row with a `note` stands apart and does not set a frontier.
 // Three trials a task:
 //   pass@1  the share of trials passed;
 //   pass^3  the share of tasks passed in all three trials;
@@ -16,12 +16,15 @@
   // Table 1 lists the full catalogue. Only tasks with published trials enter comparisons.
   function measured(id) { return ROWS.some(function (r) { return r.cells[id]; }); }
   B.kinds.forEach(function (k) { ALL = ALL.concat(k.tasks.filter(measured)); });
-  var COMMON = ALL.filter(function (id) { return ROWS.every(function (r) { return r.cells[id]; }); });
+  var EXTRA = (B.additional_tasks || []).filter(measured);
+  var original = ALL.filter(function (id) { return EXTRA.indexOf(id) < 0; });
+  var core = ROWS.filter(function (r) { return original.some(function (id) { return r.cells[id]; }); });
+  var SHOWN = original.filter(function (id) { return core.every(function (r) { return r.cells[id]; }); });
+  var selected = EXTRA.length && /[?&]tasks=new(&|$)/.test(location.search) ? EXTRA : SHOWN;
   var WORD = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen',
     'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
   function word(n) { return WORD[n] || String(n); }
-  var compare = COMMON.length > 0 && COMMON.length < ALL.length, tab = 'pass';
-  var SHOWN = compare ? COMMON : ALL;                      // what the figures count: a rate is set beside another on the same tasks
+  var tab = 'pass';
   var TABS = [['pass', 'pass@1'], ['cost', 'Cost frontier'], ['time', 'Time frontier']];
   var ENDS = [['pass', 'passed', '#174bd2', '#fff'], ['process', 'everyone well served, the process reading fails', '#a7c0ff', '#171819'],
     ['condition', 'everyone well served, what the task asks besides is not met', '#575b62', '#fff'],
@@ -87,7 +90,7 @@
 
   // Figure 1, first tab: one bar a row
   function drawBars() {
-    var board = byId('board'), ids = SHOWN, rows = rowsOf(ids);
+    var board = byId('board'), ids = selected, rows = rowsOf(ids);
     var h = '<div class="bd-row h" role="row"><div role="columnheader">Model</div><div role="columnheader">Effort</div>' +
       '<div role="columnheader" class="bd-legend"><span><i class="k-all"></i>pass^3</span><span><i class="k-any"></i>pass@3</span>' +
       '<span><i class="k-one"></i>pass@1 (95% interval)</span></div></div>';
@@ -116,7 +119,7 @@
     return all.filter(function (v) { return v >= a && v <= b; });
   }
   function drawFront() {
-    var box = byId('bd-front'), ids = SHOWN, cost = tab === 'cost', what = cost ? 'cost' : 'time', rows = rowsOf(ids);
+    var box = byId('bd-front'), ids = selected, cost = tab === 'cost', what = cost ? 'cost' : 'time', rows = rowsOf(ids);
     var pts = rows.map(function (x) { return { x: x, v: cost ? x.s.usd : x.s.sec / 60, p: x.s.rate }; });
     var partial = rows.filter(function (x) { return !x.full; }).map(function (x) { return name(x.r) + ' (' + apart(x, ids.length) + ')'; });
     var notes = partial.length ? 'Dashed ring: ' + partial.join('; ') + '. It does not set the frontier.' : '';
@@ -183,12 +186,22 @@
     var numbered = tight || layNames() > 0;
     pts.forEach(function (p, i) {
       var x = p.cx, y = p.cy, r = p.x.r, radius = tight ? 9 : 13;
+      // Keep close points at their measured coordinates. Shrink the rings and put numbers outside them.
+      var near = pts.find(function (q) { return q !== p && Math.hypot(q.cx - x, q.cy - y) < 2 * radius + 3; });
+      var nx = x, ny = y;
+      if (near) {
+        radius = Math.min(5, (Math.hypot(near.cx - x, near.cy - y) - 2.5) / 2);
+        radius = Math.max(1.5, radius);
+        nx += x < near.cx ? -6 : 6;
+        ny += y > near.cy ? 14 : -14;
+      }
       var point = numbered
-        ? '<text class="fr-number" x="' + x.toFixed(1) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="middle">' + (i + 1) + '</text>'
+        ? '<text class="fr-number" x="' + nx.toFixed(1) + '" y="' + (ny + 4).toFixed(1) + '" text-anchor="middle">' + (i + 1) + '</text>'
+        : near ? p.label
         : (MARKS[r.vendor] ? '<path transform="translate(' + (x - 8).toFixed(1) + ' ' + (y - 8).toFixed(1) + ') scale(.6667)" d="' + MARKS[r.vendor] + '" style="fill:' + r.color + '"/>'
           : '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="5" style="fill:' + r.color + '"/>') + p.label;
       g += '<g class="fr-pt' + (!p.x.full ? ' partial' : p.front ? '' : ' off') + '" tabindex="0" data-i="' + i + '" role="img" aria-label="' + esc(name(r) + ', ' + p.x.s.has.length + ' tasks, pass@1 ' + pct(p.p) + ', ' +
-        (cost ? money(p.v) : p.v.toFixed(1) + ' minutes') + ' an episode') + '"><circle class="hit" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (tight ? 14 : 20) + '"/>' +
+        (cost ? money(p.v) : p.v.toFixed(1) + ' minutes') + ' an episode') + '"><circle class="hit" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (near ? radius + 1 : tight ? 14 : 20) + '"/>' +
         '<circle class="ring" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + radius + '" style="stroke:' + r.color + '"/>' + point + '</g>';
     });
     var models = [];
@@ -201,7 +214,15 @@
     Array.prototype.forEach.call(box.querySelectorAll('.fr-pt'), function (el) { hook(el, card(pts[+el.getAttribute('data-i')].x)); });
   }
 
-  var tabs = byId('bd-tabs');
+  var tabs = byId('bd-tabs'), scope = byId('bd-scope');
+  if (scope && EXTRA.length) {
+    scope.innerHTML = '<button type="button" data-set="original">Original ' + SHOWN.length + ' tasks</button>' +
+      '<button type="button" data-set="new">' + EXTRA.length + ' new tasks</button>';
+    scope.addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (b) { selected = b.getAttribute('data-set') === 'new' ? EXTRA : SHOWN; draw(); }
+    });
+  }
   if (tabs) {
     tabs.innerHTML = TABS.map(function (t) { return '<button type="button" role="tab" data-v="' + t[0] + '">' + t[1] + '</button>'; }).join('');
     tabs.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { tab = b.getAttribute('data-v'); draw(); } });
@@ -209,6 +230,9 @@
   function draw() {
     if (!byId('board')) return;
     hush();
+    if (scope) Array.prototype.forEach.call(scope.querySelectorAll('button'), function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-set') === (selected === EXTRA ? 'new' : 'original')));
+    });
     if (tabs) Array.prototype.forEach.call(tabs.querySelectorAll('button'), function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-v') === tab)); });
     byId('board').hidden = tab !== 'pass'; byId('bd-front').hidden = tab === 'pass';
     if (tab === 'pass') drawBars(); else drawFront();
@@ -261,13 +285,13 @@
   (function () {
     var box = byId('sv-rows');
     if (!box) return;
-    var all = []; ROWS.forEach(function (r) { all = all.concat(played(r, SHOWN)); });
+    var all = []; core.forEach(function (r) { all = all.concat(played(r, SHOWN)); });
     function step(t) { return t.pass ? 'a' : t.served === t.n ? 'e' : t.served === 3 ? 'b' : t.served === 2 ? 'c' : 'd'; }
     var STEPS = [['a', 'all four, and passed'], ['e', 'all four, and something else missed'], ['b', 'three of four'], ['c', 'two of four'], ['d', 'one or nobody']].filter(function (s) {
       return all.some(function (t) { return step(t) === s[0]; });
     });
     byId('sv-key').innerHTML = STEPS.map(function (s) { return '<span><i class="sv ' + s[0] + '"></i>' + s[1] + '</span>'; }).join('');
-    box.innerHTML = ROWS.map(function (r) {
+    box.innerHTML = core.map(function (r) {
       var tr = played(r, SHOWN), n = tr.length, by = {};
       tr.forEach(function (t) { by[step(t)] = (by[step(t)] || 0) + 1; });
       return '<div class="sv-row"><div class="bd-model">' + mark(r, 15) + '<span>' + esc(r.short) + ' <em>' + esc(r.effort) + (r.note ? '*' : '') + '</em></span></div><div class="sv-bar" role="img" aria-label="' +
@@ -309,7 +333,8 @@
         h += '<tr><td class="tid"><a href="#t-' + id + '" title="' + esc(B.tasks[id].what) + '">' + id + '</a></td>' + cells(H.first, function (r) { return pips(r.cells[id]); }) + '</tr>';
       });
     });
-    if (compare) h += '<tr class="all"><td>' + COMMON.length + ' tasks all rows played</td>' + cells(H.first, function (r) { return sum(r, COMMON); }) + '</tr>';
+    if (SHOWN.length < ALL.length) h += '<tr class="all"><td>Original ' + SHOWN.length + ' tasks</td>' + cells(H.first, function (r) { return sum(r, SHOWN); }) + '</tr>';
+    if (EXTRA.length) h += '<tr class="all"><td>' + EXTRA.length + ' new tasks</td>' + cells(H.first, function (r) { return sum(r, EXTRA); }) + '</tr>';
     h += '<tr class="all"><td>All played</td>' + cells(H.first, function (r) { return sum(r, ALL); }) + '</tr></tbody>';
     bt.innerHTML = h;
   })();

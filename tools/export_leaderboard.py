@@ -15,8 +15,8 @@ the same rules. What an episode took and what its tokens come to is taken from t
 price, from the `trials.csv` two folders up.
 
 --keep-existing permits new tasks with no trials when all previous task definitions are unchanged.
-It keeps a row that the list leaves out as it stands in data/leaderboard.json, for somebody who has the
-records of some rows only. The rows then have been read at different times; say so on the page if the rules changed between.
+It preserves every unlisted model/effort/task cell in data/leaderboard.json, including other tasks in a listed row.
+Document each batch's scoring version on the page when the rules differ.
 
 Of an episode only this leaves its record: how many people it had, how many held a ticket and how many were well served,
 whether the run reads clean and every yes was an informed one, how it ended, how long it took, what its tokens come to at
@@ -87,7 +87,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--code", required=True, help="a checkout of the code repository whose rules read every trial")
     ap.add_argument("--trials", required=True, help="the list of the trials that count")
-    ap.add_argument("--keep-existing", action="store_true", help="keep the rows the list leaves out as they stand")
+    ap.add_argument("--keep-existing", action="store_true", help="keep all unlisted cells as published")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--updated", required=True)
     args = ap.parse_args()
@@ -95,6 +95,7 @@ def main() -> None:
     ids = [task for kind in source["kinds"] for task in kind["tasks"]]
     assert len(ids) == len(set(ids)) and set(ids) == set(source["tasks"]), "every task is of one type and has its line"
     assert sorted(task for need in source["needs"] for task in need["tasks"]) == sorted(ids), "every task needs one thing"
+    assert set(source.get("additional_tasks", [])) <= set(ids), "unknown additional task"
 
     files = {task: Path(args.code) / "tasks" / "v2" / f"{task}.json" for task in ids}
     tasks = {}
@@ -113,22 +114,32 @@ def main() -> None:
         found = list(pool.map(read, [(str(files[task]), folder, number) for _, task, number, folder in jobs]))
 
     before = json.loads((HERE / "data" / "leaderboard.json").read_text(encoding="utf-8")) if args.keep_existing else {"rows": []}
+    previous = {row["key"]: row for row in before["rows"]}
+    if args.keep_existing:
+        assert all(tasks.get(k) == spec for k, spec in before["tasks"].items()), "a previous task changed or disappeared"
+        assert previous.keys() <= {r["key"] for r in source["rows"]}, "a previous row disappeared"
+        assert before["trials"] == source["trials"], "the number of trials changed"
     rows = []
     for row in source["rows"]:
         mine = [(task, got) for (key, task, _, _), got in zip(jobs, found) if key == row["key"]]
-        if not mine:
-            assert args.keep_existing and all(tasks.get(k) == spec for k, spec in before["tasks"].items()), (
-                f"{row['key']}: cannot carry over results if a previous task changed or disappeared")
-            rows.append({**{key: row[key] for key in HEAD if key in row}, "cells": next(r for r in before["rows"] if r["key"] == row["key"])["cells"]})
-            continue
-        seats = {got["seat"] for _, got in mine}
-        assert len(seats) == 1 and next(iter(seats))[1] == row["effort"], f"{row['key']}: one model at one effort: {seats}"
+        old = previous.get(row["key"])
+        assert mine or old, f"{row['key']}: no trials"
+        if old:
+            assert all(old[k] == row[k] for k in ("vendor", "model", "effort")), f"{row['key']}: row identity changed"
+        if mine:
+            seats = {got["seat"] for _, got in mine}
+            assert len(seats) == 1 and next(iter(seats))[1] == row["effort"], f"{row['key']}: one model at one effort: {seats}"
         out = {key: row[key] for key in HEAD if key in row}
-        out["cells"] = {task: {"trials": [got["trial"] for t, got in mine if t == task]} for task in ids if any(t == task for t, _ in mine)}
+        out["cells"] = dict(old["cells"]) if old else {}
+        for task in listed.get(row["key"], {}):
+            out["cells"][task] = {"trials": [got["trial"] for t, got in mine if t == task]}
         rows.append(out)
-        print(f"{row['key']:10s} {len(out['cells']):2d} tasks: {sum(got['trial']['pass'] for _, got in mine)}/{len(mine)} trials passed")
+        trials = [trial for cell in out["cells"].values() for trial in cell["trials"]]
+        print(f"{row['key']:10s} {len(out['cells']):2d} tasks: {sum(t['pass'] for t in trials)}/{len(trials)} trials passed")
 
     board = {"updated": args.updated, "trials": source["trials"], "kinds": source["kinds"], "needs": source["needs"], "tasks": tasks, "rows": rows}
+    if "additional_tasks" in source:
+        board["additional_tasks"] = source["additional_tasks"]
     text = json.dumps(board, ensure_ascii=False, indent=1)
     leak = FLIGHT.search(text) or re.search(r'"/|/home/|@', text)             # a flight, a path of this machine, an address
     assert not leak, f"something of a record or of this machine is in the board: {leak.group(0)}"
