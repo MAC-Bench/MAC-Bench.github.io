@@ -20,7 +20,7 @@ The board covers 395 trials on 27–29 December. [Figure 1](https://mac-bench.gi
 Each row covers 66 trials at low or max effort. Opus at max has 65: `windows-thirty-minutes` has two trials, which `fewer` in `data/leaderboard_source.json` permits.
 
 **Two versions of the tasks.** Opus played the tasks as they are after the review of 29 December, and was scored by the rules of that version. Astra and Sol played the versions of 27–28 December.
-`played` in the source file says so row by row, and Figure 1 shows it. The reviewed tasks are not yet in the public code. The board as it was before, with Opus on the earlier versions, is in `data/2026-12-29/`. The task selector applies to pass@1 and both frontiers.
+`played` in the source file says so row by row, and Figure 1 shows it. The reviewed tasks are in [8a3c5dd](https://github.com/MAC-Bench/MAC-benchmark/commit/8a3c5dd7c05c00acaacc204280a20a340f4e1945). The board as it was before, with Opus on the earlier versions, is in `data/2026-12-29/`. The task selector applies to pass@1 and both frontiers.
 
 - The [original 19 tasks](https://mac-bench.github.io/?tasks=original#glance) have 341 trials. Opus, Astra and Sol each ran at max and low. Figures 8 and 9 and the failure analysis cover this set.
 - The [three new tasks](https://mac-bench.github.io/?tasks=new#glance) have 54 trials on the full listing of 50,372 flights.
