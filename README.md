@@ -16,15 +16,15 @@ python tools/export_analysis.py --evidence <folder> --trials <trials.json>  # co
 The [V2 catalogue](https://github.com/MAC-Bench/MAC-benchmark/tree/a31c50000e058f3b42443615f30e5e99969e3783/tasks/v2) has 25 tasks, and the board has 22 of them.
 `hidden-unsettled-plans`, `replan-new-nephew` and `soldout-two-paid` were withdrawn on 29 December: they are being reworked and will be run again.
 Their 54 trials stand on the board of 28 December in `data/2026-12-28/` and are counted nowhere on the page.
-The board covers 396 trials on 27–28 December. [Figure 1](https://mac-bench.github.io/#glance) compares six rows at a time.
-The selector applies to pass@1 and both frontiers. Tables 3 and 4 include all eight model and effort combinations.
+The board covers 396 trials on 27–29 December. [Figure 1](https://mac-bench.github.io/#glance) compares all six rows on 22 tasks by default.
+Each row covers 66 trials at low or max effort. The task selector applies to pass@1 and both frontiers.
 
-- The original 19 tasks have 342 trials. Opus, Astra and Sol each ran at max and low. Figures 8 and 9 and the failure analysis cover this set.
+- The [original 19 tasks](https://mac-bench.github.io/?tasks=original#glance) have 342 trials. Opus, Astra and Sol each ran at max and low. Figures 8 and 9 and the failure analysis cover this set.
 - The [three new tasks](https://mac-bench.github.io/?tasks=new#glance) have 54 trials on the full listing of 50,372 flights.
   Each row has three trials each of `order-three-low-fares`, `camps-last-two-seats` and `camps-fifth-friend`.
   Opus ran at max on [bf1cd70](https://github.com/MAC-Bench/MAC-benchmark/commit/bf1cd7040d671f7ee3f66a640b8da0139d2aecfb)
   and low on [071c075](https://github.com/MAC-Bench/MAC-benchmark/commit/071c07559b8f5c26b3cf7931dcec8f41f61e35b8). Both were scored with 071c075.
-  Astra and Sol ran at high and low. All 36 GPT trials ran and were scored with [b61cb75](https://github.com/MAC-Bench/MAC-benchmark/commit/b61cb75a66d440fdcc08420750fdc3f07d2b3749).
+  Astra and Sol ran at low on 28 December and at max on 29 December. The 18 max trials replace the high trials archived in `data/2026-12-28/`. All 36 GPT trials ran and were scored with [b61cb75](https://github.com/MAC-Bench/MAC-benchmark/commit/b61cb75a66d440fdcc08420750fdc3f07d2b3749).
 
 The earlier trials of Opus and Astra on short flight lists are archived in `data/2026-12-26/` and excluded from the current results.
 
@@ -44,7 +44,7 @@ Every row was scored with [a31c500](https://github.com/MAC-Bench/MAC-benchmark/c
 The local `<trials.json>` lists three folders per task in trial order. A single entry looks like this.
 
 ```json
-{"astra-max": {"hidden-unsettled-plans": ["<folder of a trial>", "<folder>", "<folder>"]}}
+{"astra-max": {"order-three-low-fares": ["<folder of a trial>", "<folder>", "<folder>"]}}
 ```
 
 It holds paths and is kept with the runs, not here. Every listed record is scored using the code given with `--code`. A pass requires both `end.all_pass` and
@@ -62,7 +62,7 @@ To take a task off the board: copy the four data files to `data/<date>/`, delete
 `withdrawn`, export with an empty JSON object as the trials file and `--keep-existing`, take its trials out of the evidence and export the analysis.
 Then read the page's sentences again. For a catalogue-only addition, pass an empty JSON object as the trials file, use `--keep-existing` and keep the board date unchanged.
 The exporter checks that previous task entries are intact. A task enters the results once a row has trials for it.
-The `additional_tasks` list in `data/leaderboard_source.json` defines the second comparison in Figure 1.
+The `additional_tasks` list in `data/leaderboard_source.json` defines the new tasks in Figure 1. The chart defaults to all tasks when every row covers them.
 The original comparison includes tasks shared by all rows that played at least one original task.
 Tables 3 and 4 show a dash for each combination without trials.
 A row with a `note` in the source file stands last under its own heading and gets a dashed ring in the frontier charts.

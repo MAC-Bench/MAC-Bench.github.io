@@ -20,7 +20,15 @@
   var original = ALL.filter(function (id) { return EXTRA.indexOf(id) < 0; });
   var core = ROWS.filter(function (r) { return original.some(function (id) { return r.cells[id]; }); });
   var SHOWN = original.filter(function (id) { return core.every(function (r) { return r.cells[id]; }); });
-  var selected = EXTRA.length && /[?&]tasks=new(&|$)/.test(location.search) ? EXTRA : SHOWN;
+  var sets = [{ key: 'original', ids: SHOWN, label: 'Original ' + SHOWN.length + ' tasks' }];
+  if (EXTRA.length) {
+    sets.push({ key: 'new', ids: EXTRA, label: EXTRA.length + ' new tasks' });
+    if (ROWS.every(function (r) { return ALL.every(function (id) { return r.cells[id]; }); })) {
+      sets.unshift({ key: 'all', ids: ALL, label: 'All ' + ALL.length + ' tasks' });
+    }
+  }
+  var requested = /[?&]tasks=([^&]+)/.exec(location.search);
+  var selected = sets.find(function (set) { return requested && set.key === requested[1]; }) || sets[0];
   var WORD = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen',
     'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
   function word(n) { return WORD[n] || String(n); }
@@ -90,7 +98,7 @@
 
   // Figure 1, first tab: one bar a row
   function drawBars() {
-    var board = byId('board'), ids = selected, rows = rowsOf(ids);
+    var board = byId('board'), ids = selected.ids, rows = rowsOf(ids);
     var h = '<div class="bd-row h" role="row"><div role="columnheader">Model</div><div role="columnheader">Effort</div>' +
       '<div role="columnheader" class="bd-legend"><span><i class="k-all"></i>pass^3</span><span><i class="k-any"></i>pass@3</span>' +
       '<span><i class="k-one"></i>pass@1 (95% interval)</span></div></div>';
@@ -119,7 +127,7 @@
     return all.filter(function (v) { return v >= a && v <= b; });
   }
   function drawFront() {
-    var box = byId('bd-front'), ids = selected, cost = tab === 'cost', what = cost ? 'cost' : 'time', rows = rowsOf(ids);
+    var box = byId('bd-front'), ids = selected.ids, cost = tab === 'cost', what = cost ? 'cost' : 'time', rows = rowsOf(ids);
     var pts = rows.map(function (x) { return { x: x, v: cost ? x.s.usd : x.s.sec / 60, p: x.s.rate }; });
     var partial = rows.filter(function (x) { return !x.full; }).map(function (x) { return name(x.r) + ' (' + apart(x, ids.length) + ')'; });
     var notes = partial.length ? 'Dashed ring: ' + partial.join('; ') + '. It does not set the frontier.' : '';
@@ -215,12 +223,15 @@
   }
 
   var tabs = byId('bd-tabs'), scope = byId('bd-scope');
-  if (scope && EXTRA.length) {
-    scope.innerHTML = '<button type="button" data-set="original">Original ' + SHOWN.length + ' tasks</button>' +
-      '<button type="button" data-set="new">' + EXTRA.length + ' new tasks</button>';
+  if (scope && sets.length > 1) {
+    scope.innerHTML = sets.map(function (set) {
+      return '<button type="button" data-set="' + set.key + '">' + set.label + '</button>';
+    }).join('');
     scope.addEventListener('click', function (e) {
       var b = e.target.closest('button');
-      if (b) { selected = b.getAttribute('data-set') === 'new' ? EXTRA : SHOWN; draw(); }
+      if (!b) return;
+      selected = sets.find(function (set) { return set.key === b.getAttribute('data-set'); });
+      draw();
     });
   }
   if (tabs) {
@@ -231,7 +242,7 @@
     if (!byId('board')) return;
     hush();
     if (scope) Array.prototype.forEach.call(scope.querySelectorAll('button'), function (b) {
-      b.setAttribute('aria-pressed', String(b.getAttribute('data-set') === (selected === EXTRA ? 'new' : 'original')));
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-set') === selected.key));
     });
     if (tabs) Array.prototype.forEach.call(tabs.querySelectorAll('button'), function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-v') === tab)); });
     byId('board').hidden = tab !== 'pass'; byId('bd-front').hidden = tab === 'pass';
