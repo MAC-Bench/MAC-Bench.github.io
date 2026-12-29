@@ -107,7 +107,7 @@
       var r = x.r, s = x.s, n = s.has.length, one = 100 * s.rate, lo = 100 * s.ci[0], hi = 100 * s.ci[1], all = 100 * s.all3 / n, any = 100 * s.any / n;
       h += '<div class="bd-row" role="row" tabindex="0" data-i="' + i + '" aria-label="' + esc(name(r) + ': pass@1 ' + pct(s.rate) + ', pass^3 ' + pct(s.all3 / n) + ', pass@3 ' + pct(s.any / n)) + '">' +
         '<div class="bd-model" role="cell">' + mark(r, 17) + '<span>' + esc(r.model) +
-        (x.full ? '' : '<small>' + esc(apart(x, ids.length)) + '</small>') + '</span></div><div class="bd-eff" role="cell">' + esc(r.effort) + '</div>' +
+        (r.played ? '<small>tasks of ' + esc(r.played) + '</small>' : '') + (x.full ? '' : '<small>' + esc(apart(x, ids.length)) + '</small>') + '</span></div><div class="bd-eff" role="cell">' + esc(r.effort) + '</div>' +
         '<div class="bd-bar" role="cell"><div class="bd-track"><i class="bd-any" style="width:' + any.toFixed(1) + '%;background:' + r.color + '"></i>' +
         '<i class="bd-all" style="width:' + all.toFixed(1) + '%;background:' + r.color + '"></i>' +
         '<i class="bd-ci" style="left:' + lo.toFixed(1) + '%;width:' + (hi - lo).toFixed(1) + '%"></i><i class="bd-dot" style="left:' + one.toFixed(1) + '%"></i>' +
@@ -130,7 +130,9 @@
     var box = byId('bd-front'), ids = selected.ids, cost = tab === 'cost', what = cost ? 'cost' : 'time', rows = rowsOf(ids);
     var pts = rows.map(function (x) { return { x: x, v: cost ? x.s.usd : x.s.sec / 60, p: x.s.rate }; });
     var partial = rows.filter(function (x) { return !x.full; }).map(function (x) { return name(x.r) + ' (' + apart(x, ids.length) + ')'; });
-    var notes = partial.length ? 'Dashed ring: ' + partial.join('; ') + '. It does not set the frontier.' : '';
+    var versions = ROWS.map(function (r) { return r.played; }).filter(function (v, i, all) { return v && all.indexOf(v) === i; });
+    var told = versions.length > 1 ? versions.map(function (v) { return ROWS.filter(function (r) { return r.played === v; }).map(function (r) { return r.short; }).filter(function (s, i, all) { return all.indexOf(s) === i; }).join(' and ') + ': tasks of ' + v; }).join('. ') + '. ' : '';
+    var notes = told + (partial.length ? 'Dashed ring: ' + partial.join('; ') + '. It does not set the frontier.' : '');
     var W = Math.max(300, box.clientWidth || 760), tight = W < 520, H = tight ? 330 : 400, L = 44, R = 26, T = 30, Bm = 56;
     var vs = pts.map(function (p) { return p.v; }), pad = cost ? 1.6 : 1.2;
     var ticks = ticks125(Math.min.apply(null, vs) / pad, Math.max.apply(null, vs) * pad);
@@ -333,7 +335,7 @@
       return '<span class="pips">' + c.trials.map(function (t) {
         return '<i class="pip' + (t.ok ? ' ok' : '') + (t.pass ? ' inf' : '') + '" title="trial ' + t.t + ': ' + t.served + ' of ' + t.n + ' well served; ' +
           esc(ENDS.filter(function (e) { return e[0] === t.end; })[0][1]) + '"></i>';
-      }).join('') + '</span>';
+      }).join('') + new Array(B.trials - c.trials.length + 1).join('<i class="pip todo" title="not played yet"></i>') + '</span>';
     }
     var H = heads(), h = H.html('Task');
     B.kinds.forEach(function (k) {

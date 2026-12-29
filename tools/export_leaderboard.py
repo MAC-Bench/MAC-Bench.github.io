@@ -5,7 +5,7 @@
 
 A row of the board is a model at an effort. data/leaderboard_source.json is written by hand: the rows, the types of task,
 what the tasks need of an assistant, and a route and a line for each task. The list of trials names the folders that count,
-three for every task a row has played, and is kept with the runs and not here, for it holds paths:
+three for every task a row has played (or fewer where `fewer` in the source file says so), and is kept with the runs and not here, for it holds paths:
 
     {"<row>": {"<task>": ["<folder of a trial>", ...]}}
 
@@ -36,7 +36,7 @@ HERE = Path(__file__).resolve().parent.parent
 FLIGHT = re.compile(r"\b[A-Z0-9]{2}\d{2,4}-[A-Z]{6}\b|\b[A-Z]{2}\d{3,4}\b")
 
 
-HEAD = ("key", "vendor", "model", "short", "effort", "color", "note")            # what the source file says of a row; `note`: that it was played under other conditions than the rest
+HEAD = ("key", "vendor", "model", "short", "effort", "color", "note", "played")  # what the source file says of a row; `note`: that it was played under other conditions than the rest; `played`: which versions of the tasks it played
 
 
 def ending(end: dict, passed: bool) -> str:
@@ -112,7 +112,8 @@ def main() -> None:
     listed = json.loads(Path(args.trials).read_text(encoding="utf-8"))
     assert set(listed) <= {row["key"] for row in source["rows"]}, "the list names a row the source file does not"
     jobs = [(row, task, i + 1, folder) for row, played in listed.items() for task, folders in played.items() for i, folder in enumerate(folders)]
-    assert all(len(folders) == source["trials"] for played in listed.values() for folders in played.values()), "a task has all its trials or none"
+    fewer = source.get("fewer", {})                                             # {"<row>": {"<task>": 2}}: a cell the source file says is short of a trial
+    assert all(len(folders) == fewer.get(row, {}).get(task, source["trials"]) for row, played in listed.items() for task, folders in played.items()), "a task has all its trials, or as many as the source file says"
     assert len({folder for *_, folder in jobs}) == len(jobs), "a trial is counted once"
     with ProcessPoolExecutor(args.workers) as pool:
         found = list(pool.map(read, [(str(files[task]), folder, number) for _, task, number, folder in jobs]))

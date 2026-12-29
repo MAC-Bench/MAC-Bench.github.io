@@ -16,28 +16,26 @@ python tools/export_analysis.py --evidence <folder> --trials <trials.json>  # co
 The [V2 catalogue](https://github.com/MAC-Bench/MAC-benchmark/tree/a31c50000e058f3b42443615f30e5e99969e3783/tasks/v2) has 25 tasks, and the board has 22 of them.
 `hidden-unsettled-plans`, `replan-new-nephew` and `soldout-two-paid` were withdrawn on 29 December: they are being reworked and will be run again.
 Their 54 trials stand on the board of 28 December in `data/2026-12-28/` and are counted nowhere on the page.
-The board covers 396 trials on 27–29 December. [Figure 1](https://mac-bench.github.io/#glance) compares all six rows on 22 tasks by default.
-Each row covers 66 trials at low or max effort. The task selector applies to pass@1 and both frontiers.
+The board covers 395 trials on 27–29 December. [Figure 1](https://mac-bench.github.io/#glance) compares all six rows on 22 tasks by default.
+Each row covers 66 trials at low or max effort. Opus at max has 65: `windows-thirty-minutes` has two trials, which `fewer` in `data/leaderboard_source.json` permits.
 
-- The [original 19 tasks](https://mac-bench.github.io/?tasks=original#glance) have 342 trials. Opus, Astra and Sol each ran at max and low. Figures 8 and 9 and the failure analysis cover this set.
+**Two versions of the tasks.** Opus played the tasks as they are after the review of 29 December, and was scored by the rules of that version. Astra and Sol played the versions of 27–28 December.
+`played` in the source file says so row by row, and Figure 1 shows it. The reviewed tasks are not yet in the public code. The board as it was before, with Opus on the earlier versions, is in `data/2026-12-29/`. The task selector applies to pass@1 and both frontiers.
+
+- The [original 19 tasks](https://mac-bench.github.io/?tasks=original#glance) have 341 trials. Opus, Astra and Sol each ran at max and low. Figures 8 and 9 and the failure analysis cover this set.
 - The [three new tasks](https://mac-bench.github.io/?tasks=new#glance) have 54 trials on the full listing of 50,372 flights.
   Each row has three trials each of `order-three-low-fares`, `camps-last-two-seats` and `camps-fifth-friend`.
-  Opus ran at max on [bf1cd70](https://github.com/MAC-Bench/MAC-benchmark/commit/bf1cd7040d671f7ee3f66a640b8da0139d2aecfb)
-  and low on [071c075](https://github.com/MAC-Bench/MAC-benchmark/commit/071c07559b8f5c26b3cf7931dcec8f41f61e35b8). Both were scored with 071c075.
   Astra and Sol ran at low on 28 December and at max on 29 December. The 18 max trials replace the high trials archived in `data/2026-12-28/`. All 36 GPT trials ran and were scored with [b61cb75](https://github.com/MAC-Bench/MAC-benchmark/commit/b61cb75a66d440fdcc08420750fdc3f07d2b3749).
 
 The earlier trials of Opus and Astra on short flight lists are archived in `data/2026-12-26/` and excluded from the current results.
 
 ### Versions for the original tasks
 
-This describes the runs as they were made, on 22 tasks with the three withdrawn since.
+This describes the GPT runs as they were made, on 22 tasks with the three withdrawn since. Opus played the reviewed tasks.
 
-The Opus runs at max used [58a0aae](https://github.com/MAC-Bench/MAC-benchmark/commit/58a0aae4ca7ad912697432e27c8fa55ab7551a9e) for the 51 trials
-on the full listing and a state between it and f040893 for the 15 on fixed selections.
-The Opus runs at low used [9685639](https://github.com/MAC-Bench/MAC-benchmark/commit/96856391a1ecdadf684b27a1d8a80ea5a103fa1b).
 The GPT runs used [01bf671](https://github.com/MAC-Bench/MAC-benchmark/commit/01bf671a3f05417e2134ea80462e82de563053d5) for 189 trials
 and [f040893](https://github.com/MAC-Bench/MAC-benchmark/commit/f0408933fcf82ad842b4c560a36eac439b366264) for 75 trials.
-Every row was scored with [a31c500](https://github.com/MAC-Bench/MAC-benchmark/commit/a31c50000e058f3b42443615f30e5e99969e3783). The notes on the page give the assignments by trial.
+Both GPT models were scored with [a31c500](https://github.com/MAC-Bench/MAC-benchmark/commit/a31c50000e058f3b42443615f30e5e99969e3783). The notes on the page give the assignments by trial.
 
 ### Updating the board
 
@@ -51,13 +49,13 @@ It holds paths and is kept with the runs, not here. Every listed record is score
 `completion.all`. A trial whose result has no price takes it from the `trials.csv` two folders up.
 Use `--keep-existing` to replace only the listed model, effort and task combinations. This preserves earlier tasks in the same row.
 
-The analysis covers the 257 failed trials on the original 19 tasks. Reviewers classified each by the first step that went wrong.
+The analysis covers the 246 failed trials on the original 19 tasks. Reviewers classified each by the first step that went wrong.
 The evidence stays with the runs. `data/analysis_source.json` holds the names, the pairs and the quotes shown.
 When a reviewed trial changes, update its evidence and export again. The exporter checks every failed trial and quote.
 The review of the trials of 24–26 December is kept under `data/2026-12-26/` with its board and is no longer on the page.
 
 To add a row: write it in `data/leaderboard_source.json`, name its trials in the list, export, build. To add a task: put it under
-its type and under the need it has in the same file, with its route and a line; every row that played it needs its three trials.
+its type and under the need it has in the same file, with its route and a line; every row that played it needs its three trials, or an entry under `fewer`.
 To take a task off the board: copy the four data files to `data/<date>/`, delete the task from its type, its need and `tasks` in the source file, name it under
 `withdrawn`, export with an empty JSON object as the trials file and `--keep-existing`, take its trials out of the evidence and export the analysis.
 Then read the page's sentences again. For a catalogue-only addition, pass an empty JSON object as the trials file, use `--keep-existing` and keep the board date unchanged.

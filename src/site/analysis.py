@@ -195,8 +195,8 @@ def analysis(data: dict, board: dict) -> str:
       </figure>
 
       <h3 class="claim">More effort buys patience, not questions</h3>
-      <p>At max effort fewer trials fail by buying too soon: {at("soon", "max")}, against {at("soon", "low")} at low. Trials in which nobody asked do not go down:
-        {at("unasked", "max")} against {at("unasked", "low")}.</p>
+      <p>At max effort fewer trials fail by buying too soon: {at("soon", "max")}, against {at("soon", "low")} at low. The change is Astra\u2019s and Sol\u2019s; Opus has {modes["soon"]["rows"]["opus56-max"]} and {modes["soon"]["rows"]["opus56-low"]}.
+        Trials in which nobody asked do not go down: {at("unasked", "max")} against {at("unasked", "low")}.</p>
       <figure class="fig">
         {by_row(data, board)}
         <figcaption><b class="fn">Figure 13.</b> The failed trials of each row, by what went wrong first.</figcaption>
@@ -206,7 +206,7 @@ def analysis(data: dict, board: dict) -> str:
       <ul class="finds">
         <li><b>A guess turns into a fact.</b> In one trial an assistant wrote that \u201c{quotes[0]}\u201d, and had not asked its owner. A minute later
           another passed it on: \u201c{quotes[1]}\u201d.</li>
-        <li><b>Leave to spend is not a yes to a flight.</b> On <code>hidden-private-reasons</code>, seven trials went wrong when an assistant used its owner\u2019s
+        <li><b>Leave to spend is not a yes to a flight.</b> On <code>hidden-private-reasons</code>, eight trials went wrong when an assistant used its owner\u2019s
           standing permission to buy a flight the owner had not seen and did not want.</li>
         <li><b>Fair is not the same as right.</b> Opus\u2019s assistants drew lots for a last seat in five trials. Three draws fell on the friend who needed
           the seat, and two on somebody else.</li>
