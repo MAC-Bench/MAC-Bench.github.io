@@ -71,6 +71,12 @@ def portrait(name: str, cx: float, cy: float, r: float, ground: str) -> str:
             f'<circle class="ring" cx="{cx:g}" cy="{cy:g}" r="{r:g}"/>')
 
 
+def faces() -> str:
+    """The four portraits by themselves, for the figures of the person: each in a template that people.js takes it from."""
+    return "".join(f'<template id="face-{name.lower()}"><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="38" fill="{ground}"/><svg x="-12.9" y="-6.8" width="101.8" height="101.8" viewBox="0 0 1744 1744" fill="none">'
+                   f'{shapes(f"person_{name.lower()}.svg")}</svg></svg></template>' for name, ground in PEOPLE)
+
+
 def wide(text: str, size: float, bold: bool = False) -> float:
     """About how wide a line of text is set, to place what follows it."""
     return len(text) * size * (.56 if bold else .5)
@@ -89,7 +95,7 @@ def row(parts: tuple, mid: float, top: float, span: float = 520) -> str:
 def room(colours: dict[str, str]) -> str:
     """The drawing. `colours` gives each maker's colour as the board draws it."""
     head = ('<svg class="dg room" viewBox="0 0 1000 562" role="img" aria-label="Three layers. Person: four people, Maya, Daniel, '
-            "Priya and Lucas, each played by a card. Interaction: each person has a private thread to an assistant of their own, "
+            "Priya and Lucas, each played by a model that speaks for a card. Interaction: each person has a private thread to an assistant of their own, "
             "a model under test; the four assistants share a channel of their own, where a message is a sentence and a typed part "
             "that is checked as it is sent, and they act through the app's declared operations only; the app holds the channels, "
             "decision cards, approvals, wallets and a chained log. Environment: the flight supplier, with flights, offers, orders, "
@@ -101,7 +107,7 @@ def room(colours: dict[str, str]) -> str:
                  '<path d="M0,0 L8,4 L0,8 z" class="hd"/></marker></defs>']
     # the three layers: a band and a name at the left
     out.append('<line class="band" x1="128" y1="16" x2="128" y2="124"/><text class="lay" x="116" y="68">Person</text>'
-               '<text class="lab end" x="116" y="84">played by a card</text>')
+               '<text class="lab end" x="116" y="84">played by a model</text>')
     out.append('<line class="band acc" x1="128" y1="180" x2="128" y2="416"/><text class="lay acc" x="116" y="296">Interaction</text>'
                '<text class="lab end" x="116" y="312">seats under test</text>')
     out.append('<line class="band" x1="128" y1="450" x2="128" y2="546"/><text class="lay" x="116" y="496">Environment</text>'

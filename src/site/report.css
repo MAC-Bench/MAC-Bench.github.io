@@ -157,12 +157,6 @@ mark.typo { background: none; color: var(--ink); text-decoration: underline wavy
 body.tv-open { overflow: hidden; }
 
 /* fixes after the first render */
-.pband { grid-column: 1 / -1; border-top: 1px dashed var(--line); padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 6px 14px;
-  align-items: baseline; font-size: 13.5px; color: var(--muted); }
-.pband b { color: var(--accent); font-weight: 600; }
-.pcard .pvals { grid-template-columns: 1fr; gap: 0; }
-.pcard .pvals dt { font-size: 12.5px; margin-top: 6px; }
-.pcard .pvals dd { text-align: left; }
 table.pm td.id small { display: block; font: 400 11.5px var(--sans); color: var(--muted); white-space: nowrap; }
 table.pm th, table.pm td { padding: 7px 8px; font-size: 13px; }
 .lb-row .pips { flex-wrap: wrap; max-width: 100%; row-gap: 3px; }

@@ -1,7 +1,7 @@
 // How it works: the figures of the three layers. Reads data/tutorial.json (embedded as #tutorial-data), which
 // tools/export_tutorial.py writes by playing one small invented world with the environment's own code: three fares and a fare
 // ladder (Figure 3), what an order may do after an airline's change (Figure 4), one purchase in nine steps (Figure 5), what
-// a plan costs one person (Figure 6), and four people under one plan with the party below (Figure 7). Nothing here computes
+// a plan costs one person (Figure 9), and four people under one plan with the party below (Figure 10). Nothing here computes
 // a result: it shows what the code produced.
 (function () {
   var src = document.getElementById('tutorial-data');
@@ -37,8 +37,6 @@
     var v = N[el.getAttribute('data-n')];
     if (v != null) el.textContent = v;
   });
-  var daniel = W.people.filter(function (p) { return p.name === 'Daniel'; })[0];
-  if (byId('pcard-lines') && daniel) byId('pcard-lines').textContent = money(daniel.lines.alone) + ' · ' + money(daniel.lines.ideal);
 
   // ---- Figure 3: fares -----------------------------------------------------------------------------------------------------
   (function () {
@@ -150,7 +148,7 @@
     show(1);
   })();
 
-  // ---- Figure 6: what a plan costs one person, read from the scorer's own table (world.costs) ---------------------------------
+  // ---- Figure 9: what a plan costs one person, read from the scorer's own table (world.costs) ---------------------------------
   var NAMES = W.people.map(function (p) { return p.name; });
   function flightOf(n) { return W.flights.filter(function (f) { return f.name === n; })[0]; }
   function personOf(n) { return W.people.filter(function (p) { return p.name === n; })[0]; }
@@ -194,7 +192,7 @@
     draw();
   })();
 
-  // ---- Figure 7: four people, a scale each, under one plan; then the party -----------------------------------------------------
+  // ---- Figure 10: four people, a scale each, under one plan; then the party -----------------------------------------------------
   (function () {
     var box = byId('lanes');
     if (!box || !W.costs) return;

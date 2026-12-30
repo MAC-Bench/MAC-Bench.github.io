@@ -1,10 +1,10 @@
 
 // The board. Figure 1 (the rows by pass@1, with pass^3 and pass@3; behind its tabs, pass@1 against what an episode costs and
-// against the time it takes), Table 1 (the tasks), Figure 8 (what the measures count), Figure 9 (how many of the four each
+// against the time it takes), Table 1 (the tasks), Figure 11 (what the measures count), Figure 12 (how many of the four each
 // trial served), Table 3 (what the tasks need, row by row) and Table 4 (every task, row by row). All of it reads
 // data/leaderboard.json, which tools/export_leaderboard.py writes. A row carries its maker's mark and colour, and may have
 // played some of the tasks only. Tables 3 and 4 show every trial. Figure 1 compares rows within the selected set of tasks.
-// Figures 8 and 9 stay on the original comparison. A row with a `note` stands apart and does not set a frontier.
+// Figures 11 and 12 stay on the original comparison. A row with a `note` stands apart and does not set a frontier.
 // Three trials a task:
 //   pass@1  the share of trials passed;
 //   pass^3  the share of tasks passed in all three trials;
@@ -294,7 +294,7 @@
   function cells(first, f) { return ROWS.map(function (r, i) { return '<td' + (first[i] ? ' class="g"' : '') + '>' + f(r) + '</td>'; }).join(''); }
   function sum(r, ids) { var s = stats(r, ids); return s.N ? s.K + '/' + s.N : '<span class="na">–</span>'; }
 
-  // Figure 9: how many of the four were well served when a trial ended, a bar a row
+  // Figure 12: how many of the four were well served when a trial ended, a bar a row
   (function () {
     var box = byId('sv-rows');
     if (!box) return;
@@ -352,7 +352,7 @@
     bt.innerHTML = h;
   })();
 
-  // Figure 8: from a person to the board. The people are one stored trial of preference-four-friends (GPT-6.3 Astra at max
+  // Figure 11: from a person to the board. The people are one stored trial of preference-four-friends (GPT-6.3 Astra at max
   // effort, trial 1; its satisfactions as the scorer reads the record); the row is counted from the board's own data.
   (function () {
     var people = byId('mt-people'), box = byId('mt-row'), LINE = .65;

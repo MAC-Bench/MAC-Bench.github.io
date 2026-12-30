@@ -1,0 +1,93 @@
+/* The person, Figures 6 to 8 (people.js). What code sets is marked in grey, what a model does in blue. A wish keeps its colour
+   from the card to the words of the message that carry it. */
+.pl { display: grid; gap: 18px; --w1: #fdf0d5; --w1-line: #dcae52; }
+.pl > figcaption { margin-top: 0; }
+.tu-parts li.by-code { border-top: 3px solid var(--tone-c); }
+.tu-parts li.by-model { border-top: 3px solid var(--accent); }
+.pl-faces button { display: inline-flex; align-items: center; gap: 7px; padding: 3px 12px 3px 4px; }
+.pl-faces svg { width: 28px; height: 28px; display: block; border-radius: 50%; }
+.pl em { font: 600 10.5px var(--sans); letter-spacing: .05em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent-light); border-radius: 999px; padding: 1px 7px; white-space: nowrap; }
+.pl em.c, .pl .by-code em { color: var(--muted); border-color: var(--tone-a); }
+
+.pl-who { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 16px; align-items: start; }
+.pl-face svg { width: 76px; height: 76px; display: block; border-radius: 50%; }
+.pl-about { display: grid; gap: 7px; font-size: 14.5px; line-height: 1.5; min-width: 0; }
+.pl-about > p > span { color: var(--muted); }
+.pl-about b { font-weight: 600; }
+.pl-traits { display: flex; flex-wrap: wrap; gap: 5px; }
+.pl-traits span { font-size: 13px; line-height: 1.4; color: var(--ink) !important; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; }
+.pl-traits small { font-size: 13px; color: var(--muted); margin-right: 2px; }
+.pl q { font-style: italic; color: var(--ink); quotes: "“" "”"; }
+
+.pl-wishes { border: 1px solid var(--line); border-radius: 6px; }
+.pl-wr { display: grid; grid-template-columns: minmax(0, 1.05fr) 158px minmax(0, 1.15fr) minmax(0, 1.5fr); gap: 6px 18px; padding: 12px 14px; font-size: 14px; line-height: 1.5; }
+.pl-wr + .pl-wr { border-top: 1px solid var(--line); }
+.pl-wh { background: var(--surface); padding: 8px 14px; border-radius: 6px 6px 0 0; font-size: 13px; color: var(--muted); }
+.pl-wr > div { min-width: 0; display: block; overflow-wrap: anywhere; }
+.pl-wr b { font-weight: 600; display: block; }
+.pl-fig { font: 500 13px var(--mono); color: var(--muted); }
+.pl-none { color: var(--muted); }
+.pl mark { color: var(--ink); border-radius: 3px; padding: 1px 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.pl mark.w0 { background: var(--accent-soft); box-shadow: inset 0 -2px 0 var(--accent-light); }
+.pl mark.w1 { background: var(--w1); box-shadow: inset 0 -2px 0 var(--w1-line); }
+.pl-bars { display: inline-grid; grid-template-columns: repeat(4, 16px); gap: 3px; align-items: center; }
+.pl-bars i { height: 9px; border-radius: 2px; background: var(--grey-t); }
+.pl-bars i.on { background: var(--ink); }
+.pl .pl-bars em { grid-column: 1 / -1; border: 0; padding: 0; font: 500 13px var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink); }
+
+.pl-chat { display: grid; gap: 6px; justify-items: start; }
+.pl .tu-msg p { white-space: pre-line; line-height: 1.65; }
+.pl-chat .tu-msg { max-width: 760px; }
+.pl-asked { max-width: 760px; justify-self: end; }
+
+.pl-steps { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: 14px; }
+.pl-step { border: 1px solid var(--line); border-top: 3px solid var(--tone-c); border-radius: 6px; padding: 12px 14px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.pl-step.by-model { border-top-color: var(--accent); }
+.pl-h { display: flex; align-items: center; gap: 8px; }
+.pl-h i { font: 600 13px var(--mono); color: var(--muted); }
+.pl-h b { font: 600 15px var(--sans); }
+.pl-notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 14px; line-height: 1.45; }
+.pl-notes li { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 8px; }
+.pl-notes small { font-size: 13px; color: var(--muted); }
+.pl-notes li > span { min-width: 0; overflow-wrap: anywhere; }
+.pl-notes li > span > i { display: block; color: var(--muted); }
+.pl-notes .pl-bars { display: flex; margin: 3px 0; }
+.pl-notes .pl-bars i { width: 16px; flex: none; }
+.pl-notes .pl-bars em { margin-left: 5px; }
+.pl-rounds { display: grid; gap: 10px; }
+.pl-rh, .pl-round { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.pl-rh { border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+#pl-drafts { display: grid; gap: 12px; }
+.pl-round .tu-msg { color: var(--muted); background: var(--paper); border-style: dashed; }
+.pl-round.sent .tu-msg { color: var(--ink); background: var(--surface); border-style: solid; }
+.pl-says { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 14px; line-height: 1.45; }
+.pl-says li { display: grid; grid-template-columns: 18px minmax(0, 1fr); overflow-wrap: anywhere; }
+.pl-says li::before { font-weight: 600; }
+.pl-says .no::before { content: "✗"; }
+.pl-says .re::before { content: "~"; color: var(--muted); }
+.pl-says .re { color: var(--muted); }
+.pl-says .ok { color: var(--accent); font-weight: 600; }
+.pl-says .ok::before { content: "✓"; }
+.pl-says .go { color: var(--muted); }
+.pl-says .go::before { content: "↻"; }
+
+#pl-kind-rows { display: grid; }
+.pl-kind { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1.5fr); gap: 4px 20px; align-items: center; padding: 9px 0; font-size: 14px; line-height: 1.45; }
+.pl-kind + .pl-kind { border-top: 1px solid var(--line); }
+.pl-share { display: flex; align-items: center; gap: 8px; }
+.pl-share i { height: 14px; background: var(--accent); border-radius: 0 4px 4px 0; min-width: 2px; }
+.pl-share b { font: 500 13px var(--mono); }
+.pl-share { padding-right: 44px; }
+.pl-share b { margin-right: -44px; }
+
+@media (max-width: 900px) {
+  .pl-wh { display: none; }
+  .pl-wr { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .pl-wr > div::before { content: attr(data-h); display: block; font-size: 13px; color: var(--muted); }
+  .pl-steps, .pl-round { grid-template-columns: minmax(0, 1fr); }
+  .pl-rh { grid-template-columns: auto; gap: 6px; }
+}
+@media (max-width: 560px) {
+  .pl-who { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .pl-kind { grid-template-columns: minmax(0, 1fr); }
+}

@@ -146,10 +146,11 @@ def main() -> None:
 
 def site() -> None:
     """index.html: the one-page site (src/site/), from data/leaderboard.json (the board and the results), data/tutorial.json
-    (the figures of the three layers) and data/analysis.json (why trials failed)."""
+    (the figures of the three layers), data/people.json (the people a model plays) and data/analysis.json (why trials failed)."""
     from src.site.page import render
     from tools.export_analysis import outcomes, shared
     tutorial = json.loads((HERE / "data" / "tutorial.json").read_text(encoding="utf-8"))
+    people = json.loads((HERE / "data" / "people.json").read_text(encoding="utf-8"))
     board = json.loads((HERE / "data" / "leaderboard.json").read_text(encoding="utf-8"))
     kinds = [task for kind in board["kinds"] for task in kind["tasks"]]
     assert sorted(kinds) == sorted(board["tasks"]) and all(set(row["cells"]) <= set(kinds) for row in board["rows"]), "the board is of one set"
@@ -163,14 +164,14 @@ def site() -> None:
             assert counts[key] == analysis[key], f"{key} disagrees with the board of {results['updated']}"
         if "endings" in analysis:
             assert analysis["endings"] == counts["endings"], "run tools/export_analysis.py --outcomes-only"
-    body = render(tutorial, board, failures, prior_board)
+    body = render(tutorial, people, board, failures, prior_board)
     check = Balance()
     check.feed(body)
     assert not check.errors and not check.stack, (check.errors[:3], check.stack)
     ids = re.findall(r'\sid="([^"{}+]+)"', body)
     assert len(ids) == len(set(ids)), [x for x in ids if ids.count(x) > 1]
-    css = "\n".join((SRC / "site" / name).read_text(encoding="utf-8") for name in ("site.css", "live.css", "report.css", "persona.css", "tutorial.css", "board.css", "analysis.css"))
-    js = "\n".join((SRC / "site" / name).read_text(encoding="utf-8") for name in ("site.js", "live.js", "tutorial.js", "board.js"))
+    css = "\n".join((SRC / "site" / name).read_text(encoding="utf-8") for name in ("site.css", "live.css", "report.css", "persona.css", "tutorial.css", "people.css", "board.css", "analysis.css"))
+    js = "\n".join((SRC / "site" / name).read_text(encoding="utf-8") for name in ("site.js", "live.js", "tutorial.js", "people.js", "board.js"))
     description = ("A benchmark of flight booking in which every traveller has an agent of their own, and the agents have to "
                    "agree on one plan for the whole party.")
     page = ("<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"

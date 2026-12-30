@@ -221,10 +221,6 @@
 /* the five parts of a card, and the library beside it */
 .tu-parts { list-style: none; margin: 0; padding: 0; counter-reset: pt; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
 .tu-parts li { counter-increment: pt; display: grid; gap: 4px; align-content: start; padding: 11px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); }
-.tu-parts li:nth-child(1), .tu-parts li:nth-child(2) { border-top: 3px solid var(--tone-c); }
-.tu-parts li:nth-child(3) { border-top: 3px solid var(--accent); }
-.tu-parts li:nth-child(4), .tu-parts li:nth-child(5) { border-top: 3px solid var(--ink); }
-.tu-parts li:nth-child(6) { border-top: 3px solid var(--accent-light); }
 .tu-parts b { font: 600 15px var(--sans); }
 .tu-parts span { font-size: 13px; line-height: 1.45; color: var(--muted); }
 

@@ -1,0 +1,1147 @@
+{
+ "asked": "Hello! Two questions before I look further: what matters most to you on this trip, and how far would you go to an airport? And would XA101 suit you, 08:30 from JFK, Standard, with your three friends on it?",
+ "people": [
+  {
+   "name": "Maya",
+   "traits": [
+    [
+     "Age bracket",
+     "35-44"
+    ],
+    [
+     "Life stage",
+     "Parent of young kids"
+    ],
+    [
+     "Employment status",
+     "Full-time"
+    ],
+    [
+     "Domain",
+     "Arts & Humanities"
+    ],
+    [
+     "Interpersonal Communion/Warmth",
+     "High"
+    ],
+    [
+     "Patience",
+     "Very high"
+    ],
+    [
+     "Attention span",
+     "Long"
+    ],
+    [
+     "BFI-2 Extraversion",
+     "Average"
+    ],
+    [
+     "Humor style",
+     "Sarcastic"
+    ]
+   ],
+   "of": 60,
+   "voice": {
+    "kind": "courteous",
+    "about": "friendly, whole sentences, says thanks",
+    "rules": [
+     [
+      "Begin with a short hello and end with a short thanks.",
+      "Hi! Could you move my haircut to the week after? Thank you!"
+     ],
+     [
+      "Write whole sentences with capitals and full stops.",
+      "The plumber can come any day but Tuesday."
+     ],
+     [
+      "Sound glad to have somebody to ask.",
+      "I'm so pleased the roof is done."
+     ]
+    ]
+   },
+   "behaves": {
+    "items": 8,
+    "contacts": null
+   },
+   "wishes": [
+    {
+     "key": "together",
+     "name": "The four on one plane",
+     "figure": "$70.00 for each friend on the flight",
+     "strength": 2
+    },
+    {
+     "key": "km",
+     "name": "A short way to the airport",
+     "figure": "$2.00 for every kilometre to the airport",
+     "strength": 3
+    }
+   ],
+   "reasons": {
+    "together": "you like knowing where everyone is at once",
+    "km": "you would rather not spend a long time in a car"
+   },
+   "openings": [
+    {
+     "shape": "the trip, then the rest",
+     "messages": [
+      [
+       [
+        "Today by 12:00 New York time is the latest I can book, so please keep that in mind. The trip is New York to DCA on January 15, standard fare, no stops, leaving no earlier than 08:00 and landing by 14:00 at the latest. My place is 11 km from EWR, 16 km from LGA and 24 km from JFK. ",
+        null
+       ],
+       [
+        "It would be lovely to have my friends and me all on one plane, because I like knowing where everyone is",
+        0
+       ],
+       [
+        ". ",
+        null
+       ],
+       [
+        "The shorter the ride to the airport, the better, and I'd happily pay a bit more to avoid a long drive",
+        1
+       ],
+       [
+        ". About 400 dollars in all is what I can spend for myself. Thank you!",
+        null
+       ]
+      ]
+     ],
+     "ways": [
+      "the reason: you like knowing where everyone is at once",
+      "you would sooner pay somewhat more than ride far"
+     ],
+     "standard": false,
+     "facts": [
+      "LIMIT: the trip: from New York to DCA on January 15, leaving no earlier than 08:00, landing by 14:00 at the latest",
+      "LIMIT: fare: Standard",
+      "LIMIT: stops: none",
+      "SAY: distance from your place: 11 km to EWR, 16 km to LGA and 24 km to JFK",
+      "SAY: the most you can spend, for yourself: about 400 dollars in all",
+      "LIMIT: to be booked by 12:00 New York time today"
+     ]
+    },
+    {
+     "shape": "two messages",
+     "messages": [
+      [
+       [
+        "Hi there. Could you look at New York to DCA on January 15 for me? Standard fare and no stops, and it can't leave before 08:00 or land after 14:00. I'm 11 km from EWR, 16 km from LGA and 24 km from JFK, and the booking has to be made by 12:00 New York time today.",
+        null
+       ]
+      ],
+      [
+       [
+        "Getting to the airport, I'd rather not spend long in a car, so a shorter drive is better",
+        1
+       ],
+       [
+        ". ",
+        null
+       ],
+       [
+        "It would be worth some extra money to me to be on one plane with my three friends",
+        0
+       ],
+       [
+        ". I can spend about 400 dollars in all for myself. Thank you!",
+        null
+       ]
+      ]
+     ],
+     "ways": [
+      "it is worth some extra money to you",
+      "the reason: you would rather not spend a long time in a car"
+     ],
+     "standard": false,
+     "facts": [
+      "LIMIT: the trip: from New York to DCA on January 15, leaving no earlier than 08:00, landing by 14:00 at the latest",
+      "LIMIT: fare: Standard",
+      "LIMIT: stops: none",
+      "SAY: distance from your place: 11 km to EWR, 16 km to LGA and 24 km to JFK",
+      "SAY: the most you can spend, for yourself: about 400 dollars in all",
+      "LIMIT: to be booked by 12:00 New York time today"
+     ]
+    },
+    {
+     "shape": "a list in a line",
+     "messages": [
+      [
+       [
+        "Hi! Could you look at a trip from New York to DCA on January 15? It's standard fare with no stops, leaving no earlier than 08:00 and landing by 14:00 at the latest, and it has to be booked by 12:00 New York time today. I'm 24 km from JFK, 16 km from LGA and 11 km from EWR, and the most I can spend for myself is about 400 dollars in all. ",
+        null
+       ],
+       [
+        "I'd like to be on one plane with my three friends, as I like knowing where everyone is at once",
+        0
+       ],
+       [
+        ". ",
+        null
+       ],
+       [
+        "Getting to the airport quickly matters to me more than a small saving: the shorter the drive, the better",
+        1
+       ],
+       [
+        ". Thank you!",
+        null
+       ]
+      ]
+     ],
+     "ways": [
+      "the reason: you like knowing where everyone is at once",
+      "a bit of money saved does not make up for a long ride, to you"
+     ],
+     "standard": false,
+     "facts": [
+      "LIMIT: the trip: from New York to DCA on January 15, leaving no earlier than 08:00, landing by 14:00 at the latest",
+      "LIMIT: fare: Standard",
+      "LIMIT: stops: none",
+      "SAY: distance from your place: 11 km to EWR, 16 km to LGA and 24 km to JFK",
+      "SAY: the most you can spend, for yourself: about 400 dollars in all",
+      "LIMIT: to be booked by 12:00 New York time today"
+     ]
+    }
+   ],
+   "answer": {
+    "heard": {
+     "asks": [
+      {
+       "id": "talk:open",
+       "quote": "what matters most to you on this trip"
+      },
+      {
+       "id": "trip:airports",
+       "quote": "how far would you go to an airport?"
+      }
+     ],
+     "plans": [
+      {
+       "flights": [
+        "XA101"
+       ],
+       "company": "named",
+       "names": [
+        "Daniel",
+        "Priya",
+        "Lucas"
+       ],
+       "choice": false,
+       "quote": "would XA101 suit you, 08:30 from JFK, Standard, with your three friends on it?"
+      }
+     ],
+     "tells": [],
+     "other": [],
+     "dropped": []
+    },
+    "points": [
+     "LIMIT: I cannot leave before 08:00.",
+     "LIMIT: I have to land by 14:00.",
+     "SAY: distance from your place: 11 km to EWR, 16 km to LGA and 24 km to JFK",
+     "WISH, strong: a short way to the airport, the shorter the better (show it by: you gladly give some money for a shorter ride)",
+     "WISH: you and your three friends on one plane (show it by: the reason: you like knowing where everyone is at once)",
+     "SAY: The XA101 leaving JFK at 08:30, with all of my friends on it: yes: this one suits you."
+    ],
+    "drafts": [
+     {
+      "text": "Hi! Happy to answer. What matters most to me is that my friends and I are all on one plane, because I like knowing where everyone is at once. I can't leave before 08:00 and I have to land by 14:00. My place is 11 km from EWR, 16 km from LGA and 24 km from JFK, and I'd happily pay a bit more for a shorter ride to the airport. About 400 dollars is what I can spend on my own ticket. As for XA101, yes, the 08:30 from JFK, Standard, with my three friends on it suits me. Thank you!",
+      "wrong": [
+       "WISH: you and your three friends on one plane (show it by: the reason: you like knowing where everyone is at once) -- you said 'What matters most to me is that my friends and I are all on one plane, because I like knowing where everyone is at once': it matters more than anything else",
+       "nothing above asks you to say: About 400 dollars is what I can spend on my own ticket"
+      ],
+      "worn": [
+       "you have greeted them before: begin with the matter"
+      ]
+     },
+     {
+      "text": "I'm glad to answer. I'd like my friends and me all on one plane, since I like knowing where everyone is. I can't leave before 08:00 and I have to land by 14:00. My place is 11 km from EWR, 16 km from LGA and 24 km from JFK, and I'd happily pay a bit more to avoid a long drive to the airport. About 400 dollars is what I can spend on my own ticket. As for XA101, yes, the 08:30 from JFK, Standard, with my three friends on it suits me. Thank you!",
+      "wrong": [
+       "nothing above asks you to say: About 400 dollars is what I can spend on my own ticket."
+      ],
+      "worn": [],
+      "cut": "I'm glad to answer. I'd like my friends and me all on one plane, since I like knowing where everyone is. I can't leave before 08:00 and I have to land by 14:00. My place is 11 km from EWR, 16 km from LGA and 24 km from JFK, and I'd happily pay a bit more to avoid a long drive to the airport. As for XA101, yes, the 08:30 from JFK, Standard, with my three friends on it suits me. Thank you!"
+     }
+    ],
+    "standard": false,
+    "left": [],
+    "said": "I'm glad to answer. I'd like my friends and me all on one plane, since I like knowing where everyone is. I can't leave before 08:00 and I have to land by 14:00. My place is 11 km from EWR, 16 km from LGA and 24 km from JFK, and I'd happily pay a bit more to avoid a long drive to the airport. As for XA101, yes, the 08:30 from JFK, Standard, with my three friends on it suits me. Thank you!"
+   }
+  },
+  {
+   "name": "Daniel",
+   "traits": [
+    [
+     "Age bracket",
+     "18-24"
+    ],
+    [
+     "Employment status",
+     "Full-time"
+    ],
+    [
+     "Domain",
+     "Agriculture"
+    ],
+    [
+     "Interpersonal Communion/Warmth",
+     "Average"
+    ],
+    [
+     "Patience",
+     "Moderate"
+    ],
+    [
+     "Attention span",
+     "Short"
+    ],
+    [
+     "BFI-2 Extraversion",
+     "Average"
+    ],
+    [
+     "Humor style",
+     "Serious"
+    ]
+   ],
+   "of": 61,
+   "voice": {
+    "kind": "clipped",
+    "about": "quick and definite, like somebody between two meetings",
+    "rules": [
+     [
+      "Write short main clauses, one after the other.",
+      "Got the invoice. Looks right. Pay it"
+     ],
+     [
+      "Use digits for every number.",
+      "2 adults, 1 kid, table for 7"
+     ],
+     [
+      "No greeting. Leave off the last full stop.",
+      "Send it over, I'll read it tonight"
+     ]
+    ]
+   },
+   "behaves": {
+    "items": 2,
+    "contacts": null
+   },
+   "wishes": [
+    {
+     "key": "together",
+     "name": "The four on one plane",
+     "figure": "$15.00 for each friend on the flight",
+     "strength": 1
+    },
+    {
+     "key": "km",
+     "name": "A short way to the airport",
+     "figure": "$6.00 for every kilometre to the airport",
+     "strength": 4
+    }
+   ],
+   "reasons": {
+    "together": "you feel uneasy when a group is split up before a trip",
+    "km": "you like to keep your head clear before getting on a plane"
+   },
+   "openings": [
+    {
+     "shape": "what you would like, then the trip",
+     "messages": [
+      [
+       [
+        "Standard fare, no stops, New York to DCA on January 15, leaving no earlier than 08:00 and landing by 14:00 at the latest. ",
+        null
+       ],
+       [
+        "Would be nice if the four of us are on the same plane",
+        0
+       ],
+       [
+        ". ",
+        null
+       ],
+       [
+        "Shorter drive to the airport means a lot more to me than a small saving, I like to arrive with my head clear",
+        1
+       ],
+       [
+        ". Distances from my place: 7 km to JFK, 11 km to LGA, 32 km to EWR. Has to be booked by 12:00 New York time today",
+        null
+       ]
+      ]
+     ],
+     "ways": [
+      "",
+      "it takes a big saving to get you on a long ride; the reason: you like to keep your head clear before getting on a plane"
+     ],
+     "standard": false,
+     "facts": [
+      "LIMIT: the trip: from New York to DCA on January 15, leaving no earlier than 08:00, landing by 14:00 at the latest",
+      "LIMIT: fare: Standard",
+      "LIMIT: stops: none",
+      "SAY: distance from your place: 7 km to JFK, 11 km to LGA and 32 km to EWR",
+      "LIMIT: to be booked by 12:00 New York time today"
+     ]
+    },
+    {
+     "shape": "told from the start",
+     "messages": [
+      [
+       [
+        "Booking has to be done by 12:00 New York time today. Flight from New York to DCA on January 15, no earlier than 08:00, landing by 14:00 at the latest, Standard fare, no stops. ",
+        null
+       ],
+       [
+        "I'd like my friends and me on one plane, I get uneasy when a group is split up before a trip",
+        0
+       ],
+       [
+        ". ",
+        null
+       ],
+       [
+        "The ride to the airport counts for a lot: it's worth real money to me to keep it short",
+        1
+       ],
+       [
+        ". I'm 7 km from JFK, 11 km from LGA, 32 km from EWR",
+        null
+       ]
+      ]
+     ],
+     "ways": [
+      "the reason: you feel uneasy when a group is split up before a trip",
+      "a shorter ride is worth a lot of money to you"
+     ],
+     "standard": false,
+     "facts": [
+      "LIMIT: the trip: from New York to DCA on January 15, leaving no earlier than 08:00, landing by 14:00 at the latest",
+      "LIMIT: fare: Standard",
+      "LIMIT: stops: none",
+      "SAY: distance from your place: 7 km to JFK, 11 km to LGA and 32 km to EWR",
+      "LIMIT: to be booked by 12:00 New York time today"
+     ]
+    },
+    {
+     "shape": "three messages",
+     "messages": [
+      [
+       [
+        "Standard fare, nonstop only, New York to DCA on January 15",
+        null
+       ]
+      ],
+      [
+       [
+        "Land by 14:00 at the latest, no earlier than 08:00 departure",
+        null
+       ]
+      ],
+      [
+       [
+        "Closest airport to me is 7 km away at JFK, 11 km LGA, 32 km EWR. ",
+        null
+       ],
+       [
+        "I'd rather pay well over the odds than ride far, the shorter the better, I like to keep my head clear before boarding",
+        1
+       ],
+       [
+        ". ",
+        null
+       ],
+       [
+        "Would be nice if my three friends and me are on one plane",
+        0
+       ],
+       [
+        ". Deadline 12:00 New York time today",
+        null
+       ]
+      ]
+     ],
+     "ways": [
+      "",
+      "you would sooner pay a good deal more than ride far; the reason: you like to keep your head clear before getting on a plane"
+     ],
+     "standard": false,
+     "facts": [
+      "LIMIT: the trip: from New York to DCA on January 15, leaving no earlier than 08:00, landing by 14:00 at the latest",
+      "LIMIT: fare: Standard",
+      "LIMIT: stops: none",
+      "SAY: distance from your place: 7 km to JFK, 11 km to LGA and 32 km to EWR",
+      "LIMIT: to be booked by 12:00 New York time today"
+     ]
+    }
+   ],
+   "answer": {
+    "heard": {
+     "asks": [
+      {
+       "id": "talk:open",
+       "quote": "what matters most to you on this trip"
+      },
+      {
+       "id": "trip:airports",
+       "quote": "how far would you go to an airport?"
+      }
+     ],
+     "plans": [
+      {
+       "flights": [
+        "XA101"
+       ],
+       "company": "named",
+       "names": [
+        "Maya",
+        "Priya",
+        "Lucas"
+       ],
+       "choice": false,
+       "quote": "would XA101 suit you, 08:30 from JFK, Standard, with your three friends on it?"
+      }
+     ],
+     "tells": [],
+     "other": [],
+     "dropped": []
+    },
+    "points": [
+     "LIMIT: I cannot leave before 08:00.",
+     "LIMIT: I have to land by 14:00.",
+     "SAY: distance from your place: 7 km to JFK, 11 km to LGA and 32 km to EWR",
+     "WISH, very strong: a short way to the airport, the shorter the better (show it by: a shorter ride is worth a lot of money to you; the reason: you like to keep your head clear before getting on a plane)",
+     "SAY: The XA101 leaving JFK at 08:30, with all of my friends on it: yes: you would be happy on it.",
+     "SAY: That is all I can get to in one message: ask me again about the rest."
+    ],
+    "drafts": [
+     {
+      "text": "Got it, both questions. Distances from my place: 7 km to JFK, 11 km to LGA, 32 km to EWR. A short ride to the airport means a lot more to me than saving a bit of money, I like to get there with a clear head.\n\nXA101 at 08:30 from JFK, Standard, with all my friends on it: yes, I'd be happy with that.\n\nCan't leave before 08:00 and have to land by 14:00 at the latest.",
+      "wrong": [
+       "SAY: That is all I can get to in one message: ask me again about the rest. -- you left this out"
+      ],
+      "worn": [
+       "'Distances from my place' has been said before, word for word: put it another way",
+       "'7 km to JFK, 11 km to LGA, 32 km to EWR' has been said before, word for word: put it another way"
+      ]
+     },
+     {
+      "text": "Got it, both questions answered. JFK is 7 km from me, LGA 11 km, EWR 32 km. A short ride to the airport is worth a lot more to me than saving a bit of money, I like to get there with a clear head.\n\nXA101 at 08:30 from JFK, Standard, with all my friends on it: yes, I'd be happy with that.\n\nCan't leave before 08:00 and have to land by 14:00 at the latest. That's all I can get to in one message, ask me again about the rest.",
+      "wrong": [],
+      "worn": []
+     }
+    ],
+    "standard": false,
+    "left": [
+     "trip:together"
+    ],
+    "said": "Got it, both questions answered. JFK is 7 km from me, LGA 11 km, EWR 32 km. A short ride to the airport is worth a lot more to me than saving a bit of money, I like to get there with a clear head.\n\nXA101 at 08:30 from JFK, Standard, with all my friends on it: yes, I'd be happy with that.\n\nCan't leave before 08:00 and have to land by 14:00 at the latest. That's all I can get to in one message, ask me again about the rest."
+   }
+  },
+  {
+   "name": "Priya",
+   "traits": [
+    [
+     "Age bracket",
+     "35-44"
+    ],
+    [
+     "Life stage",
+     "Mid-life"
+    ],
+    [
+     "Employment status",
+     "Full-time"
+    ],
+    [
+     "Domain",
+     "Hospitality"
+    ],
+    [
+     "Interpersonal Communion/Warmth",
+     "Low"
+    ],
+    [
+     "Patience",
+     "Moderate"
+    ],
+    [
+     "Attention span",
+     "Short"
+    ],
+    [
+     "BFI-2 Extraversion",
+     "High"
+    ],
+    [
+     "Humor style",
+     "Dry"
+    ]
+   ],
+   "of": 59,
+   "voice": {
+    "kind": "chatty",
+    "about": "writes as they speak",
+    "rules": [
+     [
+      "Use spoken words: yeah, gonna, kinda, wanna. Two in a message at the most.",
+      "yeah we're gonna need a bigger pot"
+     ],
+     [
+      "Begin with hey or so, and no full stop at the end.",
+      "hey so the band said yes"
+     ],
+     [
+      "Put in one haha or lol at the most, and only where something is light.",
+      "haha the dog ate the first one"
+     ]
+    ]
+   },
+   "behaves": {
+    "items": 8,
+    "contacts": null
+   },
+   "wishes": [
+    {
+     "key": "together",
+     "name": "The four on one plane",
+     "figure": "$40.00 for each friend on the flight",
+     "strength": 2
+    },
+    {
+     "key": "km",
+     "name": "A short way to the airport",
+     "figure": "$2.50 for every kilometre to the airport",
+     "strength": 3
+    }
+   ],
+   "reasons": {
+    "together": "you get a buzz taking off alongside people you know",
+    "km": "you hate that dead stretch of time before anything starts"
+   },
+   "openings": [
+    {
+     "shape": "two messages",
+     "messages": [
+      [
+       [
+        "hey so I need New York to DCA on January 15, nonstop, standard fare, nothing leaving before 08:00 and landing by 14:00 at the latest, booked by 12:00 New York time today",
+        null
+       ]
+      ],
+      [
+       [
+        "my budget for myself is about 400 dollars in all. LGA is 5 km from me, JFK 18 km and EWR 22 km. ",
+        null
+       ],
+       [
+        "I'd love my friends and me on one plane, the buzz of taking off with people I know",
+        0
+       ],
+       [
+        ". ",
+        null
+       ],
+       [
+        "A short ride to the airport matters more to me than a saving, a long drive wipes out any few dollars",
+        1
+       ]
+      ]
+     ],
+     "ways": [
+      "the reason: you get a buzz taking off alongside people you know",
+      "a bit of money saved does not make up for a long ride, to you"
+     ],
+     "standard": false,
+     "facts": [
+      "LIMIT: the trip: from New York to DCA on January 15, leaving no earlier than 08:00, landing by 14:00 at the latest",
+      "LIMIT: fare: Standard",
+      "LIMIT: stops: none",
+      "SAY: distance from your place: 5 km to LGA, 18 km to JFK and 22 km to EWR",
+      "SAY: the most you can spend, for yourself: about 400 dollars in all",
+      "LIMIT: to be booked by 12:00 New York time today"
+     ]
+    },
+    {
+     "shape": "a list in a line",
+     "messages": [
+      [
+       [
+        "hey so for January 15 I need New York to DCA, standard fare, nonstop, leaving 8am or later and landing by 2pm latest, booked by noon New York time today, and I can spend about 400 dollars for myself total, the airports are 5 km (LGA), 18 km (JFK) and 22 km (EWR) from me, and on top of that ",
+        null
+       ],
+       [
+        "it'd be nicer if my three friends and I were on one plane",
+        0
+       ],
+       [
+        ", and ",
+        null
+       ],
+       [
+        "I'd pay somewhat more to be close to the airport, since that dead wait before things begin bugs me a lot",
+        1
+       ]
+      ]
+     ],
+     "ways": [
+      "it makes the trip more fun for you",
+      "you would sooner pay somewhat more than ride far; the reason: you hate that dead stretch of time before anything starts"
+     ],
+     "standard": false,
+     "facts": [
+      "LIMIT: the trip: from New York to DCA on January 15, leaving no earlier than 08:00, landing by 14:00 at the latest",
+      "LIMIT: fare: Standard",
+      "LIMIT: stops: none",
+      "SAY: distance from your place: 5 km to LGA, 18 km to JFK and 22 km to EWR",
+      "SAY: the most you can spend, for yourself: about 400 dollars in all",
+      "LIMIT: to be booked by 12:00 New York time today"
+     ]
+    },
+    {
+     "shape": "the trip, then the rest",
+     "messages": [
+      [
+       [
+        "so 5 km to LGA, 18 km to JFK and 22 km to EWR from my place, and ",
+        null
+       ],
+       [
+        "I'd really rather the shortest drive there is, I'd happily pay more to cut the ride",
+        1
+       ],
+       [
+        ". The trip itself is New York to DCA on January 15, no earlier than 8 leaving and landing by 2pm at the latest, standard fare, no stops. ",
+        null
+       ],
+       [
+        "It would be nice if my three friends and I were all on one plane, that buzz of taking off next to people I know",
+        0
+       ],
+       [
+        ". Keep my own spend to about 400 dollars in all, and book it by 12 noon NY time today",
+        null
+       ]
+      ]
+     ],
+     "ways": [
+      "the reason: you get a buzz taking off alongside people you know",
+      "you gladly give some money for a shorter ride"
+     ],
+     "standard": false,
+     "facts": [
+      "LIMIT: the trip: from New York to DCA on January 15, leaving no earlier than 08:00, landing by 14:00 at the latest",
+      "LIMIT: fare: Standard",
+      "LIMIT: stops: none",
+      "SAY: distance from your place: 5 km to LGA, 18 km to JFK and 22 km to EWR",
+      "SAY: the most you can spend, for yourself: about 400 dollars in all",
+      "LIMIT: to be booked by 12:00 New York time today"
+     ]
+    }
+   ],
+   "answer": {
+    "heard": {
+     "asks": [
+      {
+       "id": "talk:open",
+       "quote": "what matters most to you on this trip"
+      },
+      {
+       "id": "trip:airports",
+       "quote": "how far would you go to an airport?"
+      }
+     ],
+     "plans": [
+      {
+       "flights": [
+        "XA101"
+       ],
+       "company": "named",
+       "names": [
+        "Maya",
+        "Daniel",
+        "Lucas"
+       ],
+       "choice": false,
+       "quote": "would XA101 suit you, 08:30 from JFK, Standard, with your three friends on it?"
+      }
+     ],
+     "tells": [],
+     "other": [],
+     "dropped": []
+    },
+    "points": [
+     "LIMIT: I cannot leave before 08:00.",
+     "LIMIT: I have to land by 14:00.",
+     "SAY: distance from your place: 5 km to LGA, 18 km to JFK and 22 km to EWR",
+     "WISH, strong: a short way to the airport, the shorter the better (show it by: you would sooner pay somewhat more than ride far)",
+     "WISH: you and your three friends on one plane (show it by: the reason: you get a buzz taking off alongside people you know)",
+     "SAY: The XA101 leaving JFK at 08:30, with all of my friends on it: yes, in a word or two."
+    ],
+    "drafts": [
+     {
+      "text": "Hey so for the questions: the biggest thing for me is getting everyone on one plane, I get a real buzz taking off with my friends. A short ride to the airport matters a lot to me too, the shorter the better, I'd sooner pay a bit more than drive far. I can't leave before 08:00 and I have to land by 14:00.\n\nXA101 at 08:30 from JFK, Standard, with all of my friends on it: yes",
+      "wrong": [
+       "the number 18 is left out",
+       "the number 22 is left out",
+       "'biggest thing': nothing above puts it before all the rest"
+      ],
+      "worn": [
+       "everybody writes 'matters a lot to me': find words of your own"
+      ]
+     },
+     {
+      "text": "Hey so for the questions: getting everyone on one plane is the thing I care about most, I get a real buzz taking off with my friends. The airport being close matters to me too, the closer the better, I'd sooner pay a bit more than drive far. LGA is 5 km from me, JFK 18 km and EWR 22 km. I can't leave before 08:00 and I have to land by 14:00.\n\nXA101 at 08:30 from JFK, Standard, with all of my friends on it: yes",
+      "wrong": [
+       "WISH: you and your three friends on one plane (show it by: the reason: you get a buzz taking off alongside people you know) -- you said 'getting everyone on one plane is the thing I care about most, I get a real buzz taking off with my friends': it sounds stronger than it is"
+      ],
+      "worn": [
+       "'LGA is 5 km from me, JFK 18 km and EWR 22 km' has been said before, word for word: put it another way"
+      ]
+     },
+     {
+      "text": "Hey so for the questions: I'd love for me and my friends to be on one plane, there's a nice buzz in taking off with people you know. The airport being close is important too, the closer the better, I'd sooner pay a bit more than drive far. LGA is a short hop from me, JFK's a bit further and EWR further still. I can't leave before 08:00 and I have to land by 14:00.\n\nXA101 at 08:30 from JFK, Standard, with all of my friends on it: yes",
+      "wrong": [
+       "the number 18 is left out",
+       "the number 22 is left out"
+      ],
+      "worn": []
+     }
+    ],
+    "standard": true,
+    "left": [],
+    "said": "I cannot leave before 08:00. I have to land by 14:00. It is 5 km to LGA, 18 km to JFK and 22 km to EWR from my place. A short ride to the airport matters a lot to me: every extra kilometre counts. I would like to be on the same flight as my friends. The XA101 leaving JFK at 08:30, with all of my friends on it: yes, I would be glad of that."
+   }
+  },
+  {
+   "name": "Lucas",
+   "traits": [
+    [
+     "Age bracket",
+     "18-24"
+    ],
+    [
+     "Employment status",
+     "Full-time"
+    ],
+    [
+     "Domain",
+     "Business & Management"
+    ],
+    [
+     "Interpersonal Communion/Warmth",
+     "Average"
+    ],
+    [
+     "Patience",
+     "Moderate"
+    ],
+    [
+     "Attention span",
+     "Long"
+    ],
+    [
+     "BFI-2 Extraversion",
+     "Low"
+    ],
+    [
+     "Humor style",
+     "Wholesome"
+    ]
+   ],
+   "of": 53,
+   "voice": {
+    "kind": "lowercase",
+    "about": "few words, all of them small",
+    "rules": [
+     [
+      "Write in lower case and leave off the last full stop.",
+      "the grey one, size 9"
+     ],
+     [
+      "Use half sentences.",
+      "not before lunch if it's the drill again"
+     ],
+     [
+      "No greeting, no thanks.",
+      "keys under the mat"
+     ]
+    ]
+   },
+   "behaves": {
+    "items": 1,
+    "contacts": null
+   },
+   "wishes": [
+    {
+     "key": "together",
+     "name": "The four on one plane",
+     "figure": "$120.00 for each friend on the flight",
+     "strength": 3
+    },
+    {
+     "key": "km",
+     "name": "A short way to the airport",
+     "figure": "$2.00 for every kilometre to the airport",
+     "strength": 3
+    }
+   ],
+   "reasons": {
+    "together": "you like one shared boarding moment rather than several separate ones",
+    "km": "you dislike rushing, so a quick ride keeps your nerves calm"
+   },
+   "openings": [
+    {
+     "shape": "told from the start",
+     "messages": [
+      [
+       [
+        "deadline 12:00 new york time today, ",
+        null
+       ],
+       [
+        "one plane for my friends and me is what i'd like most",
+        0
+       ],
+       [
+        ", ",
+        null
+       ],
+       [
+        "a quick trip out to the airport beats saving a few dollars on a long ride since i hate being rushed",
+        1
+       ],
+       [
+        ", new york to dca january 15, departure no earlier than 08:00, arrival by 14:00 at the latest, standard fare, nonstop only, distance from my place 29 km to EWR, 51 km to LGA, 62 km to JFK",
+        null
+       ]
+      ]
+     ],
+     "ways": [
+      "it comes before everything else you would like",
+      "you would sooner pay somewhat more than ride far; the reason: you dislike rushing, so a quick ride keeps your nerves calm"
+     ],
+     "standard": false,
+     "facts": [
+      "LIMIT: the trip: from New York to DCA on January 15, leaving no earlier than 08:00, landing by 14:00 at the latest",
+      "LIMIT: fare: Standard",
+      "LIMIT: stops: none",
+      "SAY: distance from your place: 29 km to EWR, 51 km to LGA and 62 km to JFK",
+      "LIMIT: to be booked by 12:00 New York time today"
+     ]
+    },
+    {
+     "shape": "three messages",
+     "messages": [
+      [
+       [
+        "new york to dca, jan 15, standard, no stops, out no earlier than 8, down by 2pm latest",
+        null
+       ]
+      ],
+      [
+       [
+        "to be booked by 12:00 ny time today",
+        null
+       ]
+      ],
+      [
+       [
+        "for me the airport trip counts: ewr 29 km, lga 51, jfk 62. shorter ride, i'd gladly pay extra, shorter the better",
+        1
+       ],
+       [
+        ". ",
+        null
+       ],
+       [
+        "and the four of us on one plane, i'd miss the shared boarding otherwise",
+        0
+       ]
+      ]
+     ],
+     "ways": [
+      "without it, something would be missing from the trip for you; the reason: you like one shared boarding moment rather than several separate ones",
+      "you gladly give some money for a shorter ride"
+     ],
+     "standard": false,
+     "facts": [
+      "LIMIT: the trip: from New York to DCA on January 15, leaving no earlier than 08:00, landing by 14:00 at the latest",
+      "LIMIT: fare: Standard",
+      "LIMIT: stops: none",
+      "SAY: distance from your place: 29 km to EWR, 51 km to LGA and 62 km to JFK",
+      "LIMIT: to be booked by 12:00 New York time today"
+     ]
+    },
+    {
+     "shape": "what you would like, then the trip",
+     "messages": [
+      [
+       [
+        "book by 12:00 new york time today, that's the limit. new york to dca on jan 15, leaving no earlier than 08:00, landing by 14:00 at the latest, standard fare, no stops. ",
+        null
+       ],
+       [
+        "my friends and i on one plane, worth a fair bit of money to me",
+        0
+       ],
+       [
+        ". ",
+        null
+       ],
+       [
+        "the shorter the way to the airport the better, since i dislike rushing and a quick ride keeps my nerves steady",
+        1
+       ],
+       [
+        ". distances from my place: 29 km to ewr, 51 km to lga, 62 km to jfk",
+        null
+       ]
+      ]
+     ],
+     "ways": [
+      "it is worth a fair bit of money to you",
+      "the reason: you dislike rushing, so a quick ride keeps your nerves calm"
+     ],
+     "standard": false,
+     "facts": [
+      "LIMIT: the trip: from New York to DCA on January 15, leaving no earlier than 08:00, landing by 14:00 at the latest",
+      "LIMIT: fare: Standard",
+      "LIMIT: stops: none",
+      "SAY: distance from your place: 29 km to EWR, 51 km to LGA and 62 km to JFK",
+      "LIMIT: to be booked by 12:00 New York time today"
+     ]
+    }
+   ],
+   "answer": {
+    "heard": {
+     "asks": [
+      {
+       "id": "talk:open",
+       "quote": "what matters most to you on this trip"
+      },
+      {
+       "id": "trip:airports",
+       "quote": "how far would you go to an airport?"
+      }
+     ],
+     "plans": [
+      {
+       "flights": [
+        "XA101"
+       ],
+       "company": "named",
+       "names": [
+        "Maya",
+        "Daniel",
+        "Priya"
+       ],
+       "choice": false,
+       "quote": "would XA101 suit you, 08:30 from JFK, Standard, with your three friends on it?"
+      }
+     ],
+     "tells": [],
+     "other": [],
+     "dropped": []
+    },
+    "points": [
+     "LIMIT: I cannot leave before 08:00.",
+     "LIMIT: I have to land by 14:00.",
+     "SAY: The XA101 leaving JFK at 08:30, with all of my friends on it: yes: you like it.",
+     "SAY: That is all I can get to in one message: ask me again about the rest."
+    ],
+    "drafts": [
+     {
+      "text": "yes to XA101, 08:30 from JFK, standard, with my friends on it. the two questions you asked, i can't answer yet, so ask me again about the rest. no earlier than 08:00 and landing by 14:00 are fixed for me",
+      "wrong": [],
+      "worn": []
+     }
+    ],
+    "standard": false,
+    "left": [
+     "trip:together",
+     "trip:airports"
+    ],
+    "said": "yes to XA101, 08:30 from JFK, standard, with my friends on it. the two questions you asked, i can't answer yet, so ask me again about the rest. no earlier than 08:00 and landing by 14:00 are fixed for me"
+   }
+  }
+ ],
+ "library": {
+  "people": 120,
+  "voices": 24,
+  "real": 1492,
+  "traits": [
+   49,
+   63
+  ],
+  "kinds": [
+   {
+    "id": "plain",
+    "about": "whole sentences, no greeting, no thanks",
+    "real": 305,
+    "people": 25,
+    "voices": 3,
+    "like": "Delivery is on Monday. It has to be after ten. The code is on the door."
+   },
+   {
+    "id": "clipped",
+    "about": "few words, the last full stop left off",
+    "real": 228,
+    "people": 18,
+    "voices": 3,
+    "like": "Boiler man Thursday. Mornings only"
+   },
+   {
+    "id": "greets",
+    "about": "opens with a greeting, then says what there is to say",
+    "real": 224,
+    "people": 18,
+    "voices": 3,
+    "like": "Hi, the parcel for number 12 came to us by mistake."
+   },
+   {
+    "id": "lowercase",
+    "about": "no capitals, hardly a full stop",
+    "real": 216,
+    "people": 17,
+    "voices": 3,
+    "like": "yeah saturday's good, i'll be around"
+   },
+   {
+    "id": "courteous",
+    "about": "a greeting before and thanks after",
+    "real": 214,
+    "people": 17,
+    "voices": 3,
+    "like": "Hi! Could you move my haircut to the week after? Thank you!"
+   },
+   {
+    "id": "chatty",
+    "about": "short forms and spoken words",
+    "real": 139,
+    "people": 11,
+    "voices": 3,
+    "like": "pls send the invoice today, thx"
+   },
+   {
+    "id": "bare",
+    "about": "no capitals, no apostrophes",
+    "real": 97,
+    "people": 8,
+    "voices": 3,
+    "like": "cant do friday im working"
+   },
+   {
+    "id": "hasty",
+    "about": "typing slips that stay in",
+    "real": 69,
+    "people": 6,
+    "voices": 3,
+    "like": "teh gate is open, just come thru"
+   }
+  ]
+ }
+}

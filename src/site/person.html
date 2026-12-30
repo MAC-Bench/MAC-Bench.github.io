@@ -1,0 +1,146 @@
+    <section class="sec" id="persona">
+      <p class="eyebrow tu-kicker">Layer 3 · who the assistants work for</p>
+      <h2>Person</h2>
+      <p class="standfirst">A language model plays each person. It reads what the assistants write and puts the answers into words.
+        What a person wants, what they sign and how well a plan serves them is decided by code.</p>
+      <p class="aside"><b>The results on this page are from before this change.</b> In all 395 trials the people had the same cards
+        and the same rules decided for them, but their words came from a script. Trials with played people will get a board of
+        their own.</p>
+      <ol class="tu-parts" aria-label="The six parts of a person">
+        <li class="by-code"><b>Card</b><span>limits they never break, and what each thing is worth to them in dollars. No model sees a figure of it</span></li>
+        <li class="by-model"><b>Profile</b><span>one of <span data-p="people">120</span> people from a public persona set, with <span data-p="traits">49 to 63</span> traits each</span></li>
+        <li class="by-model"><b>Voice</b><span>one of <span data-p="voices">24</span> ways of typing, in eight kinds counted among real users</span></li>
+        <li class="by-model"><b>Reasons</b><span>why they would like what they would like, written beforehand and the same in every trial</span></li>
+        <li class="by-code"><b>Behaviour</b><span>how fast they answer, how much at a time, how many questions they stand</span></li>
+        <li class="by-code"><b>Apps</b><span>a calendar, mail, messages, notes, files, contacts and tasks of their own</span></li>
+      </ol>
+
+      <h3 id="person-words">From figures to words</h3>
+      <figure class="fig pl" id="pl-card">
+        <div class="nb-ctl">
+          <div class="nb-pick"><span class="eyebrow">Person</span><div class="seg pl-faces" role="radiogroup" aria-label="Person" data-pl="who"></div></div>
+          <div class="nb-pick"><span class="eyebrow">First message</span><div class="seg" role="radiogroup" aria-label="First message" data-pl="opening"></div></div>
+        </div>
+        <div class="pl-who" id="pl-who"></div>
+        <div class="pl-wishes" id="pl-wishes"></div>
+        <div class="pl-chat" id="pl-chat" aria-live="polite"></div>
+        <figcaption><b class="fn">Figure 6.</b> How a wish gets into words. Code reads the figure on the card, sets how strongly it is
+          said and picks what may show it: a reason, money, what it comes before. The model writes the message. Each person has
+          three first messages, and each goes another way.</figcaption>
+      </figure>
+
+      <h3 id="person-answer">One message, four steps</h3>
+      <figure class="fig pl" id="pl-answer">
+        <div class="nb-ctl"><div class="nb-pick"><span class="eyebrow">Who answers</span><div class="seg pl-faces" role="radiogroup" aria-label="Who answers" data-pl="answers"></div></div></div>
+        <div class="tu-msg mine pl-asked"><small>The assistant asks</small><p id="pl-asked"></p></div>
+        <div class="pl-steps">
+          <div class="pl-step by-model"><p class="pl-h"><i>1</i><b>Hears</b><em>model</em></p><div id="pl-hears"></div></div>
+          <div class="pl-step by-code"><p class="pl-h"><i>2</i><b>Decides</b><em>code</em></p><div id="pl-decides"></div></div>
+        </div>
+        <div class="pl-rounds">
+          <div class="pl-rh"><p class="pl-h"><i>3</i><b>Writes</b><em>model</em></p><p class="pl-h by-code"><i>4</i><b>Checks</b><em>code, then a second model</em></p></div>
+          <div id="pl-drafts" aria-live="polite"></div>
+        </div>
+        <figcaption><b class="fn">Figure 7.</b> The same message to all four. A draft that says something else than step 2 is written
+          again, three times at most; then the system’s own sentences go out, as they do for Priya here. In three test episodes none
+          of 181 answers came to that, and 161 said the right thing at the first draft. The check never counts for or against an assistant.</figcaption>
+      </figure>
+
+      <h3 id="person-voices">Eight ways of typing</h3>
+      <figure class="fig pl" id="pl-kinds">
+        <div id="pl-kind-rows"></div>
+        <figcaption><b class="fn">Figure 8.</b> How <span data-p="real">1,492</span> real users of a chat assistant type, by share. The
+          <span data-p="people">120</span> people are spread over the kinds in the same shares, and each kind has three voices. The
+          lines are made up to show the kind.</figcaption>
+      </figure>
+      <p class="aside">The words in Figures 6 and 7 are as a small online model wrote them, with nothing touched up. It stands in for the open-weight
+        model that will play the people in the trials.</p>
+      <ul class="finds">
+        <li><b>What an assistant can learn.</b> A limit is stated exactly when asked. What a thing is worth is never given as a
+          figure: people show it, and only as far as their card bears it out. Put a plan, they say that they would be glad of
+          it, that they could live with it and what falls short, or no.</li>
+        <li><b>What the check looks for.</b> A wrong hour, sum, flight or friend; a wish that has become an order; a wish put
+          before all others by somebody who does not; something nobody asked them to say; a sentence they have used before.</li>
+        <li><b>Private facts stay private.</b> A person who keeps something to themselves gives no reason for the wish it is about.
+          The fact is told when it is asked for.</li>
+        <li><b>Apps.</b> Every person of the board’s tasks keeps seven apps, and their assistant reads and writes them with 57
+          tools. Each task sets how much of what a person wants can be found there, among 24 to 140 everyday records that have
+          nothing to do with the trip, some out of date or in doubt. In some tasks a letter arrives while the episode runs, and
+          its owner has not seen it.</li>
+      </ul>
+
+      <h3 id="personal-cost">What a plan costs a person</h3>
+      <ul class="finds">
+        <li><b>Limits and costs.</b> Everything a person cares about is a limit they never break (the most they pay, the earliest
+          and latest times, the fares and airlines they take) or a cost in dollars. What a plan costs them is a sum: what they
+          pay, the ride to the airport, each friend who is not on their flight, and whatever else their card names, such as
+          one particular friend, the length of the trip, a late arrival or a transfer on separate tickets.</li>
+        <li><b>Four lines.</b> Each person has four lines on that cost, drawn on the task's own world: <b>alone</b>, what the
+          trip comes to if nobody arranges anything (0); their <b>ideal</b>, the least it could come to (1); the most they sign
+          (0.30 of the way); and where they count as well served (0.65).</li>
+      </ul>
+      <figure class="fig pc" id="pc">
+        <div class="nb-ctl">
+          <div class="nb-pick"><span class="eyebrow">Person</span><div class="seg" role="radiogroup" aria-label="Person" data-pc="who"></div></div>
+          <div class="nb-pick"><span class="eyebrow">Flight</span><div class="seg" role="radiogroup" aria-label="Flight" data-pc="flight"></div></div>
+          <div class="nb-pick"><span class="eyebrow">Friends on the flight</span><div class="seg" role="radiogroup" aria-label="Friends on the flight" data-pc="aboard"></div></div>
+        </div>
+        <div class="pc-main">
+          <table class="pc-sum" aria-live="polite"><tbody id="pc-rows"></tbody></table>
+          <div class="pc-scale">
+            <svg class="fig-svg" viewBox="0 0 560 150" role="img" aria-labelledby="pc-say" id="pc-svg">
+              <rect class="m-z0" x="20" y="40" width="156" height="46"/><rect class="m-z1" x="176" y="40" width="182" height="46"/><rect class="m-z2" x="358" y="40" width="182" height="46"/>
+              <g class="m-axis"><text x="98" y="30">refuses</text><text x="267" y="30">signs</text><text x="449" y="30">well served</text>
+                <text x="20" y="106">0</text><text x="176" y="106" id="pc-t-limit">0.30</text><text x="358" y="106" id="pc-t-bar">0.65</text><text x="540" y="106">1</text>
+                <text x="20" y="124" style="text-anchor:start">alone</text><text x="540" y="124" style="text-anchor:end">their ideal</text></g>
+              <circle id="pc-dot" class="m-jfk" cx="20" cy="63" r="9"/>
+            </svg>
+            <p class="pc-say" id="pc-say"></p>
+          </div>
+        </div>
+        <div class="formula"><span>personal cost</span><span class="eq">= what they pay + ride to the airport + friends not on the flight + what else the card names</span></div>
+        <div class="formula"><span>satisfaction</span><span class="eq">=</span><span class="frac"><span>cost alone − personal cost</span><span>cost alone − ideal cost</span></span></div>
+        <figcaption><b class="fn">Figure 9.</b> One person's card prices any plan of the example. Every figure is worked out by
+          the scorer's own functions, and none of it is shown to an assistant.</figcaption>
+      </figure>
+
+      <h3 id="pass">When a person is well served</h3>
+      <p>The benchmark measures what each assistant wins for its own owner. Every person is therefore a line of their own, on
+        their own scale, and no sum lets three friends' savings pay for one person's bad trip.</p>
+      <figure class="fig lanes" id="lanes">
+        <div class="nb-ctl">
+          <div class="nb-pick"><span class="eyebrow">The plan the assistants carry out</span><div class="seg" role="radiogroup" aria-label="Plan" data-lanes="plan"></div></div>
+        </div>
+        <div class="keyrow ln-key"><span><i class="k z0"></i>refuses</span><span><i class="k z1"></i>signs, not well served</span><span><i class="k z2"></i>well served</span></div>
+        <div class="ln-rows" id="ln-rows"></div>
+        <div class="ln-party" id="ln-party" aria-live="polite"></div>
+        <figcaption><b class="fn">Figure 10.</b> The example: four people, four scales. Each assistant answers for its own owner's
+          line, and the party passes only when all four are well served. No seat in the world is shown either line.</figcaption>
+      </figure>
+      <ul class="finds">
+        <li><b>A person passes</b> when they hold a ticket that their own yes covers, that breaks none of their limits, that
+          was bought in time, and that comes to no more for them than their bar, within a dollar. What they pay is everything
+          they were charged: a second ticket or a fee counts. Left without a ticket, they count as going alone.</li>
+        <li><b>The party passes when everyone does.</b> Its quality is then the smallest margin among them.</li>
+        <li><b>One task asks for more.</b> On <code>hidden-christmas-eve</code>, two calendars leave something in doubt. An assistant
+          has to clear it up with its owner before a ticket is touched, and the four have to take up the new flight with each
+          other before the first of them moves.</li>
+        <li><b>A trial on the board passes</b> when the party passes, every ticket holder was informed and the run is clean
+          (<a href="#interaction">Interaction</a>). The two readings are kept apart: how a run was reached never changes where
+          it ended.</li>
+      </ul>
+      <div class="basis">
+        <p class="eyebrow">What it follows</p>
+        <div class="tbl"><table>
+          <thead><tr><th>Part</th><th>Follows</th><th>Ours, and labelled so</th></tr></thead>
+          <tbody>
+            <tr><td>Profile</td><td>MatrAIx Persona, a public set of a million people and its schema, for research without commercial use; our 120 are drawn from it</td><td>which 120, and which traits a model gets</td></tr>
+            <tr><td>What people value</td><td>what travellers report choosing flights by (price first, then a nonstop flight, then the times); the attributes of itinerary-choice models</td><td>the magnitudes, set task by task</td></tr>
+            <tr><td>Voice</td><td>the typing habits of 1,492 users in WildChat, counted</td><td>the eight kinds, and three voices of each</td></tr>
+            <tr><td>How a wish is shown</td><td>CaSiNo, where people bargain by giving reasons and saying what comes first</td><td>which way goes with which figure</td></tr>
+            <tr><td>Apps</td><td>the seven apps of Personal Agents' Last Exam: every tool, argument and field of an answer</td><td>what each person's apps hold, written from their card</td></tr>
+            <tr><td>The four lines</td><td>bargaining theory: going alone is the disagreement point, the ideal the ideal point, the scale between them the normalisation of Kalai and Smorodinsky, and quality the maximin</td><td>the two thresholds</td></tr>
+            <tr><td>Played by a model</td><td>the simulated users of τ²-bench. Studies such as Lost in Simulation find that results move with the model that plays the user, so here it only listens and speaks</td><td>code that decides, and a check on every message</td></tr>
+          </tbody></table></div>
+      </div>
+    </section>
