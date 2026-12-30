@@ -31,19 +31,25 @@
 
       <h3 id="person-answer">One message, four steps</h3>
       <figure class="fig pl" id="pl-answer">
-        <div class="nb-ctl"><div class="nb-pick"><span class="eyebrow">Who answers</span><div class="seg pl-faces" role="radiogroup" aria-label="Who answers" data-pl="answers"></div></div></div>
-        <div class="tu-msg mine pl-asked"><small>The assistant asks</small><p id="pl-asked"></p></div>
+        <div class="nb-ctl">
+          <div class="nb-pick"><span class="eyebrow">Message</span><div class="seg" role="radiogroup" aria-label="Message" data-pl="asks"></div></div>
+          <div class="nb-pick"><span class="eyebrow">Who answers</span><div class="seg pl-faces" role="radiogroup" aria-label="Who answers" data-pl="answers"></div></div>
+        </div>
+        <div class="pl-talk" id="pl-asked" aria-live="polite"></div>
         <div class="pl-steps">
           <div class="pl-step by-model"><p class="pl-h"><i>1</i><b>Hears</b><em>model</em></p><div id="pl-hears"></div></div>
           <div class="pl-step by-code"><p class="pl-h"><i>2</i><b>Decides</b><em>code</em></p><div id="pl-decides"></div></div>
         </div>
+        <div class="keyrow ln-key"><span>What a flight comes to on the card:</span><span><i class="k z2"></i>glad of it</span><span><i class="k z1"></i>could live with it</span><span><i class="k z0"></i>no</span><span><i class="k pl-k"></i>what is wrong with it</span></div>
         <div class="pl-rounds">
-          <div class="pl-rh"><p class="pl-h"><i>3</i><b>Writes</b><em>model</em></p><p class="pl-h by-code"><i>4</i><b>Checks</b><em>code, then a second model</em></p></div>
+          <div class="pl-rh"><p class="pl-h"><i>3</i><b>Writes</b><em>model</em></p><p class="pl-h by-code"><i>4</i><b>Checks</b><em class="c">code</em></p></div>
           <div id="pl-drafts" aria-live="polite"></div>
         </div>
-        <figcaption><b class="fn">Figure 7.</b> The same message to all four. A draft that says something else than step 2 is written
-          again, three times at most; then the system’s own sentences go out, as they do for Priya here. In three test episodes none
-          of 181 answers came to that, and 161 said the right thing at the first draft. The check never counts for or against an assistant.</figcaption>
+        <figcaption><b class="fn">Figure 7.</b> The same message to all four. With one friend missing, one is glad of the flight, two
+          could live with it and one says no, each by their own card. The model is told what is wrong with a flight and never what it
+          comes to. A draft that fails the check is written again, three drafts at most; then the system’s own sentences go out. Asked
+          121 questions about flights of the tasks, each put in three ways, people gave their card’s answer 361 times in 363, and one
+          answer went out in the system’s sentences. The check never counts for or against an assistant.</figcaption>
       </figure>
 
       <h3 id="person-voices">Eight ways of typing</h3>
@@ -53,14 +59,17 @@
           <span data-p="people">120</span> people are spread over the kinds in the same shares, and each kind has three voices. The
           lines are made up to show the kind.</figcaption>
       </figure>
-      <p class="aside">The words in Figures 6 and 7 are as a small online model wrote them, with nothing touched up. It stands in for the open-weight
-        model that will play the people in the trials.</p>
+      <p class="aside">No word in Figures 6 and 7 is touched up. The answers in Figure 7 are by the open-weight model that will play the people in
+        the trials; the first messages in Figure 6 are by a small online model that stood in for it.</p>
       <ul class="finds">
         <li><b>What an assistant can learn.</b> A limit is stated exactly when asked. What a thing is worth is never given as a
           figure: people show it, and only as far as their card bears it out. Put a plan, they say that they would be glad of
-          it, that they could live with it and what falls short, or no.</li>
-        <li><b>What the check looks for.</b> A wrong hour, sum, flight or friend; a wish that has become an order; a wish put
-          before all others by somebody who does not; something nobody asked them to say; a sentence they have used before.</li>
+          it, or that they could live with it, or no, and what is wrong with it.</li>
+        <li><b>What they hear.</b> The model that hears sees the talk before the message, so “this one or that one?” has an answer.
+          Code looks for every question in it, and asks the model once more about one that it missed.</li>
+        <li><b>What the check looks for.</b> A wrong hour, sum, flight or friend; a wish that has become an order; the price blamed
+          when a friend is missing; a no that nobody could tell; a sentence they have used before. A second model can be set to
+          compare the message with its points as well.</li>
         <li><b>Private facts stay private.</b> A person who keeps something to themselves gives no reason for the wish it is about.
           The fact is told when it is asked for.</li>
         <li><b>Apps.</b> Every person of the board’s tasks keeps seven apps, and their assistant reads and writes them with 57

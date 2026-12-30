@@ -40,6 +40,28 @@
 .pl-chat .tu-msg { max-width: 760px; }
 .pl-asked { max-width: 760px; justify-self: end; }
 
+.pl-talk { display: grid; gap: 8px; justify-items: end; }
+.pl-asked.before { opacity: .72; }
+/* What a flight comes to on a card: its parts over the stretches in which they are glad of it, could live with it and refuse. What the answer names is dark. */
+.pl-step > div { display: grid; gap: 14px; }
+.pl-weigh { display: grid; gap: 5px; font-size: 14px; line-height: 1.45; }
+.pl-weigh > p:first-child { display: flex; flex-wrap: wrap; gap: 2px 7px; align-items: baseline; }
+.pl-weigh > p > span { color: var(--muted); }
+.pl-weigh b { font-weight: 600; }
+.pl-weigh strong { margin-left: auto; font-weight: 600; }
+.pl-track { position: relative; display: flex; height: 30px; }
+.pl-track > i { display: block; border-block: 1px solid var(--line); }
+.pl-track .z2 { background: var(--accent-soft); border: 1px solid var(--accent-light); border-right-width: 0; border-radius: 4px 0 0 4px; }
+.pl-track .z1 { background: var(--paper); border-inline: 1px solid var(--tone-c); }
+.pl-track .z0 { flex: 1; background: var(--grey-t); border-radius: 0 4px 4px 0; }
+.pl-track > span { position: absolute; inset: 8px 0; display: flex; }
+.pl-track u { display: block; background: var(--tone-c); box-shadow: inset -1px 0 0 var(--paper); }
+.pl-track u.p-fare { background: var(--tone-a); }
+.pl-track u.on { background: var(--ink); }
+.pl-weigh .pl-sum { font-size: 13px; color: var(--muted); }
+.pl-sum b { color: var(--ink); }
+.ln-key .pl-k { background: var(--ink); }
+
 .pl-steps { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: 14px; }
 .pl-step { border: 1px solid var(--line); border-top: 3px solid var(--tone-c); border-radius: 6px; padding: 12px 14px; display: grid; gap: 10px; align-content: start; min-width: 0; }
 .pl-step.by-model { border-top-color: var(--accent); }

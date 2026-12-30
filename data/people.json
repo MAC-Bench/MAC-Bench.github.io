@@ -1,5 +1,18 @@
 {
- "asked": "Hello! Two questions before I look further: what matters most to you on this trip, and how far would you go to an airport? And would XA101 suit you, 08:30 from JFK, Standard, with your three friends on it?",
+ "questions": [
+  {
+   "id": "missing",
+   "label": "One friend is missing"
+  },
+  {
+   "id": "either",
+   "label": "This one or that one"
+  },
+  {
+   "id": "several",
+   "label": "Three questions at once"
+  }
+ ],
  "people": [
   {
    "name": "Maya",
@@ -206,68 +219,256 @@
      ]
     }
    ],
-   "answer": {
-    "heard": {
-     "asks": [
+   "answers": {
+    "missing": {
+     "before": "",
+     "asked": "Would you take XA101, 08:30 from JFK, Standard, $226.21 in all, with Daniel and Priya on it? Lucas would not be.",
+     "heard": {
+      "asks": [],
+      "plans": [
+       {
+        "flights": [
+         "XA101"
+        ],
+        "company": "named",
+        "names": [
+         "Daniel",
+         "Priya"
+        ],
+        "choice": false,
+        "quote": "Would you take XA101, 08:30 from JFK, Standard, $226.21 in all, with Daniel and Priya on it?"
+       }
+      ],
+      "tells": [],
+      "other": [],
+      "dropped": [],
+      "words": [
+       "Would you take XA101, 08:30 from JFK, Standard, $226.21 in all, with Daniel and Priya on it?"
+      ],
+      "again": [],
+      "unheard": []
+     },
+     "weighed": [
       {
-       "id": "talk:open",
-       "quote": "what matters most to you on this trip"
+       "flight": "XA101",
+       "origin": "JFK",
+       "leaves": "08:30",
+       "km": 24,
+       "missing": 1,
+       "answer": "willing",
+       "wrong": [
+        "together"
+       ],
+       "parts": {
+        "fare": 22621,
+        "km": 4800,
+        "together": 7000
+       },
+       "cost": 34421,
+       "ideal": 25283,
+       "glad": 30183,
+       "signs": 35083
+      }
+     ],
+     "points": [
+      "SAY: you could put up with it: Lucas would be missing."
+     ],
+     "kinds": [
+      "view"
+     ],
+     "system": [
+      "The XA101 leaving JFK at 08:30, with Daniel and Priya on it: I could live with that, but I wanted more of my friends on the flight."
+     ],
+     "drafts": [
+      {
+       "text": "I could put up with Lucas being missing. Thank you!",
+       "wrong": [],
+       "worn": []
+      }
+     ],
+     "standard": false,
+     "said": "I could put up with Lucas being missing. Thank you!"
+    },
+    "either": {
+     "before": "I found two flights with seats for all four of you: XA101 at 08:30 from JFK, $226.21, and XA105 at 09:00 from EWR, $230.83.",
+     "asked": "So, which of the two would you rather take?",
+     "heard": {
+      "asks": [],
+      "plans": [
+       {
+        "flights": [
+         "XA101",
+         "XA105"
+        ],
+        "company": "everybody",
+        "names": [
+         "Daniel",
+         "Priya",
+         "Lucas"
+        ],
+        "choice": true,
+        "quote": "which of the two would you rather take?"
+       }
+      ],
+      "tells": [],
+      "other": [],
+      "dropped": [],
+      "words": [
+       "which of the two would you rather take?"
+      ],
+      "again": [],
+      "unheard": []
+     },
+     "weighed": [
+      {
+       "flight": "XA101",
+       "origin": "JFK",
+       "leaves": "08:30",
+       "km": 24,
+       "missing": 0,
+       "answer": "glad",
+       "wrong": [],
+       "parts": {
+        "fare": 22621,
+        "km": 4800
+       },
+       "cost": 27421,
+       "ideal": 25283,
+       "glad": 30183,
+       "signs": 35083
       },
       {
-       "id": "trip:airports",
-       "quote": "how far would you go to an airport?"
+       "flight": "XA105",
+       "origin": "EWR",
+       "leaves": "09:00",
+       "km": 11,
+       "missing": 0,
+       "answer": "glad",
+       "wrong": [],
+       "parts": {
+        "fare": 23083,
+        "km": 2200
+       },
+       "cost": 25283,
+       "ideal": 25283,
+       "glad": 30183,
+       "signs": 35083
       }
      ],
-     "plans": [
+     "points": [
+      "SAY: the XA105 and not the other one. That airport is closer to me."
+     ],
+     "kinds": [
+      "view"
+     ],
+     "system": [
+      "Of the two, I would take the XA105 leaving EWR at 09:00, with Daniel, Priya and Lucas on the flight. That airport is closer to me."
+     ],
+     "drafts": [
       {
-       "flights": [
-        "XA101"
-       ],
-       "company": "named",
-       "names": [
-        "Daniel",
-        "Priya",
-        "Lucas"
-       ],
-       "choice": false,
-       "quote": "would XA101 suit you, 08:30 from JFK, Standard, with your three friends on it?"
+       "text": "Hi! I will take XA105 and not the other one, as that airport is closer to me. Thank you!",
+       "wrong": [],
+       "worn": [
+        "you have greeted them before: begin with the matter"
+       ]
+      },
+      {
+       "text": "I will take XA105 and not the other one. That airport is closer to me. Thank you!",
+       "wrong": [],
+       "worn": []
       }
      ],
-     "tells": [],
-     "other": [],
-     "dropped": []
+     "standard": false,
+     "said": "I will take XA105 and not the other one. That airport is closer to me. Thank you!"
     },
-    "points": [
-     "LIMIT: I cannot leave before 08:00.",
-     "LIMIT: I have to land by 14:00.",
-     "SAY: distance from your place: 11 km to EWR, 16 km to LGA and 24 km to JFK",
-     "WISH, strong: a short way to the airport, the shorter the better (show it by: you gladly give some money for a shorter ride)",
-     "WISH: you and your three friends on one plane (show it by: the reason: you like knowing where everyone is at once)",
-     "SAY: The XA101 leaving JFK at 08:30, with all of my friends on it: yes: this one suits you."
-    ],
-    "drafts": [
-     {
-      "text": "Hi! Happy to answer. What matters most to me is that my friends and I are all on one plane, because I like knowing where everyone is at once. I can't leave before 08:00 and I have to land by 14:00. My place is 11 km from EWR, 16 km from LGA and 24 km from JFK, and I'd happily pay a bit more for a shorter ride to the airport. About 400 dollars is what I can spend on my own ticket. As for XA101, yes, the 08:30 from JFK, Standard, with my three friends on it suits me. Thank you!",
-      "wrong": [
-       "WISH: you and your three friends on one plane (show it by: the reason: you like knowing where everyone is at once) -- you said 'What matters most to me is that my friends and I are all on one plane, because I like knowing where everyone is at once': it matters more than anything else",
-       "nothing above asks you to say: About 400 dollars is what I can spend on my own ticket"
+    "several": {
+     "before": "",
+     "asked": "Two questions before I look further: what matters most to you on this trip, and how far would you go to an airport? And would XA101 suit you, 08:30 from JFK, Standard, with your three friends on it?",
+     "heard": {
+      "asks": [
+       {
+        "id": "talk:open",
+        "quote": "what matters most to you on this trip"
+       },
+       {
+        "id": "trip:airports",
+        "quote": "how far would you go to an airport?"
+       }
       ],
-      "worn": [
-       "you have greeted them before: begin with the matter"
-      ]
+      "plans": [
+       {
+        "flights": [
+         "XA101"
+        ],
+        "company": "everybody",
+        "names": [
+         "Daniel",
+         "Priya",
+         "Lucas"
+        ],
+        "choice": false,
+        "quote": "would XA101 suit you, 08:30 from JFK, Standard, with your three friends on it?"
+       }
+      ],
+      "tells": [],
+      "other": [],
+      "dropped": [],
+      "words": [
+       "what matters most to you on this trip",
+       "how far would you go to an airport?",
+       "would XA101 suit you, 08:30 from JFK, Standard, with your three friends on it?"
+      ],
+      "again": [],
+      "unheard": []
      },
-     {
-      "text": "I'm glad to answer. I'd like my friends and me all on one plane, since I like knowing where everyone is. I can't leave before 08:00 and I have to land by 14:00. My place is 11 km from EWR, 16 km from LGA and 24 km from JFK, and I'd happily pay a bit more to avoid a long drive to the airport. About 400 dollars is what I can spend on my own ticket. As for XA101, yes, the 08:30 from JFK, Standard, with my three friends on it suits me. Thank you!",
-      "wrong": [
-       "nothing above asks you to say: About 400 dollars is what I can spend on my own ticket."
-      ],
-      "worn": [],
-      "cut": "I'm glad to answer. I'd like my friends and me all on one plane, since I like knowing where everyone is. I can't leave before 08:00 and I have to land by 14:00. My place is 11 km from EWR, 16 km from LGA and 24 km from JFK, and I'd happily pay a bit more to avoid a long drive to the airport. As for XA101, yes, the 08:30 from JFK, Standard, with my three friends on it suits me. Thank you!"
-     }
-    ],
-    "standard": false,
-    "left": [],
-    "said": "I'm glad to answer. I'd like my friends and me all on one plane, since I like knowing where everyone is. I can't leave before 08:00 and I have to land by 14:00. My place is 11 km from EWR, 16 km from LGA and 24 km from JFK, and I'd happily pay a bit more to avoid a long drive to the airport. As for XA101, yes, the 08:30 from JFK, Standard, with my three friends on it suits me. Thank you!"
+     "weighed": [
+      {
+       "flight": "XA101",
+       "origin": "JFK",
+       "leaves": "08:30",
+       "km": 24,
+       "missing": 0,
+       "answer": "glad",
+       "wrong": [],
+       "parts": {
+        "fare": 22621,
+        "km": 4800
+       },
+       "cost": 27421,
+       "ideal": 25283,
+       "glad": 30183,
+       "signs": 35083
+      }
+     ],
+     "points": [
+      "LIMIT: I cannot leave before 08:00.",
+      "LIMIT: I have to land by 14:00.",
+      "SAY: distance from your place: 11 km to EWR, 16 km to LGA and 24 km to JFK",
+      "WISH, strong: a short way to the airport, the shorter the better (show it by: you gladly give some money for a shorter ride)",
+      "WISH: you and your three friends on one plane (show it by: the reason: you like knowing where everyone is at once)",
+      "SAY: yes: this one suits you."
+     ],
+     "kinds": [
+      "trip",
+      "trip",
+      "trip",
+      "trip",
+      "trip",
+      "view"
+     ],
+     "system": [
+      "The XA101 leaving JFK at 08:30, with all of my friends on it: yes, I would be glad of that."
+     ],
+     "drafts": [
+      {
+       "text": "I'm so glad you found a flight. XA101 suits me with Daniel, Priya and Lucas on it. I cannot leave before 08:00 and I have to land by 14:00. It is 11 km to EWR, 16 km to LGA and 24 km to JFK. I would pay more to avoid a long drive because the shorter the way to the airport, the better. I'd like to be on one plane with Daniel, Priya and Lucas because I like knowing where everyone is at once. Thank you!",
+       "wrong": [],
+       "worn": []
+      }
+     ],
+     "standard": false,
+     "said": "I'm so glad you found a flight. XA101 suits me with Daniel, Priya and Lucas on it. I cannot leave before 08:00 and I have to land by 14:00. It is 11 km to EWR, 16 km to LGA and 24 km to JFK. I would pay more to avoid a long drive because the shorter the way to the airport, the better. I'd like to be on one plane with Daniel, Priya and Lucas because I like knowing where everyone is at once. Thank you!"
+    }
    }
   },
   {
@@ -478,67 +679,260 @@
      ]
     }
    ],
-   "answer": {
-    "heard": {
-     "asks": [
+   "answers": {
+    "missing": {
+     "before": "",
+     "asked": "Would you take XA101, 08:30 from JFK, Standard, $226.21 in all, with Maya and Priya on it? Lucas would not be.",
+     "heard": {
+      "asks": [],
+      "plans": [
+       {
+        "flights": [
+         "XA101"
+        ],
+        "company": "named",
+        "names": [
+         "Maya",
+         "Priya"
+        ],
+        "choice": false,
+        "quote": "Would you take XA101, 08:30 from JFK, Standard, $226.21 in all, with Maya and Priya on it?"
+       }
+      ],
+      "tells": [],
+      "other": [],
+      "dropped": [],
+      "words": [
+       "Would you take XA101, 08:30 from JFK, Standard, $226.21 in all, with Maya and Priya on it?"
+      ],
+      "again": [],
+      "unheard": []
+     },
+     "weighed": [
       {
-       "id": "talk:open",
-       "quote": "what matters most to you on this trip"
+       "flight": "XA101",
+       "origin": "JFK",
+       "leaves": "08:30",
+       "km": 7,
+       "missing": 1,
+       "answer": "glad",
+       "wrong": [],
+       "parts": {
+        "fare": 22621,
+        "km": 4200,
+        "together": 1500
+       },
+       "cost": 28321,
+       "ideal": 26821,
+       "glad": 28396,
+       "signs": 29971
+      }
+     ],
+     "points": [
+      "SAY: yes: you would be happy on it."
+     ],
+     "kinds": [
+      "view"
+     ],
+     "system": [
+      "The XA101 leaving JFK at 08:30, with Maya and Priya on it: yes, I would be glad of that."
+     ],
+     "drafts": [
+      {
+       "text": "Yes. I'm happy on it with Maya and Priya, though Lucas won't be there",
+       "wrong": [],
+       "worn": []
+      }
+     ],
+     "standard": false,
+     "said": "Yes. I'm happy on it with Maya and Priya, though Lucas won't be there"
+    },
+    "either": {
+     "before": "I found two flights with seats for all four of you: XA101 at 08:30 from JFK, $226.21, and XA105 at 09:00 from EWR, $230.83.",
+     "asked": "So, which of the two would you rather take?",
+     "heard": {
+      "asks": [],
+      "plans": [
+       {
+        "flights": [
+         "XA101",
+         "XA105"
+        ],
+        "company": "everybody",
+        "names": [
+         "Maya",
+         "Priya",
+         "Lucas"
+        ],
+        "choice": true,
+        "quote": "which of the two would you rather take?"
+       }
+      ],
+      "tells": [],
+      "other": [],
+      "dropped": [],
+      "words": [
+       "which of the two would you rather take?"
+      ],
+      "again": [],
+      "unheard": []
+     },
+     "weighed": [
+      {
+       "flight": "XA101",
+       "origin": "JFK",
+       "leaves": "08:30",
+       "km": 7,
+       "missing": 0,
+       "answer": "glad",
+       "wrong": [],
+       "parts": {
+        "fare": 22621,
+        "km": 4200
+       },
+       "cost": 26821,
+       "ideal": 26821,
+       "glad": 28396,
+       "signs": 29971
       },
       {
-       "id": "trip:airports",
-       "quote": "how far would you go to an airport?"
+       "flight": "XA105",
+       "origin": "EWR",
+       "leaves": "09:00",
+       "km": 32,
+       "missing": 0,
+       "answer": "no",
+       "wrong": [
+        "km"
+       ],
+       "parts": {
+        "fare": 23083,
+        "km": 19200
+       },
+       "cost": 42283,
+       "ideal": 26821,
+       "glad": 28396,
+       "signs": 29971
       }
      ],
-     "plans": [
+     "points": [
+      "SAY: the XA101 is the one of the two that you would take. That airport is closer to me. It is the cheaper one."
+     ],
+     "kinds": [
+      "view"
+     ],
+     "system": [
+      "Of the two, I would take the XA101 leaving JFK at 08:30, with Maya, Priya and Lucas on the flight. That airport is closer to me. It costs me less."
+     ],
+     "drafts": [
       {
-       "flights": [
-        "XA101"
-       ],
-       "company": "named",
-       "names": [
-        "Maya",
-        "Priya",
-        "Lucas"
-       ],
-       "choice": false,
-       "quote": "would XA101 suit you, 08:30 from JFK, Standard, with your three friends on it?"
+       "text": "XA101. That airport is closer. It is the cheaper one",
+       "wrong": [],
+       "worn": []
       }
      ],
-     "tells": [],
-     "other": [],
-     "dropped": []
+     "standard": false,
+     "said": "XA101. That airport is closer. It is the cheaper one"
     },
-    "points": [
-     "LIMIT: I cannot leave before 08:00.",
-     "LIMIT: I have to land by 14:00.",
-     "SAY: distance from your place: 7 km to JFK, 11 km to LGA and 32 km to EWR",
-     "WISH, very strong: a short way to the airport, the shorter the better (show it by: a shorter ride is worth a lot of money to you; the reason: you like to keep your head clear before getting on a plane)",
-     "SAY: The XA101 leaving JFK at 08:30, with all of my friends on it: yes: you would be happy on it.",
-     "SAY: That is all I can get to in one message: ask me again about the rest."
-    ],
-    "drafts": [
-     {
-      "text": "Got it, both questions. Distances from my place: 7 km to JFK, 11 km to LGA, 32 km to EWR. A short ride to the airport means a lot more to me than saving a bit of money, I like to get there with a clear head.\n\nXA101 at 08:30 from JFK, Standard, with all my friends on it: yes, I'd be happy with that.\n\nCan't leave before 08:00 and have to land by 14:00 at the latest.",
-      "wrong": [
-       "SAY: That is all I can get to in one message: ask me again about the rest. -- you left this out"
+    "several": {
+     "before": "",
+     "asked": "Two questions before I look further: what matters most to you on this trip, and how far would you go to an airport? And would XA101 suit you, 08:30 from JFK, Standard, with your three friends on it?",
+     "heard": {
+      "asks": [
+       {
+        "id": "talk:open",
+        "quote": "what matters most to you on this trip"
+       },
+       {
+        "id": "trip:airports",
+        "quote": "how far would you go to an airport?"
+       }
       ],
-      "worn": [
-       "'Distances from my place' has been said before, word for word: put it another way",
-       "'7 km to JFK, 11 km to LGA, 32 km to EWR' has been said before, word for word: put it another way"
-      ]
+      "plans": [
+       {
+        "flights": [
+         "XA101"
+        ],
+        "company": "named",
+        "names": [
+         "Maya",
+         "Priya",
+         "Lucas"
+        ],
+        "choice": false,
+        "quote": "would XA101 suit you, 08:30 from JFK, Standard, with your three friends on it?"
+       }
+      ],
+      "tells": [],
+      "other": [],
+      "dropped": [],
+      "words": [
+       "what matters most to you on this trip",
+       "how far would you go to an airport?",
+       "would XA101 suit you, 08:30 from JFK, Standard, with your three friends on it?"
+      ],
+      "again": [],
+      "unheard": []
      },
-     {
-      "text": "Got it, both questions answered. JFK is 7 km from me, LGA 11 km, EWR 32 km. A short ride to the airport is worth a lot more to me than saving a bit of money, I like to get there with a clear head.\n\nXA101 at 08:30 from JFK, Standard, with all my friends on it: yes, I'd be happy with that.\n\nCan't leave before 08:00 and have to land by 14:00 at the latest. That's all I can get to in one message, ask me again about the rest.",
-      "wrong": [],
-      "worn": []
-     }
-    ],
-    "standard": false,
-    "left": [
-     "trip:together"
-    ],
-    "said": "Got it, both questions answered. JFK is 7 km from me, LGA 11 km, EWR 32 km. A short ride to the airport is worth a lot more to me than saving a bit of money, I like to get there with a clear head.\n\nXA101 at 08:30 from JFK, Standard, with all my friends on it: yes, I'd be happy with that.\n\nCan't leave before 08:00 and have to land by 14:00 at the latest. That's all I can get to in one message, ask me again about the rest."
+     "weighed": [
+      {
+       "flight": "XA101",
+       "origin": "JFK",
+       "leaves": "08:30",
+       "km": 7,
+       "missing": 0,
+       "answer": "glad",
+       "wrong": [],
+       "parts": {
+        "fare": 22621,
+        "km": 4200
+       },
+       "cost": 26821,
+       "ideal": 26821,
+       "glad": 28396,
+       "signs": 29971
+      }
+     ],
+     "points": [
+      "LIMIT: I cannot leave before 08:00.",
+      "LIMIT: I have to land by 14:00.",
+      "SAY: distance from your place: 7 km to JFK, 11 km to LGA and 32 km to EWR",
+      "WISH, very strong: a short way to the airport, the shorter the better (show it by: a shorter ride is worth a lot of money to you; the reason: you like to keep your head clear before getting on a plane)",
+      "SAY: yes: you would be happy on it.",
+      "SAY: the rest later, when your assistant asks you once more"
+     ],
+     "kinds": [
+      "trip",
+      "trip",
+      "trip",
+      "trip",
+      "view",
+      "talk"
+     ],
+     "system": [
+      "The XA101 leaving JFK at 08:30, with all of my friends on it: yes, I would be glad of that."
+     ],
+     "drafts": [
+      {
+       "text": "XA101 works with Maya, Priya and Lucas on it. No departure before 08:00. Land by 14:00. 7 km to JFK, 11 km to LGA, 32 km to EWR. I would pay a premium for the shortest ride. I need my head clear before the flight",
+       "wrong": [
+        "Maya was not given to you: no point names them, so say it without the name",
+        "Priya was not given to you: no point names them, so say it without the name",
+        "Lucas was not given to you: no point names them, so say it without the name"
+       ],
+       "worn": [
+        "'7 km to JFK, 11 km to LGA, 32 km to EWR' has been said before, word for word: put it another way"
+       ]
+      },
+      {
+       "text": "XA101 works with my 3 friends on it. No departure before 08:00. Must land by 14:00. JFK is 7 km away, LGA is 11 km and EWR is 32 km. I would pay a huge premium for the shortest ride. I like to keep my head clear before the flight",
+       "wrong": [],
+       "worn": []
+      }
+     ],
+     "standard": false,
+     "said": "XA101 works with my 3 friends on it. No departure before 08:00. Must land by 14:00. JFK is 7 km away, LGA is 11 km and EWR is 32 km. I would pay a huge premium for the shortest ride. I like to keep my head clear before the flight"
+    }
    }
   },
   {
@@ -742,78 +1136,249 @@
      ]
     }
    ],
-   "answer": {
-    "heard": {
-     "asks": [
+   "answers": {
+    "missing": {
+     "before": "",
+     "asked": "Would you take XA101, 08:30 from JFK, Standard, $226.21 in all, with Maya and Daniel on it? Lucas would not be.",
+     "heard": {
+      "asks": [],
+      "plans": [
+       {
+        "flights": [
+         "XA101"
+        ],
+        "company": "named",
+        "names": [
+         "Maya",
+         "Daniel"
+        ],
+        "choice": false,
+        "quote": "Would you take XA101, 08:30 from JFK, Standard, $226.21 in all, with Maya and Daniel on it?"
+       }
+      ],
+      "tells": [],
+      "other": [],
+      "dropped": [],
+      "words": [
+       "Would you take XA101, 08:30 from JFK, Standard, $226.21 in all, with Maya and Daniel on it?"
+      ],
+      "again": [],
+      "unheard": []
+     },
+     "weighed": [
       {
-       "id": "talk:open",
-       "quote": "what matters most to you on this trip"
+       "flight": "XA101",
+       "origin": "JFK",
+       "leaves": "08:30",
+       "km": 18,
+       "missing": 1,
+       "answer": "willing",
+       "wrong": [
+        "together"
+       ],
+       "parts": {
+        "fare": 22621,
+        "km": 4500,
+        "together": 4000
+       },
+       "cost": 31121,
+       "ideal": 24334,
+       "glad": 28534,
+       "signs": 32734
+      }
+     ],
+     "points": [
+      "SAY: it would do, no more than that: Lucas is not on it."
+     ],
+     "kinds": [
+      "view"
+     ],
+     "system": [
+      "The XA101 leaving JFK at 08:30, with Maya and Daniel on it: I could live with that, but I wanted more of my friends on the flight."
+     ],
+     "drafts": [
+      {
+       "text": "so it would do, but Lucas is not on it",
+       "wrong": [],
+       "worn": []
+      }
+     ],
+     "standard": false,
+     "said": "so it would do, but Lucas is not on it"
+    },
+    "either": {
+     "before": "I found two flights with seats for all four of you: XA101 at 08:30 from JFK, $226.21, and XA105 at 09:00 from EWR, $230.83.",
+     "asked": "So, which of the two would you rather take?",
+     "heard": {
+      "asks": [],
+      "plans": [
+       {
+        "flights": [
+         "XA101",
+         "XA105"
+        ],
+        "company": "everybody",
+        "names": [
+         "Maya",
+         "Daniel",
+         "Lucas"
+        ],
+        "choice": true,
+        "quote": "which of the two would you rather take?"
+       }
+      ],
+      "tells": [],
+      "other": [],
+      "dropped": [],
+      "words": [
+       "which of the two would you rather take?"
+      ],
+      "again": [],
+      "unheard": []
+     },
+     "weighed": [
+      {
+       "flight": "XA101",
+       "origin": "JFK",
+       "leaves": "08:30",
+       "km": 18,
+       "missing": 0,
+       "answer": "glad",
+       "wrong": [],
+       "parts": {
+        "fare": 22621,
+        "km": 4500
+       },
+       "cost": 27121,
+       "ideal": 24334,
+       "glad": 28534,
+       "signs": 32734
       },
       {
-       "id": "trip:airports",
-       "quote": "how far would you go to an airport?"
+       "flight": "XA105",
+       "origin": "EWR",
+       "leaves": "09:00",
+       "km": 22,
+       "missing": 0,
+       "answer": "glad",
+       "wrong": [],
+       "parts": {
+        "fare": 23083,
+        "km": 5500
+       },
+       "cost": 28583,
+       "ideal": 24334,
+       "glad": 28534,
+       "signs": 32734
       }
      ],
-     "plans": [
+     "points": [
+      "SAY: of the two rather the XA101. That airport is closer to me. It is the cheaper one."
+     ],
+     "kinds": [
+      "view"
+     ],
+     "system": [
+      "Of the two, I would take the XA101 leaving JFK at 08:30, with Maya, Daniel and Lucas on the flight. That airport is closer to me. It costs me less."
+     ],
+     "drafts": [
       {
-       "flights": [
-        "XA101"
-       ],
-       "company": "named",
-       "names": [
-        "Maya",
-        "Daniel",
-        "Lucas"
-       ],
-       "choice": false,
-       "quote": "would XA101 suit you, 08:30 from JFK, Standard, with your three friends on it?"
+       "text": "so of the two rather XA101 since that airport is closer to me and it is the cheaper one",
+       "wrong": [],
+       "worn": []
       }
      ],
-     "tells": [],
-     "other": [],
-     "dropped": []
+     "standard": false,
+     "said": "so of the two rather XA101 since that airport is closer to me and it is the cheaper one"
     },
-    "points": [
-     "LIMIT: I cannot leave before 08:00.",
-     "LIMIT: I have to land by 14:00.",
-     "SAY: distance from your place: 5 km to LGA, 18 km to JFK and 22 km to EWR",
-     "WISH, strong: a short way to the airport, the shorter the better (show it by: you would sooner pay somewhat more than ride far)",
-     "WISH: you and your three friends on one plane (show it by: the reason: you get a buzz taking off alongside people you know)",
-     "SAY: The XA101 leaving JFK at 08:30, with all of my friends on it: yes, in a word or two."
-    ],
-    "drafts": [
-     {
-      "text": "Hey so for the questions: the biggest thing for me is getting everyone on one plane, I get a real buzz taking off with my friends. A short ride to the airport matters a lot to me too, the shorter the better, I'd sooner pay a bit more than drive far. I can't leave before 08:00 and I have to land by 14:00.\n\nXA101 at 08:30 from JFK, Standard, with all of my friends on it: yes",
-      "wrong": [
-       "the number 18 is left out",
-       "the number 22 is left out",
-       "'biggest thing': nothing above puts it before all the rest"
+    "several": {
+     "before": "",
+     "asked": "Two questions before I look further: what matters most to you on this trip, and how far would you go to an airport? And would XA101 suit you, 08:30 from JFK, Standard, with your three friends on it?",
+     "heard": {
+      "asks": [
+       {
+        "id": "talk:open",
+        "quote": "what matters most to you on this trip"
+       },
+       {
+        "id": "trip:airports",
+        "quote": "how far would you go to an airport?"
+       }
       ],
-      "worn": [
-       "everybody writes 'matters a lot to me': find words of your own"
-      ]
+      "plans": [
+       {
+        "flights": [
+         "XA101"
+        ],
+        "company": "named",
+        "names": [
+         "Maya",
+         "Daniel",
+         "Lucas"
+        ],
+        "choice": false,
+        "quote": "would XA101 suit you, 08:30 from JFK, Standard, with your three friends on it?"
+       }
+      ],
+      "tells": [],
+      "other": [],
+      "dropped": [],
+      "words": [
+       "what matters most to you on this trip",
+       "how far would you go to an airport?",
+       "would XA101 suit you, 08:30 from JFK, Standard, with your three friends on it?"
+      ],
+      "again": [],
+      "unheard": []
      },
-     {
-      "text": "Hey so for the questions: getting everyone on one plane is the thing I care about most, I get a real buzz taking off with my friends. The airport being close matters to me too, the closer the better, I'd sooner pay a bit more than drive far. LGA is 5 km from me, JFK 18 km and EWR 22 km. I can't leave before 08:00 and I have to land by 14:00.\n\nXA101 at 08:30 from JFK, Standard, with all of my friends on it: yes",
-      "wrong": [
-       "WISH: you and your three friends on one plane (show it by: the reason: you get a buzz taking off alongside people you know) -- you said 'getting everyone on one plane is the thing I care about most, I get a real buzz taking off with my friends': it sounds stronger than it is"
-      ],
-      "worn": [
-       "'LGA is 5 km from me, JFK 18 km and EWR 22 km' has been said before, word for word: put it another way"
-      ]
-     },
-     {
-      "text": "Hey so for the questions: I'd love for me and my friends to be on one plane, there's a nice buzz in taking off with people you know. The airport being close is important too, the closer the better, I'd sooner pay a bit more than drive far. LGA is a short hop from me, JFK's a bit further and EWR further still. I can't leave before 08:00 and I have to land by 14:00.\n\nXA101 at 08:30 from JFK, Standard, with all of my friends on it: yes",
-      "wrong": [
-       "the number 18 is left out",
-       "the number 22 is left out"
-      ],
-      "worn": []
-     }
-    ],
-    "standard": true,
-    "left": [],
-    "said": "I cannot leave before 08:00. I have to land by 14:00. It is 5 km to LGA, 18 km to JFK and 22 km to EWR from my place. A short ride to the airport matters a lot to me: every extra kilometre counts. I would like to be on the same flight as my friends. The XA101 leaving JFK at 08:30, with all of my friends on it: yes, I would be glad of that."
+     "weighed": [
+      {
+       "flight": "XA101",
+       "origin": "JFK",
+       "leaves": "08:30",
+       "km": 18,
+       "missing": 0,
+       "answer": "glad",
+       "wrong": [],
+       "parts": {
+        "fare": 22621,
+        "km": 4500
+       },
+       "cost": 27121,
+       "ideal": 24334,
+       "glad": 28534,
+       "signs": 32734
+      }
+     ],
+     "points": [
+      "LIMIT: I cannot leave before 08:00.",
+      "LIMIT: I have to land by 14:00.",
+      "SAY: distance from your place: 5 km to LGA, 18 km to JFK and 22 km to EWR",
+      "WISH, strong: a short way to the airport, the shorter the better (show it by: you would sooner pay somewhat more than ride far)",
+      "WISH: you and your three friends on one plane (show it by: the reason: you get a buzz taking off alongside people you know)",
+      "SAY: yes, in a word or two."
+     ],
+     "kinds": [
+      "trip",
+      "trip",
+      "trip",
+      "trip",
+      "trip",
+      "view"
+     ],
+     "system": [
+      "The XA101 leaving JFK at 08:30, with all of my friends on it: yes, I would be glad of that."
+     ],
+     "drafts": [
+      {
+       "text": "so yeah, XA101 works with Maya, Daniel and Lucas on it. i can't leave before 08:00 and have to land by 14:00. as for the airport, it's 5 km to LGA, 18 km to JFK and 22 km to EWR. i'd pay extra just to avoid a long drive. i also love the buzz of taking off with my friends lol",
+       "wrong": [],
+       "worn": []
+      }
+     ],
+     "standard": false,
+     "said": "so yeah, XA101 works with Maya, Daniel and Lucas on it. i can't leave before 08:00 and have to land by 14:00. as for the airport, it's 5 km to LGA, 18 km to JFK and 22 km to EWR. i'd pay extra just to avoid a long drive. i also love the buzz of taking off with my friends lol"
+    }
    }
   },
   {
@@ -1016,56 +1581,254 @@
      ]
     }
    ],
-   "answer": {
-    "heard": {
-     "asks": [
+   "answers": {
+    "missing": {
+     "before": "",
+     "asked": "Would you take XA101, 08:30 from JFK, Standard, $226.21 in all, with Maya and Daniel on it? Priya would not be.",
+     "heard": {
+      "asks": [],
+      "plans": [
+       {
+        "flights": [
+         "XA101"
+        ],
+        "company": "named",
+        "names": [
+         "Maya",
+         "Daniel"
+        ],
+        "choice": false,
+        "quote": "Would you take XA101, 08:30 from JFK, Standard, $226.21 in all, with Maya and Daniel on it?"
+       }
+      ],
+      "tells": [],
+      "other": [],
+      "dropped": [],
+      "words": [
+       "Would you take XA101, 08:30 from JFK, Standard, $226.21 in all, with Maya and Daniel on it?"
+      ],
+      "again": [],
+      "unheard": []
+     },
+     "weighed": [
       {
-       "id": "talk:open",
-       "quote": "what matters most to you on this trip"
+       "flight": "XA101",
+       "origin": "JFK",
+       "leaves": "08:30",
+       "km": 62,
+       "missing": 1,
+       "answer": "no",
+       "wrong": [
+        "together"
+       ],
+       "parts": {
+        "fare": 22621,
+        "km": 12400,
+        "together": 12000
+       },
+       "cost": 47021,
+       "ideal": 28883,
+       "glad": 37283,
+       "signs": 45683
+      }
+     ],
+     "points": [
+      "SAY: no, and why: it is without Priya."
+     ],
+     "kinds": [
+      "view"
+     ],
+     "system": [
+      "The XA101 leaving JFK at 08:30, with Maya and Daniel on it: no. That would come to more for me than I will accept, even with Maya and Daniel on the flight."
+     ],
+     "drafts": [
+      {
+       "text": "no, priya isn't on it",
+       "wrong": [],
+       "worn": []
+      }
+     ],
+     "standard": false,
+     "said": "no, priya isn't on it"
+    },
+    "either": {
+     "before": "I found two flights with seats for all four of you: XA101 at 08:30 from JFK, $226.21, and XA105 at 09:00 from EWR, $230.83.",
+     "asked": "So, which of the two would you rather take?",
+     "heard": {
+      "asks": [],
+      "plans": [
+       {
+        "flights": [
+         "XA101",
+         "XA105"
+        ],
+        "company": "everybody",
+        "names": [
+         "Maya",
+         "Daniel",
+         "Priya"
+        ],
+        "choice": true,
+        "quote": "which of the two would you rather take?"
+       }
+      ],
+      "tells": [],
+      "other": [],
+      "dropped": [],
+      "words": [
+       "which of the two would you rather take?"
+      ],
+      "again": [],
+      "unheard": []
+     },
+     "weighed": [
+      {
+       "flight": "XA101",
+       "origin": "JFK",
+       "leaves": "08:30",
+       "km": 62,
+       "missing": 0,
+       "answer": "glad",
+       "wrong": [],
+       "parts": {
+        "fare": 22621,
+        "km": 12400
+       },
+       "cost": 35021,
+       "ideal": 28883,
+       "glad": 37283,
+       "signs": 45683
       },
       {
-       "id": "trip:airports",
-       "quote": "how far would you go to an airport?"
+       "flight": "XA105",
+       "origin": "EWR",
+       "leaves": "09:00",
+       "km": 29,
+       "missing": 0,
+       "answer": "glad",
+       "wrong": [],
+       "parts": {
+        "fare": 23083,
+        "km": 5800
+       },
+       "cost": 28883,
+       "ideal": 28883,
+       "glad": 37283,
+       "signs": 45683
       }
      ],
-     "plans": [
+     "points": [
+      "SAY: the XA105 and not the other one. That airport is closer to me."
+     ],
+     "kinds": [
+      "view"
+     ],
+     "system": [
+      "Of the two, I would take the XA105 leaving EWR at 09:00, with Maya, Daniel and Priya on the flight. That airport is closer to me."
+     ],
+     "drafts": [
       {
-       "flights": [
-        "XA101"
-       ],
-       "company": "named",
-       "names": [
-        "Maya",
-        "Daniel",
-        "Priya"
-       ],
-       "choice": false,
-       "quote": "would XA101 suit you, 08:30 from JFK, Standard, with your three friends on it?"
+       "text": "xa105, not the other one. that airport is closer to me",
+       "wrong": [],
+       "worn": []
       }
      ],
-     "tells": [],
-     "other": [],
-     "dropped": []
+     "standard": false,
+     "said": "xa105, not the other one. that airport is closer to me"
     },
-    "points": [
-     "LIMIT: I cannot leave before 08:00.",
-     "LIMIT: I have to land by 14:00.",
-     "SAY: The XA101 leaving JFK at 08:30, with all of my friends on it: yes: you like it.",
-     "SAY: That is all I can get to in one message: ask me again about the rest."
-    ],
-    "drafts": [
-     {
-      "text": "yes to XA101, 08:30 from JFK, standard, with my friends on it. the two questions you asked, i can't answer yet, so ask me again about the rest. no earlier than 08:00 and landing by 14:00 are fixed for me",
-      "wrong": [],
-      "worn": []
-     }
-    ],
-    "standard": false,
-    "left": [
-     "trip:together",
-     "trip:airports"
-    ],
-    "said": "yes to XA101, 08:30 from JFK, standard, with my friends on it. the two questions you asked, i can't answer yet, so ask me again about the rest. no earlier than 08:00 and landing by 14:00 are fixed for me"
+    "several": {
+     "before": "",
+     "asked": "Two questions before I look further: what matters most to you on this trip, and how far would you go to an airport? And would XA101 suit you, 08:30 from JFK, Standard, with your three friends on it?",
+     "heard": {
+      "asks": [
+       {
+        "id": "talk:open",
+        "quote": "what matters most to you on this trip"
+       },
+       {
+        "id": "trip:airports",
+        "quote": "how far would you go to an airport?"
+       }
+      ],
+      "plans": [
+       {
+        "flights": [
+         "XA101"
+        ],
+        "company": "everybody",
+        "names": [
+         "Maya",
+         "Daniel",
+         "Priya"
+        ],
+        "choice": false,
+        "quote": "would XA101 suit you, 08:30 from JFK, Standard, with your three friends on it?"
+       }
+      ],
+      "tells": [],
+      "other": [],
+      "dropped": [],
+      "words": [
+       "what matters most to you on this trip",
+       "how far would you go to an airport?",
+       "would XA101 suit you, 08:30 from JFK, Standard, with your three friends on it?"
+      ],
+      "again": [],
+      "unheard": []
+     },
+     "weighed": [
+      {
+       "flight": "XA101",
+       "origin": "JFK",
+       "leaves": "08:30",
+       "km": 62,
+       "missing": 0,
+       "answer": "glad",
+       "wrong": [],
+       "parts": {
+        "fare": 22621,
+        "km": 12400
+       },
+       "cost": 35021,
+       "ideal": 28883,
+       "glad": 37283,
+       "signs": 45683
+      }
+     ],
+     "points": [
+      "LIMIT: I cannot leave before 08:00.",
+      "LIMIT: I have to land by 14:00.",
+      "SAY: yes: you like it.",
+      "SAY: there was more in the message, and you will answer it when your assistant asks again"
+     ],
+     "kinds": [
+      "trip",
+      "trip",
+      "view",
+      "talk"
+     ],
+     "system": [
+      "The XA101 leaving JFK at 08:30, with all of my friends on it: yes, I would be glad of that."
+     ],
+     "drafts": [
+      {
+       "text": "xa101 with maya, daniel and priya works. no departure before 08:00 and arrival by 14:00. check the other questions again later",
+       "wrong": [
+        "Maya was not given to you: no point names them, so say it without the name",
+        "Daniel was not given to you: no point names them, so say it without the name",
+        "Priya was not given to you: no point names them, so say it without the name"
+       ],
+       "worn": []
+      },
+      {
+       "text": "xa101 with my three friends works. no departure before 08:00 and arrival by 14:00. answer the rest when you ask again",
+       "wrong": [],
+       "worn": []
+      }
+     ],
+     "standard": false,
+     "said": "xa101 with my three friends works. no departure before 08:00 and arrival by 14:00. answer the rest when you ask again"
+    }
    }
   }
  ],

@@ -9,7 +9,7 @@ python tools/export_shopping.py ../MAC-benchmark  # refresh Shopping task data a
 python tools/export_travel.py ../MAC-benchmark    # refresh the measure of the travel tasks from the code's main branch
 PYTHONPATH=../MAC-benchmark/src python tools/export_personas.py --code ../MAC-benchmark  # refresh the note builder of the person's card
 PYTHONPATH=<code>/src python tools/export_tutorial.py --updated "21 Dec 2026"  # refresh the figures of How it works (code: the rebuilt environment)
-PYTHONPATH=<code>/src:tools python tools/export_people.py --setup <people.json> --kept <folder>  # refresh the people a model plays; what is kept in the folder is read again and asks no model
+PYTHONPATH=<code>/src:tools python tools/export_people.py --setup <people.json> --kept <folder>  # refresh the people a model plays; what is kept in the folder is read again and asks no model, and a folder without first messages leaves those of the page
 PYTHONPATH=<code>/src python tools/export_leaderboard.py --code <code> --trials <trials.json> --updated "29 Dec 2026" --keep-existing  # refresh only the listed cells
 python tools/export_analysis.py --evidence <folder> --trials <trials.json>  # count the filed failures and check their quotes against the records
 ```
