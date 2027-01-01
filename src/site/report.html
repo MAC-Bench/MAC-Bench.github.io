@@ -1,5 +1,5 @@
 <div class="layout">
-  <aside class="toc"><p class="eyebrow">Contents</p><a href="#see-it-run" data-sec="see-it-run">See it run</a><a href="#glance" data-sec="glance">At a glance</a><p class="eyebrow toc-group">How it works</p><a href="#how" data-sec="how">Three layers</a><a href="#environment" data-sec="environment" class="step"><i>1</i>Environment</a><a href="#interaction" data-sec="interaction" class="step"><i>2</i>Interaction</a><a href="#persona" data-sec="persona" class="step"><i>3</i>Person</a><p class="eyebrow toc-group">Measured</p><a href="#tasks" data-sec="tasks">Tasks</a><a href="#metrics" data-sec="metrics">Metrics</a><a href="#results" data-sec="results">Results</a><a href="#analysis" data-sec="analysis">Analysis</a><a href="#measured" data-sec="measured">Notes on the runs</a></aside>
+  <aside class="toc"><p class="eyebrow">Contents</p><a href="#see-it-run" data-sec="see-it-run">See it run</a><a href="#glance" data-sec="glance">At a glance</a><p class="eyebrow toc-group">How it works</p><a href="#how" data-sec="how">Three layers</a><a href="#environment" data-sec="environment" class="step"><i>1</i>Environment</a><a href="#interaction" data-sec="interaction" class="step"><i>2</i>Interaction</a><a href="#persona" data-sec="persona" class="step"><i>3</i>Person</a><p class="eyebrow toc-group">Measured</p><a href="#tasks" data-sec="tasks">Tasks</a><a href="#verifier" data-sec="verifier">Verifier</a><a href="#metrics" data-sec="metrics">Metrics</a><a href="#results" data-sec="results">Results</a><a href="#analysis" data-sec="analysis">Analysis</a><a href="#measured" data-sec="measured">Notes on the runs</a></aside>
   <main>
     <section class="sec" id="glance">
       <h2>At a glance</h2>
@@ -64,10 +64,12 @@
     </section>
 
 
+<!--VERIFIER-->
+
     <section class="sec" id="metrics">
       <h2>Metrics</h2>
       <p>Every number on the board starts from one question: how good was the result for this person? Three steps lead from a
-        person to a trial, and from the trials to a row of the board.</p>
+        person to a trial, and from the trials to a row of the board. The <a href="#verifier">verifier</a> shows how a trial is read.</p>
       <figure class="fig mt-fig" id="mt-fig">
         <div class="mt-step">
           <div class="mt-head"><i>1</i><b>One person</b><span>satisfaction, from 0 to 1</span></div>
@@ -87,7 +89,7 @@
           <div class="mt-head"><i>3</i><b>One row</b><span id="mt-row-name"></span></div>
           <div class="mt-body mt-row" id="mt-row"></div>
         </div>
-        <figcaption><b class="fn">Figure 11.</b> From a person to the board. Steps 1 and 2 show one real trial of
+        <figcaption><b class="fn">Figure 14.</b> From a person to the board. Steps 1 and 2 show one real trial of
           <code>preference-four-friends</code> with Astra at max effort in trial 1. All four hold tickets, and Walter scores below 0.65, so the
           trial fails. Step 3 shows Astra at max on the original 19 tasks. Each column represents a task and each square
           a trial. Blue squares mark passes.</figcaption>
@@ -109,7 +111,7 @@
             <tr><td>pass@3</td><td>Can it do the task at all?</td><td>Tasks passed in at least one of three trials ÷ tasks.</td></tr>
             <tr><td>Cost, time</td><td>What does an episode take?</td><td>Mean over a row's episodes: the price of the tokens of every seat together, and the minutes on the clock. The frontier connects the rows that pass more often than every cheaper or faster row.</td></tr>
           </tbody></table></div>
-        <figcaption><b class="fn">Table 2.</b> The measures, from one person up to a row of the board.</figcaption>
+        <figcaption><b class="fn">Table 3.</b> The measures, from one person up to a row of the board.</figcaption>
       </figure>
       <ul class="finds">
         <li><b>No average hides a person.</b> One friend left short fails the trial, however much the others gain.</li>
@@ -136,7 +138,7 @@
       <figure class="fig sv-fig">
         <div class="bd-key" id="sv-key"></div>
         <div class="sv-rows" id="sv-rows"></div>
-        <figcaption><b class="fn">Figure 12.</b> How many of the four friends were well served when a trial ended. The numbers in
+        <figcaption><b class="fn">Figure 15.</b> How many of the four friends were well served when a trial ended. The numbers in
           the bars are trials.</figcaption>
       </figure>
 
@@ -151,7 +153,7 @@
         On the fifth, <code>camps-fifth-friend</code>, one of 18 trials passed.</p>
       <figure class="fig">
         <div class="tbl bt-wrap"><table class="bt nt" id="nt"></table></div>
-        <figcaption><b class="fn">Table 3.</b> Trials passed, by <a href="#needs">what the task needs</a>.
+        <figcaption><b class="fn">Table 4.</b> Trials passed, by <a href="#needs">what the task needs</a>.
           Each model played each task three times at each effort level, except that <code>windows-thirty-minutes</code> has two trials of Opus at max.</figcaption>
       </figure>
 
@@ -164,7 +166,7 @@
       <figure class="fig">
         <div class="tbl bt-wrap"><table class="bt" id="bt"></table></div>
         <figcaption><span class="keyrow"><span><i class="pip ok inf"></i>passed</span><span><i class="pip ok"></i>ending passed, process failed</span><span><i class="pip"></i>not everyone well served</span><span><i class="pip todo"></i>not played yet</span></span><br>
-          <b class="fn">Table 4.</b> Each square represents one trial. The totals beside each type count passes.
+          <b class="fn">Table 5.</b> Each square represents one trial. The totals beside each type count passes.
           Select a task name for its description in <a href="#tasks">Table 1</a>.</figcaption>
       </figure>
     </section>

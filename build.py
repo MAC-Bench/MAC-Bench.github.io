@@ -170,8 +170,8 @@ def site() -> None:
     assert not check.errors and not check.stack, (check.errors[:3], check.stack)
     ids = re.findall(r'\sid="([^"{}+]+)"', body)
     assert len(ids) == len(set(ids)), [x for x in ids if ids.count(x) > 1]
-    css = "\n".join((SRC / "site" / name).read_text(encoding="utf-8") for name in ("site.css", "live.css", "report.css", "persona.css", "tutorial.css", "people.css", "board.css", "analysis.css"))
-    js = "\n".join((SRC / "site" / name).read_text(encoding="utf-8") for name in ("site.js", "live.js", "tutorial.js", "people.js", "board.js"))
+    css = "\n".join((SRC / "site" / name).read_text(encoding="utf-8") for name in ("site.css", "live.css", "report.css", "persona.css", "tutorial.css", "people.css", "verifier.css", "board.css", "analysis.css"))
+    js = "\n".join((SRC / "site" / name).read_text(encoding="utf-8") for name in ("site.js", "live.js", "tutorial.js", "people.js", "verifier.js", "board.js"))
     description = ("A benchmark of flight booking in which every traveller has an agent of their own, and the agents have to "
                    "agree on one plan for the whole party.")
     page = ("<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"

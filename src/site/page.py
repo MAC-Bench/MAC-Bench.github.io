@@ -3,7 +3,7 @@
 Laid out after the report pages of research benchmarks: a title over a short lead, a contents column that follows the reader,
 few words, and figures that carry the argument. The report (src/site/report.html) opens at a glance with the board, then says
 how the benchmark works in three layers: the environment and the interaction (src/site/how.html) and the person
-(src/site/person.html). Each layer gives its structure, one or two figures, and what it follows. The figures of the layers read
+(src/site/person.html), and how a run is read (src/site/verifier.html, drawn by src/site/flows.py). Each layer gives its structure, one or two figures, and what it follows. The figures of the layers read
 data/tutorial.json, which tools/export_tutorial.py writes by playing one small invented world with the code of the
 environment (src/site/tutorial.js draws them), and those of the played people data/people.json, which
 tools/export_people.py writes (src/site/people.js). The tasks (src/site/kinds.py), the board and the results (src/site/board.js)
@@ -13,9 +13,11 @@ reads data/analysis.json, which tools/export_analysis.py writes.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 from .analysis import analysis as why, outcome_summary
+from .flows import played, seven, sign, standing
 from .kinds import cards, needs
 from .live import live
 from .room import faces, room
@@ -31,12 +33,16 @@ def embed(obj) -> str:
 def render(tutorial: dict, people: dict, leaderboard: dict, failures: dict, prior_board: dict) -> str:
     hero = (HERE / "hero.html").read_text(encoding="utf-8").strip()
     report = (HERE / "report.html").read_text(encoding="utf-8").strip()
-    for marker, name in (("<!--HOW-->", "how.html"), ("<!--PERSON-->", "person.html")):
+    for marker, name in (("<!--HOW-->", "how.html"), ("<!--PERSON-->", "person.html"), ("<!--VERIFIER-->", "verifier.html")):
         assert report.count(marker) == 1, marker
         report = report.replace(marker, (HERE / name).read_text(encoding="utf-8").rstrip())
     assert report.count("<!--ROOM-->") == 1
     colours = {row["vendor"]: row["color"] for row in prior_board["rows"] + leaderboard["rows"]}
     report = report.replace("<!--ROOM-->", room(colours))
+    for marker, drawn in (("<!--PLAYED-->", lambda: played(people, colours)), ("<!--SEVEN-->", seven), ("<!--STANDING-->", standing)):
+        assert report.count(marker) == 1, marker
+        report = report.replace(marker, drawn())
+    report = re.sub(r"<!--SIGN:([a-z-]+)-->", lambda found: sign(found[1]), report)
     for marker, drawn in (("<!--KINDS-->", cards), ("<!--NEEDS-->", needs)):
         assert report.count(marker) == 1, marker
         report = report.replace(marker, drawn(leaderboard))

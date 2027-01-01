@@ -1,4 +1,4 @@
-/* The person, Figures 6 to 8 (people.js). What code sets is marked in grey, what a model does in blue. A wish keeps its colour
+/* The person, Figures 7 to 9 (people.js). What code sets is marked in grey, what a model does in blue. A wish keeps its colour
    from the card to the words of the message that carry it. */
 .pl { display: grid; gap: 18px; --w1: #fdf0d5; --w1-line: #dcae52; }
 .pl > figcaption { margin-top: 0; }

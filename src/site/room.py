@@ -60,13 +60,13 @@ def mark(name: str, x: float, y: float, size: float, fill: str = "") -> str:
     return f'<g{paint} transform="translate({x:g} {y:g}) scale({size / 24:.4f})">{shapes(f"mark_{name}.svg")}</g>'
 
 
-def portrait(name: str, cx: float, cy: float, r: float, ground: str) -> str:
-    """A person's drawn portrait in a round frame."""
+def portrait(name: str, cx: float, cy: float, r: float, ground: str, of: str = "rm") -> str:
+    """A person's drawn portrait in a round frame. `of` names the drawing it stands in, as the frame has an id."""
     key = name.lower()
     box = 2 * r * 1.34                                         # the drawing is set larger than the frame, to fill it
     return (f'<circle cx="{cx:g}" cy="{cy:g}" r="{r:g}" fill="{ground}"/>'
-            f'<clipPath id="rm-{key}"><circle cx="{cx:g}" cy="{cy:g}" r="{r:g}"/></clipPath>'
-            f'<g clip-path="url(#rm-{key})"><svg x="{cx - box / 2:g}" y="{cy - box / 2 + r * .16:g}" width="{box:g}" height="{box:g}" '
+            f'<clipPath id="{of}-{key}"><circle cx="{cx:g}" cy="{cy:g}" r="{r:g}"/></clipPath>'
+            f'<g clip-path="url(#{of}-{key})"><svg x="{cx - box / 2:g}" y="{cy - box / 2 + r * .16:g}" width="{box:g}" height="{box:g}" '
             f'viewBox="0 0 1744 1744" fill="none">{shapes(f"person_{key}.svg")}</svg></g>'
             f'<circle class="ring" cx="{cx:g}" cy="{cy:g}" r="{r:g}"/>')
 

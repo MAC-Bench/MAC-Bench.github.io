@@ -137,7 +137,7 @@ def outcome_summary(data: dict) -> str:
       </dl>
       <p>In {missing} failed trials at least one friend had no ticket. In {ends.get("process", 0)} others, all four were well
         served and the group met the task requirements, but the record failed a process check.
-        The squares in <a href="#by-task">Table 4</a> show the outcome of each trial.</p>
+        The squares in <a href="#by-task">Table 5</a> show the outcome of each trial.</p>
     </section>"""
 
 
@@ -170,7 +170,7 @@ def analysis(data: dict, board: dict) -> str:
       <h3 class="claim">Four ways to fail</h3>
       <figure class="fig">
         {ways(data)}
-        <figcaption><b class="fn">Figure 13.</b> What went wrong first. The other {modes["other"]["n"]} failed trials were not finished: the talks stalled, a
+        <figcaption><b class="fn">Figure 16.</b> What went wrong first. The other {modes["other"]["n"]} failed trials were not finished: the talks stalled, a
           fare was dearer than it had to be, or an old ticket was never given back.</figcaption>
       </figure>
 
@@ -179,7 +179,7 @@ def analysis(data: dict, board: dict) -> str:
         {asked["passed"][0]} of {asked["passed"][0] + asked["failed"][0]} trials passed. Where it had not, {asked["passed"][1] - asked["passed"][0]} of {asked["passed"][1] - asked["passed"][0] + asked["failed"][1] - asked["failed"][0]} did.</p>
       <figure class="fig">
         {pairs(data, board)}
-        <figcaption><b class="fn">Figure 14.</b> The same task played twice by the same model at the same effort. The words are the assistants\u2019;
+        <figcaption><b class="fn">Figure 17.</b> The same task played twice by the same model at the same effort. The words are the assistants\u2019;
           flight numbers are taken out, and brackets mark what is left out or replaced.</figcaption>
       </figure>
 
@@ -188,7 +188,7 @@ def analysis(data: dict, board: dict) -> str:
         than {last["from"] - 1}, {last["passed"]} of {last["n"]} did.</p>
       <figure class="fig">
         {timing(data)}
-        <figcaption><b class="fn">Figure 15.</b> Trials passed, by when the settling ticket was bought: the one after which no plan is left that serves all four or, in a
+        <figcaption><b class="fn">Figure 18.</b> Trials passed, by when the settling ticket was bought: the one after which no plan is left that serves all four or, in a
           passed trial, the one that takes the seat or the flight the failed ones lose. Minutes count from the first message, or from the news that changes
           the trip. {sum(span["n"] for span in timed["spans"])} of {data["trials"]} trials have such a ticket. {count(early).capitalize()} of the {count(first["passed"])} early passes are on
           <code>{quick}</code>, where two seats are left on the one flight in time when the news comes. Tasks differ in the time they need, so waiting alone is no cure.</figcaption>
@@ -199,7 +199,7 @@ def analysis(data: dict, board: dict) -> str:
         Trials in which nobody asked do not go down: {at("unasked", "max")} against {at("unasked", "low")}.</p>
       <figure class="fig">
         {by_row(data, board)}
-        <figcaption><b class="fn">Figure 16.</b> The failed trials of each row, by what went wrong first.</figcaption>
+        <figcaption><b class="fn">Figure 19.</b> The failed trials of each row, by what went wrong first.</figcaption>
       </figure>
 
       <h3 class="claim">What we take from it</h3>
