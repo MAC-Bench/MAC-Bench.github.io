@@ -1,4 +1,4 @@
-// The way from the rules to a pass (Figure 13): one run at a time is followed through the drawing of flows.py. The runs are made up.
+// The way from the rules to a pass: one run at a time is followed through the drawing of flows.py. The runs are made up.
 (function () {
   var pick = document.getElementById('st-pick'), say = document.getElementById('st-say'), svg = document.querySelector('#st-fig svg.st');
   if (!pick || !say || !svg) return;

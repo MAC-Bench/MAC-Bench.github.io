@@ -174,7 +174,7 @@ table.pm th { letter-spacing: .04em; font-size: 10.5px; }
 /* the task sheet hides by the hidden attribute, which a display rule would otherwise override */
 .tv[hidden] { display: none !important; }
 
-/* Figure 4: the personal cost, worked on one traveller's card */
+/* the personal cost, worked on one traveller's card */
 .pc { display: grid; gap: 16px; }
 .pc-main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px 28px; align-items: center; border: 1px solid var(--line);
   border-radius: 6px; padding: 18px 20px; background: var(--paper); }
@@ -225,7 +225,7 @@ table.lay tr.first > * { border-top: 1.5px solid var(--ink); }
   .rt td.task .tag { display: block; width: fit-content; margin: 4px 0; }
 }
 
-/* Figure 9: four travellers, a line each, and the party below */
+/* four travellers, a line each, and the party below */
 .lanes { display: grid; gap: 14px; }
 .ln-rows { display: grid; gap: 10px; }
 .ln { display: grid; grid-template-columns: 170px minmax(0, 1fr) 210px; gap: 18px; align-items: center; padding: 14px 18px;

@@ -105,7 +105,7 @@
 .tu-nav button:hover, .tu-strip button:hover, .tu-turn:hover, .tu-ask-list button:hover { border-color: var(--accent); color: var(--accent); }
 .tu-nav button:disabled { color: var(--tone-c); border-color: var(--line); cursor: default; }
 
-/* Figure 4: three fares of one flight, and one fare as the flight fills */
+/* three fares of one flight, and one fare as the flight fills */
 .tu-fare-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 18px 28px; }
 .tu-fare-grid > div { display: grid; gap: 10px; align-content: start; min-width: 0; }
 .tu-brands { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
@@ -128,7 +128,7 @@
 .tu-sold output b { font-weight: 600; }
 .tu-sold output.no b { color: var(--ink); } .tu-sold output.ok b { color: var(--accent); }
 
-/* Figure 5: one purchase, nine steps */
+/* one purchase, nine steps */
 .tu-buy { display: grid; gap: 14px; }
 .tu-lanes { display: flex; flex-wrap: wrap; gap: 6px; }
 .tu-lanes span { font: 600 11px var(--sans); letter-spacing: .07em; text-transform: uppercase; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line);
@@ -156,7 +156,7 @@
 .tu-card footer span { font: 600 13px var(--sans); padding: 5px 16px; border-radius: 999px; border: 1.5px solid var(--ink); }
 .tu-card footer span:first-child { background: var(--ink); color: #fff; }
 
-/* Figure 7: the episode, round by round */
+/* the episode, round by round */
 .tu-round { display: grid; gap: 14px; }
 .tu-strip { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 4px; }
 .tu-strip button { flex: none; display: grid; gap: 5px; justify-items: center; border-radius: 6px; padding: 7px 9px 8px; min-width: 58px; }
@@ -194,7 +194,7 @@
 .tu-calls b { font: 600 12.5px var(--mono); color: var(--accent); }
 .tu-calls span { font: 400 11.5px/1.45 var(--mono); color: var(--muted); overflow-wrap: anywhere; }
 
-/* Figure 10: what a person answers */
+/* what a person answers */
 .tu-ask-main { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.3fr); gap: 16px; align-items: start; }
 .tu-ask-list { display: grid; gap: 4px; }
 .tu-ask-list p { font: 600 11px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
@@ -206,7 +206,7 @@
 .tu-mini b { font: 600 13px var(--mono); }
 .tu-rule { font-size: 14px; line-height: 1.55; color: var(--ink); border-left: 3px solid var(--accent); padding: 2px 0 2px 12px; }
 
-/* Figure 11: what an order may do when the airline moves its flight */
+/* what an order may do when the airline moves its flight */
 .tu-air { display: grid; gap: 14px; }
 .tu-air-main { display: grid; gap: 10px; }
 .tu-rights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
@@ -224,7 +224,7 @@
 .tu-parts b { font: 600 15px var(--sans); }
 .tu-parts span { font-size: 13px; line-height: 1.45; color: var(--muted); }
 
-/* Figure 13: the card when it was made, and when the yes came */
+/* the card when it was made, and when the yes came */
 .tu-yes { display: grid; gap: 14px; }
 .tu-yes-rows { display: grid; gap: 8px; }
 .tu-yrow { display: grid; grid-template-columns: 132px minmax(0, 1fr) 132px; gap: 12px; align-items: center; padding: 10px 14px; border: 1px solid var(--line);
@@ -261,7 +261,6 @@ table.tu-read td:first-child { white-space: nowrap; }
 
 /* the bar keeps to one line on a phone */
 .bar nav a { white-space: nowrap; }
-@media (max-width: 520px) { .bar nav a[href="#results"], .bar nav a[href="#analysis"] { display: none; } .bar nav { gap: 14px; } }
 @media (max-width: 420px) {
   .bar-in { padding-inline: 12px; gap: 8px; }
   .brand { gap: 5px; font-size: 15px; white-space: nowrap; }

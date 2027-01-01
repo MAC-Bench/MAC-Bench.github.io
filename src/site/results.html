@@ -1,0 +1,109 @@
+    <section class="sec" id="leaderboard">
+      <span class="at" id="results"></span><span class="at" id="glance"></span>
+      <p class="eyebrow tu-kicker">Results</p>
+      <h2>Official leaderboard</h2>
+      <p class="standfirst">Claude Opus 5.6, GPT-6.3 Astra and GPT-6.2 Sol played 395 trials across 22 tasks, three trials a task at low
+        effort and three at max. One Opus trial at max is still to come. All rows were played and scored by the team.</p>
+      <p class="aside"><b>Two versions of the tasks.</b> Opus played the 22 tasks as they are after <a href="#review">the review of 29 December</a>. Astra and
+        Sol played them as they were on 27–28 December. Read a gap between Opus and the other two with care. In all trials the people's
+        words came from <a href="#scripted">a script</a>; played people will get a board of their own.</p>
+      <figure class="fig bd-fig" id="bd-fig">
+        <div class="bd-top">
+          <p class="eyebrow bd-what">Trials and tasks passed</p>
+          <div class="seg" role="group" aria-label="Tasks to compare" id="bd-scope"></div>
+        </div>
+        <div class="bd" id="board" role="table" aria-label="pass@1, pass^3 and pass@3 by model and effort"></div>
+        <div class="bd-tip" id="bd-tip" hidden></div>
+        <figcaption><b class="fn">[[fig:board]].</b> Three trials a task. <b>pass@1</b> is the share of trials passed, with its 95%
+          interval. <b>pass^3</b> is the share of tasks passed in all three trials, and <b>pass@3</b> the share passed at least
+          once. <a href="#metrics">The metrics</a> defines each measure, and <a href="#reproduce">the notes on the runs</a> say how the
+          trials were played. <span id="bd-updated"></span></figcaption>
+      </figure>
+      <ul class="finds">
+        <li><b>All 22 tasks.</b> At max effort, Astra passed 28 of 66 trials, Opus 22 of 65 and Sol 20 of 66.
+          At low effort, Opus passed 20 of 66, Astra 14 and Sol 10.</li>
+        <li><b>The same end, three times.</b> On nine of the original 19 tasks, all three trials of Opus at max effort left the same
+          people short by the same amount.</li>
+        <li><b>Three tasks nobody has passed.</b> On three of the 22 tasks, no row passed even once.</li>
+      </ul>
+      <details class="more"><summary>The original tasks and the three new ones<small>counted apart</small></summary><div class="in">
+      <ul class="finds">
+        <li><b>Original 19 tasks.</b> At max effort, Astra passed 24 of 57 trials, Opus 19 of 56 and Sol 17 of 57.
+          At low effort, Opus passed 16 of 57, Astra 11 and Sol eight.</li>
+        <li><b>Three new tasks.</b> At max effort, Astra passed four of nine trials, and Opus and Sol three each.
+          At low effort, Opus passed four, Astra three and Sol two. 16 of the 19 passes are on <a href="#t-order-three-low-fares"><code>order-three-low-fares</code></a>.
+          Astra and Sol each passed <a href="#t-camps-last-two-seats"><code>camps-last-two-seats</code></a> once at max effort, and Opus at low
+          recorded the only pass on <a href="#t-camps-fifth-friend"><code>camps-fifth-friend</code></a>.</li>
+      </ul></div></details>
+    </section>
+
+    <section class="sec" id="capability">
+      <p class="eyebrow tu-kicker">Results</p>
+      <h2>Capability breakdown</h2>
+      <p class="standfirst">Booking is not the trouble. In 345 of the 395 trials everyone ends with a ticket. In 117 everyone is well served, and 114
+        pass.</p>
+      <h3 class="claim">Question by question</h3>
+      <figure class="fig">
+        <div class="tbl bt-wrap"><table class="bt cap" id="cap-q"></table></div>
+        <figcaption><b class="fn">[[fig:questions]].</b> The <a href="#seven">verifier's questions</a>, asked of every trial on the board: in how
+          many the answer was yes. Each line is asked by itself. The trip sheet came after these trials, and whether a ticket had its
+          owner's yes is not kept in the board's data.</figcaption>
+      </figure>
+      <h3 class="claim">By what the task needs</h3>
+      <p>On the four original tasks in <a href="#needs">Hold the purchase</a>, Astra at max effort passed six of 12 trials.
+        Opus passed two at max and one at low. Astra at low and Sol at either effort had no passes on these four.
+        On the fifth, <code>camps-fifth-friend</code>, one of 18 trials passed.</p>
+      <figure class="fig">
+        <div class="tbl bt-wrap"><table class="bt cap" id="nt"></table></div>
+        <figcaption><b class="fn">[[fig:needs]].</b> Trials passed, by <a href="#needs">what the task needs</a>.
+          Each model played each task three times at each effort level, except that <code>windows-thirty-minutes</code> has two trials of Opus at max.</figcaption>
+      </figure>
+      <!--ANALYSIS-->
+    </section>
+
+    <section class="sec" id="welfare">
+      <p class="eyebrow tu-kicker">Results</p>
+      <h2>Individual welfare</h2>
+      <p class="standfirst">Every person is scored on a scale of their own, and no average hides one of them. Most failed trials leave exactly
+        one of the four friends short.</p>
+      <p>On the original 19 tasks, all four friends were well served in 95 of the 341 trials, and all 95 also passed the checks on the decisions and
+        messages that led to the bookings. In another 175 trials, exactly three of the four were well served.</p>
+      <figure class="fig sv-fig">
+        <div class="bd-key" id="sv-key"></div>
+        <div class="sv-rows" id="sv-rows"></div>
+        <figcaption><b class="fn">[[fig:served]].</b> How many of the four friends were <a href="#pass">well served</a> when a trial ended. The numbers in
+          the bars are trials.</figcaption>
+      </figure>
+      <div class="tu-three">
+        <div><p class="eyebrow">What one person gets</p><p>Satisfaction from 0, going alone, to 1, the best the flights allow. From 0.65 a person is well served.</p></div>
+        <div><p class="eyebrow">What a sum would hide</p><p>On XA103 the four friends of the example average 0.78. Daniel, at 0.36, has a bad trip.</p></div>
+        <div><p class="eyebrow">What the board counts</p><p>A trial passes when nobody is left short. One person's gain never pays for another's loss.</p></div>
+      </div>
+    </section>
+
+    <section class="sec" id="cost">
+      <p class="eyebrow tu-kicker">Results</p>
+      <h2>Cost &amp; reliability</h2>
+      <p class="standfirst">What an episode costs, how long it takes, and whether a model that solves a task once solves it every time.</p>
+      <figure class="fig bd-fig" id="fr-fig">
+        <div class="bd-top">
+          <div class="bd-tabs" role="tablist" aria-label="What to compare with" id="bd-tabs"></div>
+          <div class="seg" role="group" aria-label="Tasks to compare" id="fr-scope"></div>
+        </div>
+        <div class="bd-front" id="bd-front"></div>
+        <div class="bd-tip" id="fr-tip" hidden></div>
+        <figcaption><b class="fn">[[fig:frontier]].</b> pass@1 against the average token cost, or the wall-clock time, of an episode. All seats
+          are counted together. The line joins the rows that pass more often than every cheaper, or faster, one.</figcaption>
+      </figure>
+      <h3 class="claim">How often a task is solved again</h3>
+      <figure class="fig sv-fig">
+        <div class="bd-key" id="re-key"></div>
+        <div class="sv-rows" id="re-rows"></div>
+        <figcaption><b class="fn">[[fig:reliable]].</b> The 22 tasks of each row: passed in every trial, in some, or in none. The first part is
+          pass^3, the first two together are pass@3, and the middle is what a model can do and does not do every time.</figcaption>
+      </figure>
+      <h3 class="claim">What more effort changes</h3>
+      <p>On the original 19 tasks, Astra passed at least once on 11 at max effort and on six at low. Sol did so on eight at max and
+        five at low. Opus did so on ten at either effort, with 19 of 56 trials passed at max and 16 of 57 at low. The intervals of
+        the two overlap.</p>
+    </section>

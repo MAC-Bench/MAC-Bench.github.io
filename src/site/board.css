@@ -85,30 +85,6 @@
 .bd-tip em { font: 500 12px var(--mono); font-style: normal; }
 .bd-tip .sub { opacity: .75; font-size: 11.5px; }
 
-/* the tasks of the board */
-.bt-tasks td { font-size: 14px; }
-.bt-tasks td.tid { font: 500 13px var(--mono); white-space: nowrap; }
-.bt-tasks tr[id] { scroll-margin-top: 70px; }
-.bt-tasks tr:target td { background: var(--accent-soft); }
-.bt-tasks tr.cat-row td { background: var(--surface); padding-block: 8px; }
-.bt-tasks tr.cat-row b { font: 600 11px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-right: 12px; }
-.bt-tasks tr.cat-row span { color: var(--muted); font-size: 13.5px; }
-.bt-tasks td:nth-child(2) { min-width: 128px; } .bt-tasks td:nth-child(3) { white-space: nowrap; } .bt-tasks td:nth-child(4) { min-width: 260px; }
-/* Keep the task and its explanation together even beside the contents column. */
-#tasks .tbl { container-type: inline-size; }
-@container (max-width: 795px) {
-  .bt-tasks, .bt-tasks tbody, .bt-tasks tr.cat-row, .bt-tasks tr.cat-row td { display: block; }
-  .bt-tasks thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .bt-tasks tr[id] { display: flex; flex-wrap: wrap; gap: 5px 14px; justify-content: space-between; padding: 14px; border-bottom: 1px solid var(--line); }
-  .bt-tasks tr:last-child { border-bottom: 0; }
-  .bt-tasks tr:target { background: var(--accent-soft); }
-  .bt-tasks tr[id] td { padding: 0; border: 0; min-width: 0; white-space: normal; }
-  .bt-tasks td.tid, .bt-tasks td:last-child { flex-basis: 100%; overflow-wrap: anywhere; }
-  .bt-tasks td.tid small { font: 400 13px var(--sans); }
-  .bt-tasks td:nth-child(2) { font-weight: 600; }
-  .bt-tasks td:nth-child(3) { color: var(--muted); font-size: 13px; }
-}
-
 /* what a task needs of an assistant: a tag of its own tone wherever it is named */
 .need { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; font-weight: 500; }
 .need::before { content: ""; width: 9px; height: 9px; border-radius: 2px; background: var(--accent); }
@@ -130,7 +106,6 @@
 .bd-key span { display: inline-flex; gap: 7px; align-items: center; }
 
 /* every task, a line each */
-.bt-wrap { max-width: 800px; }
 .bt th, .bt td { padding: 5px 9px; vertical-align: middle; white-space: nowrap; }
 .bt th[rowspan], .bt td:first-child { position: sticky; left: 0; z-index: 1; background: var(--paper); box-shadow: 1px 0 var(--line); }
 .bt th { padding-block: 9px; }

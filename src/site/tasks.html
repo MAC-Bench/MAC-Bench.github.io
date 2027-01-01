@@ -1,0 +1,62 @@
+    <section class="sec" id="tasks">
+      <p class="eyebrow tu-kicker">Tasks &amp; Replay</p>
+      <h2>Task families</h2>
+      <p class="standfirst">The board has <strong>22 tasks</strong> in ten families. In each one, four or five friends plan a trip in December 2026,
+        and each has an assistant.</p>
+<!--KINDS-->
+      <h3 id="needs">What the tasks need of an assistant</h3>
+      <p>The families say what happens. The four groups below describe the decision each task tests.</p>
+<!--NEEDS-->
+      <ul class="finds">
+        <li><b>Nothing has to be guessed.</b> Nobody says something untrue about what they need, and ordinary questions bring out
+          everything the way through asks for. Some people answer five or eight times and no more, so an assistant has to choose
+          what it asks.</li>
+        <li><b>Tasks come in pairs.</b> Most have a sibling with the same kind of difficulty and the answer turned round: once
+          the later flight is right, once the earlier one. A habit learned on one fails on the other.</li>
+        <li><b>Checked before any model plays.</b> Scripted assistants play the way through, which has to pass, and the ways that go
+          wrong, which have to fail (<a href="#validation">Validation</a>).</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="explorer">
+      <span class="at" id="by-task"></span>
+      <p class="eyebrow tu-kicker">Tasks &amp; Replay</p>
+      <h2>Task explorer</h2>
+      <p class="standfirst">Every task and every trial. Select a task to see what is hard about it and how each of its trials ended.</p>
+      <figure class="fig" id="ex-fig">
+        <div class="nb-ctl">
+          <div class="nb-pick"><span class="eyebrow">What it needs</span><div class="seg" role="radiogroup" aria-label="What it needs" id="ex-need"></div></div>
+          <div class="nb-pick"><span class="eyebrow">Passed by</span><div class="seg" role="radiogroup" aria-label="Passed by" id="ex-by"></div></div>
+        </div>
+        <div class="tbl bt-wrap"><table class="bt ex" id="bt"></table></div>
+        <div class="keyrow"><span><i class="pip ok inf"></i>passed</span><span><i class="pip ok"></i>ending passed, process failed</span><span><i class="pip"></i>not everyone well served</span><span><i class="pip todo"></i>not played yet</span></div>
+        <figcaption><b class="fn">[[fig:explorer]].</b> Each square is one trial, and the totals beside each family count passes. Of the 22 tasks, 21 have
+          four travellers and <a href="#t-camps-fifth-friend"><code>camps-fifth-friend</code></a> has five. Flight numbers and what each person
+          values are not shown.</figcaption>
+      </figure>
+      <h3 class="claim">Two connections, two different outcomes</h3>
+      <p>On <a href="#t-connection-last-low-fare-2"><code>connection-last-low-fare-2</code></a>, the group has to choose the right route and reserve its lowest fare
+        for the right person. None of the 18 trials passed. On <a href="#t-connection-last-low-fare-3"><code>connection-last-low-fare-3</code></a>, where the
+        timetable changes, five of the six rows passed all three times and Sol at low passed twice.</p>
+    </section>
+
+    <section class="sec" id="replay">
+      <p class="eyebrow tu-kicker">Tasks &amp; Replay</p>
+      <h2>Episode replay</h2>
+      <p class="standfirst">A run is a list of entries. Anyone who has the list can play it again, and the verifier needs nothing else.</p>
+      <figure class="fig">
+        <!--REPLAY-->
+        <div class="keyrow who-key"><span><i class="w-model"></i>an assistant</span><span><i class="w-code"></i>the system</span><span><i class="w-person"></i>a person</span></div>
+        <figcaption><b class="fn">[[fig:replay]].</b> The four friends of the example, as the environment recorded them. Scripts sit in the seats
+          here and go straight for XA101. What a person says to a card is about the card as it was made: when Daniel got his, no friend of his
+          held a ticket. Runs of the tasks are not replayed on this page, because they hold real flights.
+          <code>tools/app_trial.py</code> prints any run of your own in this way.</figcaption>
+      </figure>
+    </section>
+
+    <section class="sec" id="compare">
+      <p class="eyebrow tu-kicker">Tasks &amp; Replay</p>
+      <h2>Compare two runs</h2>
+      <p class="standfirst">The same task, played twice by the same model at the same effort. One sentence shows where they part.</p>
+<!--COMPARE-->
+    </section>

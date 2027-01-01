@@ -200,7 +200,6 @@ td.lvl { font: 400 22px var(--sans); color: var(--accent); width: 40px; }
   .fig { padding: 14px; }
   .fig.wide .fig-svg { min-width: 760px; }
   .fig .m-axis { font-size: 14px; }
-  #metrics .fig-svg { min-width: 620px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

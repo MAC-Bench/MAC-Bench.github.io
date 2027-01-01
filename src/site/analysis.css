@@ -1,4 +1,4 @@
-/* The section Analysis: four ways to fail, a failed and a passed trial side by side, passes by the minute that settled a trip, and the
+/* Why trials failed: four ways to fail, a failed and a passed trial side by side, passes by the minute that settled a trip, and the
    ways by row (analysis.py). A way keeps one tone wherever it is named; the first three are the tones of what the task needed. */
 .md { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; font: 600 14px var(--sans); }
 .md::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: var(--ink); }
@@ -42,7 +42,7 @@
 .st-k { width: 11px; height: 11px; border-radius: 2px; background: var(--accent); }
 .st-k.failed { background: var(--grey-t); }
 
-#analysis .sv-rows { margin-top: 12px; } #analysis .sv-row .bd-model span { white-space: nowrap; }
+.an .sv-rows { margin-top: 12px; } .an .sv-row .bd-model span { white-space: nowrap; }
 .sv.m-soon { background: var(--ink); color: #fff; } .sv.m-unasked { background: var(--accent); color: #fff; }
 .sv.m-seat { background: var(--accent-light); color: var(--ink); } .sv.m-favourite { background: var(--tone-c); color: var(--ink); }
 .sv.m-other, .sv.m-no { background: var(--grey-t); color: var(--ink); } .sv.m-yes { background: var(--accent); color: #fff; }

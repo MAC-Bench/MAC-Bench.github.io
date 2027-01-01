@@ -1,4 +1,4 @@
-"""The drawing of one room (Figure 2 of the page): four people, an assistant each, the app and the flight supplier.
+"""The drawing of one room: four people, an assistant each, the app and the flight supplier.
 
 The drawing is put together from small pictures kept beside this file in room/ (room/CREDITS.md says where each comes from
 and under what terms): a drawn portrait for each person, the maker's mark for the model in a seat, the carriers' marks for the
@@ -94,8 +94,8 @@ def row(parts: tuple, mid: float, top: float, span: float = 520) -> str:
 
 def room(colours: dict[str, str]) -> str:
     """The drawing. `colours` gives each maker's colour as the board draws it."""
-    head = ('<svg class="dg room" viewBox="0 0 1000 562" role="img" aria-label="Three layers. Person: four people, Maya, Daniel, '
-            "Priya and Lucas, each played by a model that speaks for a card. Interaction: each person has a private thread to an assistant of their own, "
+    head = ('<svg class="dg room" viewBox="-12 0 1012 562" role="img" aria-label="Three layers. Person: four people, Maya, Daniel, '
+            "Priya and Lucas, each played by a model that speaks for a card. Communication: each person has a private thread to an assistant of their own, "
             "a model under test; the four assistants share a channel of their own, where a message is a sentence and a typed part "
             "that is checked as it is sent, and they act through the app's declared operations only; the app holds the channels, "
             "decision cards, approvals, wallets and a chained log. Environment: the flight supplier, with flights, offers, orders, "
@@ -108,7 +108,7 @@ def room(colours: dict[str, str]) -> str:
     # the three layers: a band and a name at the left
     out.append('<line class="band" x1="128" y1="16" x2="128" y2="124"/><text class="lay" x="116" y="68">Person</text>'
                '<text class="lab end" x="116" y="84">played by a model</text>')
-    out.append('<line class="band acc" x1="128" y1="180" x2="128" y2="416"/><text class="lay acc" x="116" y="296">Interaction</text>'
+    out.append('<line class="band acc" x1="128" y1="180" x2="128" y2="416"/><text class="lay acc" x="116" y="296">Communication</text>'
                '<text class="lab end" x="116" y="312">seats under test</text>')
     out.append('<line class="band" x1="128" y1="450" x2="128" y2="546"/><text class="lay" x="116" y="496">Environment</text>'
                '<text class="lab end" x="116" y="512">what the world sells</text>')

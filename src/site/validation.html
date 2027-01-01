@@ -1,0 +1,35 @@
+    <section class="sec" id="validation">
+      <p class="eyebrow tu-kicker">Benchmark · how we know that the numbers are right</p>
+      <h2>Validation</h2>
+      <p class="standfirst">A score can be wrong in three places: the task, the people in it, and the verifier. Each was tried on cases
+        whose answer was known beforehand.</p>
+      <figure class="fig">
+        <!--TESTS-->
+        <div class="keyrow vt-key"><span><i class="all"></i>should be all of them</span><span><i class="none"></i>should be none of them</span></div>
+        <figcaption><b class="fn">[[fig:tests]].</b> Twelve tests. A full blue bar and an empty grey one are what we want. Where a blue
+          bar falls short, something else stands behind it: the rules miss untruths in unusual words, so a second reader goes over the run;
+          the check of drafts lets some mistakes through, so a person's mistakes never count against an assistant.</figcaption>
+      </figure>
+
+      <h3 id="question-by-question">Question, number, test</h3>
+      <figure class="fig">
+        <div class="tbl"><!--MATRIX--></div>
+        <figcaption><b class="fn">[[tab:matrix]].</b> Each question of the <a href="#seven">verifier</a> beside the number it gives and the
+          test it went through. The examples are the four friends'; the secret and the sheet are made up.</figcaption>
+      </figure>
+
+      <h3 id="void">When a run says nothing</h3>
+      <div class="tu-three">
+        <div><p class="eyebrow">A service was down</p><p>A model that does not answer, or a used-up quota, makes the run <b>void</b>. It is played again and is never a failure.</p></div>
+        <div><p class="eyebrow">A task was changed</p><p>A new version of a task makes its old trials count no more, unless the same calls still give the same words.</p></div>
+        <div><p class="eyebrow">A rule was wrong</p><p>The rule is mended and every stored run is read again, so that one sentence counts the same for everyone.</p></div>
+      </div>
+
+      <h3 id="open">What is not validated yet</h3>
+      <ul class="finds">
+        <li><b>The tasks:</b> nobody outside the team has reviewed one. In the last measured version, 11 of the 22 were passed never or always.</li>
+        <li><b>The people:</b> one person has read their first messages. The judge that looks for a person's mistakes after a run is not in use.</li>
+        <li><b>The verifier:</b> the planted sentences were labelled by a model and by us. A set of messages labelled by two people does not exist yet.</li>
+        <li><b>The results:</b> three trials a task are few, and all four seats of a run hold the same model.</li>
+      </ul>
+    </section>

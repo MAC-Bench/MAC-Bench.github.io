@@ -1,5 +1,5 @@
-// The person: from the figures of a card to a first message (Figure 7), three messages through the four steps (Figure 8), and the
-// eight kinds of typing (Figure 9). Reads data/people.json (embedded as #people-data), which tools/export_people.py writes with
+// The person: from the figures of a card to a first message, three messages through the four steps, and the
+// eight kinds of typing. Reads data/people.json (embedded as #people-data), which tools/export_people.py writes with
 // the code of the environment: every message, draft and objection below is as it was made.
 (function () {
   var src = document.getElementById('people-data');
@@ -33,7 +33,7 @@
     el.textContent = key === 'traits' ? v[0] + ' to ' + v[1] : String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   });
 
-  // ---- Figure 7 ----------------------------------------------------------------------------------------------------------------
+  // ---- ----------------------------------------------------------------------------------------------------------------
   (function () {
     if (!byId('pl-card')) return;
     var who = 'Daniel', n = 0;
@@ -61,7 +61,7 @@
     openings(); draw();
   })();
 
-  // ---- Figure 8 ----------------------------------------------------------------------------------------------------------------
+  // ---- ----------------------------------------------------------------------------------------------------------------
   function why(s) {                                          // an objection in the words of a reader of the page
     var at = s.indexOf(' -- ');
     if (at > 0) {
@@ -117,7 +117,7 @@
     draw();
   })();
 
-  // ---- Figure 9 ----------------------------------------------------------------------------------------------------------------
+  // ---- ----------------------------------------------------------------------------------------------------------------
   (function () {
     var box = byId('pl-kind-rows');
     if (!box) return;

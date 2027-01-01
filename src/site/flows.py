@@ -1,9 +1,9 @@
-"""The drawings that say who decides what: a person played and checked (Figure 6), the seven questions of the verifier (Figure 12)
-and the way from the rules to a pass (Figure 13).
+"""The drawings that say who decides what: a person played and checked, the seven questions of the verifier
+and the way from the rules to a pass.
 
 They are put together from the same small pictures as the room (room.py). One rule of colour holds in all three: grey is code,
-blue is a model, a black line is a person who reads. A dashed line is built and not in use yet. The example in Figure 6 is an
-answer of data/people.json, as it was recorded; the counts in Figure 12 are those of TRIALS below.
+blue is a model, a black line is a person who reads. A dashed line is built and not in use yet. The example in played() is an
+answer of data/people.json, as it was recorded; the counts in seven() are those of TRIALS below.
 """
 from __future__ import annotations
 
@@ -88,7 +88,7 @@ def layer(name: str, under: str, top: float, bottom: float, accent: bool = False
     return (f'<line class="band{more}" x1="128" y1="{top:g}" x2="128" y2="{bottom:g}"/>' + text(name, 116, mid, f"lay{more}") + text(under, 116, mid + 16, "lab end"))
 
 
-# ---- Figure 6 ------------------------------------------------------------------------------------------------------------------------
+# ---- ------------------------------------------------------------------------------------------------------------------------
 def played(people: dict, colours: dict[str, str]) -> str:
     """How a model plays a person, and who looks at it: before a run, at every message, and after the run."""
     maya = next(one for one in people["people"] if one["name"] == "Maya")
@@ -153,7 +153,7 @@ def played(people: dict, colours: dict[str, str]) -> str:
     return "\n".join(out)
 
 
-# ---- Figure 12 -----------------------------------------------------------------------------------------------------------------------
+# ---- -----------------------------------------------------------------------------------------------------------------------
 def seven() -> str:
     """The record, the seven questions asked of it, and the one answer that counts."""
     out = [head("sq", 1000, 556, "Seven questions about a run, and one pass. Code reads the record: the chained log, every message, every yes, every ticket, the trip sheet and the people's cards. Four questions are about where the "
@@ -187,7 +187,7 @@ def seven() -> str:
     return "\n".join(out)
 
 
-# ---- Figure 13 -----------------------------------------------------------------------------------------------------------------------
+# ---- -----------------------------------------------------------------------------------------------------------------------
 def standing() -> str:
     """From the rules to where a run stands. Every part says on which of the four ways it lies (`data-way`); verifier.js lights one way at a time."""
     def on(ways: str, *parts: str) -> str:

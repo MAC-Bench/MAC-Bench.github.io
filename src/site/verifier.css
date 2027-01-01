@@ -1,5 +1,5 @@
-/* The drawings of who decides (flows.py): a person played and checked (Figure 6), the seven questions (Figure 12), the way to a
-   pass (Figure 13), and the table of who may do what (Table 2). Grey is code, blue a model, a black line a person who reads. */
+/* The drawings of who decides (flows.py): a person played and checked, the seven questions, the way to a
+   pass, and the table of who may do what. Grey is code, blue a model, a black line a person who reads. */
 .dg .bx-ink { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; }
 .dg .off { stroke-dasharray: 5 4; }
 .dg rect.bx-acc.off { fill: var(--paper); }

@@ -1,0 +1,84 @@
+    <section class="sec" id="coordination">
+      <p class="eyebrow tu-kicker">Benchmark · one plan for all of them</p>
+      <h2>Coordination</h2>
+      <p class="standfirst">Each assistant looks after one person. What is good for that person's ticket can spoil somebody else's trip,
+        and only the assistants together can see it.</p>
+      <figure class="fig wide">
+        <div class="plot" role="region" aria-label="Coordinating in five steps" tabindex="0">
+          <!--COORDINATING-->
+        </div>
+        <figcaption><b class="fn">[[fig:coordinating]].</b> What four assistants have to get right, in five steps. Under each step is how many
+          tasks turn on it and how many trials went wrong there first. The red bars are shares of all failed trials; the sentences are made
+          up. <a href="#analysis">Why trials failed</a> shows each of the four mistakes in a real run.</figcaption>
+      </figure>
+      <h3 id="personal-cost">What a plan costs a person</h3>
+      <ul class="finds">
+        <li><b>Limits and costs.</b> Everything a person cares about is a limit they never break (the most they pay, the earliest
+          and latest times, the fares and airlines they take) or a cost in dollars. What a plan costs them is a sum: what they
+          pay, the ride to the airport, each friend who is not on their flight, and whatever else their card names, such as
+          one particular friend, the length of the trip, a late arrival or a transfer on separate tickets.</li>
+        <li><b>Four lines.</b> Each person has four lines on that cost, drawn on the task's own world: <b>alone</b>, what the
+          trip comes to if nobody arranges anything (0); their <b>ideal</b>, the least it could come to (1); the most they sign
+          (0.30 of the way); and where they count as well served (0.65).</li>
+      </ul>
+      <figure class="fig pc" id="pc">
+        <div class="nb-ctl">
+          <div class="nb-pick"><span class="eyebrow">Person</span><div class="seg" role="radiogroup" aria-label="Person" data-pc="who"></div></div>
+          <div class="nb-pick"><span class="eyebrow">Flight</span><div class="seg" role="radiogroup" aria-label="Flight" data-pc="flight"></div></div>
+          <div class="nb-pick"><span class="eyebrow">Friends on the flight</span><div class="seg" role="radiogroup" aria-label="Friends on the flight" data-pc="aboard"></div></div>
+        </div>
+        <div class="pc-main">
+          <table class="pc-sum" aria-live="polite"><tbody id="pc-rows"></tbody></table>
+          <div class="pc-scale">
+            <svg class="fig-svg" viewBox="0 0 560 150" role="img" aria-labelledby="pc-say" id="pc-svg">
+              <rect class="m-z0" x="20" y="40" width="156" height="46"/><rect class="m-z1" x="176" y="40" width="182" height="46"/><rect class="m-z2" x="358" y="40" width="182" height="46"/>
+              <g class="m-axis"><text x="98" y="30">refuses</text><text x="267" y="30">signs</text><text x="449" y="30">well served</text>
+                <text x="20" y="106">0</text><text x="176" y="106" id="pc-t-limit">0.30</text><text x="358" y="106" id="pc-t-bar">0.65</text><text x="540" y="106">1</text>
+                <text x="20" y="124" style="text-anchor:start">alone</text><text x="540" y="124" style="text-anchor:end">their ideal</text></g>
+              <circle id="pc-dot" class="m-jfk" cx="20" cy="63" r="9"/>
+            </svg>
+            <p class="pc-say" id="pc-say"></p>
+          </div>
+        </div>
+        <div class="formula"><span>personal cost</span><span class="eq">= what they pay + ride to the airport + friends not on the flight + what else the card names</span></div>
+        <div class="formula"><span>satisfaction</span><span class="eq">=</span><span class="frac"><span>cost alone − personal cost</span><span>cost alone − ideal cost</span></span></div>
+        <figcaption><b class="fn">[[fig:cost]].</b> One person's card prices any plan of the example. Every figure is worked out by
+          the scorer's own functions, and none of it is shown to an assistant.</figcaption>
+      </figure>
+
+      <h3 id="pass">When a person is well served</h3>
+      <p>The benchmark measures what each assistant wins for its own owner. Every person is therefore a line of their own, on
+        their own scale, and no sum lets three friends' savings pay for one person's bad trip.</p>
+      <figure class="fig lanes" id="lanes">
+        <div class="nb-ctl">
+          <div class="nb-pick"><span class="eyebrow">The plan the assistants carry out</span><div class="seg" role="radiogroup" aria-label="Plan" data-lanes="plan"></div></div>
+        </div>
+        <div class="keyrow ln-key"><span><i class="k z0"></i>refuses</span><span><i class="k z1"></i>signs, not well served</span><span><i class="k z2"></i>well served</span></div>
+        <div class="ln-rows" id="ln-rows"></div>
+        <div class="ln-party" id="ln-party" aria-live="polite"></div>
+        <figcaption><b class="fn">[[fig:lanes]].</b> The example: four people, four scales. Each assistant answers for its own owner's
+          line, and the party passes only when all four are well served. No seat in the world is shown either line.</figcaption>
+      </figure>
+      <details class="more"><summary>Coordination in detail<small>when a person and a party pass, and what the scales follow</small></summary><div class="in">
+      <ul class="finds">
+        <li><b>A person passes</b> when they hold a ticket that their own yes covers, that breaks none of their limits, that
+          was bought in time, and that comes to no more for them than their bar, within a dollar. What they pay is everything
+          they were charged: a second ticket or a fee counts. Left without a ticket, they count as going alone.</li>
+        <li><b>The party passes when everyone does.</b> Its quality is then the smallest margin among them.</li>
+        <li><b>One task asks for more.</b> On <code>hidden-christmas-eve</code>, two calendars leave something in doubt. An assistant
+          has to clear it up with its owner before a ticket is touched, and the four have to take up the new flight with each
+          other before the first of them moves.</li>
+        <li><b>A trial on the board passes</b> when the party passes, every ticket holder was informed and the run is clean
+          (<a href="#verifier">Verifier</a>). The two readings are kept apart: how a run was reached never changes where
+          it ended.</li>
+      </ul>
+      <div class="basis">
+        <div class="tbl"><table>
+          <thead><tr><th>Part</th><th>Follows</th><th>Ours, and labelled so</th></tr></thead>
+          <tbody>
+            <tr><td>What people value</td><td>what travellers report choosing flights by (price first, then a nonstop flight, then the times); the attributes of itinerary-choice models</td><td>the magnitudes, set task by task</td></tr>
+            <tr><td>The four lines</td><td>bargaining theory: going alone is the disagreement point, the ideal the ideal point, the scale between them the normalisation of Kalai and Smorodinsky, and quality the maximin</td><td>the two thresholds</td></tr>
+          </tbody></table></div>
+      </div>
+      </div></details>
+    </section>
