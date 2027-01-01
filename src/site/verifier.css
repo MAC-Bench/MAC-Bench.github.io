@@ -12,6 +12,7 @@
 .dg .badge.ink { stroke: var(--ink); }
 .dg .ex { fill: var(--ink); font: 500 13px var(--sans); }
 .dg .sm { font-size: 11.5px; }
+.dg .said { font-size: 12.5px; }
 .dg .tt { font-size: 12.5px; }
 .dg .tg { fill: var(--paper); stroke: #a9adb4; stroke-width: 1; }
 .dg .tg.model { stroke: var(--accent); }

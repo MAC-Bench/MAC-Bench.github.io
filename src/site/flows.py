@@ -98,8 +98,8 @@ def played(people: dict, colours: dict[str, str]) -> str:
     assert told["points"] == ["SAY: the XA105 and not the other one. That airport is closer to me."]
     ground = dict(PEOPLE)["Maya"]
     out = [head("pf", 1000, 668, "How a person is played and checked. Before a run: a model writes the person's first message from their card, profile, voice and reasons, a model compares it with the card, and a "
-                "person reads it; it stays the same in every trial. In a run, at every message of the assistant: a model hears what is asked, code decides from the card, a model writes the answer, code checks it, and a second "
-                "model can compare it with what was meant, which is built and switched off. What is wrong is written again, three drafts at most; then the system's own sentence goes out. After a run, not in use yet: a stronger "
+                "person reads it; it stays the same in every trial. In a run, at every message of the assistant: a model hears what is asked, code decides from the card, a model writes the answer, and code "
+                "checks it. What is wrong is written again, three drafts at most; then the system's own sentence goes out. After a run, not in use yet: a stronger "
                 "model reads all of it for six kinds of mistake. It can void the run and never changes an assistant's score.")]
     # before a run
     out.append(layer("Before a run", "written once", 16, 126))
@@ -121,21 +121,20 @@ def played(people: dict, colours: dict[str, str]) -> str:
     out.append(line("446,200 546,200", "", "", "life") + '<circle class="badge" cx="496" cy="200" r="12"/>' + icon("lock", 489, 193, 14) + text("private thread", 496, 228, "lab", True))
     said = wrapped(told["said"], 38)
     out.append(portrait("Maya", 902, 200, 30, ground, "pf2") + bubble(556, 166, 298, 68, "right", "on") + lines(said, 570, 187, "ex", gap=17))
-    steps = (("ear", "Hears", MODEL, ("what is asked, and", "of which flights"), ("XA101 or XA105, with", "all four on it"), ""),
-             ("id-card", "Decides", CODE, ("from the card: what to", "say, what to keep"), ("XA105: that airport", "is closer to her"), ""),
-             ("pen-line", "Writes", MODEL, ("those points, in this", "person’s own manner"), ("“Hi! I will take XA105", "and not the other …”"), ""),
-             ("shield-check", "Checks", CODE, ("hours, sums, names;", "left out, made up"), ("✗ has said hello before", "✓ second draft"), ""),
-             ("scan-search", "Compares", MODEL, ("each point: same,", "changed or missing"), ("built, and switched", "off for now"), "off"))
-    for at, (name, title, who, does, shown, off) in enumerate(steps):
-        x = 150 + at * 169
-        out.append(box(x, 272, 154, 132, who, bool(off)) + icon(name, x + 12, 288, 22, TONE[who]) + text(title, x + 42, 304, "t") + tag(who, x + 146, 272, who))
-        out.append(lines(does, x + 12, 330, "s sm", gap=15) + f'<line class="cut" x1="{x + 12}" y1="356" x2="{x + 142}" y2="356"/>' + lines(shown, x + 12, 374, "lab" if off else "ex sm", gap=16))
+    steps = (("ear", "Hears", MODEL, ("what is asked, and of which", "flights"), ("XA101 or XA105, with all", "four on it")),
+             ("id-card", "Decides", CODE, ("from the card: what to say,", "and what to keep"), ("XA105, for that airport", "is closer to her")),
+             ("pen-line", "Writes", MODEL, ("those points, in her", "own manner"), ("“Hi! I will take XA105 and", "not the other one …”")),
+             ("shield-check", "Checks", CODE, ("hours, sums, flights; left", "out, made up, repeated"), ("✗ has said hello before", "✓ the second draft")))
+    for at, (name, title, who, does, shown) in enumerate(steps):
+        x = 150 + at * 212
+        out.append(box(x, 272, 194, 132, who) + icon(name, x + 14, 288, 22, TONE[who]) + text(title, x + 46, 304, "t") + tag(who, x + 184, 272, who))
+        out.append(lines(does, x + 14, 330, "s", gap=16) + f'<line class="cut" x1="{x + 14}" y1="357" x2="{x + 180}" y2="357"/>' + lines(shown, x + 14, 376, "ex said", gap=17))
         if at:
-            out.append(line(f"{x - 15},338 {x - 1},338", "", "pf-g"))
+            out.append(line(f"{x - 18},338 {x - 1},338", "", "pf-g"))
     out.append(line("227,240 227,270", "", "pf-g") + line("902,271 902,234", "", "pf-g"))
-    out.append(line("742,405 742,430 565,430 565,407", "ink", "pf-k") + line("903,405 903,430 742,430", "ink", "", "off"))
-    out.append('<circle class="badge ink" cx="654" cy="430" r="12"/>' + icon("rotate-ccw", 647, 423, 14, "ink"))
-    out.append(text("A mistake: written again, three drafts at most.", 565, 458, "ex") + text("None holds: the system’s own sentence goes out.", 565, 475, "s"))
+    out.append(line("883,405 883,432 671,432 671,407", "ink", "pf-k"))
+    out.append('<circle class="badge ink" cx="777" cy="432" r="12"/>' + icon("rotate-ccw", 770, 425, 14, "ink"))
+    out.append(text("A mistake: written again, three drafts at most.", 777, 460, "ex", True) + text("None holds: the system’s own sentence goes out.", 777, 477, "s", True))
     # after a run
     out.append(layer("After a run", "not in use yet", 512, 652))
     out.append(box(150, 512, 830, 140, CODE, True))
