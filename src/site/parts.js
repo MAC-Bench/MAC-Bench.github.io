@@ -13,7 +13,7 @@
     parts.forEach(function (p) { p.classList.toggle('on', key(p) === where); });
     all('.toc .group, .toc .items').forEach(function (el) { el.classList.toggle('on', key(el) === where); });
     all('.bar nav a[data-part]').forEach(function (a) {
-      if (key(a) === where) { a.setAttribute('aria-current', 'true'); document.title = a.textContent + ' \u00b7 ' + name; } else a.removeAttribute('aria-current');
+      if (key(a) === (where === 'scene' ? 'tasks' : where)) { a.setAttribute('aria-current', 'true'); document.title = a.textContent + ' \u00b7 ' + name; } else a.removeAttribute('aria-current');
     });
     if (where === 'home') document.title = name;
     window.dispatchEvent(new Event('partshown'));

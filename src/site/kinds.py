@@ -174,7 +174,7 @@ def cards(board: dict) -> str:
         assert 2 <= len(kind["name"].split()) <= 3, kind["name"]
         chips = "".join(f'<a href="#t-{task}">{task}</a>' for task in kind["tasks"])
         out.append(f'<article class="kd"><svg viewBox="0 0 {W} {H}" role="img" aria-label="{escape(says)}">{draw()}</svg>'
-                   f'<h3>{escape(kind["name"])}</h3><p>{escape(kind["def"])}</p><div class="chips">{chips}</div></article>')
+                   f'<h3>{escape(kind["name"])}</h3><p>{escape(kind["def"])}</p><a class="kd-go" href="#scene-{kind["key"]}">Watch it happen</a><div class="chips">{chips}</div></article>')
     return '<div class="kds">' + "".join(out) + "</div>"
 
 

@@ -9,6 +9,7 @@ drawing or a figure, says the rest in few words, and keeps the long lists folded
   Results         results.html, with why trials failed from analysis.py
   Tasks & Replay  tasks.html, with the families of kinds.py, the replay of replay.py and the pairs of analysis.py
   Developers      developers.html
+  (a scene)       scenes.py with the stories of stories.py: a page for each family of tasks, reached from its card
 
 The drawings are made by room.py, flows.py and plans.py. The figures read data/tutorial.json (the example, played by the
 environment's own code), data/people.json (people played by a model), data/leaderboard.json (the board) and data/analysis.json
@@ -29,6 +30,7 @@ from .live import live
 from .plans import architecture, chain, coordinating, seats, sequence, way_of_a_task, world
 from .replay import replay
 from .room import faces, room
+from .scenes import scenes
 from .validation import matrix, tests
 
 CODE = "https://github.com/MAC-Bench/MAC-benchmark"
@@ -83,6 +85,7 @@ def opening(board: dict) -> str:
 def render(tutorial: dict, people: dict, leaderboard: dict, failures: dict, prior_board: dict) -> str:
     colours = {row["vendor"]: row["color"] for row in prior_board["rows"] + leaderboard["rows"]}
     recorded, entries = replay(tutorial)
+    played_out, stories = scenes(leaderboard)
     filed = "endings" not in failures
     fill = {"ROOM": lambda: room(colours), "WORLD": lambda: drawn(world(tutorial)), "SEQUENCE": lambda: drawn(sequence(tutorial, colours)), "PLAYED": lambda: played(people, colours),
             "COORDINATING": lambda: drawn(coordinating(leaderboard, failures, tutorial)), "CHAIN": lambda: drawn(chain(tutorial)), "SEVEN": seven, "STANDING": standing, "TESTS": tests, "MATRIX": matrix,
@@ -123,11 +126,16 @@ def render(tutorial: dict, people: dict, leaderboard: dict, failures: dict, prio
     {(chr(10) + "    ").join(parts)}
   </main>
 </div>
+
+<div class="part scenes" data-part="scene">
+{played_out}
+</div>
 {foot}
 {faces()}
 <script type="application/json" id="tutorial-data">{embed(tutorial)}</script>
 <script type="application/json" id="people-data">{embed(people)}</script>
 <script type="application/json" id="board-data">{embed(leaderboard)}</script>
 <script type="application/json" id="replay-data">{embed(entries)}</script>
+<script type="application/json" id="scenes-data">{embed(stories)}</script>
 """.strip()
     return numbered(page)
